@@ -14,7 +14,8 @@ const TONE: Record<TileTone, string> = {
   quiet: "bg-tile-quiet text-primary",
   ink:
     "bg-tile-ink text-on-tile-ink [--figure-unit:var(--gauge-arc)] [--icon-disc-bg:var(--gauge-track)] " +
-    "[--icon-disc-fg:currentColor] [--tile-label:color-mix(in_oklab,currentColor_72%,transparent)]",
+    "[--icon-disc-fg:currentColor] [--tile-label:color-mix(in_oklab,currentColor_72%,transparent)] " +
+    "[--dot-off:var(--gauge-track)] [--dot-on:var(--gauge-arc)]",
   brand:
     "bg-brand text-on-brand [--figure-unit:color-mix(in_oklab,currentColor_70%,transparent)] " +
     "[--icon-disc-fg:currentColor] [--tile-label:color-mix(in_oklab,currentColor_72%,transparent)]",
