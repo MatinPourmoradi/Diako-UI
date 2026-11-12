@@ -115,6 +115,52 @@
 }
 
 @layer base {
+  /* Native controls (date inputs, autofill, scrollbars in old engines) follow the theme. */
+  :root {
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  /*
+   * Scrollbars: a thin floating pill on a clear track (scrollbar-thumb; border-strong on hover). WebKit and
+   * Blink draw the pill; the transparent border keeps it off the edges. Firefox takes the standard properties.
+   */
+  ::-webkit-scrollbar {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 0.1875rem solid transparent;
+    border-radius: var(--radius-full);
+    background-color: var(--scrollbar-thumb);
+    background-clip: padding-box;
+    min-height: 2.5rem;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--border-strong);
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+  }
+
   html {
     background-color: var(--page-bg);
     color: var(--text-primary);
