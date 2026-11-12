@@ -142,7 +142,7 @@ export function ProjectStructurePage() {
         </ol>
       </DocSection>
       <DocSection id="tree" title="Folders and files">
-        <CodeBlock code={TREE} />
+        <CodeBlock code={TREE} language="text" label="Folders" />
       </DocSection>
       <DocSection
         id="tokens-flow"
@@ -150,6 +150,8 @@ export function ProjectStructurePage() {
         description="Edit the spec, never the output. The build checks for duplicate names, name clashes and self-references."
       >
         <CodeBlock
+          language="text"
+          label="Token pipeline"
           code={`halo-ui/tokens.json ──► scripts/build-tokens.ts ──► tokens.css        (Tailwind: bg-surface, rounded-card, text-label …)
                                                ├──► tokens.vars.css   (plain CSS variables)
                                                └──► tokens.generated.ts (names for cn() and the docs)`}

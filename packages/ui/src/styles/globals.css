@@ -40,6 +40,26 @@
     }
   }
 
+  --animate-rise-in-md: hl-rise-in-md var(--duration-base) var(--ease-expo) both;
+  --animate-shimmer: hl-shimmer 1.4s linear infinite;
+
+  @keyframes hl-rise-in-md {
+    from {
+      transform: translateY(var(--travel-md));
+      opacity: 0;
+    }
+  }
+
+  /* The shimmer band crosses toward inline-end; transform only (the spec reference animated background-position). */
+  @keyframes hl-shimmer {
+    from {
+      transform: translateX(calc(-100% * var(--hl-dir)));
+    }
+    to {
+      transform: translateX(calc(100% * var(--hl-dir)));
+    }
+  }
+
   --animate-rise-in: hl-rise-in var(--duration-base) var(--ease-expo) both;
 
   @keyframes hl-rise-in {
