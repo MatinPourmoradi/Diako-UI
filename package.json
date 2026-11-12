@@ -1,0 +1,30 @@
+{
+  "name": "template-panel",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "tokens": "node scripts/build-tokens.ts",
+    "docs-data": "node scripts/build-docs-data.ts",
+    "generate": "npm run tokens && npm run docs-data",
+    "dev": "npm run generate && npm run dev -w @halo/full",
+    "build": "npm run generate && npm run build -w @halo/full",
+    "typecheck": "tsc -p tsconfig.json && tsc -p packages/ui && tsc -p apps/full",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "~5.9",
+    "typescript-eslint": "^8.72.2"
+  }
+}

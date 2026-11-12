@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Halo UI</title>
+    <link rel="icon" href="data:," />
+    <script>
+      // Apply saved preferences before first paint, so the page never flashes the wrong theme or direction.
+      try {
+        const prefs = JSON.parse(localStorage.getItem("halo-prefs") || "{}");
+        const html = document.documentElement;
+        const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+        html.dataset.theme =
+          prefs.theme === "system" || !prefs.theme ? (dark ? "dark" : "light") : prefs.theme;
+        if (prefs.locale === "fa") Object.assign(html, { lang: "fa", dir: "rtl" });
+        if (prefs.panel && prefs.panel !== "default") html.dataset.panel = prefs.panel;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

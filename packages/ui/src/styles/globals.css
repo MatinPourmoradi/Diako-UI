@@ -1,0 +1,175 @@
+@import "./tokens.css";
+
+/* Scan the library's own sources for utilities, wherever the app lives. */
+@source "../";
+
+/* Shared keyframes (MOTION.md). Each is used through an animate-* utility. */
+@theme {
+  --animate-ping-thrice: hl-ping 1.4s var(--ease-expo) 3;
+  --animate-spin-ring: hl-spin 0.7s linear infinite;
+  --animate-typing-dot: hl-bounce 1s var(--ease-standard) infinite;
+  --animate-badge-pop: hl-pop var(--duration-slow) var(--ease-spring) both;
+  --animate-check-pop: hl-check-pop var(--duration-base) var(--ease-spring);
+
+  @keyframes hl-check-pop {
+    50% {
+      transform: scale(var(--scale-pop));
+    }
+  }
+
+  --animate-fade-in: hl-fade-in var(--duration-base) var(--ease-standard) both;
+
+  @keyframes hl-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  --animate-bell-swing: hl-bell-swing var(--duration-slower) var(--ease-standard);
+
+  /* Swings once from a pivot near the top (set transform-origin on the icon). */
+  @keyframes hl-bell-swing {
+    20% {
+      transform: rotate(14deg);
+    }
+    45% {
+      transform: rotate(-10deg);
+    }
+    70% {
+      transform: rotate(5deg);
+    }
+  }
+
+  --animate-rise-in: hl-rise-in var(--duration-base) var(--ease-expo) both;
+
+  @keyframes hl-rise-in {
+    from {
+      transform: translateY(var(--travel-sm));
+      opacity: 0;
+    }
+  }
+
+  --animate-live-pulse: hl-live-pulse 1.6s var(--ease-standard) infinite;
+
+  @keyframes hl-pop {
+    0% {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(var(--scale-pop));
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* Transform and opacity only (the spec reference animated box-shadow, which MOTION.md rule 1 forbids). */
+  @keyframes hl-live-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    70%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  @keyframes hl-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes hl-bounce {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.4;
+    }
+    30% {
+      transform: translateY(calc(-1 * var(--travel-sm)));
+      opacity: 1;
+    }
+  }
+
+  @keyframes hl-ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+}
+
+/* Key-cap bottom edge (Kbd), from the spec reference styles. */
+@utility shadow-kbd {
+  box-shadow: inset 0 -1px 0 var(--border-default);
+}
+
+@layer base {
+  html {
+    background-color: var(--page-bg);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-block-size: 100dvh;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  :focus-visible {
+    outline: none;
+  }
+
+  ::selection {
+    background-color: var(--brand-subtle);
+    color: var(--text-primary);
+  }
+}
+
+/*
+ * Staggered entrance (useReveal): children wait hidden while the container is "pending", then rise in turn.
+ * Fill mode "backwards" releases the transform afterwards, so hover lifts still work.
+ */
+/* Top level, not in @theme: it is used by plain CSS, not an animate-* utility, so Tailwind must always emit it. */
+@keyframes hl-rise {
+  from {
+    transform: translateY(var(--travel-lg));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="pending"] > * {
+    opacity: 0;
+  }
+
+  [data-reveal="in"] > * {
+    animation: hl-rise var(--duration-slower) var(--ease-expo) backwards;
+    animation-delay: calc(var(--i, 0) * var(--stagger-step));
+  }
+}
+
+/* Reduced motion: every transition and animation becomes an instant state change. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

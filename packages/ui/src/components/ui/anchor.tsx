@@ -1,0 +1,196 @@
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import { cn } from "../../lib/cn.ts";
+import { prefersReducedMotion } from "../../lib/motion.ts";
+
+export interface AnchorItem {
+  /** Id of the target element on the page. */
+  id: string;
+  label: string;
+  /** 2 indents the item under the previous level-1 item. */
+  level?: 1 | 2;
+}
+
+export interface AnchorProps {
+  items: AnchorItem[];
+  /** Visible title above the list; also the navigation's accessible name. */
+  title?: string;
+  /** Scrolling element that holds the targets. Defaults to the window. */
+  container?: HTMLElement | null;
+  /** Distance from the top of the scroll area (px) at which a section becomes current. */
+  offset?: number;
+  /** Called after an item is activated (e.g. to close a mobile panel). */
+  onNavigate?: (id: string) => void;
+  className?: string;
+}
+
+const BOTTOM_TOLERANCE_PX = 2;
+
+function isScrolledToBottom(container: HTMLElement | null): boolean {
+  if (container) {
+    return container.scrollTop + container.clientHeight >= container.scrollHeight - BOTTOM_TOLERANCE_PX;
+  }
+  const root = document.documentElement;
+  return window.scrollY + window.innerHeight >= root.scrollHeight - BOTTOM_TOLERANCE_PX;
+}
+
+/** The current section is the last one whose top has passed `offset`; at the very bottom, the last one. */
+function findCurrent(ids: string[], container: HTMLElement | null, offset: number): string | undefined {
+  if (isScrolledToBottom(container)) return ids.at(-1);
+  const top = container ? container.getBoundingClientRect().top : 0;
+  let current = ids[0];
+  for (const id of ids) {
+    const element = document.getElementById(id);
+    if (element && element.getBoundingClientRect().top - top <= offset) current = id;
+  }
+  return current;
+}
+
+const hashId = () => decodeURIComponent(window.location.hash.slice(1));
+
+/** Inputs that mean the reader is scrolling by hand. */
+const USER_SCROLL_EVENTS = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+
+/**
+ * Tracks the current section while the window or `container` scrolls (one update per frame).
+ * A jump (a click, or a deep link in the URL hash) pins its section as current until the reader scrolls
+ * by hand; otherwise a short section near the bottom would hand "current" to the last one.
+ */
+function useCurrentSection(ids: string[], container: HTMLElement | null, offset: number) {
+  const [current, setCurrent] = useState(() => (ids.includes(hashId()) ? hashId() : ids[0]));
+  const pinned = useRef<string | null>(null);
+  const idsKey = ids.join("\n");
+
+  useEffect(() => {
+    const targetIds = idsKey.split("\n");
+    if (targetIds.includes(hashId())) pinned.current = hashId();
+    const scroller: HTMLElement | Window = container ?? window;
+    let frame = 0;
+    const schedule = () => {
+      if (frame || pinned.current) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        setCurrent(findCurrent(targetIds, container, offset));
+      });
+    };
+    const unpin = () => {
+      pinned.current = null;
+    };
+    // A hash typed in the address bar (or a link elsewhere on the page) is a jump too.
+    const followHash = () => {
+      if (!targetIds.includes(hashId())) return;
+      pinned.current = hashId();
+      setCurrent(hashId());
+    };
+    schedule();
+    scroller.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", followHash);
+    USER_SCROLL_EVENTS.forEach((type) => window.addEventListener(type, unpin, { passive: true }));
+    return () => {
+      cancelAnimationFrame(frame);
+      scroller.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("hashchange", followHash);
+      USER_SCROLL_EVENTS.forEach((type) => window.removeEventListener(type, unpin));
+    };
+  }, [idsKey, container, offset]);
+
+  /** Marks a section current right away and keeps it until the reader scrolls by hand. */
+  const pin = (id: string) => {
+    pinned.current = id;
+    setCurrent(id);
+  };
+
+  return [current, pin] as const;
+}
+
+/** Moves the single indicator onto the current link; only `translate` animates, the height snaps. */
+function useIndicator(current: string | undefined) {
+  const listRef = useRef<HTMLUListElement>(null);
+  const indicatorRef = useRef<HTMLSpanElement>(null);
+  const placed = useRef(false);
+
+  useLayoutEffect(() => {
+    const indicator = indicatorRef.current;
+    const link =
+      current && listRef.current?.querySelector<HTMLElement>(`[data-anchor-id="${CSS.escape(current)}"]`);
+    if (!indicator || !link) return;
+    if (!placed.current) {
+      // The first placement jumps into position instead of gliding from the top.
+      indicator.style.transitionDuration = "0s";
+      requestAnimationFrame(() => indicator.style.removeProperty("transition-duration"));
+      placed.current = true;
+    }
+    indicator.style.translate = `0 ${link.offsetTop}px`;
+    indicator.style.blockSize = `${link.offsetHeight}px`;
+    indicator.style.opacity = "1";
+  }, [current]);
+
+  return { listRef, indicatorRef };
+}
+
+/**
+ * On-page table of contents. The current section is marked by an ink indicator that glides along a
+ * hairline rail. Activating an item scrolls to the target, updates the URL hash and moves focus there.
+ */
+export function Anchor({
+  items,
+  title = "On this page",
+  container = null,
+  offset = 96,
+  onNavigate,
+  className,
+}: AnchorProps) {
+  const ids = items.map((item) => item.id);
+  const [current, pin] = useCurrentSection(ids, container, offset);
+  const { listRef, indicatorRef } = useIndicator(current);
+
+  const navigate = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+    // Focus follows for keyboard and screen-reader users; targets need tabindex="-1".
+    target.focus({ preventScroll: true });
+    history.replaceState(null, "", `#${id}`);
+    pin(id);
+    onNavigate?.(id);
+  };
+
+  return (
+    <nav aria-label={title} className={cn("flex flex-col gap-2", className)}>
+      <p className="text-overline text-muted uppercase rtl:normal-case">{title}</p>
+      <div className="relative">
+        <span aria-hidden className="absolute inset-y-0 inset-s-0 w-px bg-subtle" />
+        <span
+          ref={indicatorRef}
+          aria-hidden
+          className="absolute inset-s-0 top-0 w-(--border-thick) rounded-full bg-selected opacity-0 transition-[translate] duration-(--duration-slow) ease-expo"
+        />
+        <ul ref={listRef} className="flex flex-col">
+          {items.map(({ id, label, level = 1 }) => {
+            const isCurrent = id === current;
+            return (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  data-anchor-id={id}
+                  aria-current={isCurrent ? "location" : undefined}
+                  onClick={(event) => navigate(event, id)}
+                  className={cn(
+                    "block rounded-check py-1.5 pe-2 text-body-sm transition-colors duration-(--duration-fast)",
+                    "focus-visible:shadow-focus",
+                    level === 2 ? "ps-7" : "ps-4",
+                    isCurrent ? "font-semibold text-primary" : "text-muted hover:text-primary",
+                  )}
+                >
+                  {label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </nav>
+  );
+}

@@ -1,0 +1,229 @@
+/**
+ * Halo UI — React 19 component contracts (documentation and the shape of the shipped .d.ts).
+ * Conventions:
+ * - `ref` is an ordinary prop (React 19): components are plain functions that accept `ref`, `className`,
+ *   and spread the remaining native props on their root element.
+ * - Polymorphism uses Base UI's `render` prop (`RenderProp` below), never a child-cloning Slot prop.
+ * - Variants are string-literal unions (`variant`, `size`, `tone`). No enums, no namespaces, no other
+ *   TypeScript-only runtime constructs, so the generated JavaScript build has the same API.
+ * - Styling comes from tokens only (see DESIGN.md and tokens.json).
+ */
+import * as React from "react";
+
+/** Base UI's render prop: replace the rendered element, keeping Halo's props, state and styles.
+ *  `<Button render={<a href="/reports" />}>Reports</Button>` or `render={(props) => <RouterLink {...props} to="/" />}`. */
+export type RenderProp<State = Record<string, unknown>> =
+  | React.ReactElement
+  | ((props: React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLElement> }, state: State) => React.ReactElement);
+
+type Size = "sm" | "md" | "lg";
+type Tone = "neutral" | "brand" | "success" | "warning" | "danger" | "info";
+type Dir = "ltr" | "rtl";
+
+/* ── Layout ── */
+export interface AppShellProps { /** Sidebar element (use <Sidebar>). */ sidebar: React.ReactNode; /** Topbar element. */ topbar?: React.ReactNode;
+  /** "start" follows the document direction (left in LTR, right in RTL). "end" forces the opposite side. */ sidebarSide?: "start" | "end";
+  /** "inset" floats the content on a rounded panel over bg-canvas. */ variant?: "flush" | "inset"; children: React.ReactNode; }
+export interface SidebarProps { /** Brand slot (logo + name). */ brand?: React.ReactNode; /** Icon-only rail when true. */ collapsed?: boolean; onCollapsedChange?: (collapsed: boolean) => void;
+  /** Footer slot (user card). */ footer?: React.ReactNode; "aria-label": string; children: React.ReactNode; }
+export interface SidebarSectionProps { /** Overline label; hidden when collapsed. */ label?: string; children: React.ReactNode; }
+export interface NavItemProps { href?: string; icon?: React.ReactNode; label: string; /** Marks the current page (aria-current). */ active?: boolean; /** Count or status at inline-end. */ badge?: React.ReactNode;
+  disabled?: boolean; /** Nested items; renders a collapsible group. */ children?: React.ReactNode; defaultOpen?: boolean; }
+export interface TopbarProps { /** inline-start slot: sidebar toggle, search or breadcrumb. */ start?: React.ReactNode; /** inline-end slot: context switcher, icon buttons, avatar. */ end?: React.ReactNode; sticky?: boolean; }
+export interface ContextSwitcherProps { icon?: React.ReactNode; value: string; options: { value: string; label: string }[]; onChange: (value: string) => void; }
+export interface PageHeaderProps { title: string; description?: React.ReactNode; breadcrumb?: React.ReactNode; /** Buttons at inline-end; at most one primary. */ actions?: React.ReactNode; /** Drop the bottom hairline (when Tabs follow). */ plain?: boolean; }
+
+/* ── Actions ── */
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { variant?: "primary" | "brand" | "secondary" | "soft" | "ghost" | "danger" | "link"; size?: Size;
+  leadingIcon?: React.ReactNode; trailingIcon?: React.ReactNode; /** Shows a spinner, keeps width, sets aria-busy. */ loading?: boolean; /** Fill the row. */ block?: boolean;
+  /** Render as another element or component, e.g. a router link. */ render?: RenderProp<{ disabled: boolean; loading: boolean }>; /** Opt-in GSAP magnetic hover; off under reduced motion. */ magnetic?: boolean; }
+export interface IconButtonProps extends Omit<ButtonProps, "leadingIcon" | "trailingIcon" | "block" | "children"> { icon: React.ReactNode; /** Required accessible name; also the tooltip text. */ "aria-label": string; /** Unread dot. */ dot?: boolean; }
+export interface SegmentedControlProps<T extends string = string> { options: { value: T; label: React.ReactNode }[]; value: T; onChange: (value: T) => void; /** Drop the sunken track. */ plain?: boolean; "aria-label": string; }
+
+/* ── Navigation ── */
+export interface TabsProps { variant?: "underline" | "pill"; value: string; onValueChange: (value: string) => void; children: React.ReactNode; }
+export interface TabProps { value: string; badge?: React.ReactNode; disabled?: boolean; children: React.ReactNode; }
+export interface BreadcrumbProps { items: { label: string; href?: string }[]; /** Collapse the middle beyond this many items. */ maxItems?: number; }
+export interface PaginationProps { page: number; pageCount: number; onPageChange: (page: number) => void; siblingCount?: number; variant?: "full" | "compact"; }
+
+/* ── Forms ── */
+export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> { variant?: "outline" | "soft"; size?: Size; leadingIcon?: React.ReactNode; trailingIcon?: React.ReactNode;
+  /** Unit or helper text inside the field at inline-end. */ affix?: React.ReactNode; /** Keyboard hint chip, e.g. "⌘K". */ kbd?: string; invalid?: boolean; }
+export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> { invalid?: boolean; autoGrow?: boolean; }
+export interface SelectProps<T extends string = string> { options: { value: T; label: string; disabled?: boolean }[]; value?: T; onValueChange?: (value: T) => void; placeholder?: string; variant?: "outline" | "soft"; size?: Size; invalid?: boolean; disabled?: boolean; }
+export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> { label?: React.ReactNode; description?: React.ReactNode; indeterminate?: boolean; invalid?: boolean; }
+export interface RadioGroupProps { name: string; value?: string; onValueChange?: (value: string) => void; orientation?: "vertical" | "horizontal"; legend: string; children: React.ReactNode; }
+export interface RadioProps { value: string; label: React.ReactNode; description?: React.ReactNode; disabled?: boolean; }
+export interface SwitchProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> { label?: React.ReactNode; }
+export interface FormFieldProps { label: string; required?: boolean; hint?: React.ReactNode; /** Replaces the hint and marks the control invalid. */ error?: React.ReactNode; layout?: "stack" | "row"; /** The control; receives id and aria-describedby. */ children: React.ReactElement; }
+
+/* ── Data display ── */
+export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> { variant?: "outline" | "flat" | "sunken" | "elevated"; padding?: "compact" | "default"; interactive?: boolean; title?: React.ReactNode; description?: React.ReactNode; actions?: React.ReactNode; footer?: React.ReactNode; }
+export interface StatCardProps { label: string; /** Already formatted for the locale. */ value: string; delta?: { value: string; direction: "up" | "down" | "flat"; "aria-label": string }; meta?: React.ReactNode; size?: "default" | "hero"; loading?: boolean; }
+export interface BadgeProps { tone?: Tone | "accent" | "inverse"; variant?: "solid" | "soft"; size?: "sm" | "md"; dot?: boolean; icon?: React.ReactNode; children: React.ReactNode; }
+export interface ChipProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { selected?: boolean; icon?: React.ReactNode; onRemove?: () => void; }
+export interface AvatarProps { name: string; src?: string; size?: "xs" | "sm" | "md" | "lg"; tone?: "brand" | "neutral" | "inverse"; status?: "online" | "away" | "offline"; }
+export interface AvatarGroupProps { max?: number; size?: AvatarProps["size"]; children: React.ReactNode; }
+export interface DataTableColumn<Row> { id: string; header: string; cell: (row: Row) => React.ReactNode; align?: "start" | "end"; sortable?: boolean; /** Keep LTR + mono (ids, hostnames). */ code?: boolean; width?: string; }
+export interface DataTableProps<Row> { columns: DataTableColumn<Row>[]; rows: Row[]; getRowId: (row: Row) => string; density?: "compact" | "default" | "relaxed"; stickyHeader?: boolean;
+  sort?: { id: string; direction: "asc" | "desc" }; onSortChange?: (sort: { id: string; direction: "asc" | "desc" }) => void; selectedIds?: string[]; onSelectedIdsChange?: (ids: string[]) => void;
+  loading?: boolean; /** Rendered in place of rows when rows is empty. */ empty?: React.ReactNode; rowActions?: (row: Row) => React.ReactNode; }
+export interface TableToolbarProps { count?: { value: string; label: string }; search?: React.ReactNode; /** Filters, export, page size at inline-end. */ actions?: React.ReactNode; }
+export interface ProgressProps { /** 0–100 */ value: number; tone?: "brand" | "ink" | "success" | "danger"; size?: "md" | "lg"; label?: string; showValue?: boolean; }
+export interface ChartCardProps { stats?: StatCardProps[]; headline?: { value: string; caption: string }; series: { id: string; label: string; icon?: React.ReactNode; data: { x: string | number | Date; y: number }[] }[];
+  /** The one series drawn in chart-1; others are muted. */ focusedSeriesId: string; onFocusedSeriesChange?: (id: string) => void; range?: string; ranges?: string[]; onRangeChange?: (range: string) => void;
+  markers?: { x: string | number | Date; icon: React.ReactNode; tone?: "ink" | "brand" }[]; loading?: boolean; "aria-label": string; }
+export interface EmptyStateProps { icon?: React.ReactNode; title: string; description?: React.ReactNode; actions?: React.ReactNode; }
+export interface SkeletonProps { shape?: "line" | "title" | "circle" | "block"; width?: string | number; height?: string | number; }
+
+/* ── Feedback ── */
+export interface AlertProps { tone?: Tone; title: string; children?: React.ReactNode; actions?: React.ReactNode; onDismiss?: () => void; }
+export interface ToastProps { title: string; description?: string; status?: "success" | "danger"; action?: { label: string; onClick: () => void }; /** ms; default 5000 */ duration?: number; }
+/** Toasts are created imperatively; <ToastRegion /> (Base UI Toast.Provider + Toast.Viewport) renders them once near the root. */
+export interface ToastApi {
+  /** Shows a toast and returns its id. Max 3 visible; older ones leave first. */
+  show(toast: ToastProps): string;
+  /** Updates a visible toast, e.g. "Exporting…" → "Export ready". */
+  update(id: string, toast: Partial<ToastProps>): void;
+  close(id: string): void;
+  /** Shows a loading toast that turns into success or danger when the promise settles. */
+  promise<T>(promise: Promise<T>, messages: { loading: string; success: string | ((value: T) => string); error: string | ((error: unknown) => string) }): Promise<T>;
+}
+export declare function useToast(): ToastApi;
+export interface ToastRegionProps { /** Default "end" (bottom inline-end). */ position?: "end" | "start" | "center"; limit?: number; }
+export interface TooltipProps { content: React.ReactNode; shortcut?: string; side?: "top" | "bottom" | "start" | "end"; children: React.ReactElement; }
+
+/* ── Overlay ── */
+export interface ModalProps { open: boolean; onOpenChange: (open: boolean) => void; title: string; description?: React.ReactNode; size?: Size; footer?: React.ReactNode; children?: React.ReactNode; }
+export interface DrawerProps { open: boolean; onOpenChange: (open: boolean) => void; title: string; /** "end" (default) or "start" (mobile sidebar). Logical, so it mirrors in RTL. */ side?: "start" | "end"; footer?: React.ReactNode; children?: React.ReactNode; }
+export interface DropdownMenuProps { trigger: React.ReactElement; align?: "start" | "end"; items: ({ type?: "item"; label: string; icon?: React.ReactNode; shortcut?: string; danger?: boolean; disabled?: boolean; checked?: boolean; onSelect?: () => void } | { type: "separator" } | { type: "label"; label: string })[]; }
+
+/* ── Providers ── */
+export interface HaloProviderProps { /** Sets data-theme on <html>; "system" follows prefers-color-scheme and updates live. */ theme?: "light" | "dark" | "system"; /** Sets dir on <html> and Base UI's DirectionProvider. Defaults from locale (fa → rtl). */ dir?: Dir; /** Sets lang on <html>; switches the font stack, digits and calendar. */ locale?: "en" | "fa"; /** Sets data-panel on <html>, selecting a panel theme (themes/<panel>.css). */ panel?: string; children: React.ReactNode; }
+
+/* ═════════ v2 ═════════ */
+type Item<T extends string = string> = { value: T; label: string; icon?: React.ReactNode; disabled?: boolean };
+
+/* ── Layout / navigation / actions ── */
+export interface TopNavProps { brand?: React.ReactNode; items: { href: string; label: string; active?: boolean }[]; end?: React.ReactNode; align?: "center" | "start"; }
+export interface SideTabsProps { items: (Item & { href: string })[]; value: string; "aria-label": string; }
+export interface GridProps extends React.HTMLAttributes<HTMLDivElement> { /** auto = equal cards that wrap (min 240px). */ columns?: 12 | "auto"; }
+export interface GridItemProps extends React.HTMLAttributes<HTMLDivElement> { span?: 3 | 4 | 6 | 8 | 9 | 12; }
+export interface DividerProps { orientation?: "horizontal" | "vertical"; label?: React.ReactNode; }
+export interface SectionHeaderProps { title: string; description?: React.ReactNode; actions?: React.ReactNode; }
+export interface FilterBarProps { filters: { id: string; field: string; value: string }[]; onRemove: (id: string) => void; onAdd?: () => void; onClear?: () => void; end?: React.ReactNode; }
+export interface AuthCardProps { brand?: React.ReactNode; title: string; description?: React.ReactNode; footer?: React.ReactNode; /** The form and alternate-provider buttons. */ children: React.ReactNode; }
+export interface StepperProps { steps: { id: string; title: string; description?: string; status?: "upcoming" | "current" | "done" | "error" }[]; orientation?: "horizontal" | "vertical"; onStepClick?: (id: string) => void; }
+export interface CommandPaletteProps { open: boolean; onOpenChange: (open: boolean) => void; groups: { label: string; items: { id: string; label: string; icon?: React.ReactNode; shortcut?: string[]; onSelect: () => void }[] }[]; placeholder?: string; }
+export interface TreeNode { id: string; label: string; icon?: React.ReactNode; meta?: React.ReactNode; children?: TreeNode[] }
+export interface TreeViewProps { nodes: TreeNode[]; selectedId?: string; onSelect?: (id: string) => void; expandedIds?: string[]; onExpandedChange?: (ids: string[]) => void; "aria-label": string; }
+export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> { variant?: "standalone" | "inline" | "quiet"; external?: boolean; trailingIcon?: React.ReactNode; /** Render through a router link. */ render?: RenderProp; }
+export interface BottomNavProps { items: { href: string; label: string; icon: React.ReactNode; active?: boolean; dot?: boolean }[]; }
+export interface ButtonGroupProps { variant?: "joined" | "split"; "aria-label": string; children: React.ReactNode; }
+export interface CopyButtonProps { value: string; /** Show the value in a field beside the button. */ showValue?: boolean; label?: string; copiedLabel?: string; }
+
+/* ── Forms ── */
+export interface NumberInputProps extends Omit<InputProps, "type" | "value" | "onChange"> { value: number; onValueChange: (value: number) => void; min?: number; max?: number; step?: number; unit?: string; }
+export interface PasswordInputProps extends Omit<InputProps, "type"> { /** 0 hides the meter; 1 weak … 4 strong. */ strength?: 0 | 1 | 2 | 3 | 4; strengthLabel?: string; }
+export interface OTPInputProps { length?: 4 | 6; value: string; onValueChange: (value: string) => void; onComplete?: (value: string) => void; invalid?: boolean; separator?: boolean; }
+export interface SliderProps { value: number | [number, number]; onValueChange: (value: number | [number, number]) => void; min?: number; max?: number; step?: number; tone?: "brand" | "ink"; formatValue?: (v: number) => string; disabled?: boolean; "aria-label": string; }
+export interface DatePickerProps { /** ISO date. */ value?: string; onValueChange: (value: string) => void; /** "persian" renders Jalali, Saturday-first. Defaults from locale. */ calendar?: "gregory" | "persian"; min?: string; max?: string; disabledDates?: (iso: string) => boolean; showFooter?: boolean; placeholder?: string; }
+export interface DateRangePickerProps extends Omit<DatePickerProps, "value" | "onValueChange"> { value?: { from: string; to: string }; onValueChange: (value: { from: string; to: string }) => void; presets?: { id: string; label: string; range: () => { from: string; to: string } }[]; }
+export interface ComboboxProps<T extends string = string> { options: (Item<T> & { description?: string })[]; value?: T; onValueChange: (value: T) => void; onSearch?: (query: string) => void; loading?: boolean; emptyText?: string; creatable?: boolean; placeholder?: string; }
+export interface TagInputProps { value: string[]; onValueChange: (value: string[]) => void; options?: Item[]; placeholder?: string; validate?: (tag: string) => boolean; max?: number; }
+export interface FileUploadProps { accept?: string; maxSizeMb?: number; multiple?: boolean; onFiles: (files: File[]) => void; hint?: string; variant?: "dropzone" | "button"; disabled?: boolean; }
+export interface FileItemProps { name: string; meta?: string; state?: "uploading" | "done" | "error"; progress?: number; error?: string; onRemove?: () => void; onRetry?: () => void; }
+export interface RatingProps { value: number; onValueChange?: (value: number) => void; readOnly?: boolean; tone?: "amber" | "ink"; label?: React.ReactNode; }
+export interface ChoiceCardProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "title"> { type?: "radio" | "checkbox"; title: string; description?: React.ReactNode; end?: React.ReactNode; }
+export interface InputGroupProps { /** .hl-addon text, Input, Select trigger or Button, in order. */ children: React.ReactNode; }
+export interface FormSectionProps { title: string; description?: React.ReactNode; children: React.ReactNode; }
+export interface InlineEditProps { value: string; onSave: (value: string) => void | Promise<void>; "aria-label": string; validate?: (value: string) => string | undefined; }
+export interface SwatchPickerProps { /** Colour token names, e.g. "chart-1". */ options: { token: string; label: string; light?: boolean }[]; value: string; onValueChange: (token: string) => void; "aria-label": string; }
+
+/* ── Data display ── */
+export interface ListProps { variant?: "plain" | "card"; interactive?: boolean; children: React.ReactNode; }
+export interface ListItemProps { leading?: React.ReactNode; title: string; description?: React.ReactNode; end?: React.ReactNode; href?: string; }
+export interface DescriptionListProps { items: { label: string; value: React.ReactNode }[]; layout?: "columns" | "stack"; }
+export interface TimelineProps { items: { id: string; icon?: React.ReactNode; tone?: "neutral" | "brand" | "success" | "danger" | "ink"; content: React.ReactNode; time: string; quote?: React.ReactNode }[]; }
+export interface AccordionProps { type?: "single" | "multiple"; variant?: "line" | "card"; items: { id: string; title: string; content: React.ReactNode; disabled?: boolean }[]; defaultOpen?: string[]; }
+export interface KbdProps { /** One key, or several for a chord. */ keys: string | string[]; "aria-label"?: string; }
+export interface CodeBlockProps { code: string; language?: string; title?: string; copyable?: boolean; wrap?: boolean; }
+export interface UserCellProps { name: string; meta?: React.ReactNode; src?: string; size?: "sm" | "md"; status?: AvatarProps["status"]; }
+export interface CommentProps { author: { name: string; src?: string }; time: string; children: React.ReactNode; actions?: React.ReactNode; replies?: React.ReactNode; }
+export interface CommentComposerProps { onSubmit: (text: string) => void | Promise<void>; placeholder?: string; attachments?: boolean; }
+export interface KanbanBoardProps<Card extends { id: string }> { columns: { id: string; title: string; cards: Card[] }[]; renderCard: (card: Card) => React.ReactNode; onMove: (cardId: string, toColumnId: string, index: number) => void; onAdd?: (columnId: string) => void; }
+export interface KanbanCardProps { title: string; tag?: { label: string; tone?: Tone }; assignee?: React.ReactNode; meta?: React.ReactNode; }
+export interface PricingCardProps { name: string; price: string; period?: string; features: string[]; cta: { label: string; onClick: () => void; disabled?: boolean }; featured?: boolean; badge?: string; }
+export interface StatusDotProps { tone?: Tone; pulse?: boolean; children: React.ReactNode; }
+export interface ProgressRingProps { /** 0–100 */ value: number; size?: Size; tone?: "brand" | "ink" | "success" | "danger"; label?: React.ReactNode; }
+export interface RankListProps { items: { label: string; value: string; /** 0–100 */ share: number }[]; tone?: "brand" | "neutral"; }
+export interface ProfileHeaderProps { name: string; src?: string; status?: React.ReactNode; meta?: { icon?: React.ReactNode; label: React.ReactNode }[]; actions?: React.ReactNode; }
+
+/* ── Charts (all take already-aggregated data and an aria-label summary) ── */
+type Point = { x: string | number | Date; y: number };
+export interface SparklineProps { data: number[]; tone?: "series" | "positive" | "negative" | "muted"; size?: "md" | "lg"; "aria-label"?: string; }
+export interface BarChartProps { categories: string[]; series: { id: string; label: string; data: number[] }[]; layout?: "grouped" | "stacked"; orientation?: "vertical" | "horizontal"; focusedIndex?: number; formatValue?: (v: number) => string; "aria-label": string; }
+export interface LineChartProps { series: { id: string; label: string; data: Point[]; dashed?: boolean }[]; smooth?: boolean; formatValue?: (v: number) => string; "aria-label": string; }
+export interface DonutChartProps { parts: { id: string; label: string; value: number }[]; total: string; totalLabel: string; maxParts?: number; "aria-label": string; }
+export interface GaugeProps { value: number; min?: number; max?: number; label: string; thresholds?: { warning?: number; danger?: number }; formatValue?: (v: number) => string; }
+export interface HeatmapProps { rows: string[]; columns: string[]; /** values[row][column] */ values: number[][]; steps?: 5; formatValue?: (v: number) => string; "aria-label": string; }
+
+/* ── Feedback / overlay ── */
+export interface BannerProps { tone?: "ink" | "brand" | "accent" | "warning" | "danger"; icon?: React.ReactNode; inset?: boolean; onDismiss?: () => void; children: React.ReactNode; }
+export interface SpinnerProps { size?: "sm" | "lg"; tone?: "current" | "brand"; variant?: "ring" | "dots"; label?: string; }
+export interface LoadingOverlayProps { loading: boolean; label?: string; /** ms before it appears; default 300. */ delay?: number; children: React.ReactNode; }
+export interface ErrorStateProps { code?: "404" | "403" | "500" | "offline"; title: string; description?: React.ReactNode; actions?: React.ReactNode; }
+export interface OnboardingChecklistProps { title: string; steps: { id: string; title: string; description?: string; done: boolean; action?: { label: string; onClick: () => void } }[]; onDismiss?: () => void; }
+export interface PopoverProps { trigger: React.ReactElement; title?: string; side?: "top" | "bottom" | "start" | "end"; align?: "start" | "center" | "end"; open?: boolean; onOpenChange?: (open: boolean) => void; children: React.ReactNode; }
+export interface HoverCardProps { trigger: React.ReactElement; openDelay?: number; closeDelay?: number; children: React.ReactNode; }
+export interface CoachmarkProps { target: React.RefObject<HTMLElement | null>; title: string; description: React.ReactNode; step?: { index: number; count: number }; onNext?: () => void; onSkip?: () => void; nextLabel?: string; }
+export interface BottomSheetProps { open: boolean; onOpenChange: (open: boolean) => void; title: string; detents?: ("half" | "full")[]; children: React.ReactNode; }
+export interface ConfirmDialogProps { open: boolean; onOpenChange: (open: boolean) => void; tone?: "danger" | "warning" | "brand"; icon?: React.ReactNode; title: string; description?: React.ReactNode; confirmLabel: string; cancelLabel?: string; onConfirm: () => void | Promise<void>; /** Require typing this text to enable confirm. */ confirmText?: string; }
+export interface NotificationPanelProps { items: { id: string; icon?: React.ReactNode; tone?: "neutral" | "brand" | "danger"; content: React.ReactNode; time: string; read: boolean; href?: string }[]; tabs?: Item[]; onMarkAllRead?: () => void; footerHref?: string; }
+
+/* ═════════ v3 — signature layer ═════════ */
+type TileTone = "default" | "quiet" | "ink" | "brand" | "accent" | "ghost";
+export interface BentoGridProps extends React.HTMLAttributes<HTMLDivElement> { /** Staggered entrance on first view. Default true. */ reveal?: boolean; }
+export interface BentoItemProps { colSpan?: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 12; rowSpan?: 1 | 2 | 3; children: React.ReactNode; }
+export interface TileProps extends React.HTMLAttributes<HTMLDivElement> { tone?: TileTone; align?: "start" | "center"; interactive?: boolean; /** Render as a link or button when interactive. */ render?: RenderProp; }
+export interface TileHeadProps { icon?: React.ReactNode; title?: React.ReactNode; end?: React.ReactNode; }
+export interface SplitTileProps { /** Exactly two Tiles, stacked, sharing one outer shape. */ children: [React.ReactElement, React.ReactElement]; }
+export interface FigureProps { /** Already formatted for the locale. */ value: string; unit?: string; unitPosition?: "before" | "after"; secondary?: string; size?: "md" | "lg" | "xl"; /** Count up on first view. */ animate?: boolean; "aria-label"?: string; }
+export interface StatTileProps extends Omit<TileProps, "children"> { icon?: React.ReactNode; label: string; figure: FigureProps; period?: { value: string; options: { value: string; label: string }[]; onChange: (v: string) => void }; footer?: React.ReactNode; }
+export interface HeroBandProps { date: Date; calendar?: "gregory" | "persian"; greeting: string; cta?: React.ReactNode; actions?: React.ReactNode; prompt?: { placeholder: string; onFocus?: () => void; shortcut?: string[] }; /** Type the greeting once per session. */ typeOnce?: boolean; }
+export interface DateDiscProps { date: Date; calendar?: "gregory" | "persian"; size?: "sm" | "md"; }
+export interface RingButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { icon: React.ReactNode; variant?: "ring" | "solid" | "ink"; size?: Size; /** Hover micro-interaction, chosen by the icon's meaning. */ interaction?: "turn" | "tilt" | "ring" | "none"; dot?: boolean; "aria-label": string; }
+export interface CtaButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { tone?: "ink" | "brand" | "accent"; size?: "md" | "lg"; magnetic?: boolean; render?: RenderProp; }
+export interface FloatingRailProps { orientation?: "vertical" | "horizontal"; items: ({ id: string; icon: React.ReactNode; label: string } | "separator" | "spacer")[]; value?: string; onValueChange?: (id: string) => void; "aria-label": string; }
+export interface SlideToggleProps<T extends string = string> { options: { value: T; label: string }[]; value: T; onValueChange: (value: T) => void; "aria-label": string; }
+export interface DashPagerProps { count: number; index: number; onIndexChange: (index: number) => void; }
+export interface OrbitGaugeProps { /** 0–100 */ value: number; display: string; label: string; size?: "sm" | "md"; }
+export interface DotMatrixProps { total: number; filled: number; current?: number; columns?: number; tone?: "brand" | "ink"; "aria-label": string; }
+export interface RingStackProps { rings: [RingDatum, RingDatum] | [RingDatum, RingDatum, RingDatum]; center?: React.ReactNode; "aria-label": string; }
+export interface RingDatum { label: string; /** 0–100 */ value: number; display: string; }
+export interface WaveBarsProps { /** 0–1 per bar. */ data: number[]; highlight?: number[] | { from: number; to: number }; formatValue?: (v: number, i: number) => string; "aria-label": string; }
+export interface MilestoneTrackProps { items: { id: string; label: string; date: string; /** 0–1 along the track. */ position: number; state?: "past" | "current" | "next" }[]; }
+export interface ScaleRatingProps { value?: number; onValueChange: (value: number) => void; /** Five word labels, lowest first. */ labels: [string, string, string, string, string]; minLabel?: string; maxLabel?: string; "aria-label": string; }
+export interface NotchCardProps { href: string; tone?: TileTone; buttonVariant?: "solid" | "ink"; /** Colour behind the card, for the notch halo. Default bg-canvas. */ ground?: string; children: React.ReactNode; }
+export interface PromoTileProps { tone?: "brand" | "ink"; title: string; description?: string; cta: React.ReactNode; onDismiss?: () => void; }
+
+/* ── Motion hooks (lib/motion.ts) ── */
+export declare function useReveal(ref: React.RefObject<HTMLElement | null>, options?: { once?: boolean }): void;
+export declare function useCountUp(ref: React.RefObject<HTMLElement | null>, value: number, options?: { duration?: number; format?: (n: number) => string }): void;
+export declare function useMagnetic(ref: React.RefObject<HTMLElement | null>, options?: { strength?: number; max?: number }): void;
+export declare function useSharedIndicator(listRef: React.RefObject<HTMLElement | null>, activeIndex: number): React.CSSProperties; /* transform + scaleX for one indicator element (FloatingRail, Sidebar pill); Tabs use Base UI Tabs.Indicator */
+export declare function useTypeOnce(ref: React.RefObject<HTMLElement | null>, text: string, options?: { key: string; cps?: number }): void;
+
+/* ═════════ v3.2 — parts and contracts named in the READMEs ═════════ */
+export interface RailButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "children"> { icon: React.ReactNode; "aria-label": string; selected?: boolean; render?: RenderProp<{ selected: boolean }>; }
+export interface SplitButtonProps { label: React.ReactNode; leadingIcon?: React.ReactNode; onClick: () => void; variant?: ButtonProps["variant"]; size?: Size; /** Items of the attached menu (DropdownMenu items). */ menu: DropdownMenuProps["items"]; menuLabel: string; disabled?: boolean; }
+export interface StepProps { title: string; description?: React.ReactNode; /** Halo's own attribute, rendered as data-status. */ status?: "upcoming" | "current" | "done" | "error"; index: number; onClick?: () => void; }
+export interface TreeItemProps { id: string; label: React.ReactNode; icon?: React.ReactNode; meta?: React.ReactNode; disabled?: boolean; /** Nested TreeItems; renders a collapsible group. */ children?: React.ReactNode; }
+export interface CalendarProps { /** ISO date (single) or range. */ value?: string | { from: string; to?: string }; onValueChange: (value: string | { from: string; to?: string }) => void; mode?: "single" | "range"; calendar?: "gregory" | "persian"; min?: string; max?: string; disabledDates?: (iso: string) => boolean; month?: string; onMonthChange?: (iso: string) => void; showFooter?: boolean; }
+export interface FormActionsProps { /** Cancel / secondary actions first, the confirming action last (reading order). */ children: React.ReactNode; /** Stick to the bottom of the viewport while the form is dirty. */ sticky?: boolean; dirtyLabel?: string; }
+export interface TimelineItemProps { icon?: React.ReactNode; tone?: "neutral" | "brand" | "success" | "danger" | "ink"; time: string; /** ISO timestamp for <time datetime>. */ dateTime?: string; quote?: React.ReactNode; children: React.ReactNode; }
+export interface AccordionItemProps { value: string; title: React.ReactNode; disabled?: boolean; children: React.ReactNode; }
+export interface CodeProps extends React.HTMLAttributes<HTMLElement> { children: React.ReactNode; }
+export interface KanbanColumnProps { id: string; title: string; count?: number; onAdd?: () => void; children: React.ReactNode; }
+export interface NotificationItemProps { icon?: React.ReactNode; tone?: "neutral" | "brand" | "danger"; time: string; read: boolean; href?: string; onClick?: () => void; children: React.ReactNode; }
+export interface TourProps { steps: { id: string; target: React.RefObject<HTMLElement | null>; title: string; description: React.ReactNode }[]; open: boolean; onOpenChange: (open: boolean) => void; index?: number; onIndexChange?: (index: number) => void; nextLabel?: string; doneLabel?: string; skipLabel?: string; }

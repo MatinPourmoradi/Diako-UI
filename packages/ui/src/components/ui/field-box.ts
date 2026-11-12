@@ -1,0 +1,48 @@
+import { cva, type VariantProps } from "class-variance-authority";
+
+/**
+ * The visual box shared by every text field (Input, Textarea, and later NumberInput, PasswordInput,
+ * Select triggers): border, fill, focus ring and the invalid / disabled states, all read from field tokens.
+ * Invalid and disabled are detected from the native control inside (`:has`), so the box never drifts from it.
+ */
+export const fieldBox = cva(
+  [
+    "flex w-full min-w-0 items-center gap-2 border text-body text-on-field",
+    "transition-[border-color,background-color] duration-(--duration-fast) ease-standard",
+    "focus-within:shadow-focus",
+    "has-[[aria-invalid=true]]:border-field-line-invalid! has-[[data-invalid]]:border-field-line-invalid!",
+    // A box that is itself the control (the Select trigger).
+    "aria-invalid:border-field-line-invalid! data-invalid:border-field-line-invalid!",
+    "disabled:cursor-not-allowed disabled:border-default! disabled:bg-field-disabled! disabled:text-disabled",
+    "has-disabled:cursor-not-allowed has-disabled:border-default! has-disabled:bg-field-disabled! has-disabled:text-disabled",
+  ],
+  {
+    variants: {
+      variant: {
+        outline:
+          "border-field-line bg-field hover:border-field-line-hover focus-within:border-field-line-focus",
+        soft: "border-transparent bg-field-soft hover:bg-hover",
+      },
+      size: {
+        sm: "h-(--control-sm) px-3 [&_svg]:size-(--icon-sm)",
+        md: "h-(--control-md) px-(--pad-field-x) [&_svg]:size-(--icon-md)",
+        lg: "h-(--control-lg) px-5 [&_svg]:size-(--icon-md)",
+      },
+      shape: {
+        field: "rounded-field",
+        area: "h-auto min-h-24 items-stretch rounded-field-area py-3",
+      },
+    },
+    defaultVariants: { variant: "outline", size: "md", shape: "field" },
+  },
+);
+
+export type FieldBoxVariants = VariantProps<typeof fieldBox>;
+
+/**
+ * The native control inside the box: transparent, borderless, text at the reading edge. The browser's own
+ * number spinners are removed; steppers come from NumberInput, in Halo's design.
+ */
+export const fieldControl =
+  "min-w-0 flex-1 bg-transparent text-start outline-none placeholder:text-field-placeholder disabled:cursor-not-allowed " +
+  "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";

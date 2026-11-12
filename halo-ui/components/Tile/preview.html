@@ -1,0 +1,17 @@
+<!-- @dsCard group="Signature" height=300 width=1100 -->
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../tokens.vars.css"><link rel="stylesheet" href="../../components.css"><title>Tile</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet"><style>html,body{margin:0}body{padding:24px;background:var(--bg-surface)}
+.pv-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pv-stack{display:grid;gap:16px;align-content:start}
+.pv-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.pv-label{margin:0 0 12px;font:500 11px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+[dir=rtl] .pv-label{letter-spacing:0;font-family:var(--font-fa)}
+.pv-cols+.pv-label,.pv-frame+.pv-label{margin-block-start:28px}
+.pv-frame{border:1px solid var(--border-subtle);border-radius:var(--radius-lg);overflow:hidden;margin-block-end:24px}
+.pv-states{display:grid;grid-template-columns:repeat(6,max-content);gap:12px 20px;align-items:center;justify-items:start}
+.pv-states--4{grid-template-columns:repeat(4,minmax(0,1fr));justify-items:stretch}
+.pv-states>span{font:500 11px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}</style></head>
+<body class="hl-root">
+<div class="hl-bento" style="grid-auto-rows:120px"><div class="hl-tile hl-b-3"><div class="hl-tile__head"><span class="hl-icon-disc"><svg class="hl-icon hl-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.6a3.5 3.5 0 010 6.8M18 14.2a6.5 6.5 0 013.5 5.8"/></svg></span><button class="hl-pill-select">Today<svg class="hl-icon hl-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><span class="hl-tile__grow"></span><span class="hl-tile__label">Default</span></div><div class="hl-tile hl-tile--quiet hl-b-2"><span class="hl-tile__label">Quiet</span></div><div class="hl-tile hl-tile--ink hl-b-2"><span class="hl-tile__label">Ink</span></div><div class="hl-tile hl-tile--brand hl-b-2"><span class="hl-tile__label">Brand</span></div><div class="hl-tile hl-tile--accent hl-b-2 hl-tile--interactive" tabindex="0"><span class="hl-tile__label">Accent · interactive</span><span class="hl-tile__grow"></span><span class="hl-tile__title">Hover me</span></div><button class="hl-tile hl-tile--ghost hl-b-1" style="grid-column:span 1" aria-label="Add tile"><svg class="hl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+</body>
+</html>

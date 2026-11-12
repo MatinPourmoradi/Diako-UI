@@ -1,0 +1,42 @@
+import type { Locale } from "./halo-provider.tsx";
+
+/** Persian numbers use Persian digits; Persian dates use the Jalali calendar. */
+const INTL_LOCALE: Record<Locale, string> = { en: "en-US", fa: "fa-IR" };
+/** The Intl locale tag for a Halo locale (Persian digits for fa). */
+export const intlLocale = (locale: Locale): string => INTL_LOCALE[locale];
+
+const DATE_LOCALE: Record<Locale, string> = { en: "en-US", fa: "fa-IR-u-ca-persian" };
+
+const numberFormats = new Map<string, Intl.NumberFormat>();
+const dateFormats = new Map<string, Intl.DateTimeFormat>();
+
+function cached<F>(cache: Map<string, F>, locale: string, options: object, create: () => F): F {
+  const key = `${locale}|${JSON.stringify(options)}`;
+  let format = cache.get(key);
+  if (!format) {
+    format = create();
+    cache.set(key, format);
+  }
+  return format;
+}
+
+export function formatNumber(value: number, locale: Locale, options: Intl.NumberFormatOptions = {}): string {
+  const tag = INTL_LOCALE[locale];
+  return cached(numberFormats, tag, options, () => new Intl.NumberFormat(tag, options)).format(value);
+}
+
+/** `value` is a percentage (33 → "33%" / "۳۳٪"). Pass `signDisplay: "exceptZero"` for deltas. */
+export function formatPercent(value: number, locale: Locale, options: Intl.NumberFormatOptions = {}): string {
+  return formatNumber(value / 100, locale, { style: "percent", maximumFractionDigits: 1, ...options });
+}
+
+/** Accepts a Date or an ISO string; Halo stores ISO dates and formats at the edge. */
+export function formatDate(
+  date: Date | string,
+  locale: Locale,
+  options: Intl.DateTimeFormatOptions = { dateStyle: "medium" },
+): string {
+  const tag = DATE_LOCALE[locale];
+  const value = typeof date === "string" ? new Date(date) : date;
+  return cached(dateFormats, tag, options, () => new Intl.DateTimeFormat(tag, options)).format(value);
+}
