@@ -80,7 +80,7 @@ export function PropsTable({ names }: { names: string[] }) {
             {entry?.kind === "function" && (
               <>
                 {entry.description && <p className="text-body-sm text-secondary">{entry.description}</p>}
-                <CodeBlock code={entry.signature} />
+                <CodeBlock code={entry.signature} language="ts" />
               </>
             )}
           </div>

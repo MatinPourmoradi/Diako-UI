@@ -91,7 +91,9 @@ function ImplementedSections({ entry, doc }: { entry: CatalogEntry; doc: Compone
             </code>
           ))}
         />
-        {doc.install.dependencies?.length ? <CodeBlock code={install} label="Dependencies" /> : null}
+        {doc.install.dependencies?.length ? (
+          <CodeBlock code={install} language="bash" label="Dependencies" />
+        ) : null}
       </DocSection>
       <DocSection id="anatomy" title="Anatomy">
         <SpecText text={entry.sections["Anatomy"]} />
