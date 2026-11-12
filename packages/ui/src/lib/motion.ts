@@ -302,3 +302,56 @@ export function useSharedIndicator(
     indicator.style.opacity = "1";
   }, [containerRef, indicatorRef, activeKey]);
 }
+
+// ── Typing ────────────────────────────────────────────────────────────────────
+
+interface TypeOnceOptions {
+  /** sessionStorage key: the text types once per session, then shows at once. */
+  key: string;
+  /** Characters per second (MOTION.md: 24ms per character ≈ 42). */
+  cps?: number;
+}
+
+/**
+ * Types `text` into the element once per session (no library). The hook owns the element's text: render it
+ * empty and give the full text to assistive tech separately. Skipped under reduced motion; never delays focus.
+ */
+export function useTypeOnce(
+  ref: RefObject<HTMLElement | null>,
+  text: string,
+  { key, cps = 42 }: TypeOnceOptions,
+) {
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const storageKey = `halo-typed:${key}`;
+    let typedBefore = false;
+    try {
+      typedBefore = sessionStorage.getItem(storageKey) === "1";
+    } catch {
+      // Storage can be blocked; then the text simply types again.
+    }
+    if (typedBefore || prefersReducedMotion()) {
+      element.textContent = text;
+      return;
+    }
+    const characters = [...text];
+    let shown = 0;
+    element.textContent = "";
+    const timer = window.setInterval(() => {
+      shown += 1;
+      element.textContent = characters.slice(0, shown).join("");
+      if (shown < characters.length) return;
+      window.clearInterval(timer);
+      try {
+        sessionStorage.setItem(storageKey, "1");
+      } catch {
+        // See above.
+      }
+    }, 1000 / cps);
+    return () => {
+      window.clearInterval(timer);
+      element.textContent = text;
+    };
+  }, [ref, text, key, cps]);
+}

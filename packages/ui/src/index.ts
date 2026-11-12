@@ -53,8 +53,17 @@ export {
   type RailButtonProps,
 } from "./components/signature/floating-rail.tsx";
 export { OrbitGauge, type OrbitGaugeProps } from "./components/signature/orbit-gauge.tsx";
+export { HeroBand, type HeroBandProps } from "./components/signature/hero-band.tsx";
+export {
+  MilestoneTrack,
+  type Milestone,
+  type MilestoneTrackProps,
+} from "./components/signature/milestone-track.tsx";
+export { NotchCard, type NotchCardProps } from "./components/signature/notch-card.tsx";
+export { PromoTile, type PromoTileProps } from "./components/signature/promo-tile.tsx";
 export { RingButton, type RingButtonProps } from "./components/signature/ring-button.tsx";
 export { RingStack, type RingDatum, type RingStackProps } from "./components/signature/ring-stack.tsx";
+export { ScaleRating, type ScaleRatingProps } from "./components/signature/scale-rating.tsx";
 export { SlideToggle, type SlideToggleProps } from "./components/signature/slide-toggle.tsx";
 export { StatTile, type StatTileProps } from "./components/signature/stat-tile.tsx";
 export {
@@ -67,6 +76,7 @@ export {
   type TileProps,
   type TileTone,
 } from "./components/signature/tile.tsx";
+export { WaveBars, type WaveBarsProps } from "./components/signature/wave-bars.tsx";
 export { cn } from "./lib/cn.ts";
 export { formatDate, formatNumber, formatPercent, intlLocale } from "./lib/format.ts";
 export {
@@ -90,6 +100,7 @@ export {
   useReveal,
   useSeen,
   useSharedIndicator,
+  useTypeOnce,
   type MotionTokens,
 } from "./lib/motion.ts";
 export * as tokens from "./lib/tokens.generated.ts";
