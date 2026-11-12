@@ -1,0 +1,63 @@
+import { useRef } from "react";
+import { cn } from "../../lib/cn.ts";
+import { useReveal } from "../../lib/motion.ts";
+
+export interface WaveBarsProps {
+  /** 0–1 per bar; 12–32 bars. */
+  data: number[];
+  /** Bars in the highlight colour: a list of indices or a range. */
+  highlight?: number[] | { from: number; to: number };
+  /** Native tooltip per bar, e.g. (v, i) => `${i + 1} May: ${v * 100} runs`. */
+  formatValue?: (value: number, index: number) => string;
+  /** A one-line summary; the related figure should also be text beside it. */
+  "aria-label": string;
+  className?: string;
+}
+
+const isHighlighted = (index: number, highlight: WaveBarsProps["highlight"]) =>
+  Array.isArray(highlight)
+    ? highlight.includes(index)
+    : highlight !== undefined && index >= highlight.from && index <= highlight.to;
+
+/** Rule 7: dense marks stagger at most 60 siblings. */
+const BAR_STAGGER_CAP = 60;
+
+/**
+ * Activity rhythm as thin rounded bars on a midline. Time always runs left to right. Bars grow from the
+ * midline the first time they are seen; hover only changes colour (never the size).
+ */
+export function WaveBars({
+  data,
+  highlight,
+  formatValue,
+  "aria-label": ariaLabel,
+  className,
+}: WaveBarsProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useReveal(ref, { cap: BAR_STAGGER_CAP });
+  return (
+    <div
+      ref={ref}
+      role="img"
+      aria-label={ariaLabel}
+      dir="ltr"
+      data-reveal="pending"
+      data-reveal-style="grow"
+      className={cn("flex h-18 items-center justify-between gap-1.25", className)}
+    >
+      {data.map((value, index) => (
+        <i
+          key={index}
+          title={formatValue?.(value, index)}
+          data-on={isHighlighted(index, highlight) || undefined}
+          style={{ blockSize: `${Math.max(0.08, Math.min(1, value)) * 100}%` }}
+          className={cn(
+            "max-w-1.5 flex-1 rounded-full bg-(--mark-off,var(--chart-bar-muted))",
+            "transition-colors duration-(--duration-fast) hover:bg-(--mark-on,var(--chart-1))",
+            "data-on:bg-(--mark-on,var(--chart-1))",
+          )}
+        />
+      ))}
+    </div>
+  );
+}
