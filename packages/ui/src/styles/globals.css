@@ -159,6 +159,19 @@
   }
 }
 
+/* WaveBars grow from the midline; MilestoneTrack stems grow from the base. */
+@keyframes hl-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes hl-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal="pending"] > * {
     opacity: 0;
@@ -173,6 +186,35 @@
     animation-name: hl-dot;
     animation-duration: var(--duration-slow);
     animation-delay: calc(var(--i, 0) * var(--stagger-dense));
+  }
+
+  [data-reveal="in"][data-reveal-style="grow"] > * {
+    animation-name: hl-grow-y;
+    animation-delay: calc(var(--i, 0) * var(--stagger-dense));
+  }
+
+  /* MilestoneTrack: the item itself does not move; its stem grows, then its flag fades in (stagger x 2). */
+  [data-reveal="in"][data-reveal-style="milestones"] > * {
+    animation: none;
+  }
+
+  [data-reveal="in"][data-reveal-style="milestones"] [data-part="stem"] {
+    transform-origin: bottom;
+    animation: hl-grow-y var(--duration-base) var(--ease-expo) backwards;
+    animation-delay: calc(var(--i, 0) * var(--stagger-step) * 2);
+  }
+
+  [data-reveal="in"][data-reveal-style="milestones"] [data-part="flag"] {
+    animation: hl-fade var(--duration-base) var(--ease-standard) backwards;
+    animation-delay: calc(var(--i, 0) * var(--stagger-step) * 2 + var(--duration-fast));
+  }
+
+  [data-reveal="pending"][data-reveal-style="milestones"] > * {
+    opacity: 1;
+  }
+
+  [data-reveal="pending"][data-reveal-style="milestones"] :is([data-part="stem"], [data-part="flag"]) {
+    opacity: 0;
   }
 }
 

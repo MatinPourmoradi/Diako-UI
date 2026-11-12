@@ -57,8 +57,8 @@ export function DotMatrix({
             data-now={isCurrent || undefined}
             style={{ "--dot-on-default": onColour } as CSSProperties}
             className={cn(
-              "size-2.5 rounded-full bg-(--dot-off,var(--chart-bar-muted))",
-              "data-on:bg-(--dot-on,var(--dot-on-default))",
+              "size-2.5 rounded-full bg-(--mark-off,var(--chart-bar-muted))",
+              "data-on:bg-(--mark-on,var(--dot-on-default))",
               "data-now:bg-accent data-now:ring-2 data-now:ring-chart-2",
             )}
           />

@@ -5080,6 +5080,49 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "Milestone": {
+    "kind": "interface",
+    "name": "Milestone",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "optional": false,
+        "description": "Shown to assistive tech and as the flag's tooltip; already formatted for the locale."
+      },
+      {
+        "name": "dateTime",
+        "type": "string",
+        "optional": true,
+        "description": "ISO date for the <time> element."
+      },
+      {
+        "name": "position",
+        "type": "number",
+        "optional": false,
+        "description": "0–1 along the track."
+      },
+      {
+        "name": "state",
+        "type": "\"past\" | \"current\" | \"next\"",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
   "AnchorItem": {
     "kind": "interface",
     "name": "AnchorItem",
