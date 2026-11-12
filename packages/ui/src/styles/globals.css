@@ -151,6 +151,14 @@
   }
 }
 
+/* DotMatrix: dots scale in, 12ms apart (stagger-dense, capped at 60 by useReveal). */
+@keyframes hl-dot {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal="pending"] > * {
     opacity: 0;
@@ -159,6 +167,12 @@
   [data-reveal="in"] > * {
     animation: hl-rise var(--duration-slower) var(--ease-expo) backwards;
     animation-delay: calc(var(--i, 0) * var(--stagger-step));
+  }
+
+  [data-reveal="in"][data-reveal-style="pop"] > * {
+    animation-name: hl-dot;
+    animation-duration: var(--duration-slow);
+    animation-delay: calc(var(--i, 0) * var(--stagger-dense));
   }
 }
 

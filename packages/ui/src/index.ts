@@ -44,8 +44,17 @@ export {
 export { CtaButton, type CtaButtonProps } from "./components/signature/cta-button.tsx";
 export { DashPager, type DashPagerProps } from "./components/signature/dash-pager.tsx";
 export { DateDisc, type DateDiscProps } from "./components/signature/date-disc.tsx";
+export { DotMatrix, type DotMatrixProps } from "./components/signature/dot-matrix.tsx";
 export { Figure, type FigureProps } from "./components/signature/figure.tsx";
+export {
+  FloatingRail,
+  RailButton,
+  type FloatingRailProps,
+  type RailButtonProps,
+} from "./components/signature/floating-rail.tsx";
+export { OrbitGauge, type OrbitGaugeProps } from "./components/signature/orbit-gauge.tsx";
 export { RingButton, type RingButtonProps } from "./components/signature/ring-button.tsx";
+export { RingStack, type RingDatum, type RingStackProps } from "./components/signature/ring-stack.tsx";
 export { SlideToggle, type SlideToggleProps } from "./components/signature/slide-toggle.tsx";
 export { StatTile, type StatTileProps } from "./components/signature/stat-tile.tsx";
 export {
@@ -79,6 +88,8 @@ export {
   useCountUp,
   useMagnetic,
   useReveal,
+  useSeen,
+  useSharedIndicator,
   type MotionTokens,
 } from "./lib/motion.ts";
 export * as tokens from "./lib/tokens.generated.ts";
