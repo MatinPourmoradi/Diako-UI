@@ -1,0 +1,18 @@
+/* Example panel theme: squarer shapes, violet selection, shadowed cards.
+   A panel theme only re-points role and component tokens; component code never changes. */
+[data-panel="customer"] {
+  --radius-control: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-tile: 1rem;
+  --selected-bg: var(--brand);
+  --selected-bg-hover: var(--brand-hover);
+  --selected-text: var(--on-brand);
+  --sidebar-item-active: var(--brand-subtle);
+  --sidebar-item-active-text: var(--brand-text);
+  --button-primary-bg: var(--brand);
+  --button-primary-bg-hover: var(--brand-hover);
+  --button-primary-text: var(--on-brand);
+  --card-border: transparent;
+  --shadow-card: var(--shadow-sm);
+}

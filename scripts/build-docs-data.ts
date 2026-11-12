@@ -1,0 +1,165 @@
+/**
+ * Extracts the docs-site data from the design spec, so no component page repeats the spec by hand:
+ *   catalog.generated.ts  every component: group, summary, spec sections (README), React API names, related components
+ *   props.generated.ts    every interface and hook signature in halo-ui/index.d.ts, as Props tables
+ * Run with `npm run docs-data` (part of `npm run generate`). Never edit the generated files by hand.
+ */
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import ts from "typescript";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const SPEC_DIR = resolve(ROOT, "halo-ui");
+const OUT_DIR = resolve(ROOT, "apps/full/src/docs/generated");
+
+const read = (file: string) => readFileSync(resolve(SPEC_DIR, file), "utf8");
+
+/** "DatePicker" → "date-picker", "OTPInput" → "otp-input" */
+export const toSlug = (name: string) =>
+  name
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1-$2")
+    .toLowerCase();
+
+// ── Catalog ───────────────────────────────────────────────────────────────────
+
+/** Component → group, in the order of HALO-UI.md Part 5. */
+function readGroups(): Map<string, string> {
+  const part5 = /^# Part 5[^\n]*\n([\s\S]*?)^# Part 6/m.exec(read("HALO-UI.md"))?.[1] ?? "";
+  const groups = new Map<string, string>();
+  let group = "";
+  for (const line of part5.split("\n")) {
+    if (line.startsWith("## ")) group = line.slice(3).trim();
+    else if (line.startsWith("### ")) groups.set(line.slice(4).trim(), group);
+  }
+  return groups;
+}
+
+/** Pairs from DESIGN.md "Which one?": "Card vs Tile" → each links to the other with the rule. */
+function readRelated(): Map<string, { name: string; rule: string }[]> {
+  const section = /^## Which one\?\n([\s\S]*?)^## /m.exec(read("DESIGN.md"))?.[1] ?? "";
+  const related = new Map<string, { name: string; rule: string }[]>();
+  for (const [, pair = "", rule = ""] of section.matchAll(
+    /^\|\s*([^|]+? vs [^|]+?)\s*\|\s*([^|]+?)\s*\|$/gm,
+  )) {
+    const names = pair.split(" vs ").map((n) => n.replace(/\s*\(.*\)/, "").trim());
+    for (const name of names) {
+      const others = names.filter((other) => other !== name).map((other) => ({ name: other, rule }));
+      related.set(name, [...(related.get(name) ?? []), ...others]);
+    }
+  }
+  return related;
+}
+
+const SECTION_LINE = /^\*\*(.+?)\.\*\*\s+(.*)$/gm;
+
+function readComponent(name: string, group: string, related: ReturnType<typeof readRelated>) {
+  const readme = read(`components/${name}/README.md`);
+  const summary = readme.split("\n").find((line) => line.trim() && !line.startsWith("#")) ?? "";
+  const sections: Record<string, string> = {};
+  for (const [, label = "", text = ""] of readme.matchAll(SECTION_LINE)) sections[label] = text;
+  const api = [
+    ...(/`[^`]+`(?:,\s*`[^`]+`)*/.exec(sections["React API"] ?? "")?.[0] ?? "").matchAll(/`([^`]+)`/g),
+  ].map(([, apiName = ""]) => apiName);
+  delete sections["React API"];
+  return {
+    name,
+    slug: toSlug(name),
+    group,
+    summary,
+    sections,
+    api,
+    related: (related.get(name) ?? []).map((r) => ({ ...r, slug: toSlug(r.name) })),
+  };
+}
+
+function buildCatalog() {
+  const groups = readGroups();
+  const related = readRelated();
+  const folders = new Set(readdirSync(resolve(SPEC_DIR, "components")));
+  const missing = [...folders].filter((name) => !groups.has(name));
+  if (missing.length) throw new Error(`Components without a group in HALO-UI.md: ${missing}`);
+  return [...groups]
+    .filter(([name]) => folders.has(name))
+    .map(([name, group]) => readComponent(name, group, related));
+}
+
+// ── Props ─────────────────────────────────────────────────────────────────────
+
+/** JSDoc in the trivia before a node. The spec puts several members on one line, which TypeScript's
+ *  leading-comment API attributes to the previous member, so the trivia is read directly. */
+function jsDocBefore(source: ts.SourceFile, node: ts.Node): string {
+  const trivia = source.text.slice(node.getFullStart(), node.getStart(source));
+  return [...trivia.matchAll(/\/\*\*([\s\S]*?)\*\//g)]
+    .map(([, body = ""]) => body.replace(/^\s*\* ?/gm, "").trim())
+    .join(" ");
+}
+
+const LIBRARY_COMPONENTS = resolve(ROOT, "packages/ui/src/components");
+
+/** Interfaces from the spec first; exported interfaces of library-only components (e.g. Anchor) fill the gaps. */
+function buildProps() {
+  const api: Record<string, unknown> = {};
+  readApi(ts.createSourceFile("index.d.ts", read("index.d.ts"), ts.ScriptTarget.Latest, true), api);
+  const libraryFiles = readdirSync(LIBRARY_COMPONENTS, { recursive: true, encoding: "utf8" }).filter((file) =>
+    file.endsWith(".tsx"),
+  );
+  for (const file of libraryFiles) {
+    const text = readFileSync(resolve(LIBRARY_COMPONENTS, file), "utf8");
+    readApi(ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true), api, { onlyMissing: true });
+  }
+  return api;
+}
+
+function readApi(source: ts.SourceFile, api: Record<string, unknown>, { onlyMissing = false } = {}) {
+  const isExported = (node: ts.Node) =>
+    source.isDeclarationFile ||
+    (ts.canHaveModifiers(node) && ts.getModifiers(node)?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword));
+
+  source.forEachChild((node) => {
+    if (onlyMissing && (!isExported(node) || !ts.isInterfaceDeclaration(node) || node.name.text in api))
+      return;
+    if (ts.isInterfaceDeclaration(node)) {
+      api[node.name.text] = {
+        kind: "interface",
+        name: node.name.text,
+        extends: node.heritageClauses?.flatMap((clause) => clause.types.map((t) => t.getText(source))) ?? [],
+        members: node.members.filter(ts.isPropertySignature).map((member) => ({
+          name: member.name.getText(source).replace(/^"|"$/g, ""),
+          type: member.type?.getText(source).replace(/\s+/g, " ") ?? "unknown",
+          optional: Boolean(member.questionToken),
+          description: jsDocBefore(source, member),
+        })),
+      };
+    } else if (ts.isFunctionDeclaration(node) && node.name) {
+      api[node.name.text] = {
+        kind: "function",
+        name: node.name.text,
+        signature: node
+          .getText(source)
+          .replace(/^export declare function /, "")
+          .replace(/\s+/g, " ")
+          .replace(/;$/, ""),
+        description: jsDocBefore(source, node),
+      };
+    }
+  });
+}
+
+// ── Output ────────────────────────────────────────────────────────────────────
+
+const HEADER = "/* Generated by scripts/build-docs-data.ts from halo-ui/. Do not edit. */";
+
+mkdirSync(OUT_DIR, { recursive: true });
+writeFileSync(
+  resolve(OUT_DIR, "catalog.generated.ts"),
+  `${HEADER}\nimport type { CatalogEntry } from "../types.ts";\n\n` +
+    `export const catalog: CatalogEntry[] = ${JSON.stringify(buildCatalog(), null, 2)};\n`,
+);
+writeFileSync(
+  resolve(OUT_DIR, "props.generated.ts"),
+  `${HEADER}\nimport type { ApiEntry } from "../types.ts";\n\n` +
+    `export const api: Record<string, ApiEntry> = ${JSON.stringify(buildProps(), null, 2)};\n`,
+);
+console.log("Docs data generated: catalog.generated.ts, props.generated.ts");

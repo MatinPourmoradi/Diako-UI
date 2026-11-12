@@ -1,0 +1,17 @@
+<!-- @dsCard group="Forms" height=300 -->
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../tokens.vars.css"><link rel="stylesheet" href="../../components.css"><title>ChoiceCard</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet"><style>html,body{margin:0}body{padding:24px;background:var(--bg-surface)}
+.pv-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pv-stack{display:grid;gap:16px;align-content:start}
+.pv-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.pv-label{margin:0 0 12px;font:500 11px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+[dir=rtl] .pv-label{letter-spacing:0;font-family:var(--font-fa)}
+.pv-cols+.pv-label,.pv-frame+.pv-label{margin-block-start:28px}
+.pv-frame{border:1px solid var(--border-subtle);border-radius:var(--radius-lg);overflow:hidden;margin-block-end:24px}
+.pv-states{display:grid;grid-template-columns:repeat(6,max-content);gap:12px 20px;align-items:center;justify-items:start}
+.pv-states--4{grid-template-columns:repeat(4,minmax(0,1fr));justify-items:stretch}
+.pv-states>span{font:500 11px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}</style></head>
+<body class="hl-root">
+<div class="pv-cols"><section dir="ltr" lang="en"><p class="pv-label">LTR · English</p><div class="pv-stack" style="gap:12px"><label class="hl-choice"><input type="radio" name="p" checked><span class="hl-check__box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="hl-choice__body"><span class="hl-choice__title">Administrator</span><span class="hl-choice__desc">Full access, can approve requests</span></span><span class="hl-choice__end">12 seats</span></label><label class="hl-choice"><input type="radio" name="p"><span class="hl-check__box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="hl-choice__body"><span class="hl-choice__title">Editor</span><span class="hl-choice__desc">Can manage inventory and reports</span></span><span class="hl-choice__end">40 seats</span></label></div></section><section dir="rtl" lang="fa"><p class="pv-label">RTL · فارسی</p><div class="pv-stack" style="gap:12px"><label class="hl-choice"><input type="radio" name="q"><span class="hl-check__box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="hl-choice__body"><span class="hl-choice__title">ماهانه</span><span class="hl-choice__desc">پرداخت در ابتدای هر ماه</span></span><span class="hl-choice__end">۴۹۰٬۰۰۰ تومان</span></label><label class="hl-choice"><input type="radio" name="q" checked><span class="hl-check__box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="hl-choice__body"><span class="hl-choice__title">سالانه</span><span class="hl-choice__desc">دو ماه رایگان</span></span><span class="hl-choice__end">۴٬۹۰۰٬۰۰۰ تومان</span></label></div></section></div>
+</body>
+</html>

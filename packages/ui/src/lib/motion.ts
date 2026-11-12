@@ -1,0 +1,252 @@
+/**
+ * Motion tokens and hooks (MOTION.md). useSharedIndicator and useTypeOnce are added with the first component
+ * that needs each one.
+ */
+import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
+
+const DURATIONS = ["micro", "fast", "base", "slow", "slower"] as const;
+const EASINGS = ["standard", "enter", "exit", "spring", "expo"] as const;
+
+export type DurationName = (typeof DURATIONS)[number];
+export type EasingName = (typeof EASINGS)[number];
+
+export interface MotionTokens {
+  /** Milliseconds. */
+  duration: Record<DurationName, number>;
+  /** CSS cubic-bezier() strings. */
+  ease: Record<EasingName, string>;
+}
+
+/** GSAP equivalents of the CSS easing tokens. */
+export const GSAP_EASE: Record<EasingName, string> = {
+  standard: "power2.out",
+  enter: "power3.out",
+  exit: "power2.in",
+  spring: "back.out(1.7)",
+  expo: "expo.out",
+};
+
+let cachedTokens: MotionTokens | undefined;
+
+/** Reads the duration and easing tokens from :root once and caches them (for JS-driven motion). */
+export function motionTokens(): MotionTokens {
+  if (cachedTokens) return cachedTokens;
+  const style = getComputedStyle(document.documentElement);
+  const read = (name: string) => style.getPropertyValue(name).trim();
+  cachedTokens = {
+    duration: Object.fromEntries(
+      DURATIONS.map((d) => [d, parseFloat(read(`--duration-${d}`))]),
+    ) as MotionTokens["duration"],
+    ease: Object.fromEntries(EASINGS.map((e) => [e, read(`--ease-${e}`)])) as MotionTokens["ease"],
+  };
+  return cachedTokens;
+}
+
+export function prefersReducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+// ── Entrances ─────────────────────────────────────────────────────────────────
+
+/** MOTION.md rule 6: one shared observer for every entrance in the page. */
+const REVEAL_OPTIONS: IntersectionObserverInit = { threshold: 0.2, rootMargin: "0px 0px -10% 0px" };
+/** Rule 7: a stagger animates at most 12 siblings; the rest arrive with the twelfth. */
+const STAGGER_CAP = 11;
+
+let sharedObserver: IntersectionObserver | undefined;
+const onEnter = new WeakMap<Element, () => void>();
+
+/** Calls `callback` once, the first time `element` scrolls into view. Returns a cleanup. */
+export function observeOnce(element: Element, callback: () => void): () => void {
+  if (typeof IntersectionObserver === "undefined") {
+    callback();
+    return () => {};
+  }
+  sharedObserver ??= new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      sharedObserver?.unobserve(entry.target);
+      onEnter.get(entry.target)?.();
+      onEnter.delete(entry.target);
+    }
+  }, REVEAL_OPTIONS);
+  onEnter.set(element, callback);
+  sharedObserver.observe(element);
+  return () => {
+    sharedObserver?.unobserve(element);
+    onEnter.delete(element);
+  };
+}
+
+/**
+ * Staggered entrance for a container's children. Render the container with data-reveal="pending"
+ * (children start hidden, so nothing flashes); the first time it enters the viewport it becomes "in", and
+ * each child rises in turn (globals.css). Runs once; never on scroll back.
+ */
+export function useReveal(
+  ref: RefObject<HTMLElement | null>,
+  { enabled = true }: { enabled?: boolean } = {},
+) {
+  useEffect(() => {
+    const container = ref.current;
+    if (!container || !enabled) return;
+    [...container.children].forEach((child, index) => {
+      (child as HTMLElement).style.setProperty("--i", String(Math.min(index, STAGGER_CAP)));
+    });
+    return observeOnce(container, () => {
+      container.dataset.reveal = "in";
+    });
+  }, [ref, enabled]);
+}
+
+// ── Count-up ──────────────────────────────────────────────────────────────────
+
+interface CountUpOptions {
+  /** Seconds; defaults to duration-slower. */
+  duration?: number;
+  /** Formats the in-between and final numbers (locale digits). */
+  format?: (value: number) => string;
+  /** Off: the hook only keeps the text in sync with `value`. */
+  enabled?: boolean;
+}
+
+/**
+ * Counts the number in `ref` up from 0 the first time it is seen, and from the old value on later changes
+ * (GSAP, imported lazily). The hook owns the element's text: render it empty. It writes textContent, so
+ * React does not re-render per frame. Under reduced motion, or when disabled, the final value shows at once.
+ */
+export function useCountUp(ref: RefObject<HTMLElement | null>, value: number, options: CountUpOptions = {}) {
+  const { duration, format = String, enabled = true } = options;
+  const formatRef = useRef(format);
+  const shown = useRef<number | null>(null);
+  const tweening = useRef(false);
+
+  // Keep the latest formatter; when it changes (e.g. the locale), re-write the resting value with it.
+  useLayoutEffect(() => {
+    formatRef.current = format;
+    if (ref.current && shown.current !== null && !tweening.current)
+      ref.current.textContent = format(shown.current);
+  });
+
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const write = (n: number) => {
+      element.textContent = formatRef.current(n);
+    };
+    if (!enabled || prefersReducedMotion()) {
+      write(value);
+      shown.current = value;
+      return;
+    }
+    // Before the first paint: 0, so the number never flashes its final value before counting.
+    if (shown.current === null) write(0);
+
+    let cancelled = false;
+    let stop: (() => void) | undefined;
+    const run = async () => {
+      const { gsap } = await import("gsap");
+      if (cancelled) return;
+      tweening.current = true;
+      const state = { n: shown.current ?? 0 };
+      const tween = gsap.to(state, {
+        n: value,
+        duration: duration ?? motionTokens().duration.slower / 1000,
+        ease: GSAP_EASE.expo,
+        onUpdate: () => write(state.n),
+        onComplete: () => {
+          tweening.current = false;
+          shown.current = value;
+          write(value);
+        },
+      });
+      stop = () => {
+        tween.kill();
+        tweening.current = false;
+      };
+    };
+
+    if (shown.current !== null) {
+      void run();
+      return () => {
+        cancelled = true;
+        stop?.();
+      };
+    }
+    const unobserve = observeOnce(element, () => void run());
+    return () => {
+      cancelled = true;
+      unobserve();
+      stop?.();
+    };
+  }, [ref, value, duration, enabled]);
+}
+
+// ── Magnetic pull ─────────────────────────────────────────────────────────────
+
+interface MagneticOptions {
+  /** Share of the pointer's distance from the centre that the element follows. */
+  strength?: number;
+  /** Maximum pull in px (MOTION.md: 6). */
+  max?: number;
+  enabled?: boolean;
+}
+
+/**
+ * Pulls the element a few pixels toward a fine pointer and springs it back on leave (GSAP quickTo, imported
+ * lazily). Off for touch, coarse pointers and reduced motion.
+ *
+ * GSAP tweens a plain object and the hook writes the result to the element's `translate` property. Tweening
+ * the element's x / y directly would make GSAP write `transform` and reset `scale` inline, which breaks
+ * the press scale. The hook therefore owns `translate` on this element; `scale` and `rotate` stay free.
+ */
+export function useMagnetic(
+  target: RefObject<HTMLElement | null> | HTMLElement | null,
+  options: MagneticOptions = {},
+) {
+  const { strength = 0.25, max = 6, enabled = true } = options;
+  useEffect(() => {
+    const element = target && "current" in target ? target.current : target;
+    if (!element || !enabled || prefersReducedMotion() || !window.matchMedia("(pointer: fine)").matches)
+      return;
+    let cancelled = false;
+    let cleanup = () => {};
+    void import("gsap").then(({ gsap }) => {
+      if (cancelled) return;
+      const offset = { x: 0, y: 0 };
+      const apply = () => {
+        element.style.translate = `${offset.x}px ${offset.y}px`;
+      };
+      const follow = { duration: 0.4, ease: GSAP_EASE.expo, onUpdate: apply };
+      const toX = gsap.quickTo(offset, "x", follow);
+      const toY = gsap.quickTo(offset, "y", follow);
+      const clamp = (value: number) => Math.max(-max, Math.min(max, value));
+      const move = (event: PointerEvent) => {
+        const box = element.getBoundingClientRect();
+        toX(clamp((event.clientX - (box.left + box.width / 2)) * strength));
+        toY(clamp((event.clientY - (box.top + box.height / 2)) * strength));
+      };
+      const release = () =>
+        gsap.to(offset, {
+          x: 0,
+          y: 0,
+          duration: 0.5,
+          ease: GSAP_EASE.spring,
+          overwrite: true,
+          onUpdate: apply,
+        });
+      element.addEventListener("pointermove", move);
+      element.addEventListener("pointerleave", release);
+      cleanup = () => {
+        element.removeEventListener("pointermove", move);
+        element.removeEventListener("pointerleave", release);
+        gsap.killTweensOf(offset);
+        element.style.removeProperty("translate");
+      };
+    });
+    return () => {
+      cancelled = true;
+      cleanup();
+    };
+  }, [target, strength, max, enabled]);
+}
