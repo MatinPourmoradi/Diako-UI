@@ -5080,6 +5080,68 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "SidebarUserProps": {
+    "kind": "interface",
+    "name": "SidebarUserProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "name",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "detail",
+        "type": "string",
+        "optional": true,
+        "description": "A second line: email or role."
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onClick",
+        "type": "() => void",
+        "optional": true,
+        "description": "Usually opens an account DropdownMenu; pass the menu's trigger props through `render`."
+      },
+      {
+        "name": "render",
+        "type": "ReactElement",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TopNavItem": {
+    "kind": "interface",
+    "name": "TopNavItem",
+    "extends": [],
+    "members": [
+      {
+        "name": "href",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
   "Milestone": {
     "kind": "interface",
     "name": "Milestone",
