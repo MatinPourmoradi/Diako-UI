@@ -93,6 +93,15 @@ export {
   type ToastProps,
   type ToastRegionProps,
 } from "./components/ui/toast.tsx";
+export { ConfirmDialog, type ConfirmDialogProps } from "./components/ui/confirm-dialog.tsx";
+export { Drawer, type DrawerProps } from "./components/ui/drawer.tsx";
+export {
+  DropdownMenu,
+  type DropdownMenuItem,
+  type DropdownMenuProps,
+} from "./components/ui/dropdown-menu.tsx";
+export { Modal, type ModalProps } from "./components/ui/modal.tsx";
+export { SplitButton, type SplitButtonProps } from "./components/ui/split-button.tsx";
 export { Breadcrumb, type BreadcrumbItem, type BreadcrumbProps } from "./components/ui/breadcrumb.tsx";
 export { Chip, type ChipProps } from "./components/ui/chip.tsx";
 export { Pagination, type PaginationProps } from "./components/ui/pagination.tsx";

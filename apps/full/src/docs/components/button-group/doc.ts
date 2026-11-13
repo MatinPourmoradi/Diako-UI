@@ -27,7 +27,8 @@ const doc: ComponentDoc = {
     { title: "Toggle group, several at once", Component: MultipleToggle, code: multipleToggleCode },
     {
       title: "Split",
-      description: "An action and its chevron, 1px apart. The menu arrives with DropdownMenu (SplitButton).",
+      description:
+        "SplitButton: the main action, a 1px gap, and a chevron that opens a DropdownMenu of related alternatives.",
       Component: Split,
       code: splitCode,
     },
