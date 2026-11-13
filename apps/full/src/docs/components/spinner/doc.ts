@@ -7,14 +7,6 @@ import WithLabel from "./examples/with-label.tsx";
 import withLabelCode from "./examples/with-label.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/spinner.tsx",
-      "packages/ui/src/lib/cn.ts",
-      "packages/ui/src/styles/globals.css (spin-ring and typing-dot animations)",
-    ],
-    dependencies: ["clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Ring",

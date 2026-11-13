@@ -8,6 +8,7 @@ import { PageHeader } from "../components/page-header.tsx";
 import { Preview } from "../components/preview.tsx";
 import { PropsTable } from "../components/props-table.tsx";
 import { findEntry, loadDoc } from "../docs/catalog.ts";
+import { REGISTRY_URL, coreFiles, installByExport } from "../docs/generated/install.generated.ts";
 import type { CatalogEntry, ComponentDoc, DocExample } from "../docs/types.ts";
 import { NotFoundPage } from "./not-found-page.tsx";
 
@@ -69,9 +70,61 @@ function List({ items }: { items: ReactNode[] }) {
   );
 }
 
+function FileList({ files }: { files: string[] }) {
+  return (
+    <List
+      items={files.map((file) => (
+        <code className={inlineCodeClass} dir="ltr">
+          src/halokit/{file}
+        </code>
+      ))}
+    />
+  );
+}
+
+/** Generated from the import graph (scripts/build-registry.ts): nothing here is written by hand. */
+function Installation({ api }: { api: string[] }) {
+  const entries = api.flatMap((name) => installByExport[name] ?? []);
+  const unique = (values: string[]) => [...new Set(values)];
+  const items = unique(entries.flatMap((entry) => entry.items));
+  const files = unique(entries.flatMap((entry) => entry.files));
+  const dependencies = unique(entries.flatMap((entry) => entry.dependencies)).sort();
+  if (!items.length) return null;
+  const command = items.map((item) => `npx shadcn@latest add ${REGISTRY_URL}/${item}.json`).join("\n");
+  return (
+    <DocSection
+      id="installation"
+      title="Installation"
+      description="Copies the source into src/halokit/ of your project. The first component also brings in halokit core; anything it builds on comes along too."
+    >
+      <CodeBlock code={command} language="bash" label="shadcn CLI" />
+      <p className="text-body text-secondary">
+        Inside this monorepo nothing is copied: import it from{" "}
+        <code className={inlineCodeClass}>halokit</code>. See{" "}
+        <Link to="/#install" className="text-link underline">
+          Project structure
+        </Link>{" "}
+        for both setups.
+      </p>
+      <details className="rounded-card border border-subtle">
+        <summary className="cursor-pointer rounded-card px-4 py-3 text-label text-primary outline-none focus-visible:shadow-focus">
+          Manual installation
+        </summary>
+        <div className="flex flex-col gap-4 border-t border-subtle px-4 py-4">
+          <p className="text-body text-secondary">1. Halokit core, once per project:</p>
+          <FileList files={coreFiles} />
+          <p className="text-body text-secondary">2. This component and the components it uses:</p>
+          <FileList files={files} />
+          <p className="text-body text-secondary">3. Its npm packages:</p>
+          <CodeBlock code={["npm i", ...dependencies].join(" ")} language="bash" />
+        </div>
+      </details>
+    </DocSection>
+  );
+}
+
 function ImplementedSections({ entry, doc }: { entry: CatalogEntry; doc: ComponentDoc }) {
   const [first, ...rest] = doc.examples;
-  const install = ["npm i", ...(doc.install.dependencies ?? [])].join(" ");
   return (
     <>
       {first && (
@@ -79,22 +132,7 @@ function ImplementedSections({ entry, doc }: { entry: CatalogEntry; doc: Compone
           <Example example={first} />
         </DocSection>
       )}
-      <DocSection
-        id="installation"
-        title="Installation"
-        description="Copy these files from packages/ui into your project."
-      >
-        <List
-          items={doc.install.files.map((file) => (
-            <code className={inlineCodeClass} dir="ltr">
-              {file}
-            </code>
-          ))}
-        />
-        {doc.install.dependencies?.length ? (
-          <CodeBlock code={install} language="bash" label="Dependencies" />
-        ) : null}
-      </DocSection>
+      <Installation api={entry.api} />
       <DocSection id="anatomy" title="Anatomy">
         <SpecText text={entry.sections["Anatomy"]} />
       </DocSection>

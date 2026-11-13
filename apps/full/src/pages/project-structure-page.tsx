@@ -4,6 +4,7 @@ import { CodeBlock } from "../components/code-block.tsx";
 import { DocSection } from "../components/doc-section.tsx";
 import { inlineCodeClass } from "../components/inline-markdown.tsx";
 import { PageHeader } from "../components/page-header.tsx";
+import { REGISTRY_URL } from "../docs/generated/install.generated.ts";
 
 const TREE = `template-panel/
 ├── halo-ui/                     Design spec (source of truth). Read-only: change it, then regenerate.
@@ -14,7 +15,7 @@ const TREE = `template-panel/
 │   └── DESIGN.md · IMPLEMENTATION.md · MOTION.md
 │
 ├── packages/
-│   └── ui/                      @halo/ui — the component library every panel uses
+│   └── ui/                      halokit — the component library every panel uses
 │       └── src/
 │           ├── components/      Components, by family (added as they are built)
 │           │   ├── ui/          Buttons, forms, overlays, feedback, data display
@@ -41,18 +42,23 @@ const TREE = `template-panel/
 │   │       ├── layout/          Docs shell and navigation
 │   │       ├── components/      Docs-only building blocks (preview, code block, props table)
 │   │       └── docs/
-│   │           ├── components/<slug>/doc.ts   Hand-written: examples, install, keyboard, responsive
-│   │           └── generated/                  GENERATED — catalog and props from halo-ui/
+│   │           ├── components/<slug>/doc.ts   Hand-written: examples, keyboard, responsive
+│   │           └── generated/                  GENERATED — catalog, props and install data
+│   │   └── public/r/            GENERATED (not committed) — the copy-in registry, served with the docs
 │   └── starter/                 (planned) Raw panel shell to start a new project from
 │
 └── scripts/
     ├── build-tokens.ts          halo-ui/tokens.json → packages/ui/src/styles + tokens.generated.ts
-    └── build-docs-data.ts       halo-ui/ → apps/full/src/docs/generated`;
+    ├── build-docs-data.ts       halo-ui/ → apps/full/src/docs/generated
+    └── build-registry.ts        packages/ui imports → public/r/*.json + install data`;
 
 const COMMANDS = [
   ["npm run dev", "Generate tokens and docs data, then start the docs site."],
   ["npm run build", "Generate, type-check and build the docs site for production."],
-  ["npm run generate", "Regenerate tokens and docs data after changing halo-ui/."],
+  [
+    "npm run generate",
+    "Regenerate tokens, docs data and the registry after changing halo-ui/ or packages/ui.",
+  ],
   ["npm run typecheck", "Type-check scripts, the library and the apps."],
   ["npm run lint", "ESLint, including the ban on physical-direction classes (margin-left and friends)."],
   ["npm run format", "Format every file with Prettier."],
@@ -162,6 +168,50 @@ export function ProjectStructurePage() {
             Tokens
           </Link>{" "}
           page.
+        </p>
+      </DocSection>
+      <DocSection
+        id="install"
+        title="Using halokit in a project"
+        description="Two setups. Either way the code is yours: nothing is fetched at runtime and nothing needs a private registry."
+      >
+        <h3 className="text-h4 text-primary">Inside this monorepo</h3>
+        <p className="text-body text-secondary">
+          Apps under <code className={inlineCodeClass}>apps/</code> depend on the workspace package and import
+          from it directly. A change in the library reaches every app.
+        </p>
+        <CodeBlock language="tsx" code={`import { Pagination } from "halokit";`} />
+        <h3 className="text-h4 text-primary">In any other project (copy-in)</h3>
+        <p className="text-body text-secondary">
+          The shadcn CLI copies the source into <code className={inlineCodeClass}>src/halokit/</code>, keeping
+          the library layout so its relative imports work. The project needs React 19, Tailwind CSS v4 and{" "}
+          <code className={inlineCodeClass}>allowImportingTsExtensions</code> (on in Vite templates). The
+          first component also installs <strong className="text-primary">halokit core</strong>: lib/ (cn,
+          format, provider, motion) and the token styles. Everything a component builds on comes along.
+        </p>
+        <CodeBlock
+          language="bash"
+          label="Add components"
+          code={`npx shadcn@latest add ${REGISTRY_URL}/pagination.json
+npx shadcn@latest add ${REGISTRY_URL}/all.json   # everything, with the index.ts barrel`}
+        />
+        <CodeBlock
+          language="tsx"
+          label="Wire it up once"
+          code={`/* src/index.css */
+@import "./halokit/styles/globals.css"; /* brings in Tailwind CSS */
+
+/* src/main.tsx */
+import { HaloProvider } from "./halokit/lib/halo-provider.tsx";
+
+/* a page */
+import { Pagination } from "./halokit/components/ui/pagination.tsx";`}
+        />
+        <p className="text-body text-secondary">
+          After <code className={inlineCodeClass}>all.json</code>, alias{" "}
+          <code className={inlineCodeClass}>halokit</code> to{" "}
+          <code className={inlineCodeClass}>src/halokit/index.ts</code> in tsconfig and Vite, and every
+          example in these docs works unchanged.
         </p>
       </DocSection>
       <DocSection id="where" title="Where things go">

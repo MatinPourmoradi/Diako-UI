@@ -3,17 +3,6 @@ import Figures from "./examples/figures.tsx";
 import figuresCode from "./examples/figures.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/signature/stat-tile.tsx",
-      "packages/ui/src/components/signature/figure.tsx",
-      "packages/ui/src/components/signature/tile.tsx",
-      "packages/ui/src/components/ui/select.tsx",
-      "packages/ui/src/lib/motion.ts (useCountUp)",
-      "packages/ui/src/lib/format.ts",
-    ],
-    dependencies: ["@base-ui/react", "gsap", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Figures",

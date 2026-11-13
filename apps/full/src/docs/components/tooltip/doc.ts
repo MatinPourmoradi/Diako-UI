@@ -5,10 +5,6 @@ import Tooltips from "./examples/tooltips.tsx";
 import tooltipsCode from "./examples/tooltips.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: ["packages/ui/src/components/ui/tooltip.tsx", "packages/ui/src/lib/cn.ts"],
-    dependencies: ["@base-ui/react", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Labels and shortcuts",

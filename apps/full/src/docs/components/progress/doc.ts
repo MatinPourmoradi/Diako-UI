@@ -3,15 +3,6 @@ import Bars from "./examples/bars.tsx";
 import barsCode from "./examples/bars.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/progress.tsx",
-      "packages/ui/src/components/ui/skeleton.tsx (shimmer)",
-      "packages/ui/src/lib/format.ts",
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Tones, sizes and indeterminate",

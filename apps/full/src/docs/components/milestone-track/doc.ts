@@ -3,15 +3,6 @@ import Releases from "./examples/releases.tsx";
 import releasesCode from "./examples/releases.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/signature/milestone-track.tsx",
-      "packages/ui/src/lib/motion.ts (useReveal)",
-      'packages/ui/src/styles/globals.css (data-reveal-style="milestones")',
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Past, current and next",

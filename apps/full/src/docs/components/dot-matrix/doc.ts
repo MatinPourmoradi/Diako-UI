@@ -3,15 +3,6 @@ import Counts from "./examples/counts.tsx";
 import countsCode from "./examples/counts.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/signature/dot-matrix.tsx",
-      "packages/ui/src/lib/motion.ts (useReveal)",
-      'packages/ui/src/styles/globals.css (data-reveal-style="pop")',
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Filled, current and remaining",
