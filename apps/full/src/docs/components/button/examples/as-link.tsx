@@ -1,4 +1,4 @@
-import { Button } from "@halo/ui";
+import { Button } from "halokit";
 import { Link } from "react-router";
 
 export default function AsLink() {

@@ -1,4 +1,4 @@
-import { Badge } from "@halo/ui";
+import { Badge } from "halokit";
 import { Ban, FileSpreadsheet } from "lucide-react";
 
 export default function DotAndIcon() {

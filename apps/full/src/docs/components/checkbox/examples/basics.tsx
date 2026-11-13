@@ -1,4 +1,4 @@
-import { Checkbox } from "@halo/ui";
+import { Checkbox } from "halokit";
 
 export default function Basics() {
   return (

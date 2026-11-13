@@ -5,14 +5,6 @@ import Underline from "./examples/underline.tsx";
 import underlineCode from "./examples/underline.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/tabs.tsx",
-      "packages/ui/src/components/ui/badge.tsx",
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["@base-ui/react", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Underline",

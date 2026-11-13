@@ -1,4 +1,4 @@
-import { IconButton } from "@halo/ui";
+import { IconButton } from "halokit";
 import { Bell, Search, Settings } from "lucide-react";
 
 export default function Overview() {

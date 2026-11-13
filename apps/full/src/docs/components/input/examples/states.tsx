@@ -1,4 +1,4 @@
-import { Input } from "@halo/ui";
+import { Input } from "halokit";
 
 export default function States() {
   return (

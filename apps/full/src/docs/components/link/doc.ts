@@ -7,10 +7,6 @@ import Variants from "./examples/variants.tsx";
 import variantsCode from "./examples/variants.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: ["packages/ui/src/components/ui/link.tsx", "packages/ui/src/lib/cn.ts"],
-    dependencies: ["@base-ui/react", "class-variance-authority", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Variants",

@@ -1,4 +1,4 @@
-import { DotMatrix, Tile, TileLabel } from "@halo/ui";
+import { DotMatrix, Tile, TileLabel } from "halokit";
 
 export default function Counts() {
   return (

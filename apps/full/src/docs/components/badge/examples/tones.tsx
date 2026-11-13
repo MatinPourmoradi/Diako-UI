@@ -1,4 +1,4 @@
-import { Badge } from "@halo/ui";
+import { Badge } from "halokit";
 
 const TONES = ["neutral", "brand", "success", "warning", "danger", "info", "inverse"] as const;
 

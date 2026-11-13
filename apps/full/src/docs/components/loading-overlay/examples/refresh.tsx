@@ -1,4 +1,4 @@
-import { Button, Card, LoadingOverlay, StatusDot } from "@halo/ui";
+import { Button, Card, LoadingOverlay, StatusDot } from "halokit";
 import { useState } from "react";
 
 const SESSIONS = ["sara@halo.dev — Tehran", "mina@halo.dev — Berlin", "reza@halo.dev — Toronto"];

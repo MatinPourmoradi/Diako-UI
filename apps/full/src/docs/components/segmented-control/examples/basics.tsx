@@ -1,4 +1,4 @@
-import { SegmentedControl } from "@halo/ui";
+import { SegmentedControl } from "halokit";
 import { useState } from "react";
 
 const RANGES = [

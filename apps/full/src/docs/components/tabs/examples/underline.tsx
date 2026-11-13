@@ -1,4 +1,4 @@
-import { Tab, TabList, TabPanel, Tabs } from "@halo/ui";
+import { Tab, TabList, TabPanel, Tabs } from "halokit";
 import { useState } from "react";
 
 export default function Underline() {

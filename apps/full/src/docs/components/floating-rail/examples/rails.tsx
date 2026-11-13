@@ -1,4 +1,4 @@
-import { FloatingRail } from "@halo/ui";
+import { FloatingRail } from "halokit";
 import { BarChart3, Filter, LayoutGrid, List, Plus, Share2 } from "lucide-react";
 import { useState } from "react";
 

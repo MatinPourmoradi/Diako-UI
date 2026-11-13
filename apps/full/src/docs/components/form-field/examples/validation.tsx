@@ -1,4 +1,4 @@
-import { Button, FormField, Input } from "@halo/ui";
+import { Button, FormField, Input } from "halokit";
 import { useState, type FormEvent } from "react";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

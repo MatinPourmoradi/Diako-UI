@@ -1,4 +1,4 @@
-import { Link } from "@halo/ui";
+import { Link } from "halokit";
 import { Link as RouterLink } from "react-router";
 
 export default function Router() {

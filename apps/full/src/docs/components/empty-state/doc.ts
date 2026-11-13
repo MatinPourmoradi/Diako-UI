@@ -3,14 +3,6 @@ import States from "./examples/states.tsx";
 import statesCode from "./examples/states.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/empty-state.tsx",
-      "packages/ui/src/lib/cn.ts",
-      "packages/ui/src/styles/globals.css (rise-in-md animation)",
-    ],
-    dependencies: ["clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "First use and no results",

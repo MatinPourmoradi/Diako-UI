@@ -7,10 +7,6 @@ import PhotoAndStatus from "./examples/photo-and-status.tsx";
 import photoAndStatusCode from "./examples/photo-and-status.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: ["packages/ui/src/components/ui/avatar.tsx", "packages/ui/src/lib/cn.ts"],
-    dependencies: ["@base-ui/react", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Initials and sizes",

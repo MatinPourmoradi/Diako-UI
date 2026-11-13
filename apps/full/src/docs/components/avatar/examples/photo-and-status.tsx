@@ -1,4 +1,4 @@
-import { Avatar } from "@halo/ui";
+import { Avatar } from "halokit";
 
 const PHOTO = "https://i.pravatar.cc/160?img=47";
 

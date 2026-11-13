@@ -1,4 +1,4 @@
-import { Button, ButtonGroup, IconButton } from "@halo/ui";
+import { Button, ButtonGroup, IconButton } from "halokit";
 import { ChevronDown, Download } from "lucide-react";
 
 export default function Split() {

@@ -5,10 +5,6 @@ import Router from "./examples/router.tsx";
 import routerCode from "./examples/router.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: ["packages/ui/src/components/ui/breadcrumb.tsx", "packages/ui/src/lib/cn.ts"],
-    dependencies: ["@base-ui/react", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Short and collapsed",

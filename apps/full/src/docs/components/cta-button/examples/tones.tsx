@@ -1,4 +1,4 @@
-import { CtaButton, Tile } from "@halo/ui";
+import { CtaButton, Tile } from "halokit";
 
 export default function Tones() {
   // Hover: the arrow disc slides toward inline-end. `magnetic` adds a small pull toward the pointer.

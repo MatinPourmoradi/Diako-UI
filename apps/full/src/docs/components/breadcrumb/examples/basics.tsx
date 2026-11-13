@@ -1,4 +1,4 @@
-import { Breadcrumb } from "@halo/ui";
+import { Breadcrumb } from "halokit";
 
 export default function Basics() {
   return (

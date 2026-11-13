@@ -3,17 +3,6 @@ import Home from "./examples/home.tsx";
 import homeCode from "./examples/home.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/signature/hero-band.tsx",
-      "packages/ui/src/components/signature/date-disc.tsx",
-      "packages/ui/src/components/ui/divider.tsx",
-      "packages/ui/src/components/ui/kbd.tsx",
-      "packages/ui/src/lib/motion.ts (useTypeOnce)",
-      "packages/ui/src/lib/format.ts",
-    ],
-    dependencies: ["@base-ui/react", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "The home dashboard band",

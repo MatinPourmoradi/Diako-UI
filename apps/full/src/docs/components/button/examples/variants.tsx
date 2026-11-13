@@ -1,4 +1,4 @@
-import { Button } from "@halo/ui";
+import { Button } from "halokit";
 
 export default function Variants() {
   return (

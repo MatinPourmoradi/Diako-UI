@@ -1,4 +1,4 @@
-import { Button, StatusDot } from "@halo/ui";
+import { Button, StatusDot } from "halokit";
 import { useState } from "react";
 
 export default function Live() {

@@ -1,4 +1,4 @@
-import { HaloProvider, ToastRegion } from "@halo/ui";
+import { HaloProvider, ToastRegion } from "halokit";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { PreferenceControls } from "./components/preference-controls.tsx";
 import { usePreferences } from "./hooks/use-preferences.ts";
