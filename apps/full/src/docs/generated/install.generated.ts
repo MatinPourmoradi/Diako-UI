@@ -2332,6 +2332,62 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "ContextSwitcher": {
+    "items": [
+      "topbar"
+    ],
+    "files": [
+      "components/layout/topbar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Topbar": {
+    "items": [
+      "topbar"
+    ],
+    "files": [
+      "components/layout/topbar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ContextSwitcherProps": {
+    "items": [
+      "topbar"
+    ],
+    "files": [
+      "components/layout/topbar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TopbarProps": {
+    "items": [
+      "topbar"
+    ],
+    "files": [
+      "components/layout/topbar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "Breadcrumb": {
     "items": [
       "breadcrumb"
