@@ -2216,6 +2216,122 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "Grid": {
+    "items": [
+      "grid"
+    ],
+    "files": [
+      "components/layout/grid.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "GridItem": {
+    "items": [
+      "grid"
+    ],
+    "files": [
+      "components/layout/grid.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "GridItemProps": {
+    "items": [
+      "grid"
+    ],
+    "files": [
+      "components/layout/grid.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "GridProps": {
+    "items": [
+      "grid"
+    ],
+    "files": [
+      "components/layout/grid.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "PageHeader": {
+    "items": [
+      "page-header"
+    ],
+    "files": [
+      "components/layout/page-header.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "PageHeaderProps": {
+    "items": [
+      "page-header"
+    ],
+    "files": [
+      "components/layout/page-header.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SectionHeader": {
+    "items": [
+      "section-header"
+    ],
+    "files": [
+      "components/layout/section-header.tsx",
+      "components/ui/badge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SectionHeaderProps": {
+    "items": [
+      "section-header"
+    ],
+    "files": [
+      "components/layout/section-header.tsx",
+      "components/ui/badge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "Breadcrumb": {
     "items": [
       "breadcrumb"
