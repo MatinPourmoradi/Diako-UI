@@ -1,4 +1,4 @@
-import { Input, NumberInput } from "@halo/ui";
+import { Input, NumberInput } from "halokit";
 import { Search, User } from "lucide-react";
 
 export default function Adornments() {

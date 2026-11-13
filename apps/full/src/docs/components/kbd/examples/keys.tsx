@@ -1,4 +1,4 @@
-import { Kbd } from "@halo/ui";
+import { Kbd } from "halokit";
 
 export default function Keys() {
   return (

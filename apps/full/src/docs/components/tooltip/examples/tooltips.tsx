@@ -1,4 +1,4 @@
-import { Button, IconButton, Tooltip } from "@halo/ui";
+import { Button, IconButton, Tooltip } from "halokit";
 import { Copy, Search, Trash2 } from "lucide-react";
 
 export default function Tooltips() {

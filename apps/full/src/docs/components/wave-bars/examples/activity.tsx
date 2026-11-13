@@ -1,4 +1,4 @@
-import { Tile, TileLabel, WaveBars } from "@halo/ui";
+import { Tile, TileLabel, WaveBars } from "halokit";
 
 const SESSIONS = [
   0.32, 0.45, 0.4, 0.62, 0.55, 0.7, 0.48, 0.36, 0.58, 0.8, 0.92, 0.74, 0.66, 0.5, 0.42, 0.6, 0.78, 0.85, 0.7,

@@ -1,4 +1,4 @@
-import { Button, Divider } from "@halo/ui";
+import { Button, Divider } from "halokit";
 
 export default function Labelled() {
   return (

@@ -1,4 +1,4 @@
-import { Badge, Button } from "@halo/ui";
+import { Badge, Button } from "halokit";
 import { useState } from "react";
 
 export default function CountsAndDeltas() {

@@ -1,4 +1,4 @@
-import { Button, Select, ToastRegion, useToast, type ToastPosition } from "@halo/ui";
+import { Button, Select, ToastRegion, useToast, type ToastPosition } from "halokit";
 import { useState } from "react";
 
 const POSITIONS: { value: ToastPosition; label: string }[] = [

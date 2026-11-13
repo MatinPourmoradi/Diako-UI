@@ -1,4 +1,4 @@
-import { Button, Card, StatCard } from "@halo/ui";
+import { Button, Card, StatCard } from "halokit";
 import { useState } from "react";
 
 export default function Kpis() {

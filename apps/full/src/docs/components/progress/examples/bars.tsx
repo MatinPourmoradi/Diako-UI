@@ -1,4 +1,4 @@
-import { Button, Progress } from "@halo/ui";
+import { Button, Progress } from "halokit";
 import { useState } from "react";
 
 export default function Bars() {

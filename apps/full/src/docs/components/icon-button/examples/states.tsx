@@ -1,4 +1,4 @@
-import { IconButton } from "@halo/ui";
+import { IconButton } from "halokit";
 import { RefreshCw } from "lucide-react";
 import { useState } from "react";
 

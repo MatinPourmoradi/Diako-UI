@@ -1,4 +1,4 @@
-import { DateDisc } from "@halo/ui";
+import { DateDisc } from "halokit";
 
 const TODAY = new Date();
 

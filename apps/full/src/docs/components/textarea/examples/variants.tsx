@@ -1,4 +1,4 @@
-import { Textarea } from "@halo/ui";
+import { Textarea } from "halokit";
 
 export default function Variants() {
   return (

@@ -1,4 +1,4 @@
-import { Button } from "@halo/ui";
+import { Button } from "halokit";
 import { Save } from "lucide-react";
 import { useState } from "react";
 

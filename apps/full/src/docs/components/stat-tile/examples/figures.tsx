@@ -1,4 +1,4 @@
-import { Badge, StatTile } from "@halo/ui";
+import { Badge, StatTile } from "halokit";
 import { Clock, CreditCard, Gauge } from "lucide-react";
 
 export default function Figures() {

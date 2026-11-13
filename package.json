@@ -10,8 +10,8 @@
     "tokens": "node scripts/build-tokens.ts",
     "docs-data": "node scripts/build-docs-data.ts",
     "generate": "npm run tokens && npm run docs-data",
-    "dev": "npm run generate && npm run dev -w @halo/full",
-    "build": "npm run generate && npm run build -w @halo/full",
+    "dev": "npm run generate && npm run dev -w halokit-docs",
+    "build": "npm run generate && npm run build -w halokit-docs",
     "typecheck": "tsc -p tsconfig.json && tsc -p packages/ui && tsc -p apps/full",
     "lint": "eslint .",
     "format": "prettier --write ."

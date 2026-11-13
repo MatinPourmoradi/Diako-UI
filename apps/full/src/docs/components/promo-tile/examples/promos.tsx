@@ -1,4 +1,4 @@
-import { Button, CtaButton, PromoTile } from "@halo/ui";
+import { Button, CtaButton, PromoTile } from "halokit";
 import { useState } from "react";
 
 export default function Promos() {

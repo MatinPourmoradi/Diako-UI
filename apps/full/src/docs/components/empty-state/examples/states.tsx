@@ -1,4 +1,4 @@
-import { Button, Card, EmptyState } from "@halo/ui";
+import { Button, Card, EmptyState } from "halokit";
 import { Inbox, SearchX } from "lucide-react";
 
 export default function States() {

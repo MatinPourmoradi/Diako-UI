@@ -1,4 +1,4 @@
-import { RingButton } from "@halo/ui";
+import { RingButton } from "halokit";
 import { ArrowUpRight, Bell, Plus } from "lucide-react";
 
 export default function Interactions() {

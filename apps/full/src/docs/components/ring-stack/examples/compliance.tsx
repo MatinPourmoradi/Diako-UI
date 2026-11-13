@@ -1,4 +1,4 @@
-import { RingStack } from "@halo/ui";
+import { RingStack } from "halokit";
 
 export default function Compliance() {
   // Point at a legend row: the other rings dim.

@@ -1,4 +1,4 @@
-import { Chip } from "@halo/ui";
+import { Chip } from "halokit";
 import { useState } from "react";
 
 const STATUSES = ["Paid", "Pending", "Refunded", "Failed"];
