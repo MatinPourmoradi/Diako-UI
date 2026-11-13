@@ -1,0 +1,95 @@
+import { Dialog } from "@base-ui/react/dialog";
+import type { ReactNode } from "react";
+import { cn } from "../../lib/cn.ts";
+import { OverlayHeader, backdropClass, footerClass, surfaceClass } from "./overlay.tsx";
+
+export interface ModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  title: string;
+  description?: ReactNode;
+  /** sm 400 · md 480 (modal-width) · lg 640 · xl 800 · 2xl 1024 · full: the whole viewport less a 24px margin. */
+  size?: "sm" | "md" | "lg" | "xl" | "2xl" | "full";
+  /**
+   * inside (default): the dialog fits the viewport and its body scrolls between a fixed header and footer.
+   * outside: the dialog grows with its content and the page behind it scrolls instead.
+   */
+  scrollBehavior?: "inside" | "outside";
+  /** Actions at inline-end; the confirming action last. */
+  footer?: ReactNode;
+  children?: ReactNode;
+  /** The close button's name. Default "Close". */
+  closeLabel?: string;
+}
+
+const WIDTH = {
+  sm: "max-w-100",
+  md: "max-w-(--modal-width)",
+  lg: "max-w-160",
+  xl: "max-w-200",
+  "2xl": "max-w-256",
+  full: "h-full max-w-none",
+} as const;
+
+/**
+ * A blocking dialog for short forms and choices (Base UI Dialog): labelled by its title, focus trapped,
+ * Escape and the scrim close it, focus returns to the trigger.
+ */
+export function Modal({
+  open,
+  onOpenChange,
+  title,
+  description,
+  size = "md",
+  scrollBehavior = "inside",
+  footer,
+  children,
+  closeLabel = "Close",
+}: ModalProps) {
+  // A full-screen dialog has no page around it to scroll.
+  const inside = scrollBehavior === "inside" || size === "full";
+  return (
+    <Dialog.Root open={open} onOpenChange={(next) => onOpenChange(next)}>
+      <Dialog.Portal>
+        <Dialog.Backdrop className={backdropClass} />
+        {/* Auto margins centre the dialog while it fits and fall back to 0 once it overflows, so its top
+            is never cut off when the viewport scrolls. */}
+        <Dialog.Viewport
+          className={cn(
+            "fixed inset-0 z-(--z-modal) flex justify-center p-(--space-6)",
+            inside ? "overflow-hidden" : "overflow-y-auto overscroll-contain",
+          )}
+        >
+          <Dialog.Popup
+            className={cn(
+              surfaceClass,
+              WIDTH[size],
+              "my-auto w-full shrink-0",
+              inside && "max-h-full",
+              "origin-center transition-[opacity,scale] duration-(--duration-slow) ease-enter",
+              "data-starting-style:scale-96 data-starting-style:opacity-0",
+              "data-ending-style:scale-96 data-ending-style:opacity-0 data-ending-style:duration-(--duration-base) data-ending-style:ease-exit",
+            )}
+          >
+            <OverlayHeader
+              parts={{ Title: Dialog.Title, Description: Dialog.Description, Close: Dialog.Close }}
+              title={title}
+              description={description}
+              closeLabel={closeLabel}
+              className="px-6 pt-6"
+            />
+            <div
+              className={cn(
+                "grid content-start gap-4 px-6 py-5 text-body",
+                inside && "min-h-0 flex-1 overflow-y-auto",
+              )}
+            >
+              {children}
+            </div>
+            {footer && <div className={cn(footerClass, "px-6 pb-6")}>{footer}</div>}
+          </Dialog.Popup>
+        </Dialog.Viewport>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}

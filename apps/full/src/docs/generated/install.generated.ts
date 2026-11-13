@@ -1978,6 +1978,244 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "ConfirmDialog": {
+    "items": [
+      "confirm-dialog"
+    ],
+    "files": [
+      "components/ui/confirm-dialog.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/input.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/kbd.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ConfirmDialogProps": {
+    "items": [
+      "confirm-dialog"
+    ],
+    "files": [
+      "components/ui/confirm-dialog.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/input.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/kbd.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Drawer": {
+    "items": [
+      "drawer"
+    ],
+    "files": [
+      "components/ui/drawer.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DrawerProps": {
+    "items": [
+      "drawer"
+    ],
+    "files": [
+      "components/ui/drawer.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DropdownMenu": {
+    "items": [
+      "dropdown-menu"
+    ],
+    "files": [
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DropdownMenuItem": {
+    "items": [
+      "dropdown-menu"
+    ],
+    "files": [
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DropdownMenuProps": {
+    "items": [
+      "dropdown-menu"
+    ],
+    "files": [
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Modal": {
+    "items": [
+      "modal"
+    ],
+    "files": [
+      "components/ui/modal.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ModalProps": {
+    "items": [
+      "modal"
+    ],
+    "files": [
+      "components/ui/modal.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SplitButton": {
+    "items": [
+      "split-button"
+    ],
+    "files": [
+      "components/ui/split-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/button-group.tsx",
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SplitButtonProps": {
+    "items": [
+      "split-button"
+    ],
+    "files": [
+      "components/ui/split-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/button-group.tsx",
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "Breadcrumb": {
     "items": [
       "breadcrumb"
