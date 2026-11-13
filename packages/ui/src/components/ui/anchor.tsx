@@ -56,7 +56,9 @@ const USER_SCROLL_EVENTS = ["wheel", "touchstart", "keydown", "pointerdown"] as 
  * by hand; otherwise a short section near the bottom would hand "current" to the last one.
  */
 function useCurrentSection(ids: string[], container: HTMLElement | null, offset: number) {
-  const [current, setCurrent] = useState(() => (ids.includes(hashId()) ? hashId() : ids[0]));
+  const [current, setCurrent] = useState<string | undefined>(() =>
+    ids.includes(hashId()) ? hashId() : ids[0],
+  );
   const pinned = useRef<string | null>(null);
   const idsKey = ids.join("\n");
 
