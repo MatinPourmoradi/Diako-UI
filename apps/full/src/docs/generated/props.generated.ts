@@ -5191,6 +5191,25 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "BreadcrumbItem": {
+    "kind": "interface",
+    "name": "BreadcrumbItem",
+    "extends": [],
+    "members": [
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
   "ToggleButtonGroupProps": {
     "kind": "interface",
     "name": "ToggleButtonGroupProps",
@@ -5292,6 +5311,56 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "disabled",
         "type": "boolean",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TabListProps": {
+    "kind": "interface",
+    "name": "TabListProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": "Names the tab list for assistive tech."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TabPanelProps": {
+    "kind": "interface",
+    "name": "TabPanelProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "value",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
