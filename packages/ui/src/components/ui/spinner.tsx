@@ -58,14 +58,12 @@ export function Spinner({
       aria-hidden={ariaHidden}
       role={decorative ? undefined : "status"}
       aria-label={decorative || label ? undefined : (ariaLabel ?? "Loading")}
-      className={cn(
-        "inline-flex items-center gap-3",
-        tone === "brand" && "text-brand",
-        label && "text-body text-secondary",
-        className,
-      )}
+      className={cn("inline-flex items-center gap-3", label && "text-body text-secondary", className)}
     >
-      {variant === "dots" ? <Dots /> : <Ring size={size} />}
+      {/* The tone colours the mark only, so a label keeps its own text colour. */}
+      <span className={cn("inline-flex", tone === "brand" && "text-brand")}>
+        {variant === "dots" ? <Dots /> : <Ring size={size} />}
+      </span>
       {label}
     </span>
   );

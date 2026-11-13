@@ -1,6 +1,7 @@
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import { cn } from "../../lib/cn.ts";
+import { Tooltip } from "../ui/tooltip.tsx";
 
 export interface ScaleRatingProps {
   value?: number;
@@ -40,25 +41,25 @@ export function ScaleRating({
         className="inline-flex gap-2"
       >
         {labels.map((label, index) => (
-          <Radio.Root
-            key={label}
-            value={String(index + 1)}
-            aria-label={label}
-            title={label}
-            className={cn(
-              "group/scale grid size-(--rate-disc) cursor-pointer place-items-center rounded-full border border-ring-line bg-tile",
-              "text-secondary outline-none transition-[scale,border-color,background-color,color] duration-(--duration-fast)",
-              "ease-spring hover:scale-(--scale-hover) hover:border-primary hover:text-primary focus-visible:shadow-focus",
-              "data-checked:border-selected data-checked:bg-selected data-checked:text-gauge-arc",
-            )}
-          >
-            <i
+          <Tooltip key={label} content={label}>
+            <Radio.Root
+              value={String(index + 1)}
+              aria-label={label}
               className={cn(
-                "rounded-full bg-current transition-[scale] duration-(--duration-base) ease-spring group-data-checked/scale:scale-110",
-                DOT_SIZE[index],
+                "group/scale grid size-(--rate-disc) cursor-pointer place-items-center rounded-full border border-ring-line bg-tile",
+                "text-secondary outline-none transition-[scale,border-color,background-color,color] duration-(--duration-fast)",
+                "ease-spring hover:scale-(--scale-hover) hover:border-primary hover:text-primary focus-visible:shadow-focus",
+                "data-checked:border-selected data-checked:bg-selected data-checked:text-gauge-arc",
               )}
-            />
-          </Radio.Root>
+            >
+              <i
+                className={cn(
+                  "rounded-full bg-current transition-[scale] duration-(--duration-base) ease-spring group-data-checked/scale:scale-110",
+                  DOT_SIZE[index],
+                )}
+              />
+            </Radio.Root>
+          </Tooltip>
         ))}
       </RadioGroup>
       {(minLabel || maxLabel) && (
