@@ -3,15 +3,6 @@ import Basics from "./examples/basics.tsx";
 import basicsCode from "./examples/basics.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/pagination.tsx",
-      "packages/ui/src/lib/format.ts",
-      "packages/ui/src/lib/halo-provider.tsx",
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Full and compact",

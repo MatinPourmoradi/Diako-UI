@@ -1,4 +1,4 @@
-import { Card } from "@halo/ui";
+import { Card } from "halokit";
 import { Link } from "react-router";
 
 export default function Interactive() {

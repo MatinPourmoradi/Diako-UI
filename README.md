@@ -4,7 +4,7 @@ A React panel template (admin, customer, back-office) built from the Halo UI des
 TypeScript, Tailwind CSS v4 and Base UI, with English (LTR) and Persian (RTL) from one codebase.
 
 - `halo-ui/` — the design spec (source of truth)
-- `packages/ui` — `@halo/ui`, the component library
+- `packages/ui` — `halokit`, the component library
 - `apps/full` — the docs site: a handoff page for every component
 - `scripts/` — generate tokens and docs data from the spec
 

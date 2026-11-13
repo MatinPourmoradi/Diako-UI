@@ -1,4 +1,4 @@
-import { Pagination } from "@halo/ui";
+import { Pagination } from "halokit";
 import { useState } from "react";
 
 export default function Basics() {

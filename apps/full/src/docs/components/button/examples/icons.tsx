@@ -1,4 +1,4 @@
-import { Button } from "@halo/ui";
+import { Button } from "halokit";
 import { ArrowRight, Download, Plus } from "lucide-react";
 
 export default function Icons() {

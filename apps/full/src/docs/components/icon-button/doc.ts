@@ -11,16 +11,6 @@ import Variants from "./examples/variants.tsx";
 import variantsCode from "./examples/variants.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/icon-button.tsx",
-      "packages/ui/src/components/ui/button.tsx",
-      "packages/ui/src/components/ui/spinner.tsx",
-      "packages/ui/src/lib/cn.ts",
-      "packages/ui/src/styles/globals.css (the ping-thrice animation)",
-    ],
-    dependencies: ["@base-ui/react", "class-variance-authority", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Toolbar",

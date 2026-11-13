@@ -1,4 +1,4 @@
-import { Button, Card, IconButton } from "@halo/ui";
+import { Button, Card, IconButton } from "halokit";
 import { MoreHorizontal } from "lucide-react";
 
 export default function Variants() {

@@ -5,14 +5,6 @@ import SettingsRows from "./examples/settings-rows.tsx";
 import settingsRowsCode from "./examples/settings-rows.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/switch.tsx",
-      "packages/ui/src/components/ui/checkbox.tsx (shared ChoiceLabel)",
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["@base-ui/react", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Label at inline-end",

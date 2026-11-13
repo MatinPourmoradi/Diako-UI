@@ -1,4 +1,4 @@
-import { Breadcrumb } from "@halo/ui";
+import { Breadcrumb } from "halokit";
 import { Link } from "react-router";
 
 export default function Router() {

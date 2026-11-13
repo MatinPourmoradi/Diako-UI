@@ -3,14 +3,6 @@ import Cards from "./examples/cards.tsx";
 import cardsCode from "./examples/cards.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/signature/notch-card.tsx",
-      "packages/ui/src/components/signature/tile.tsx",
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["@base-ui/react", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Tiles that open a page",

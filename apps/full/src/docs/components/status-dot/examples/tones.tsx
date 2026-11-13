@@ -1,4 +1,4 @@
-import { StatusDot } from "@halo/ui";
+import { StatusDot } from "halokit";
 
 export default function Tones() {
   return (

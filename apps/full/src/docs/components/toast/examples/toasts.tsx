@@ -1,4 +1,4 @@
-import { Button, useToast } from "@halo/ui";
+import { Button, useToast } from "halokit";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

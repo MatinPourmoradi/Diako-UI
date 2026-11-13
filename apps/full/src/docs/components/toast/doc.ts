@@ -5,15 +5,6 @@ import Toasts from "./examples/toasts.tsx";
 import toastsCode from "./examples/toasts.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/toast.tsx",
-      "packages/ui/src/components/ui/spinner.tsx",
-      "packages/ui/src/components/ui/status-icons.tsx",
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["@base-ui/react", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "show, undo, error and promise",

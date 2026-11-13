@@ -1,4 +1,4 @@
-import { Spinner } from "@halo/ui";
+import { Spinner } from "halokit";
 
 export default function Ring() {
   return (

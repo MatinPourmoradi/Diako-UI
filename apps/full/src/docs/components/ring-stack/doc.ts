@@ -3,14 +3,6 @@ import Compliance from "./examples/compliance.tsx";
 import complianceCode from "./examples/compliance.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/signature/ring-stack.tsx",
-      "packages/ui/src/lib/motion.ts (useSeen)",
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Three ratios",

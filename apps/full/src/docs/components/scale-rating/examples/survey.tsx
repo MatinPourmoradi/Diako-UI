@@ -1,4 +1,4 @@
-import { Button, ScaleRating, Tile } from "@halo/ui";
+import { Button, ScaleRating, Tile } from "halokit";
 import { useState } from "react";
 
 const QUESTION = "How easy was it to approve this request?";

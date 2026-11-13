@@ -1,4 +1,4 @@
-import { Switch } from "@halo/ui";
+import { Switch } from "halokit";
 
 export default function SettingsRows() {
   // Settings lists: the label states the setting, the switch sits at inline-end.

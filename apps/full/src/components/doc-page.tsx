@@ -1,4 +1,4 @@
-import { Anchor, type AnchorItem } from "@halo/ui";
+import { Anchor, type AnchorItem } from "halokit";
 import { ChevronDown } from "lucide-react";
 import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
 

@@ -3,14 +3,6 @@ import Tones from "./examples/tones.tsx";
 import tonesCode from "./examples/tones.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/signature/cta-button.tsx",
-      "packages/ui/src/lib/motion.ts (useMagnetic)",
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["@base-ui/react", "class-variance-authority", "gsap", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Tones and sizes",

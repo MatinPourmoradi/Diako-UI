@@ -3,14 +3,6 @@ import Gauges from "./examples/gauges.tsx";
 import gaugesCode from "./examples/gauges.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/signature/orbit-gauge.tsx",
-      "packages/ui/src/lib/motion.ts (useSeen)",
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Sizes",

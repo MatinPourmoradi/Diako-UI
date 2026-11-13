@@ -1,4 +1,4 @@
-import { SlideToggle } from "@halo/ui";
+import { SlideToggle } from "halokit";
 import type { Panel, Preferences } from "../hooks/use-preferences.ts";
 
 const THEMES = [

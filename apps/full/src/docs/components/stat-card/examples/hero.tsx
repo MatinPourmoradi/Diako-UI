@@ -1,4 +1,4 @@
-import { StatCard } from "@halo/ui";
+import { StatCard } from "halokit";
 
 export default function Hero() {
   // One hero figure per page.

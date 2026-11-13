@@ -1,4 +1,4 @@
-import { FormField, Select } from "@halo/ui";
+import { FormField, Select } from "halokit";
 import { useState } from "react";
 
 const ROLES = [

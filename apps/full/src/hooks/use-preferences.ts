@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Locale, Theme } from "@halo/ui";
+import type { Locale, Theme } from "halokit";
 
 export type Panel = "default" | "customer";
 

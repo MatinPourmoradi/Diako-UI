@@ -1,4 +1,4 @@
-import { Alert, Button } from "@halo/ui";
+import { Alert, Button } from "halokit";
 import { useState } from "react";
 
 export default function Tones() {

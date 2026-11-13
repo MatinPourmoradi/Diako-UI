@@ -1,4 +1,4 @@
-import { Select } from "@halo/ui";
+import { Select } from "halokit";
 
 const PAGE_SIZES = ["10", "25", "50", "100"].map((value) => ({ value, label: `${value} per page` }));
 const RANGES = [
