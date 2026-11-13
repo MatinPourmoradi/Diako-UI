@@ -93,6 +93,20 @@ export {
   type ToastProps,
   type ToastRegionProps,
 } from "./components/ui/toast.tsx";
+export { Breadcrumb, type BreadcrumbItem, type BreadcrumbProps } from "./components/ui/breadcrumb.tsx";
+export { Chip, type ChipProps } from "./components/ui/chip.tsx";
+export { Pagination, type PaginationProps } from "./components/ui/pagination.tsx";
+export { SegmentedControl, type SegmentedControlProps } from "./components/ui/segmented-control.tsx";
+export {
+  Tab,
+  TabList,
+  TabPanel,
+  Tabs,
+  type TabListProps,
+  type TabPanelProps,
+  type TabProps,
+  type TabsProps,
+} from "./components/ui/tabs.tsx";
 export { Tooltip, type TooltipProps } from "./components/ui/tooltip.tsx";
 export { cn } from "./lib/cn.ts";
 export { formatDate, formatNumber, formatPercent, intlLocale } from "./lib/format.ts";
