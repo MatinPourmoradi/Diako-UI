@@ -31,7 +31,9 @@ const coreFiles = [
   resolve(src, "styles/globals.css"),
   resolve(src, "styles/tokens.css"),
 ];
-const componentFiles = [...list("components/ui", /\.tsx?$/), ...list("components/signature", /\.tsx?$/)];
+const componentFiles = ["ui", "signature", "layout"].flatMap((family) =>
+  list(`components/${family}`, /\.tsx?$/),
+);
 
 const IMPORT = /(?:from\s+|import\s*\(\s*)["']([^"']+)["']/g;
 const packageName = (spec: string) =>

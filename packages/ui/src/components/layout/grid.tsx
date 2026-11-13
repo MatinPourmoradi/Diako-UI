@@ -1,0 +1,40 @@
+import type { ComponentProps } from "react";
+import { cn } from "../../lib/cn.ts";
+
+export interface GridProps extends ComponentProps<"div"> {
+  /** 12: fixed spans set on each GridItem · auto: equal cards that wrap (min 240px). */
+  columns?: 12 | "auto";
+}
+
+export interface GridItemProps extends ComponentProps<"div"> {
+  /** Columns out of 12 from bp-md up; below it every item spans the full row. KPI rows are 4 × 3, a chart beside a list 8 + 4. */
+  span?: 3 | 4 | 6 | 8 | 9 | 12;
+}
+
+/** Literal classes, so Tailwind sees each one. */
+const SPAN = {
+  3: "md:col-span-3",
+  4: "md:col-span-4",
+  6: "md:col-span-6",
+  8: "md:col-span-8",
+  9: "md:col-span-9",
+  12: "md:col-span-12",
+} as const;
+
+/** The page grid: 12 columns with one gutter (gap-grid). Columns flow from inline-start. Nest at most once. */
+export function Grid({ columns = 12, className, ...props }: GridProps) {
+  return (
+    <div
+      {...props}
+      className={cn(
+        "grid gap-(--gap-grid)",
+        columns === "auto" ? "grid-cols-[repeat(auto-fill,minmax(min(15rem,100%),1fr))]" : "grid-cols-12",
+        className,
+      )}
+    />
+  );
+}
+
+export function GridItem({ span = 12, className, ...props }: GridItemProps) {
+  return <div {...props} className={cn("col-span-12 min-w-0", SPAN[span], className)} />;
+}

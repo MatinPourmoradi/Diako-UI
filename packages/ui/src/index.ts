@@ -102,6 +102,9 @@ export {
 } from "./components/ui/dropdown-menu.tsx";
 export { Modal, type ModalProps } from "./components/ui/modal.tsx";
 export { SplitButton, type SplitButtonProps } from "./components/ui/split-button.tsx";
+export { Grid, GridItem, type GridItemProps, type GridProps } from "./components/layout/grid.tsx";
+export { PageHeader, type PageHeaderProps } from "./components/layout/page-header.tsx";
+export { SectionHeader, type SectionHeaderProps } from "./components/layout/section-header.tsx";
 export { Breadcrumb, type BreadcrumbItem, type BreadcrumbProps } from "./components/ui/breadcrumb.tsx";
 export { Chip, type ChipProps } from "./components/ui/chip.tsx";
 export { Pagination, type PaginationProps } from "./components/ui/pagination.tsx";
