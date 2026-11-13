@@ -5,15 +5,6 @@ import Indeterminate from "./examples/indeterminate.tsx";
 import indeterminateCode from "./examples/indeterminate.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/checkbox.tsx",
-      "packages/ui/src/components/ui/form-field.tsx",
-      "packages/ui/src/lib/cn.ts",
-      "packages/ui/src/styles/globals.css (check-pop animation)",
-    ],
-    dependencies: ["@base-ui/react", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Label, description and states",

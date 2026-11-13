@@ -3,14 +3,6 @@ import Basics from "./examples/basics.tsx";
 import basicsCode from "./examples/basics.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/chip.tsx",
-      "packages/ui/src/components/ui/status-icons.tsx",
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Filters and removable tags",

@@ -5,16 +5,6 @@ import FormatsAndSizes from "./examples/formats-and-sizes.tsx";
 import formatsAndSizesCode from "./examples/formats-and-sizes.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/number-input.tsx",
-      "packages/ui/src/components/ui/field-box.ts",
-      "packages/ui/src/components/ui/form-field.tsx",
-      "packages/ui/src/lib/format.ts",
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["@base-ui/react", "class-variance-authority", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "With a unit and limits",

@@ -3,14 +3,6 @@ import InAContainer from "./examples/in-a-container.tsx";
 import inAContainerCode from "./examples/in-a-container.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/anchor.tsx",
-      "packages/ui/src/lib/cn.ts",
-      "packages/ui/src/lib/motion.ts",
-    ],
-    dependencies: ["clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "In a scrolling container",

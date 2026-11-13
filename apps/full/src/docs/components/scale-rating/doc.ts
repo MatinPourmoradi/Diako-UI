@@ -3,10 +3,6 @@ import Survey from "./examples/survey.tsx";
 import surveyCode from "./examples/survey.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: ["packages/ui/src/components/signature/scale-rating.tsx", "packages/ui/src/lib/cn.ts"],
-    dependencies: ["@base-ui/react", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "A quick survey",

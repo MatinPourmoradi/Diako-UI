@@ -7,14 +7,6 @@ import Tones from "./examples/tones.tsx";
 import tonesCode from "./examples/tones.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/badge.tsx",
-      "packages/ui/src/lib/cn.ts",
-      "packages/ui/src/styles/globals.css (badge-pop animation)",
-    ],
-    dependencies: ["class-variance-authority", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Tones, solid and soft",

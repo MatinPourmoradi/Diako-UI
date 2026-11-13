@@ -7,17 +7,6 @@ import States from "./examples/states.tsx";
 import statesCode from "./examples/states.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/input.tsx",
-      "packages/ui/src/components/ui/field-box.ts",
-      "packages/ui/src/components/ui/form-field.tsx",
-      "packages/ui/src/components/ui/kbd.tsx",
-      "packages/ui/src/lib/merge-refs.ts",
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["@base-ui/react", "class-variance-authority", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Sizes",

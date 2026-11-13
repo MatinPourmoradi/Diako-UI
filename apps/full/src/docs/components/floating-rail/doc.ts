@@ -3,14 +3,6 @@ import Rails from "./examples/rails.tsx";
 import railsCode from "./examples/rails.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/signature/floating-rail.tsx",
-      "packages/ui/src/lib/motion.ts (useSharedIndicator)",
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["@base-ui/react", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Vertical and horizontal",

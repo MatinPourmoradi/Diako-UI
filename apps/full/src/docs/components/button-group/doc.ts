@@ -9,15 +9,6 @@ import Split from "./examples/split.tsx";
 import splitCode from "./examples/split.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/button-group.tsx",
-      "packages/ui/src/components/ui/button.tsx",
-      "packages/ui/src/components/ui/spinner.tsx",
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["@base-ui/react", "class-variance-authority", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Joined",

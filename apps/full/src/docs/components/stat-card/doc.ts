@@ -5,17 +5,6 @@ import Kpis from "./examples/kpis.tsx";
 import kpisCode from "./examples/kpis.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/stat-card.tsx",
-      "packages/ui/src/components/signature/figure.tsx",
-      "packages/ui/src/components/ui/badge.tsx",
-      "packages/ui/src/components/ui/skeleton.tsx",
-      "packages/ui/src/lib/motion.ts (useCountUp)",
-      "packages/ui/src/lib/format.ts",
-    ],
-    dependencies: ["gsap", "class-variance-authority", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "A KPI row",
