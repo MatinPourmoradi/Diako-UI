@@ -2,6 +2,7 @@ import { Toolbar } from "@base-ui/react/toolbar";
 import { useRef, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { useSharedIndicator } from "../../lib/motion.ts";
+import { Tooltip, type TooltipProps } from "../ui/tooltip.tsx";
 
 type RailItem = { id: string; icon: ReactNode; label: string } | "separator" | "spacer";
 
@@ -13,6 +14,8 @@ export interface FloatingRailProps {
   value?: string;
   onValueChange?: (id: string) => void;
   "aria-label": string;
+  /** Hover delay before the button tooltips open, in ms (default 400). */
+  tooltipDelay?: number;
   className?: string;
 }
 
@@ -20,28 +23,40 @@ export interface RailButtonProps extends Omit<ComponentProps<"button">, "childre
   icon: ReactNode;
   "aria-label": string;
   selected?: boolean;
+  /** Where the label tooltip opens; a vertical rail opens toward inline-end. */
+  tooltipSide?: TooltipProps["side"];
+  /** Hover delay before the tooltip opens, in ms (default 400). */
+  tooltipDelay?: number;
 }
 
-/** One 40px round button of a rail. The label doubles as the tooltip (native title until Tooltip exists). */
-export function RailButton({ icon, selected = false, className, ...props }: RailButtonProps) {
+/** One 40px round button of a rail. Its label is also shown as a Tooltip. */
+export function RailButton({
+  icon,
+  selected = false,
+  tooltipSide = "top",
+  tooltipDelay,
+  className,
+  ...props
+}: RailButtonProps) {
   return (
-    <Toolbar.Button
-      {...props}
-      aria-pressed={selected}
-      title={props.title ?? props["aria-label"]}
-      className={cn(
-        "relative grid size-10 shrink-0 cursor-pointer place-items-center rounded-full outline-none",
-        "transition-[background-color,color,scale] duration-(--duration-fast) ease-standard",
-        "active:scale-(--scale-press) active:duration-(--duration-micro) focus-visible:shadow-focus",
-        "[&_svg]:size-(--icon-md) [&_svg]:stroke-[1.5]",
-        selected ? "text-on-selected" : "text-secondary hover:bg-hover hover:text-primary",
-        className,
-      )}
-    >
-      <span aria-hidden className="inline-flex">
-        {icon}
-      </span>
-    </Toolbar.Button>
+    <Tooltip content={props["aria-label"]} side={tooltipSide} delay={tooltipDelay}>
+      <Toolbar.Button
+        {...props}
+        aria-pressed={selected}
+        className={cn(
+          "relative grid size-10 shrink-0 cursor-pointer place-items-center rounded-full outline-none",
+          "transition-[background-color,color,scale] duration-(--duration-fast) ease-standard",
+          "active:scale-(--scale-press) active:duration-(--duration-micro) focus-visible:shadow-focus",
+          "[&_svg]:size-(--icon-md) [&_svg]:stroke-[1.5]",
+          selected ? "text-on-selected" : "text-secondary hover:bg-hover hover:text-primary",
+          className,
+        )}
+      >
+        <span aria-hidden className="inline-flex">
+          {icon}
+        </span>
+      </Toolbar.Button>
+    </Tooltip>
   );
 }
 
@@ -55,6 +70,7 @@ export function FloatingRail({
   value,
   onValueChange,
   "aria-label": ariaLabel,
+  tooltipDelay,
   className,
 }: FloatingRailProps) {
   const railRef = useRef<HTMLDivElement>(null);
@@ -96,6 +112,8 @@ export function FloatingRail({
             icon={item.icon}
             aria-label={item.label}
             selected={item.id === value}
+            tooltipSide={vertical ? "end" : "top"}
+            tooltipDelay={tooltipDelay}
             onClick={() => onValueChange?.(item.id)}
           />
         );
