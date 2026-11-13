@@ -1,4 +1,4 @@
-import { Button, OrbitGauge, formatPercent, useLocale } from "@halo/ui";
+import { Button, OrbitGauge, formatPercent, useLocale } from "halokit";
 import { useState } from "react";
 
 export default function Gauges() {

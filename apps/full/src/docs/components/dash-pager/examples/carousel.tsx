@@ -1,4 +1,4 @@
-import { DashPager, IconButton, Tile, TileLabel } from "@halo/ui";
+import { DashPager, IconButton, Tile, TileLabel } from "halokit";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 

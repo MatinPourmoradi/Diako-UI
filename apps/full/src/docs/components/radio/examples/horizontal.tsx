@@ -1,4 +1,4 @@
-import { Radio, RadioGroup } from "@halo/ui";
+import { Radio, RadioGroup } from "halokit";
 import { useState } from "react";
 
 export default function Horizontal() {

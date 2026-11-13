@@ -1,4 +1,4 @@
-import { MilestoneTrack, Tile, TileLabel } from "@halo/ui";
+import { MilestoneTrack, Tile, TileLabel } from "halokit";
 
 export default function Releases() {
   return (

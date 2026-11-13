@@ -1,4 +1,4 @@
-import { Banner, Button } from "@halo/ui";
+import { Banner, Button } from "halokit";
 import { Megaphone, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 

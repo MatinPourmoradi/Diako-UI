@@ -1,4 +1,4 @@
-import { Switch } from "@halo/ui";
+import { Switch } from "halokit";
 
 export default function Basics() {
   return (

@@ -1,4 +1,4 @@
-import { Divider, IconButton } from "@halo/ui";
+import { Divider, IconButton } from "halokit";
 import { AlignCenter, AlignLeft, Bold, Italic } from "lucide-react";
 
 export default function Vertical() {
