@@ -111,6 +111,17 @@ export {
   type ContextSwitcherProps,
   type TopbarProps,
 } from "./components/layout/topbar.tsx";
+export {
+  NavItem,
+  Sidebar,
+  SidebarSection,
+  SidebarUser,
+  type NavItemProps,
+  type SidebarProps,
+  type SidebarSectionProps,
+  type SidebarUserProps,
+} from "./components/layout/sidebar.tsx";
+export { TopNav, type TopNavItem, type TopNavProps } from "./components/layout/top-nav.tsx";
 export { Breadcrumb, type BreadcrumbItem, type BreadcrumbProps } from "./components/ui/breadcrumb.tsx";
 export { Chip, type ChipProps } from "./components/ui/chip.tsx";
 export { Pagination, type PaginationProps } from "./components/ui/pagination.tsx";
