@@ -1,33 +1,454 @@
 {
-  "name": "@halo/ui",
+  "name": "halokit",
   "version": "0.1.0",
-  "private": true,
+  "description": "React 19 + Tailwind CSS v4 component kit for admin panels: tokens, light/dark themes, RTL, accessible components with per-component imports.",
+  "keywords": [
+    "react",
+    "react-19",
+    "tailwindcss",
+    "tailwind-v4",
+    "ui",
+    "components",
+    "design-system",
+    "admin",
+    "dashboard",
+    "rtl",
+    "base-ui"
+  ],
+  "license": "MIT",
+  "author": "Matin Poormoradi",
+  "homepage": "https://matinpourmoradi.github.io/halokit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MatinPourmoradi/Halo-UI.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/MatinPourmoradi/Halo-UI/issues"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"
   ],
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "exports": {
-    ".": "./src/index.ts",
-    "./globals.css": "./src/styles/globals.css",
-    "./tokens.vars.css": "./src/styles/tokens.vars.css",
-    "./themes/*": "./src/themes/*"
+    ".": {
+      "halokit-source": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./alert": {
+      "halokit-source": "./src/components/ui/alert.tsx",
+      "default": "./dist/alert.js"
+    },
+    "./anchor": {
+      "halokit-source": "./src/components/ui/anchor.tsx",
+      "default": "./dist/anchor.js"
+    },
+    "./app-shell": {
+      "halokit-source": "./src/components/layout/app-shell.tsx",
+      "default": "./dist/app-shell.js"
+    },
+    "./auth-card": {
+      "halokit-source": "./src/components/layout/auth-card.tsx",
+      "default": "./dist/auth-card.js"
+    },
+    "./avatar": {
+      "halokit-source": "./src/components/ui/avatar.tsx",
+      "default": "./dist/avatar.js"
+    },
+    "./badge": {
+      "halokit-source": "./src/components/ui/badge.tsx",
+      "default": "./dist/badge.js"
+    },
+    "./banner": {
+      "halokit-source": "./src/components/ui/banner.tsx",
+      "default": "./dist/banner.js"
+    },
+    "./bento-grid": {
+      "halokit-source": "./src/components/signature/bento-grid.tsx",
+      "default": "./dist/bento-grid.js"
+    },
+    "./bottom-nav": {
+      "halokit-source": "./src/components/layout/bottom-nav.tsx",
+      "default": "./dist/bottom-nav.js"
+    },
+    "./breadcrumb": {
+      "halokit-source": "./src/components/ui/breadcrumb.tsx",
+      "default": "./dist/breadcrumb.js"
+    },
+    "./button": {
+      "halokit-source": "./src/components/ui/button.tsx",
+      "default": "./dist/button.js"
+    },
+    "./button-group": {
+      "halokit-source": "./src/components/ui/button-group.tsx",
+      "default": "./dist/button-group.js"
+    },
+    "./card": {
+      "halokit-source": "./src/components/ui/card.tsx",
+      "default": "./dist/card.js"
+    },
+    "./checkbox": {
+      "halokit-source": "./src/components/ui/checkbox.tsx",
+      "default": "./dist/checkbox.js"
+    },
+    "./chip": {
+      "halokit-source": "./src/components/ui/chip.tsx",
+      "default": "./dist/chip.js"
+    },
+    "./cn": {
+      "halokit-source": "./src/lib/cn.ts",
+      "default": "./dist/cn.js"
+    },
+    "./confirm-dialog": {
+      "halokit-source": "./src/components/ui/confirm-dialog.tsx",
+      "default": "./dist/confirm-dialog.js"
+    },
+    "./cta-button": {
+      "halokit-source": "./src/components/signature/cta-button.tsx",
+      "default": "./dist/cta-button.js"
+    },
+    "./dash-pager": {
+      "halokit-source": "./src/components/signature/dash-pager.tsx",
+      "default": "./dist/dash-pager.js"
+    },
+    "./date-disc": {
+      "halokit-source": "./src/components/signature/date-disc.tsx",
+      "default": "./dist/date-disc.js"
+    },
+    "./divider": {
+      "halokit-source": "./src/components/ui/divider.tsx",
+      "default": "./dist/divider.js"
+    },
+    "./dot-matrix": {
+      "halokit-source": "./src/components/signature/dot-matrix.tsx",
+      "default": "./dist/dot-matrix.js"
+    },
+    "./drawer": {
+      "halokit-source": "./src/components/ui/drawer.tsx",
+      "default": "./dist/drawer.js"
+    },
+    "./dropdown-menu": {
+      "halokit-source": "./src/components/ui/dropdown-menu.tsx",
+      "default": "./dist/dropdown-menu.js"
+    },
+    "./empty-state": {
+      "halokit-source": "./src/components/ui/empty-state.tsx",
+      "default": "./dist/empty-state.js"
+    },
+    "./figure": {
+      "halokit-source": "./src/components/signature/figure.tsx",
+      "default": "./dist/figure.js"
+    },
+    "./floating-rail": {
+      "halokit-source": "./src/components/signature/floating-rail.tsx",
+      "default": "./dist/floating-rail.js"
+    },
+    "./form-field": {
+      "halokit-source": "./src/components/ui/form-field.tsx",
+      "default": "./dist/form-field.js"
+    },
+    "./format": {
+      "halokit-source": "./src/lib/format.ts",
+      "default": "./dist/format.js"
+    },
+    "./grid": {
+      "halokit-source": "./src/components/layout/grid.tsx",
+      "default": "./dist/grid.js"
+    },
+    "./halo-provider": {
+      "halokit-source": "./src/lib/halo-provider.tsx",
+      "default": "./dist/halo-provider.js"
+    },
+    "./hero-band": {
+      "halokit-source": "./src/components/signature/hero-band.tsx",
+      "default": "./dist/hero-band.js"
+    },
+    "./icon-button": {
+      "halokit-source": "./src/components/ui/icon-button.tsx",
+      "default": "./dist/icon-button.js"
+    },
+    "./input": {
+      "halokit-source": "./src/components/ui/input.tsx",
+      "default": "./dist/input.js"
+    },
+    "./kbd": {
+      "halokit-source": "./src/components/ui/kbd.tsx",
+      "default": "./dist/kbd.js"
+    },
+    "./link": {
+      "halokit-source": "./src/components/ui/link.tsx",
+      "default": "./dist/link.js"
+    },
+    "./loading-overlay": {
+      "halokit-source": "./src/components/ui/loading-overlay.tsx",
+      "default": "./dist/loading-overlay.js"
+    },
+    "./milestone-track": {
+      "halokit-source": "./src/components/signature/milestone-track.tsx",
+      "default": "./dist/milestone-track.js"
+    },
+    "./modal": {
+      "halokit-source": "./src/components/ui/modal.tsx",
+      "default": "./dist/modal.js"
+    },
+    "./motion": {
+      "halokit-source": "./src/lib/motion.ts",
+      "default": "./dist/motion.js"
+    },
+    "./notch-card": {
+      "halokit-source": "./src/components/signature/notch-card.tsx",
+      "default": "./dist/notch-card.js"
+    },
+    "./number-input": {
+      "halokit-source": "./src/components/ui/number-input.tsx",
+      "default": "./dist/number-input.js"
+    },
+    "./orbit-gauge": {
+      "halokit-source": "./src/components/signature/orbit-gauge.tsx",
+      "default": "./dist/orbit-gauge.js"
+    },
+    "./page-header": {
+      "halokit-source": "./src/components/layout/page-header.tsx",
+      "default": "./dist/page-header.js"
+    },
+    "./pagination": {
+      "halokit-source": "./src/components/ui/pagination.tsx",
+      "default": "./dist/pagination.js"
+    },
+    "./password-input": {
+      "halokit-source": "./src/components/ui/password-input.tsx",
+      "default": "./dist/password-input.js"
+    },
+    "./progress": {
+      "halokit-source": "./src/components/ui/progress.tsx",
+      "default": "./dist/progress.js"
+    },
+    "./promo-tile": {
+      "halokit-source": "./src/components/signature/promo-tile.tsx",
+      "default": "./dist/promo-tile.js"
+    },
+    "./radio": {
+      "halokit-source": "./src/components/ui/radio.tsx",
+      "default": "./dist/radio.js"
+    },
+    "./ring-button": {
+      "halokit-source": "./src/components/signature/ring-button.tsx",
+      "default": "./dist/ring-button.js"
+    },
+    "./ring-stack": {
+      "halokit-source": "./src/components/signature/ring-stack.tsx",
+      "default": "./dist/ring-stack.js"
+    },
+    "./scale-rating": {
+      "halokit-source": "./src/components/signature/scale-rating.tsx",
+      "default": "./dist/scale-rating.js"
+    },
+    "./section-header": {
+      "halokit-source": "./src/components/layout/section-header.tsx",
+      "default": "./dist/section-header.js"
+    },
+    "./segmented-control": {
+      "halokit-source": "./src/components/ui/segmented-control.tsx",
+      "default": "./dist/segmented-control.js"
+    },
+    "./select": {
+      "halokit-source": "./src/components/ui/select.tsx",
+      "default": "./dist/select.js"
+    },
+    "./sidebar": {
+      "halokit-source": "./src/components/layout/sidebar.tsx",
+      "default": "./dist/sidebar.js"
+    },
+    "./skeleton": {
+      "halokit-source": "./src/components/ui/skeleton.tsx",
+      "default": "./dist/skeleton.js"
+    },
+    "./slide-toggle": {
+      "halokit-source": "./src/components/signature/slide-toggle.tsx",
+      "default": "./dist/slide-toggle.js"
+    },
+    "./spinner": {
+      "halokit-source": "./src/components/ui/spinner.tsx",
+      "default": "./dist/spinner.js"
+    },
+    "./split-button": {
+      "halokit-source": "./src/components/ui/split-button.tsx",
+      "default": "./dist/split-button.js"
+    },
+    "./stat-card": {
+      "halokit-source": "./src/components/ui/stat-card.tsx",
+      "default": "./dist/stat-card.js"
+    },
+    "./stat-tile": {
+      "halokit-source": "./src/components/signature/stat-tile.tsx",
+      "default": "./dist/stat-tile.js"
+    },
+    "./status-dot": {
+      "halokit-source": "./src/components/ui/status-dot.tsx",
+      "default": "./dist/status-dot.js"
+    },
+    "./switch": {
+      "halokit-source": "./src/components/ui/switch.tsx",
+      "default": "./dist/switch.js"
+    },
+    "./tabs": {
+      "halokit-source": "./src/components/ui/tabs.tsx",
+      "default": "./dist/tabs.js"
+    },
+    "./textarea": {
+      "halokit-source": "./src/components/ui/textarea.tsx",
+      "default": "./dist/textarea.js"
+    },
+    "./tile": {
+      "halokit-source": "./src/components/signature/tile.tsx",
+      "default": "./dist/tile.js"
+    },
+    "./toast": {
+      "halokit-source": "./src/components/ui/toast.tsx",
+      "default": "./dist/toast.js"
+    },
+    "./tokens": {
+      "halokit-source": "./src/lib/tokens.generated.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./tooltip": {
+      "halokit-source": "./src/components/ui/tooltip.tsx",
+      "default": "./dist/tooltip.js"
+    },
+    "./top-nav": {
+      "halokit-source": "./src/components/layout/top-nav.tsx",
+      "default": "./dist/top-nav.js"
+    },
+    "./topbar": {
+      "halokit-source": "./src/components/layout/topbar.tsx",
+      "default": "./dist/topbar.js"
+    },
+    "./wave-bars": {
+      "halokit-source": "./src/components/signature/wave-bars.tsx",
+      "default": "./dist/wave-bars.js"
+    },
+    "./package.json": "./package.json",
+    "./globals.css": "./dist/styles/globals.css",
+    "./tokens.vars.css": "./dist/styles/tokens.vars.css",
+    "./themes/*": "./dist/themes/*"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./alert": "./dist/alert.js",
+      "./anchor": "./dist/anchor.js",
+      "./app-shell": "./dist/app-shell.js",
+      "./auth-card": "./dist/auth-card.js",
+      "./avatar": "./dist/avatar.js",
+      "./badge": "./dist/badge.js",
+      "./banner": "./dist/banner.js",
+      "./bento-grid": "./dist/bento-grid.js",
+      "./bottom-nav": "./dist/bottom-nav.js",
+      "./breadcrumb": "./dist/breadcrumb.js",
+      "./button": "./dist/button.js",
+      "./button-group": "./dist/button-group.js",
+      "./card": "./dist/card.js",
+      "./checkbox": "./dist/checkbox.js",
+      "./chip": "./dist/chip.js",
+      "./cn": "./dist/cn.js",
+      "./confirm-dialog": "./dist/confirm-dialog.js",
+      "./cta-button": "./dist/cta-button.js",
+      "./dash-pager": "./dist/dash-pager.js",
+      "./date-disc": "./dist/date-disc.js",
+      "./divider": "./dist/divider.js",
+      "./dot-matrix": "./dist/dot-matrix.js",
+      "./drawer": "./dist/drawer.js",
+      "./dropdown-menu": "./dist/dropdown-menu.js",
+      "./empty-state": "./dist/empty-state.js",
+      "./figure": "./dist/figure.js",
+      "./floating-rail": "./dist/floating-rail.js",
+      "./form-field": "./dist/form-field.js",
+      "./format": "./dist/format.js",
+      "./grid": "./dist/grid.js",
+      "./halo-provider": "./dist/halo-provider.js",
+      "./hero-band": "./dist/hero-band.js",
+      "./icon-button": "./dist/icon-button.js",
+      "./input": "./dist/input.js",
+      "./kbd": "./dist/kbd.js",
+      "./link": "./dist/link.js",
+      "./loading-overlay": "./dist/loading-overlay.js",
+      "./milestone-track": "./dist/milestone-track.js",
+      "./modal": "./dist/modal.js",
+      "./motion": "./dist/motion.js",
+      "./notch-card": "./dist/notch-card.js",
+      "./number-input": "./dist/number-input.js",
+      "./orbit-gauge": "./dist/orbit-gauge.js",
+      "./page-header": "./dist/page-header.js",
+      "./pagination": "./dist/pagination.js",
+      "./password-input": "./dist/password-input.js",
+      "./progress": "./dist/progress.js",
+      "./promo-tile": "./dist/promo-tile.js",
+      "./radio": "./dist/radio.js",
+      "./ring-button": "./dist/ring-button.js",
+      "./ring-stack": "./dist/ring-stack.js",
+      "./scale-rating": "./dist/scale-rating.js",
+      "./section-header": "./dist/section-header.js",
+      "./segmented-control": "./dist/segmented-control.js",
+      "./select": "./dist/select.js",
+      "./sidebar": "./dist/sidebar.js",
+      "./skeleton": "./dist/skeleton.js",
+      "./slide-toggle": "./dist/slide-toggle.js",
+      "./spinner": "./dist/spinner.js",
+      "./split-button": "./dist/split-button.js",
+      "./stat-card": "./dist/stat-card.js",
+      "./stat-tile": "./dist/stat-tile.js",
+      "./status-dot": "./dist/status-dot.js",
+      "./switch": "./dist/switch.js",
+      "./tabs": "./dist/tabs.js",
+      "./textarea": "./dist/textarea.js",
+      "./tile": "./dist/tile.js",
+      "./toast": "./dist/toast.js",
+      "./tokens": "./dist/tokens.js",
+      "./tooltip": "./dist/tooltip.js",
+      "./top-nav": "./dist/top-nav.js",
+      "./topbar": "./dist/topbar.js",
+      "./wave-bars": "./dist/wave-bars.js",
+      "./package.json": "./package.json",
+      "./globals.css": "./dist/styles/globals.css",
+      "./tokens.vars.css": "./dist/styles/tokens.vars.css",
+      "./themes/*": "./dist/themes/*"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepack": "tsdown",
+    "size": "size-limit"
   },
   "peerDependencies": {
+    "gsap": "^3.12.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "gsap": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "gsap": "^3.15.1",
     "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@size-limit/preset-small-lib": "^14.3.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwindcss": "^4.3.5"
+    "size-limit": "^14.3.0",
+    "tailwindcss": "^4.3.5",
+    "tsdown": "^0.23.7"
   }
 }

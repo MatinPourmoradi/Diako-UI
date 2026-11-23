@@ -1,4 +1,4 @@
-import { Link } from "@halo/ui";
+import { Link } from "halokit";
 
 export default function Variants() {
   return (

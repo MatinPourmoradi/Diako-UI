@@ -16,8 +16,8 @@ export interface FigureProps {
   unitPosition?: "before" | "after";
   /** A smaller muted unit after the value ("/ mo"). */
   secondary?: string;
-  /** md 28 · lg 40 · xl 56 */
-  size?: "md" | "lg" | "xl";
+  /** md 28 · lg 40 · xl 56 · hero 72 (the one headline figure of a dashboard) */
+  size?: "md" | "lg" | "xl" | "hero";
   /** Count up from 0 the first time it is seen (numeric values only). */
   animate?: boolean;
   /** Read as one phrase, e.g. "1,395 authorized runs". Defaults to the visible text. */
@@ -29,6 +29,7 @@ const SIZE = {
   md: "text-stat",
   lg: "text-display-md",
   xl: "text-display-lg",
+  hero: "text-display-xl",
 } as const;
 
 /**

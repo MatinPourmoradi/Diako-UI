@@ -1,5 +1,7 @@
 export { Button, buttonVariants, type ButtonProps, type ButtonState } from "./components/ui/button.tsx";
+export { Alert, type AlertProps } from "./components/ui/alert.tsx";
 export { Anchor, type AnchorItem, type AnchorProps } from "./components/ui/anchor.tsx";
+export { Banner, type BannerProps } from "./components/ui/banner.tsx";
 export {
   Avatar,
   AvatarGroup,
@@ -16,12 +18,15 @@ export {
   type ToggleButtonGroupProps,
   type ToggleButtonProps,
 } from "./components/ui/button-group.tsx";
+export { Card, type CardProps } from "./components/ui/card.tsx";
 export { Checkbox, type CheckboxProps } from "./components/ui/checkbox.tsx";
 export { Divider, type DividerProps } from "./components/ui/divider.tsx";
+export { EmptyState, type EmptyStateProps } from "./components/ui/empty-state.tsx";
 export { FormField, useFormField, type FormFieldProps } from "./components/ui/form-field.tsx";
 export { IconButton, type IconButtonProps } from "./components/ui/icon-button.tsx";
 export { Input, type InputProps } from "./components/ui/input.tsx";
 export { Kbd, type KbdProps } from "./components/ui/kbd.tsx";
+export { LoadingOverlay, type LoadingOverlayProps } from "./components/ui/loading-overlay.tsx";
 export { Link, type LinkProps } from "./components/ui/link.tsx";
 export { NumberInput, type NumberInputProps } from "./components/ui/number-input.tsx";
 export {
@@ -29,9 +34,12 @@ export {
   type PasswordInputProps,
   type PasswordStrength,
 } from "./components/ui/password-input.tsx";
+export { Progress, type ProgressProps } from "./components/ui/progress.tsx";
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from "./components/ui/radio.tsx";
 export { Select, type SelectOption, type SelectProps } from "./components/ui/select.tsx";
+export { Skeleton, type SkeletonProps } from "./components/ui/skeleton.tsx";
 export { Spinner, type SpinnerProps } from "./components/ui/spinner.tsx";
+export { StatCard, type StatCardProps } from "./components/ui/stat-card.tsx";
 export { StatusDot, type StatusDotProps } from "./components/ui/status-dot.tsx";
 export { Switch, type SwitchProps } from "./components/ui/switch.tsx";
 export { Textarea, type TextareaProps } from "./components/ui/textarea.tsx";
@@ -44,8 +52,26 @@ export {
 export { CtaButton, type CtaButtonProps } from "./components/signature/cta-button.tsx";
 export { DashPager, type DashPagerProps } from "./components/signature/dash-pager.tsx";
 export { DateDisc, type DateDiscProps } from "./components/signature/date-disc.tsx";
+export { DotMatrix, type DotMatrixProps } from "./components/signature/dot-matrix.tsx";
 export { Figure, type FigureProps } from "./components/signature/figure.tsx";
+export {
+  FloatingRail,
+  RailButton,
+  type FloatingRailProps,
+  type RailButtonProps,
+} from "./components/signature/floating-rail.tsx";
+export { OrbitGauge, type OrbitGaugeProps } from "./components/signature/orbit-gauge.tsx";
+export { HeroBand, type HeroBandProps } from "./components/signature/hero-band.tsx";
+export {
+  MilestoneTrack,
+  type Milestone,
+  type MilestoneTrackProps,
+} from "./components/signature/milestone-track.tsx";
+export { NotchCard, type NotchCardProps } from "./components/signature/notch-card.tsx";
+export { PromoTile, type PromoTileProps } from "./components/signature/promo-tile.tsx";
 export { RingButton, type RingButtonProps } from "./components/signature/ring-button.tsx";
+export { RingStack, type RingDatum, type RingStackProps } from "./components/signature/ring-stack.tsx";
+export { ScaleRating, type ScaleRatingProps } from "./components/signature/scale-rating.tsx";
 export { SlideToggle, type SlideToggleProps } from "./components/signature/slide-toggle.tsx";
 export { StatTile, type StatTileProps } from "./components/signature/stat-tile.tsx";
 export {
@@ -58,6 +84,73 @@ export {
   type TileProps,
   type TileTone,
 } from "./components/signature/tile.tsx";
+export { WaveBars, type WaveBarsProps } from "./components/signature/wave-bars.tsx";
+export {
+  ToastRegion,
+  useToast,
+  type ToastApi,
+  type ToastPosition,
+  type ToastProps,
+  type ToastRegionProps,
+} from "./components/ui/toast.tsx";
+export { ConfirmDialog, type ConfirmDialogProps } from "./components/ui/confirm-dialog.tsx";
+export { Drawer, type DrawerProps } from "./components/ui/drawer.tsx";
+export {
+  DropdownMenu,
+  type DropdownMenuItem,
+  type DropdownMenuProps,
+} from "./components/ui/dropdown-menu.tsx";
+export { Modal, type ModalProps } from "./components/ui/modal.tsx";
+export { SplitButton, type SplitButtonProps } from "./components/ui/split-button.tsx";
+export { Grid, GridItem, type GridItemProps, type GridProps } from "./components/layout/grid.tsx";
+export { PageHeader, type PageHeaderProps } from "./components/layout/page-header.tsx";
+export { SectionHeader, type SectionHeaderProps } from "./components/layout/section-header.tsx";
+export {
+  ContextSwitcher,
+  Topbar,
+  type ContextSwitcherProps,
+  type TopbarProps,
+} from "./components/layout/topbar.tsx";
+export {
+  NavItem,
+  Sidebar,
+  SidebarSection,
+  SidebarUser,
+  type NavItemProps,
+  type SidebarProps,
+  type SidebarSectionProps,
+  type SidebarUserProps,
+} from "./components/layout/sidebar.tsx";
+export { TopNav, type TopNavItem, type TopNavProps } from "./components/layout/top-nav.tsx";
+export {
+  AppShell,
+  AppShellMenuButton,
+  useAppShell,
+  type AppShellMenuButtonProps,
+  type AppShellProps,
+} from "./components/layout/app-shell.tsx";
+export { BottomNav, type BottomNavItem, type BottomNavProps } from "./components/layout/bottom-nav.tsx";
+export {
+  AuthCard,
+  AuthLayout,
+  type AuthCardProps,
+  type AuthLayoutProps,
+} from "./components/layout/auth-card.tsx";
+export { Breadcrumb, type BreadcrumbItem, type BreadcrumbProps } from "./components/ui/breadcrumb.tsx";
+export { Chip, type ChipProps } from "./components/ui/chip.tsx";
+export { Pagination, type PaginationProps } from "./components/ui/pagination.tsx";
+export { SegmentedControl, type SegmentedControlProps } from "./components/ui/segmented-control.tsx";
+export {
+  Tab,
+  TabList,
+  TabPanel,
+  Tabs,
+  type TabListProps,
+  type TabPanelProps,
+  type TabProps,
+  type TabsProps,
+} from "./components/ui/tabs.tsx";
+export { Tooltip, type TooltipProps } from "./components/ui/tooltip.tsx";
 export { cn } from "./lib/cn.ts";
 export { formatDate, formatNumber, formatPercent, intlLocale } from "./lib/format.ts";
 export {
@@ -79,6 +172,9 @@ export {
   useCountUp,
   useMagnetic,
   useReveal,
+  useSeen,
+  useSharedIndicator,
+  useTypeOnce,
   type MotionTokens,
 } from "./lib/motion.ts";
 export * as tokens from "./lib/tokens.generated.ts";

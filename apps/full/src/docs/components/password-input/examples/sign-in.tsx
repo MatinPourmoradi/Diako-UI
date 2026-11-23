@@ -1,4 +1,4 @@
-import { FormField, PasswordInput } from "@halo/ui";
+import { FormField, PasswordInput } from "halokit";
 
 export default function SignIn() {
   // Sign-in: the toggle only, no strength meter.

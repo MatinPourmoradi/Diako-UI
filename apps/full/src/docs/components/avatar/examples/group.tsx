@@ -1,4 +1,4 @@
-import { Avatar, AvatarGroup } from "@halo/ui";
+import { Avatar, AvatarGroup } from "halokit";
 
 const TEAM = ["Sara Ahmadi", "Mina Karimi", "Reza Tehrani", "Ali Rad", "Neda Pour", "Omid Zand"];
 

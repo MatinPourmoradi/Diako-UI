@@ -1,4 +1,4 @@
-import { Anchor, type AnchorItem } from "@halo/ui";
+import { Anchor, type AnchorItem } from "halokit";
 import { useState } from "react";
 
 const SECTIONS: AnchorItem[] = [

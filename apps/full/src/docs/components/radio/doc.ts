@@ -5,15 +5,6 @@ import Vertical from "./examples/vertical.tsx";
 import verticalCode from "./examples/vertical.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/radio.tsx",
-      "packages/ui/src/components/ui/checkbox.tsx (shared ChoiceLabel)",
-      "packages/ui/src/components/ui/form-field.tsx",
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["@base-ui/react", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Stacked",

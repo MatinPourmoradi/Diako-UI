@@ -1,4 +1,4 @@
-import { Checkbox } from "@halo/ui";
+import { Checkbox } from "halokit";
 import { useState } from "react";
 
 const PERMISSIONS = ["Read", "Write", "Delete"] as const;

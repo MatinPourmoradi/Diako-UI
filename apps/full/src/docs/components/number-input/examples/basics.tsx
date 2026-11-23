@@ -1,4 +1,4 @@
-import { FormField, NumberInput } from "@halo/ui";
+import { FormField, NumberInput } from "halokit";
 import { useState } from "react";
 
 export default function Basics() {

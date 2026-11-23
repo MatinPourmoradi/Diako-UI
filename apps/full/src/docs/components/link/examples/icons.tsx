@@ -1,4 +1,4 @@
-import { Link } from "@halo/ui";
+import { Link } from "halokit";
 import { ArrowRight } from "lucide-react";
 
 export default function Icons() {

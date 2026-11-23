@@ -1,4 +1,4 @@
-import { Radio, RadioGroup } from "@halo/ui";
+import { Radio, RadioGroup } from "halokit";
 
 export default function Vertical() {
   return (

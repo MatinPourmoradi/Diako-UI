@@ -1,4 +1,4 @@
-import { Avatar } from "@halo/ui";
+import { Avatar } from "halokit";
 
 export default function Initials() {
   return (

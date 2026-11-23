@@ -9,14 +9,19 @@
   "scripts": {
     "tokens": "node scripts/build-tokens.ts",
     "docs-data": "node scripts/build-docs-data.ts",
-    "generate": "npm run tokens && npm run docs-data",
-    "dev": "npm run generate && npm run dev -w @halo/full",
-    "build": "npm run generate && npm run build -w @halo/full",
+    "registry": "node scripts/build-registry.ts",
+    "generate": "npm run tokens && npm run docs-data && npm run registry",
+    "dev": "npm run generate && npm run dev -w halokit-docs",
+    "build": "npm run generate && npm run build -w halokit-docs",
     "typecheck": "tsc -p tsconfig.json && tsc -p packages/ui && tsc -p apps/full",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "build:package": "npm run build -w halokit",
+    "changeset": "changeset",
+    "release": "npm run build -w halokit && changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.0.3",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.6",
     "eslint": "^10.14.0",

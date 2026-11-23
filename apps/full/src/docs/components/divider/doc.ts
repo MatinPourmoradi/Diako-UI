@@ -7,10 +7,6 @@ import Vertical from "./examples/vertical.tsx";
 import verticalCode from "./examples/vertical.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: ["packages/ui/src/components/ui/divider.tsx", "packages/ui/src/lib/cn.ts"],
-    dependencies: ["@base-ui/react", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Plain",

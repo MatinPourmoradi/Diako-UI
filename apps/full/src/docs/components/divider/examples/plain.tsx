@@ -1,4 +1,4 @@
-import { Divider } from "@halo/ui";
+import { Divider } from "halokit";
 
 export default function Plain() {
   return (

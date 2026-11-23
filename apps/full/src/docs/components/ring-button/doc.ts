@@ -5,15 +5,6 @@ import Variants from "./examples/variants.tsx";
 import variantsCode from "./examples/variants.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/signature/ring-button.tsx",
-      "packages/ui/src/components/ui/unread-dot.tsx",
-      "packages/ui/src/lib/cn.ts",
-      "packages/ui/src/styles/globals.css (bell-swing, ping-thrice)",
-    ],
-    dependencies: ["class-variance-authority", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Micro-interactions",
