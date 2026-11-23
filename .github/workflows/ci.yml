@@ -34,3 +34,7 @@ jobs:
       - run: npm run lint
       - run: npx prettier --check .
       - run: npm run build -w halokit-docs
+      # Builds dist/ and checks the package with publint and Are The Types Wrong.
+      - run: npm run build:package
+      # Fails when a tracked import grows past its budget in packages/ui/.size-limit.json.
+      - run: npm run size -w halokit
