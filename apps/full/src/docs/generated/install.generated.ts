@@ -2216,6 +2216,628 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "Grid": {
+    "items": [
+      "grid"
+    ],
+    "files": [
+      "components/layout/grid.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "GridItem": {
+    "items": [
+      "grid"
+    ],
+    "files": [
+      "components/layout/grid.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "GridItemProps": {
+    "items": [
+      "grid"
+    ],
+    "files": [
+      "components/layout/grid.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "GridProps": {
+    "items": [
+      "grid"
+    ],
+    "files": [
+      "components/layout/grid.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "PageHeader": {
+    "items": [
+      "page-header"
+    ],
+    "files": [
+      "components/layout/page-header.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "PageHeaderProps": {
+    "items": [
+      "page-header"
+    ],
+    "files": [
+      "components/layout/page-header.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SectionHeader": {
+    "items": [
+      "section-header"
+    ],
+    "files": [
+      "components/layout/section-header.tsx",
+      "components/ui/badge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SectionHeaderProps": {
+    "items": [
+      "section-header"
+    ],
+    "files": [
+      "components/layout/section-header.tsx",
+      "components/ui/badge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ContextSwitcher": {
+    "items": [
+      "topbar"
+    ],
+    "files": [
+      "components/layout/topbar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Topbar": {
+    "items": [
+      "topbar"
+    ],
+    "files": [
+      "components/layout/topbar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ContextSwitcherProps": {
+    "items": [
+      "topbar"
+    ],
+    "files": [
+      "components/layout/topbar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TopbarProps": {
+    "items": [
+      "topbar"
+    ],
+    "files": [
+      "components/layout/topbar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "NavItem": {
+    "items": [
+      "sidebar"
+    ],
+    "files": [
+      "components/layout/sidebar.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Sidebar": {
+    "items": [
+      "sidebar"
+    ],
+    "files": [
+      "components/layout/sidebar.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SidebarSection": {
+    "items": [
+      "sidebar"
+    ],
+    "files": [
+      "components/layout/sidebar.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SidebarUser": {
+    "items": [
+      "sidebar"
+    ],
+    "files": [
+      "components/layout/sidebar.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "NavItemProps": {
+    "items": [
+      "sidebar"
+    ],
+    "files": [
+      "components/layout/sidebar.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SidebarProps": {
+    "items": [
+      "sidebar"
+    ],
+    "files": [
+      "components/layout/sidebar.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SidebarSectionProps": {
+    "items": [
+      "sidebar"
+    ],
+    "files": [
+      "components/layout/sidebar.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SidebarUserProps": {
+    "items": [
+      "sidebar"
+    ],
+    "files": [
+      "components/layout/sidebar.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TopNav": {
+    "items": [
+      "top-nav"
+    ],
+    "files": [
+      "components/layout/top-nav.tsx",
+      "components/ui/drawer.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TopNavItem": {
+    "items": [
+      "top-nav"
+    ],
+    "files": [
+      "components/layout/top-nav.tsx",
+      "components/ui/drawer.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TopNavProps": {
+    "items": [
+      "top-nav"
+    ],
+    "files": [
+      "components/layout/top-nav.tsx",
+      "components/ui/drawer.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AppShell": {
+    "items": [
+      "app-shell"
+    ],
+    "files": [
+      "components/layout/app-shell.tsx",
+      "components/ui/drawer.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AppShellMenuButton": {
+    "items": [
+      "app-shell"
+    ],
+    "files": [
+      "components/layout/app-shell.tsx",
+      "components/ui/drawer.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "useAppShell": {
+    "items": [
+      "app-shell"
+    ],
+    "files": [
+      "components/layout/app-shell.tsx",
+      "components/ui/drawer.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AppShellMenuButtonProps": {
+    "items": [
+      "app-shell"
+    ],
+    "files": [
+      "components/layout/app-shell.tsx",
+      "components/ui/drawer.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AppShellProps": {
+    "items": [
+      "app-shell"
+    ],
+    "files": [
+      "components/layout/app-shell.tsx",
+      "components/ui/drawer.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "BottomNav": {
+    "items": [
+      "bottom-nav"
+    ],
+    "files": [
+      "components/layout/bottom-nav.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "BottomNavItem": {
+    "items": [
+      "bottom-nav"
+    ],
+    "files": [
+      "components/layout/bottom-nav.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "BottomNavProps": {
+    "items": [
+      "bottom-nav"
+    ],
+    "files": [
+      "components/layout/bottom-nav.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AuthCard": {
+    "items": [
+      "auth-card"
+    ],
+    "files": [
+      "components/layout/auth-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AuthLayout": {
+    "items": [
+      "auth-card"
+    ],
+    "files": [
+      "components/layout/auth-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AuthCardProps": {
+    "items": [
+      "auth-card"
+    ],
+    "files": [
+      "components/layout/auth-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AuthLayoutProps": {
+    "items": [
+      "auth-card"
+    ],
+    "files": [
+      "components/layout/auth-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "Breadcrumb": {
     "items": [
       "breadcrumb"

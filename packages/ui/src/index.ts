@@ -102,6 +102,40 @@ export {
 } from "./components/ui/dropdown-menu.tsx";
 export { Modal, type ModalProps } from "./components/ui/modal.tsx";
 export { SplitButton, type SplitButtonProps } from "./components/ui/split-button.tsx";
+export { Grid, GridItem, type GridItemProps, type GridProps } from "./components/layout/grid.tsx";
+export { PageHeader, type PageHeaderProps } from "./components/layout/page-header.tsx";
+export { SectionHeader, type SectionHeaderProps } from "./components/layout/section-header.tsx";
+export {
+  ContextSwitcher,
+  Topbar,
+  type ContextSwitcherProps,
+  type TopbarProps,
+} from "./components/layout/topbar.tsx";
+export {
+  NavItem,
+  Sidebar,
+  SidebarSection,
+  SidebarUser,
+  type NavItemProps,
+  type SidebarProps,
+  type SidebarSectionProps,
+  type SidebarUserProps,
+} from "./components/layout/sidebar.tsx";
+export { TopNav, type TopNavItem, type TopNavProps } from "./components/layout/top-nav.tsx";
+export {
+  AppShell,
+  AppShellMenuButton,
+  useAppShell,
+  type AppShellMenuButtonProps,
+  type AppShellProps,
+} from "./components/layout/app-shell.tsx";
+export { BottomNav, type BottomNavItem, type BottomNavProps } from "./components/layout/bottom-nav.tsx";
+export {
+  AuthCard,
+  AuthLayout,
+  type AuthCardProps,
+  type AuthLayoutProps,
+} from "./components/layout/auth-card.tsx";
 export { Breadcrumb, type BreadcrumbItem, type BreadcrumbProps } from "./components/ui/breadcrumb.tsx";
 export { Chip, type ChipProps } from "./components/ui/chip.tsx";
 export { Pagination, type PaginationProps } from "./components/ui/pagination.tsx";
