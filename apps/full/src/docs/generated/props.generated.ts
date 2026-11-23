@@ -5080,6 +5080,89 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "AppShellMenuButtonProps": {
+    "kind": "interface",
+    "name": "AppShellMenuButtonProps",
+    "extends": [
+      "Omit<IconButtonProps, \"icon\" | \"aria-label\">"
+    ],
+    "members": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": "Default \"Open menu\"."
+      },
+      {
+        "name": "icon",
+        "type": "ReactElement",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "AuthLayoutProps": {
+    "kind": "interface",
+    "name": "AuthLayoutProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "optional": false,
+        "description": "An AuthCard."
+      },
+      {
+        "name": "footer",
+        "type": "ReactNode",
+        "optional": true,
+        "description": "A small line under the card, e.g. legal links or a language switcher."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "BottomNavItem": {
+    "kind": "interface",
+    "name": "BottomNavItem",
+    "extends": [],
+    "members": [
+      {
+        "name": "href",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "optional": true,
+        "description": "Marks the current page (aria-current)."
+      },
+      {
+        "name": "dot",
+        "type": "boolean",
+        "optional": true,
+        "description": "Unread dot on the icon."
+      }
+    ]
+  },
   "SidebarUserProps": {
     "kind": "interface",
     "name": "SidebarUserProps",
