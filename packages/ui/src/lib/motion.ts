@@ -2,7 +2,7 @@
  * Motion tokens and hooks (MOTION.md). useSharedIndicator and useTypeOnce are added with the first component
  * that needs each one.
  */
-import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 
 const DURATIONS = ["micro", "fast", "base", "slow", "slower"] as const;
 const EASINGS = ["standard", "enter", "exit", "spring", "expo"] as const;
@@ -85,18 +85,30 @@ export function observeOnce(element: Element, callback: () => void): () => void 
  */
 export function useReveal(
   ref: RefObject<HTMLElement | null>,
-  { enabled = true }: { enabled?: boolean } = {},
+  /** cap: siblings that stagger (12 for tiles and rows; 60 for DotMatrix dots, rule 7). */
+  { enabled = true, cap = STAGGER_CAP + 1 }: { enabled?: boolean; cap?: number } = {},
 ) {
   useEffect(() => {
     const container = ref.current;
     if (!container || !enabled) return;
     [...container.children].forEach((child, index) => {
-      (child as HTMLElement).style.setProperty("--i", String(Math.min(index, STAGGER_CAP)));
+      (child as HTMLElement).style.setProperty("--i", String(Math.min(index, cap - 1)));
     });
     return observeOnce(container, () => {
       container.dataset.reveal = "in";
     });
-  }, [ref, enabled]);
+  }, [ref, enabled, cap]);
+}
+
+/** True from the first time the element scrolls into view (e.g. to draw a gauge arc once). */
+export function useSeen(ref: RefObject<Element | null>): boolean {
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    return observeOnce(element, () => setSeen(true));
+  }, [ref]);
+  return seen;
 }
 
 // ── Count-up ──────────────────────────────────────────────────────────────────
@@ -249,4 +261,97 @@ export function useMagnetic(
       cleanup();
     };
   }, [target, strength, max, enabled]);
+}
+
+// ── Shared selection indicator ────────────────────────────────────────────────
+
+/**
+ * Moves one indicator element onto the active item of a list (FloatingRail disc, Sidebar pill), so the
+ * selection glides instead of jumping. Items carry `data-indicator-key`; the active one is found by key.
+ * Only `translate` should transition on the indicator; its size snaps. The first placement never glides.
+ * Writes the indicator's style directly, so React does not re-render to animate it.
+ */
+export function useSharedIndicator(
+  containerRef: RefObject<HTMLElement | null>,
+  indicatorRef: RefObject<HTMLElement | null>,
+  activeKey: string | null | undefined,
+) {
+  const placed = useRef(false);
+  useLayoutEffect(() => {
+    const indicator = indicatorRef.current;
+    const active =
+      activeKey == null
+        ? null
+        : containerRef.current?.querySelector<HTMLElement>(`[data-indicator-key="${CSS.escape(activeKey)}"]`);
+    if (!indicator) return;
+    if (!active) {
+      indicator.style.opacity = "0";
+      return;
+    }
+    if (!placed.current) {
+      indicator.style.transitionDuration = "0s";
+      requestAnimationFrame(() => indicator.style.removeProperty("transition-duration"));
+      placed.current = true;
+    }
+    // offsetLeft / offsetTop are measured from the physical top-left in both directions, so anchor there.
+    indicator.style.left = "0";
+    indicator.style.top = "0";
+    indicator.style.translate = `${active.offsetLeft}px ${active.offsetTop}px`;
+    indicator.style.inlineSize = `${active.offsetWidth}px`;
+    indicator.style.blockSize = `${active.offsetHeight}px`;
+    indicator.style.opacity = "1";
+  }, [containerRef, indicatorRef, activeKey]);
+}
+
+// ── Typing ────────────────────────────────────────────────────────────────────
+
+interface TypeOnceOptions {
+  /** sessionStorage key: the text types once per session, then shows at once. */
+  key: string;
+  /** Characters per second (MOTION.md: 24ms per character ≈ 42). */
+  cps?: number;
+}
+
+/**
+ * Types `text` into the element once per session (no library). The hook owns the element's text: render it
+ * empty and give the full text to assistive tech separately. Skipped under reduced motion; never delays focus.
+ */
+export function useTypeOnce(
+  ref: RefObject<HTMLElement | null>,
+  text: string,
+  { key, cps = 42 }: TypeOnceOptions,
+) {
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const storageKey = `halo-typed:${key}`;
+    let typedBefore = false;
+    try {
+      typedBefore = sessionStorage.getItem(storageKey) === "1";
+    } catch {
+      // Storage can be blocked; then the text simply types again.
+    }
+    if (typedBefore || prefersReducedMotion()) {
+      element.textContent = text;
+      return;
+    }
+    const characters = [...text];
+    let shown = 0;
+    element.textContent = "";
+    const timer = window.setInterval(() => {
+      shown += 1;
+      element.textContent = characters.slice(0, shown).join("");
+      if (shown < characters.length) return;
+      window.clearInterval(timer);
+      try {
+        sessionStorage.setItem(storageKey, "1");
+      } catch {
+        // See above.
+      }
+    }, 1000 / cps);
+    return () => {
+      window.clearInterval(timer);
+      element.textContent = text;
+    };
+  }, [ref, text, key, cps]);
 }

@@ -3,10 +3,6 @@ import Period from "./examples/period.tsx";
 import periodCode from "./examples/period.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: ["packages/ui/src/components/signature/slide-toggle.tsx", "packages/ui/src/lib/cn.ts"],
-    dependencies: ["@base-ui/react", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Period switch",

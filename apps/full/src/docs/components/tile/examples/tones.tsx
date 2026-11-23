@@ -1,4 +1,4 @@
-import { Tile, TileHead, TileLabel } from "@halo/ui";
+import { Tile, TileHead, TileLabel } from "halokit";
 import { Layers, Plus } from "lucide-react";
 
 const TONES = ["default", "quiet", "ink", "brand", "accent"] as const;

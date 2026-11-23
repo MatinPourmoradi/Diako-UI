@@ -1,4 +1,4 @@
-import { Button, ButtonGroup } from "@halo/ui";
+import { Button, ButtonGroup } from "halokit";
 
 export default function Joined() {
   return (

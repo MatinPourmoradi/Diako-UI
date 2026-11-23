@@ -1,4 +1,4 @@
-import { NumberInput } from "@halo/ui";
+import { NumberInput } from "halokit";
 
 export default function FormatsAndSizes() {
   return (

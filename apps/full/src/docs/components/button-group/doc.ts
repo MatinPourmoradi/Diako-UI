@@ -9,15 +9,6 @@ import Split from "./examples/split.tsx";
 import splitCode from "./examples/split.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/button-group.tsx",
-      "packages/ui/src/components/ui/button.tsx",
-      "packages/ui/src/components/ui/spinner.tsx",
-      "packages/ui/src/lib/cn.ts",
-    ],
-    dependencies: ["@base-ui/react", "class-variance-authority", "clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Joined",
@@ -36,7 +27,8 @@ const doc: ComponentDoc = {
     { title: "Toggle group, several at once", Component: MultipleToggle, code: multipleToggleCode },
     {
       title: "Split",
-      description: "An action and its chevron, 1px apart. The menu arrives with DropdownMenu (SplitButton).",
+      description:
+        "SplitButton: the main action, a 1px gap, and a chevron that opens a DropdownMenu of related alternatives.",
       Component: Split,
       code: splitCode,
     },

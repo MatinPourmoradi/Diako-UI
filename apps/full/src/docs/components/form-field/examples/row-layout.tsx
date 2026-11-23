@@ -1,4 +1,4 @@
-import { FormField, Input, Textarea } from "@halo/ui";
+import { FormField, Input, Textarea } from "halokit";
 
 export default function RowLayout() {
   // Settings pages: label in a 1fr column beside the control; stacks again below sm.

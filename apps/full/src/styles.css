@@ -1,2 +1,3 @@
-@import "@halo/ui/globals.css";
-@import "@halo/ui/themes/customer.css";
+@import "halokit/globals.css";
+@import "halokit/themes/customer.css";
+@import "./styles/code.css";

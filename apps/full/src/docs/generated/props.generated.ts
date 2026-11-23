@@ -5080,6 +5080,194 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "AppShellMenuButtonProps": {
+    "kind": "interface",
+    "name": "AppShellMenuButtonProps",
+    "extends": [
+      "Omit<IconButtonProps, \"icon\" | \"aria-label\">"
+    ],
+    "members": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": "Default \"Open menu\"."
+      },
+      {
+        "name": "icon",
+        "type": "ReactElement",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "AuthLayoutProps": {
+    "kind": "interface",
+    "name": "AuthLayoutProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "optional": false,
+        "description": "An AuthCard."
+      },
+      {
+        "name": "footer",
+        "type": "ReactNode",
+        "optional": true,
+        "description": "A small line under the card, e.g. legal links or a language switcher."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "BottomNavItem": {
+    "kind": "interface",
+    "name": "BottomNavItem",
+    "extends": [],
+    "members": [
+      {
+        "name": "href",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "optional": true,
+        "description": "Marks the current page (aria-current)."
+      },
+      {
+        "name": "dot",
+        "type": "boolean",
+        "optional": true,
+        "description": "Unread dot on the icon."
+      }
+    ]
+  },
+  "SidebarUserProps": {
+    "kind": "interface",
+    "name": "SidebarUserProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "name",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "detail",
+        "type": "string",
+        "optional": true,
+        "description": "A second line: email or role."
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onClick",
+        "type": "() => void",
+        "optional": true,
+        "description": "Usually opens an account DropdownMenu; pass the menu's trigger props through `render`."
+      },
+      {
+        "name": "render",
+        "type": "ReactElement",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TopNavItem": {
+    "kind": "interface",
+    "name": "TopNavItem",
+    "extends": [],
+    "members": [
+      {
+        "name": "href",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "Milestone": {
+    "kind": "interface",
+    "name": "Milestone",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "optional": false,
+        "description": "Shown to assistive tech and as the flag's tooltip; already formatted for the locale."
+      },
+      {
+        "name": "dateTime",
+        "type": "string",
+        "optional": true,
+        "description": "ISO date for the <time> element."
+      },
+      {
+        "name": "position",
+        "type": "number",
+        "optional": false,
+        "description": "0–1 along the track."
+      },
+      {
+        "name": "state",
+        "type": "\"past\" | \"current\" | \"next\"",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
   "AnchorItem": {
     "kind": "interface",
     "name": "AnchorItem",
@@ -5142,6 +5330,25 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "BreadcrumbItem": {
+    "kind": "interface",
+    "name": "BreadcrumbItem",
+    "extends": [],
+    "members": [
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "href",
         "type": "string",
         "optional": true,
         "description": ""
@@ -5249,6 +5456,56 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "disabled",
         "type": "boolean",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TabListProps": {
+    "kind": "interface",
+    "name": "TabListProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": "Names the tab list for assistive tech."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TabPanelProps": {
+    "kind": "interface",
+    "name": "TabPanelProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "value",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }

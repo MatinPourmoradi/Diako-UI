@@ -36,8 +36,6 @@ export interface DocExample {
 
 /** Hand-written part of a component page: `src/docs/components/<slug>/doc.ts`. Everything else comes from the spec. */
 export interface ComponentDoc {
-  /** Files to copy from packages/ui and the npm packages they need. */
-  install: { files: string[]; dependencies?: string[] };
   examples: DocExample[];
   keyboard?: { keys: string; action: string }[];
   responsive?: string[];

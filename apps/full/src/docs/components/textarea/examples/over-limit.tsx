@@ -1,4 +1,4 @@
-import { Textarea } from "@halo/ui";
+import { Textarea } from "halokit";
 
 const DRAFT =
   "The sync job failed three times overnight because the token expired before the batch finished.";

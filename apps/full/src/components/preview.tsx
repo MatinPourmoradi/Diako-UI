@@ -1,4 +1,4 @@
-import { SlideToggle } from "@halo/ui";
+import { SlideToggle } from "halokit";
 import { useState, type ReactNode } from "react";
 
 type PreviewTheme = "page" | "light" | "dark";
@@ -34,7 +34,7 @@ export function Preview({ children }: { children: ReactNode }) {
         data-theme={theme === "page" ? undefined : theme}
         dir={dir === "page" ? undefined : dir}
         lang={dir === "rtl" ? "fa" : dir === "ltr" ? "en" : undefined}
-        className="flex min-h-40 flex-wrap items-center justify-center gap-4 overflow-x-auto bg-page p-(--pad-card) text-primary"
+        className="flex min-h-40 flex-wrap items-center justify-center gap-4 overflow-x-auto bg-surface p-(--pad-card) text-primary"
       >
         {children}
       </div>

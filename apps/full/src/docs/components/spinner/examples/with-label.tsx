@@ -1,4 +1,4 @@
-import { Spinner } from "@halo/ui";
+import { Spinner } from "halokit";
 
 export default function WithLabel() {
   // A visible label is also the accessible name.

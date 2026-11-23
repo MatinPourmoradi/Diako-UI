@@ -1,0 +1,32 @@
+/*
+ * Syntax colours for the docs CodeBlock (sugar-high tokens), mapped to Halo tokens so they follow the theme.
+ * Every colour keeps 4.5:1 on code-bg in both themes.
+ */
+.code-block {
+  --sh-keyword: var(--brand-text);
+  --sh-string: var(--success-text);
+  --sh-class: var(--warning-text);
+  --sh-entity: var(--info-text);
+  --sh-property: var(--text-primary);
+  --sh-identifier: var(--text-primary);
+  --sh-jsxliterals: var(--text-primary);
+  --sh-sign: var(--text-muted);
+  --sh-comment: var(--text-muted);
+  counter-reset: line;
+}
+
+.code-block .sh__token--comment {
+  font-style: italic;
+}
+
+/* Line numbers: decorative, never selected or copied. Lines stay inline: the source newlines break them. */
+.code-block .sh__line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  inline-size: 3ch;
+  margin-inline-end: 1.25rem;
+  text-align: end;
+  color: var(--text-disabled);
+  user-select: none;
+}

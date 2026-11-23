@@ -5,14 +5,6 @@ import Keys from "./examples/keys.tsx";
 import keysCode from "./examples/keys.tsx?raw";
 
 const doc: ComponentDoc = {
-  install: {
-    files: [
-      "packages/ui/src/components/ui/kbd.tsx",
-      "packages/ui/src/lib/cn.ts",
-      "packages/ui/src/styles/globals.css (shadow-kbd utility)",
-    ],
-    dependencies: ["clsx", "tailwind-merge"],
-  },
   examples: [
     {
       title: "Keys and chords",

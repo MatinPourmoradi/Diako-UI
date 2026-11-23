@@ -1,4 +1,4 @@
-import { HaloProvider } from "@halo/ui";
+import { HaloProvider, ToastRegion } from "halokit";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { PreferenceControls } from "./components/preference-controls.tsx";
 import { usePreferences } from "./hooks/use-preferences.ts";
@@ -14,20 +14,22 @@ export function App() {
 
   return (
     <HaloProvider theme={preferences.theme} locale={preferences.locale} panel={panel}>
-      <BrowserRouter>
-        <Routes>
-          <Route
-            element={
-              <DocsLayout toolbar={<PreferenceControls preferences={preferences} onChange={update} />} />
-            }
-          >
-            <Route index element={<ProjectStructurePage />} />
-            <Route path="tokens" element={<TokensPage />} />
-            <Route path="components/:slug" element={<ComponentPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <ToastRegion>
+        <BrowserRouter>
+          <Routes>
+            <Route
+              element={
+                <DocsLayout toolbar={<PreferenceControls preferences={preferences} onChange={update} />} />
+              }
+            >
+              <Route index element={<ProjectStructurePage />} />
+              <Route path="tokens" element={<TokensPage />} />
+              <Route path="components/:slug" element={<ComponentPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </ToastRegion>
     </HaloProvider>
   );
 }

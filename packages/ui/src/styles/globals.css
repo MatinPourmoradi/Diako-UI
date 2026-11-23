@@ -40,6 +40,26 @@
     }
   }
 
+  --animate-rise-in-md: hl-rise-in-md var(--duration-base) var(--ease-expo) both;
+  --animate-shimmer: hl-shimmer 1.4s linear infinite;
+
+  @keyframes hl-rise-in-md {
+    from {
+      transform: translateY(var(--travel-md));
+      opacity: 0;
+    }
+  }
+
+  /* The shimmer band crosses toward inline-end; transform only (the spec reference animated background-position). */
+  @keyframes hl-shimmer {
+    from {
+      transform: translateX(calc(-100% * var(--hl-dir)));
+    }
+    to {
+      transform: translateX(calc(100% * var(--hl-dir)));
+    }
+  }
+
   --animate-rise-in: hl-rise-in var(--duration-base) var(--ease-expo) both;
 
   @keyframes hl-rise-in {
@@ -115,6 +135,52 @@
 }
 
 @layer base {
+  /* Native controls (date inputs, autofill, scrollbars in old engines) follow the theme. */
+  :root {
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  /*
+   * Scrollbars: a thin floating pill on a clear track (scrollbar-thumb; border-strong on hover). WebKit and
+   * Blink draw the pill; the transparent border keeps it off the edges. Firefox takes the standard properties.
+   */
+  ::-webkit-scrollbar {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 0.1875rem solid transparent;
+    border-radius: var(--radius-full);
+    background-color: var(--scrollbar-thumb);
+    background-clip: padding-box;
+    min-height: 2.5rem;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--border-strong);
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+  }
+
   html {
     background-color: var(--page-bg);
     color: var(--text-primary);
@@ -151,6 +217,27 @@
   }
 }
 
+/* DotMatrix: dots scale in, 12ms apart (stagger-dense, capped at 60 by useReveal). */
+@keyframes hl-dot {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+/* WaveBars grow from the midline; MilestoneTrack stems grow from the base. */
+@keyframes hl-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes hl-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal="pending"] > * {
     opacity: 0;
@@ -159,6 +246,41 @@
   [data-reveal="in"] > * {
     animation: hl-rise var(--duration-slower) var(--ease-expo) backwards;
     animation-delay: calc(var(--i, 0) * var(--stagger-step));
+  }
+
+  [data-reveal="in"][data-reveal-style="pop"] > * {
+    animation-name: hl-dot;
+    animation-duration: var(--duration-slow);
+    animation-delay: calc(var(--i, 0) * var(--stagger-dense));
+  }
+
+  [data-reveal="in"][data-reveal-style="grow"] > * {
+    animation-name: hl-grow-y;
+    animation-delay: calc(var(--i, 0) * var(--stagger-dense));
+  }
+
+  /* MilestoneTrack: the item itself does not move; its stem grows, then its flag fades in (stagger x 2). */
+  [data-reveal="in"][data-reveal-style="milestones"] > * {
+    animation: none;
+  }
+
+  [data-reveal="in"][data-reveal-style="milestones"] [data-part="stem"] {
+    transform-origin: bottom;
+    animation: hl-grow-y var(--duration-base) var(--ease-expo) backwards;
+    animation-delay: calc(var(--i, 0) * var(--stagger-step) * 2);
+  }
+
+  [data-reveal="in"][data-reveal-style="milestones"] [data-part="flag"] {
+    animation: hl-fade var(--duration-base) var(--ease-standard) backwards;
+    animation-delay: calc(var(--i, 0) * var(--stagger-step) * 2 + var(--duration-fast));
+  }
+
+  [data-reveal="pending"][data-reveal-style="milestones"] > * {
+    opacity: 1;
+  }
+
+  [data-reveal="pending"][data-reveal-style="milestones"] :is([data-part="stem"], [data-part="flag"]) {
+    opacity: 0;
   }
 }
 
