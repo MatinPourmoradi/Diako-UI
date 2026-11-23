@@ -1,5 +1,6 @@
 import { DocPage } from "../components/doc-page.tsx";
-import { use, type ReactNode } from "react";
+import { SegmentedControl } from "halokit";
+import { use, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router";
 import { CodeBlock } from "../components/code-block.tsx";
 import { DocSection } from "../components/doc-section.tsx";
@@ -89,15 +90,58 @@ function Installation({ api }: { api: string[] }) {
   const items = unique(entries.flatMap((entry) => entry.items));
   const files = unique(entries.flatMap((entry) => entry.files));
   const dependencies = unique(entries.flatMap((entry) => entry.dependencies)).sort();
+  const [method, setMethod] = useState<"npm" | "copy">("npm");
   if (!items.length) return null;
   const command = items.map((item) => `npx shadcn@latest add ${REGISTRY_URL}/${item}.json`).join("\n");
+  // Each export's own module is its npm entry point: Button lives in "halokit/button".
+  const byEntry = new Map<string, string[]>();
+  for (const name of api) {
+    const entry = installByExport[name]?.items[0];
+    if (entry) byEntry.set(entry, [...(byEntry.get(entry) ?? []), name]);
+  }
+  const imports = [...byEntry]
+    .map(([entry, names]) => `import { ${names.join(", ")} } from "halokit/${entry}";`)
+    .join("\n");
   return (
     <DocSection
       id="installation"
       title="Installation"
-      description="Copies the source into src/halokit/ of your project. The first component also brings in halokit core; anything it builds on comes along too."
+      description={
+        method === "npm"
+          ? "Install the package and import from this component's own entry point; your bundle gets only what you import."
+          : "Copies the source into src/halokit/ of your project. The first component also brings in halokit core; anything it builds on comes along too."
+      }
     >
-      <CodeBlock code={command} language="bash" label="shadcn CLI" />
+      <SegmentedControl
+        aria-label="Installation method"
+        value={method}
+        onChange={setMethod}
+        options={[
+          { value: "npm", label: "npm package" },
+          { value: "copy", label: "Copy the source" },
+        ]}
+        className="self-start"
+      />
+      {method === "npm" ? (
+        <>
+          <CodeBlock code="npm install halokit" language="bash" label="Terminal" />
+          <CodeBlock code={imports} language="tsx" label="Import" />
+          <p className="text-body text-secondary">
+            Needs React 19 and Tailwind CSS v4. Once per project, put{" "}
+            <code className={inlineCodeClass}>@import "halokit/globals.css";</code> in your main CSS file in
+            place of <code className={inlineCodeClass}>@import "tailwindcss";</code>.
+            {dependencies.includes("gsap") && (
+              <>
+                {" "}
+                This component animates with GSAP: also run{" "}
+                <code className={inlineCodeClass}>npm install gsap</code>.
+              </>
+            )}
+          </p>
+        </>
+      ) : (
+        <CopyInstall command={command} files={files} dependencies={dependencies} />
+      )}
       <p className="text-body text-secondary">
         Inside this monorepo nothing is copied: import it from{" "}
         <code className={inlineCodeClass}>halokit</code>. See{" "}
@@ -106,6 +150,22 @@ function Installation({ api }: { api: string[] }) {
         </Link>{" "}
         for both setups.
       </p>
+    </DocSection>
+  );
+}
+
+function CopyInstall({
+  command,
+  files,
+  dependencies,
+}: {
+  command: string;
+  files: string[];
+  dependencies: string[];
+}) {
+  return (
+    <>
+      <CodeBlock code={command} language="bash" label="shadcn CLI" />
       <details className="rounded-card border border-subtle">
         <summary className="cursor-pointer rounded-card px-4 py-3 text-label text-primary outline-none focus-visible:shadow-focus">
           Manual installation
@@ -119,7 +179,7 @@ function Installation({ api }: { api: string[] }) {
           <CodeBlock code={["npm i", ...dependencies].join(" ")} language="bash" />
         </div>
       </details>
-    </DocSection>
+    </>
   );
 }
 
