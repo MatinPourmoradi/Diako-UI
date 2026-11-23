@@ -2625,6 +2625,219 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "AppShell": {
+    "items": [
+      "app-shell"
+    ],
+    "files": [
+      "components/layout/app-shell.tsx",
+      "components/ui/drawer.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AppShellMenuButton": {
+    "items": [
+      "app-shell"
+    ],
+    "files": [
+      "components/layout/app-shell.tsx",
+      "components/ui/drawer.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "useAppShell": {
+    "items": [
+      "app-shell"
+    ],
+    "files": [
+      "components/layout/app-shell.tsx",
+      "components/ui/drawer.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AppShellMenuButtonProps": {
+    "items": [
+      "app-shell"
+    ],
+    "files": [
+      "components/layout/app-shell.tsx",
+      "components/ui/drawer.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AppShellProps": {
+    "items": [
+      "app-shell"
+    ],
+    "files": [
+      "components/layout/app-shell.tsx",
+      "components/ui/drawer.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "BottomNav": {
+    "items": [
+      "bottom-nav"
+    ],
+    "files": [
+      "components/layout/bottom-nav.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "BottomNavItem": {
+    "items": [
+      "bottom-nav"
+    ],
+    "files": [
+      "components/layout/bottom-nav.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "BottomNavProps": {
+    "items": [
+      "bottom-nav"
+    ],
+    "files": [
+      "components/layout/bottom-nav.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AuthCard": {
+    "items": [
+      "auth-card"
+    ],
+    "files": [
+      "components/layout/auth-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AuthLayout": {
+    "items": [
+      "auth-card"
+    ],
+    "files": [
+      "components/layout/auth-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AuthCardProps": {
+    "items": [
+      "auth-card"
+    ],
+    "files": [
+      "components/layout/auth-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AuthLayoutProps": {
+    "items": [
+      "auth-card"
+    ],
+    "files": [
+      "components/layout/auth-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "Breadcrumb": {
     "items": [
       "breadcrumb"

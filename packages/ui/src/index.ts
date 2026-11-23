@@ -122,6 +122,20 @@ export {
   type SidebarUserProps,
 } from "./components/layout/sidebar.tsx";
 export { TopNav, type TopNavItem, type TopNavProps } from "./components/layout/top-nav.tsx";
+export {
+  AppShell,
+  AppShellMenuButton,
+  useAppShell,
+  type AppShellMenuButtonProps,
+  type AppShellProps,
+} from "./components/layout/app-shell.tsx";
+export { BottomNav, type BottomNavItem, type BottomNavProps } from "./components/layout/bottom-nav.tsx";
+export {
+  AuthCard,
+  AuthLayout,
+  type AuthCardProps,
+  type AuthLayoutProps,
+} from "./components/layout/auth-card.tsx";
 export { Breadcrumb, type BreadcrumbItem, type BreadcrumbProps } from "./components/ui/breadcrumb.tsx";
 export { Chip, type ChipProps } from "./components/ui/chip.tsx";
 export { Pagination, type PaginationProps } from "./components/ui/pagination.tsx";
