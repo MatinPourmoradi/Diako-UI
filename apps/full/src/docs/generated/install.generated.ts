@@ -2128,6 +2128,82 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "HoverCard": {
+    "items": [
+      "hover-card"
+    ],
+    "files": [
+      "components/ui/hover-card.tsx",
+      "components/ui/popover.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "HoverCardStats": {
+    "items": [
+      "hover-card"
+    ],
+    "files": [
+      "components/ui/hover-card.tsx",
+      "components/ui/popover.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "HoverCardProps": {
+    "items": [
+      "hover-card"
+    ],
+    "files": [
+      "components/ui/hover-card.tsx",
+      "components/ui/popover.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "HoverCardStat": {
+    "items": [
+      "hover-card"
+    ],
+    "files": [
+      "components/ui/hover-card.tsx",
+      "components/ui/popover.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "Modal": {
     "items": [
       "modal"
@@ -2163,6 +2239,96 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/tooltip.tsx",
       "components/ui/unread-dot.tsx",
       "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Popover": {
+    "items": [
+      "popover"
+    ],
+    "files": [
+      "components/ui/popover.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "PopoverActions": {
+    "items": [
+      "popover"
+    ],
+    "files": [
+      "components/ui/popover.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "PopoverClose": {
+    "items": [
+      "popover"
+    ],
+    "files": [
+      "components/ui/popover.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "PopoverText": {
+    "items": [
+      "popover"
+    ],
+    "files": [
+      "components/ui/popover.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "PopoverProps": {
+    "items": [
+      "popover"
+    ],
+    "files": [
+      "components/ui/popover.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
