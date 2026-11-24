@@ -2163,6 +2163,42 @@ export const api: Record<string, ApiEntry> = {
         "type": "boolean",
         "optional": true,
         "description": ""
+      },
+      {
+        "name": "validation",
+        "type": "\"numeric\" | \"alphanumeric\"",
+        "optional": true,
+        "description": "\"numeric\" (default) or \"alphanumeric\"."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": "Group name. Default \"Verification code\"."
+      },
+      {
+        "name": "cellLabel",
+        "type": "(position: number) => string",
+        "optional": true,
+        "description": "Name of each cell. Default \"Digit n\"."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
       }
     ]
   },
@@ -2223,6 +2259,42 @@ export const api: Record<string, ApiEntry> = {
         "name": "aria-label",
         "type": "string",
         "optional": false,
+        "description": ""
+      },
+      {
+        "name": "onValueCommitted",
+        "type": "(value: number | [number, number]) => void",
+        "optional": true,
+        "description": "Fires once on release or after a key step: save here."
+      },
+      {
+        "name": "label",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Visible label; the value shows at inline-end of the same row."
+      },
+      {
+        "name": "showScale",
+        "type": "boolean",
+        "optional": true,
+        "description": "Shows min and max under the track."
+      },
+      {
+        "name": "thumbLabels",
+        "type": "[string, string]",
+        "optional": true,
+        "description": "Names of the two range thumbs."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]
@@ -2537,6 +2609,30 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "label",
         "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": "Group (input) or image (read-only) name."
+      },
+      {
+        "name": "starLabel",
+        "type": "(count: number) => string",
+        "optional": true,
+        "description": "Name of each star. Default \"n stars\"."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }

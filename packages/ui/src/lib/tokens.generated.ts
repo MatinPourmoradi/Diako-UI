@@ -184,6 +184,7 @@ export const colorTokens = [
   { name: "delta-down-text", utility: "on-delta-down", themed: true },
   { name: "switch-track-off", utility: "switch-track-off", themed: true },
   { name: "switch-thumb", utility: "switch-thumb", themed: true },
+  { name: "slider-thumb", utility: "slider-thumb", themed: true },
   { name: "progress-track", utility: "progress-track", themed: true },
   { name: "progress-fill", utility: "progress-fill", themed: true },
   { name: "skeleton-base", utility: "skeleton-base", themed: true },
