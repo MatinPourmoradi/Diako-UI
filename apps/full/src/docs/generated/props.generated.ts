@@ -5436,6 +5436,25 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "HoverCardStat": {
+    "kind": "interface",
+    "name": "HoverCardStat",
+    "extends": [],
+    "members": [
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      }
+    ]
+  },
   "SelectOption": {
     "kind": "interface",
     "name": "SelectOption",
