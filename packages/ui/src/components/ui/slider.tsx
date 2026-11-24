@@ -93,7 +93,7 @@ export function Slider({
               getAriaLabel={() => thumbLabel(index)}
               getAriaValueText={(_formatted, current) => format(current)}
               className={cn(
-                "group/thumb size-5 cursor-grab rounded-full bg-switch-thumb shadow-thumb outline-none",
+                "group/thumb size-5 cursor-grab rounded-full bg-slider-thumb shadow-thumb outline-none",
                 "transition-[scale] duration-(--duration-fast) ease-spring hover:scale-(--scale-hover)",
                 "has-focus-visible:shadow-focus data-dragging:cursor-grabbing",
               )}
