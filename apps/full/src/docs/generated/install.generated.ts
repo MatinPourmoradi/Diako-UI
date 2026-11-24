@@ -1978,6 +1978,189 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "BottomSheet": {
+    "items": [
+      "bottom-sheet"
+    ],
+    "files": [
+      "components/ui/bottom-sheet.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "BottomSheetItem": {
+    "items": [
+      "bottom-sheet"
+    ],
+    "files": [
+      "components/ui/bottom-sheet.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "BottomSheetItemProps": {
+    "items": [
+      "bottom-sheet"
+    ],
+    "files": [
+      "components/ui/bottom-sheet.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "BottomSheetProps": {
+    "items": [
+      "bottom-sheet"
+    ],
+    "files": [
+      "components/ui/bottom-sheet.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Coachmark": {
+    "items": [
+      "coachmark"
+    ],
+    "files": [
+      "components/ui/coachmark.tsx",
+      "components/ui/popover.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Tour": {
+    "items": [
+      "coachmark"
+    ],
+    "files": [
+      "components/ui/coachmark.tsx",
+      "components/ui/popover.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CoachmarkProps": {
+    "items": [
+      "coachmark"
+    ],
+    "files": [
+      "components/ui/coachmark.tsx",
+      "components/ui/popover.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TourProps": {
+    "items": [
+      "coachmark"
+    ],
+    "files": [
+      "components/ui/coachmark.tsx",
+      "components/ui/popover.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TourStep": {
+    "items": [
+      "coachmark"
+    ],
+    "files": [
+      "components/ui/coachmark.tsx",
+      "components/ui/popover.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "ConfirmDialog": {
     "items": [
       "confirm-dialog"
@@ -2239,6 +2422,111 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/tooltip.tsx",
       "components/ui/unread-dot.tsx",
       "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "NotificationItem": {
+    "items": [
+      "notification-panel"
+    ],
+    "files": [
+      "components/ui/notification-panel.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/tabs.tsx",
+      "components/ui/badge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "NotificationPanel": {
+    "items": [
+      "notification-panel"
+    ],
+    "files": [
+      "components/ui/notification-panel.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/tabs.tsx",
+      "components/ui/badge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "NotificationItemProps": {
+    "items": [
+      "notification-panel"
+    ],
+    "files": [
+      "components/ui/notification-panel.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/tabs.tsx",
+      "components/ui/badge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "NotificationPanelItem": {
+    "items": [
+      "notification-panel"
+    ],
+    "files": [
+      "components/ui/notification-panel.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/tabs.tsx",
+      "components/ui/badge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "NotificationPanelProps": {
+    "items": [
+      "notification-panel"
+    ],
+    "files": [
+      "components/ui/notification-panel.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/tabs.tsx",
+      "components/ui/badge.tsx"
     ],
     "dependencies": [
       "@base-ui/react",

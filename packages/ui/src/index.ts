@@ -93,6 +93,19 @@ export {
   type ToastProps,
   type ToastRegionProps,
 } from "./components/ui/toast.tsx";
+export {
+  BottomSheet,
+  BottomSheetItem,
+  type BottomSheetItemProps,
+  type BottomSheetProps,
+} from "./components/ui/bottom-sheet.tsx";
+export {
+  Coachmark,
+  Tour,
+  type CoachmarkProps,
+  type TourProps,
+  type TourStep,
+} from "./components/ui/coachmark.tsx";
 export { ConfirmDialog, type ConfirmDialogProps } from "./components/ui/confirm-dialog.tsx";
 export { Drawer, type DrawerProps } from "./components/ui/drawer.tsx";
 export {
@@ -107,6 +120,13 @@ export {
   type HoverCardStat,
 } from "./components/ui/hover-card.tsx";
 export { Modal, type ModalProps } from "./components/ui/modal.tsx";
+export {
+  NotificationItem,
+  NotificationPanel,
+  type NotificationItemProps,
+  type NotificationPanelItem,
+  type NotificationPanelProps,
+} from "./components/ui/notification-panel.tsx";
 export {
   Popover,
   PopoverActions,
