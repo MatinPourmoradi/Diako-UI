@@ -1,3 +1,4 @@
+import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { OTPField } from "@base-ui/react/otp-field";
 import { Fragment } from "react";
 import { cn } from "../../lib/cn.ts";
@@ -50,31 +51,34 @@ export function OTPInput({
   className,
 }: OTPInputProps) {
   const half = length / 2;
+  // Cells read left to right in every locale, so arrow keys must too: override the panel direction.
   return (
-    <OTPField.Root
-      length={length}
-      value={value}
-      onValueChange={(next) => onValueChange(next)}
-      onValueComplete={onComplete && ((next) => onComplete(next))}
-      validationType={validation}
-      inputMode={validation === "numeric" ? "numeric" : "text"}
-      autoComplete="one-time-code"
-      disabled={disabled}
-      name={name}
-      role="group"
-      aria-label={ariaLabel}
-      aria-invalid={invalid || undefined}
-      dir="ltr"
-      className={cn("group/otp inline-flex max-w-full gap-2", className)}
-    >
-      {Array.from({ length }, (_, index) => (
-        <Fragment key={index}>
-          {separator && index === half && (
-            <OTPField.Separator className="h-0.5 w-2 shrink-0 self-center rounded-full bg-(--border-strong)" />
-          )}
-          <OTPField.Input aria-label={cellLabel(index + 1)} className={cell} />
-        </Fragment>
-      ))}
-    </OTPField.Root>
+    <DirectionProvider direction="ltr">
+      <OTPField.Root
+        length={length}
+        value={value}
+        onValueChange={(next) => onValueChange(next)}
+        onValueComplete={onComplete && ((next) => onComplete(next))}
+        validationType={validation}
+        inputMode={validation === "numeric" ? "numeric" : "text"}
+        autoComplete="one-time-code"
+        disabled={disabled}
+        name={name}
+        role="group"
+        aria-label={ariaLabel}
+        aria-invalid={invalid || undefined}
+        dir="ltr"
+        className={cn("group/otp inline-flex max-w-full gap-2", className)}
+      >
+        {Array.from({ length }, (_, index) => (
+          <Fragment key={index}>
+            {separator && index === half && (
+              <OTPField.Separator className="h-0.5 w-2 shrink-0 self-center rounded-full bg-(--border-strong)" />
+            )}
+            <OTPField.Input aria-label={cellLabel(index + 1)} className={cell} />
+          </Fragment>
+        ))}
+      </OTPField.Root>
+    </DirectionProvider>
   );
 }
