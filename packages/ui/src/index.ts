@@ -22,9 +22,16 @@ export { Card, type CardProps } from "./components/ui/card.tsx";
 export { Checkbox, type CheckboxProps } from "./components/ui/checkbox.tsx";
 export { Divider, type DividerProps } from "./components/ui/divider.tsx";
 export { EmptyState, type EmptyStateProps } from "./components/ui/empty-state.tsx";
+export { Combobox, type ComboboxOption, type ComboboxProps } from "./components/ui/combobox.tsx";
 export { FormField, useFormField, type FormFieldProps } from "./components/ui/form-field.tsx";
 export { IconButton, type IconButtonProps } from "./components/ui/icon-button.tsx";
 export { Input, type InputProps } from "./components/ui/input.tsx";
+export {
+  InputGroup,
+  InputGroupAddon,
+  type InputGroupAddonProps,
+  type InputGroupProps,
+} from "./components/ui/input-group.tsx";
 export { Kbd, type KbdProps } from "./components/ui/kbd.tsx";
 export { LoadingOverlay, type LoadingOverlayProps } from "./components/ui/loading-overlay.tsx";
 export { Link, type LinkProps } from "./components/ui/link.tsx";
@@ -45,6 +52,7 @@ export { Spinner, type SpinnerProps } from "./components/ui/spinner.tsx";
 export { StatCard, type StatCardProps } from "./components/ui/stat-card.tsx";
 export { StatusDot, type StatusDotProps } from "./components/ui/status-dot.tsx";
 export { Switch, type SwitchProps } from "./components/ui/switch.tsx";
+export { TagInput, type TagInputOption, type TagInputProps } from "./components/ui/tag-input.tsx";
 export { Textarea, type TextareaProps } from "./components/ui/textarea.tsx";
 export {
   BentoGrid,

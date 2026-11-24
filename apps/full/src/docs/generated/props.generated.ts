@@ -2470,13 +2470,13 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "value",
-        "type": "T",
+        "type": "T | null",
         "optional": true,
-        "description": ""
+        "description": "null while nothing is chosen."
       },
       {
         "name": "onValueChange",
-        "type": "(value: T) => void",
+        "type": "(value: T | null) => void",
         "optional": false,
         "description": ""
       },
@@ -2484,7 +2484,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "onSearch",
         "type": "(query: string) => void",
         "optional": true,
-        "description": ""
+        "description": "Async: called as the user types; options are shown as given."
       },
       {
         "name": "loading",
@@ -2502,10 +2502,70 @@ export const api: Record<string, ApiEntry> = {
         "name": "creatable",
         "type": "boolean",
         "optional": true,
+        "description": "Offers \"Create ‘x’\" when nothing matches exactly."
+      },
+      {
+        "name": "onCreate",
+        "type": "(query: string) => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "createLabel",
+        "type": "(query: string) => string",
+        "optional": true,
         "description": ""
       },
       {
         "name": "placeholder",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "clearLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
         "type": "string",
         "optional": true,
         "description": ""
@@ -2533,7 +2593,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "options",
         "type": "Item[]",
         "optional": true,
-        "description": ""
+        "description": "Restricts tags to these options (opens a Combobox list)."
       },
       {
         "name": "placeholder",
@@ -2545,11 +2605,59 @@ export const api: Record<string, ApiEntry> = {
         "name": "validate",
         "type": "(tag: string) => boolean",
         "optional": true,
-        "description": ""
+        "description": "A failing tag stays, shown as invalid (danger)."
       },
       {
         "name": "max",
         "type": "number",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "countLabel",
+        "type": "(count: number) => string",
+        "optional": true,
+        "description": "Announced count. Default \"n selected\"."
+      },
+      {
+        "name": "removeLabel",
+        "type": "(tag: string) => string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "emptyText",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -2756,7 +2864,32 @@ export const api: Record<string, ApiEntry> = {
         "name": "children",
         "type": "React.ReactNode",
         "optional": false,
-        "description": ".hl-addon text, Input, Select trigger or Button, in order."
+        "description": "Up to three parts in order: InputGroupAddon, Input / NumberInput / Select / Combobox, Button."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "InputGroupAddonProps": {
+    "kind": "interface",
+    "name": "InputGroupAddonProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": false,
+        "description": "Fixed text or an icon; joins the field's aria-describedby."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
       }
     ]
   },
@@ -5666,6 +5799,43 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "ComboboxOption": {
+    "kind": "interface",
+    "name": "ComboboxOption",
+    "extends": [],
+    "members": [
+      {
+        "name": "value",
+        "type": "T",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "optional": true,
+        "description": "An icon or Avatar at inline-start of the row."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "optional": true,
+        "description": "A second, muted line under the label."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
   "HoverCardStat": {
     "kind": "interface",
     "name": "HoverCardStat",
@@ -5776,6 +5946,31 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "className",
         "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TagInputOption": {
+    "kind": "interface",
+    "name": "TagInputOption",
+    "extends": [],
+    "members": [
+      {
+        "name": "value",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
         "optional": true,
         "description": ""
       }
