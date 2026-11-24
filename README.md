@@ -31,8 +31,17 @@ npm run dev        # generate tokens and docs data, then start the docs site
 
 ## Start a new panel
 
+Anywhere, from npm (`packages/create-halokit`, its template built from `apps/starter`):
+
 ```bash
-npm run create-panel -- acme-admin   # apps/acme-admin, uses the workspace halokit's live source
+npm create halokit@latest acme-admin              # halokit installed from npm
+npm create halokit@latest acme-admin -- --copy    # halokit's source in src/halokit/ to edit
+```
+
+Inside this repo, using the workspace halokit's live source:
+
+```bash
+npm run create-panel -- acme-admin   # apps/acme-admin
 npm install
 npm run dev -w acme-admin
 ```
