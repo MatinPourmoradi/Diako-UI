@@ -203,6 +203,12 @@
     background-color: var(--brand-subtle);
     color: var(--text-primary);
   }
+
+  /* The element a Coachmark points at. */
+  [data-hl-coach-target] {
+    box-shadow: var(--shadow-focus);
+    transition: box-shadow var(--duration-base) var(--ease-standard);
+  }
 }
 
 /*
