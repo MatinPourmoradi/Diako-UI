@@ -91,6 +91,10 @@
       "halokit-source": "./src/components/ui/button-group.tsx",
       "default": "./dist/button-group.js"
     },
+    "./calendar": {
+      "halokit-source": "./src/components/ui/calendar.tsx",
+      "default": "./dist/calendar.js"
+    },
     "./card": {
       "halokit-source": "./src/components/ui/card.tsx",
       "default": "./dist/card.js"
@@ -130,6 +134,14 @@
     "./date-disc": {
       "halokit-source": "./src/components/signature/date-disc.tsx",
       "default": "./dist/date-disc.js"
+    },
+    "./date-picker": {
+      "halokit-source": "./src/components/ui/date-picker.tsx",
+      "default": "./dist/date-picker.js"
+    },
+    "./date-range-picker": {
+      "halokit-source": "./src/components/ui/date-range-picker.tsx",
+      "default": "./dist/date-range-picker.js"
     },
     "./divider": {
       "halokit-source": "./src/components/ui/divider.tsx",
@@ -396,6 +408,7 @@
       "./breadcrumb": "./dist/breadcrumb.js",
       "./button": "./dist/button.js",
       "./button-group": "./dist/button-group.js",
+      "./calendar": "./dist/calendar.js",
       "./card": "./dist/card.js",
       "./checkbox": "./dist/checkbox.js",
       "./chip": "./dist/chip.js",
@@ -406,6 +419,8 @@
       "./cta-button": "./dist/cta-button.js",
       "./dash-pager": "./dist/dash-pager.js",
       "./date-disc": "./dist/date-disc.js",
+      "./date-picker": "./dist/date-picker.js",
+      "./date-range-picker": "./dist/date-range-picker.js",
       "./divider": "./dist/divider.js",
       "./dot-matrix": "./dist/dot-matrix.js",
       "./drawer": "./dist/drawer.js",

@@ -2384,13 +2384,13 @@ export const api: Record<string, ApiEntry> = {
         "name": "value",
         "type": "string",
         "optional": true,
-        "description": "ISO date."
+        "description": "ISO date; \"\" or undefined while empty."
       },
       {
         "name": "onValueChange",
         "type": "(value: string) => void",
         "optional": false,
-        "description": ""
+        "description": "ISO date, or \"\" when cleared."
       },
       {
         "name": "calendar",
@@ -2420,10 +2420,82 @@ export const api: Record<string, ApiEntry> = {
         "name": "showFooter",
         "type": "boolean",
         "optional": true,
-        "description": ""
+        "description": "Today / Cancel / Apply; a day click then only marks the draft."
       },
       {
         "name": "placeholder",
+        "type": "string",
+        "optional": true,
+        "description": "Default: the typed format, \"yyyy/mm/dd\"."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "openLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "todayLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "applyLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "cancelLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
         "type": "string",
         "optional": true,
         "description": ""
@@ -2434,7 +2506,7 @@ export const api: Record<string, ApiEntry> = {
     "kind": "interface",
     "name": "DateRangePickerProps",
     "extends": [
-      "Omit<DatePickerProps, \"value\" | \"onValueChange\">"
+      "Omit<DatePickerProps, \"value\" | \"onValueChange\" | \"openLabel\" | \"todayLabel\">"
     ],
     "members": [
       {
@@ -2447,11 +2519,35 @@ export const api: Record<string, ApiEntry> = {
         "name": "onValueChange",
         "type": "(value: { from: string; to: string }) => void",
         "optional": false,
-        "description": ""
+        "description": "Only complete ranges; an earlier end is swapped."
       },
       {
         "name": "presets",
         "type": "{ id: string; label: string; range: () => { from: string; to: string } }[]",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "months",
+        "type": "1 | 2",
+        "optional": true,
+        "description": "Two months on screens ≥ 640px (default), one on phones."
+      },
+      {
+        "name": "startLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "endLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "presetsLabel",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -5123,8 +5219,50 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
-        "name": "showFooter",
+        "name": "months",
+        "type": "1 | 2",
+        "optional": true,
+        "description": "Months side by side."
+      },
+      {
+        "name": "footer",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Content under the grid (Today / Apply buttons)."
+      },
+      {
+        "name": "autoFocus",
         "type": "boolean",
+        "optional": true,
+        "description": "Focuses the selected day (or today) on mount."
+      },
+      {
+        "name": "previousLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "nextLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "startLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "endLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -5832,6 +5970,50 @@ export const api: Record<string, ApiEntry> = {
         "name": "disabled",
         "type": "boolean",
         "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "DateRangeValue": {
+    "kind": "interface",
+    "name": "DateRangeValue",
+    "extends": [],
+    "members": [
+      {
+        "name": "from",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      }
+    ]
+  },
+  "DateRangePreset": {
+    "kind": "interface",
+    "name": "DateRangePreset",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "range",
+        "type": "() => DateRangeValue",
+        "optional": false,
         "description": ""
       }
     ]
