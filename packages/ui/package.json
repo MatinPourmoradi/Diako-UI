@@ -75,6 +75,10 @@
       "halokit-source": "./src/components/layout/bottom-nav.tsx",
       "default": "./dist/bottom-nav.js"
     },
+    "./bottom-sheet": {
+      "halokit-source": "./src/components/ui/bottom-sheet.tsx",
+      "default": "./dist/bottom-sheet.js"
+    },
     "./breadcrumb": {
       "halokit-source": "./src/components/ui/breadcrumb.tsx",
       "default": "./dist/breadcrumb.js"
@@ -102,6 +106,10 @@
     "./cn": {
       "halokit-source": "./src/lib/cn.ts",
       "default": "./dist/cn.js"
+    },
+    "./coachmark": {
+      "halokit-source": "./src/components/ui/coachmark.tsx",
+      "default": "./dist/coachmark.js"
     },
     "./confirm-dialog": {
       "halokit-source": "./src/components/ui/confirm-dialog.tsx",
@@ -206,6 +214,10 @@
     "./notch-card": {
       "halokit-source": "./src/components/signature/notch-card.tsx",
       "default": "./dist/notch-card.js"
+    },
+    "./notification-panel": {
+      "halokit-source": "./src/components/ui/notification-panel.tsx",
+      "default": "./dist/notification-panel.js"
     },
     "./number-input": {
       "halokit-source": "./src/components/ui/number-input.tsx",
@@ -356,6 +368,7 @@
       "./banner": "./dist/banner.js",
       "./bento-grid": "./dist/bento-grid.js",
       "./bottom-nav": "./dist/bottom-nav.js",
+      "./bottom-sheet": "./dist/bottom-sheet.js",
       "./breadcrumb": "./dist/breadcrumb.js",
       "./button": "./dist/button.js",
       "./button-group": "./dist/button-group.js",
@@ -363,6 +376,7 @@
       "./checkbox": "./dist/checkbox.js",
       "./chip": "./dist/chip.js",
       "./cn": "./dist/cn.js",
+      "./coachmark": "./dist/coachmark.js",
       "./confirm-dialog": "./dist/confirm-dialog.js",
       "./cta-button": "./dist/cta-button.js",
       "./dash-pager": "./dist/dash-pager.js",
@@ -389,6 +403,7 @@
       "./modal": "./dist/modal.js",
       "./motion": "./dist/motion.js",
       "./notch-card": "./dist/notch-card.js",
+      "./notification-panel": "./dist/notification-panel.js",
       "./number-input": "./dist/number-input.js",
       "./orbit-gauge": "./dist/orbit-gauge.js",
       "./page-header": "./dist/page-header.js",
