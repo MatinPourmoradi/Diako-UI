@@ -214,10 +214,11 @@ export function DateRangePicker({
                 footer={
                   showFooter && (
                     <>
-                      <span className="text-body-sm text-muted tabular-nums">
-                        {draft ? `${format(draft.from)} – ${draft.to ? format(draft.to) : "…"}` : null}
+                      {/* Its own full-width line, always present: the layout never shifts as the range fills in. */}
+                      <span className="basis-full truncate text-body-sm text-muted tabular-nums">
+                        {draft ? `${format(draft.from)} – ${draft.to ? format(draft.to) : "…"}` : "–"}
                       </span>
-                      <span className="flex gap-2">
+                      <span className="ms-auto flex gap-2">
                         <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>
                           {cancelLabel}
                         </Button>

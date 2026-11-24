@@ -386,7 +386,8 @@ export function Calendar({
         </>
       )}
       {footer && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-subtle pt-3">
+        // w-0 + min-w-full: the footer never widens the calendar, whatever text it holds.
+        <div className="flex w-0 min-w-full flex-wrap items-center justify-between gap-2 border-t border-subtle pt-3">
           {footer}
         </div>
       )}
