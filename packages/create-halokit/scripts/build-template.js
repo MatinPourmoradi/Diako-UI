@@ -31,6 +31,7 @@ const writeJson = (path, data) => write(path, `${JSON.stringify(data, null, 2)}\
 rmSync(OUT, { recursive: true, force: true });
 cpSync(STARTER, APP, { recursive: true, filter: (source) => !SKIP.has(basename(source)) });
 cpSync(resolve(UI, "src"), resolve(OUT, "halokit"), { recursive: true });
+cpSync(resolve(UI, "LICENSE"), resolve(OUT, "halokit/LICENSE"));
 
 const ui = readJson(resolve(UI, "package.json"));
 const pkg = readJson(resolve(APP, "package.json"));

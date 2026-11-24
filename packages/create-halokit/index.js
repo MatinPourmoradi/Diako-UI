@@ -25,6 +25,8 @@ try {
   fail(error.message);
 }
 const { values, positionals } = parsed;
+// Windows PowerShell's npm shim can drop the `--`, so npm takes --copy as its own config and passes it as an env var.
+const copy = values.copy || process.env.npm_config_copy === "true";
 
 if (values.help || positionals.length === 0) {
   console.log(`Usage: npm create halokit@latest <name> [-- --copy]
@@ -49,7 +51,7 @@ renameSync(resolve(target, "gitignore"), resolve(target, ".gitignore"));
 const pkg = readJson(resolve(target, "package.json"));
 pkg.name = name;
 
-if (values.copy) {
+if (copy) {
   cpSync(resolve(TEMPLATE, "halokit"), resolve(target, "src/halokit"), { recursive: true });
   delete pkg.dependencies.halokit;
   Object.assign(pkg.dependencies, readJson(resolve(TEMPLATE, "copy-dependencies.json")));
@@ -80,5 +82,5 @@ pkg.dependencies = Object.fromEntries(
 );
 writeJson("package.json", pkg);
 
-console.log(`\nCreated ${name}${values.copy ? " (halokit source in src/halokit/)" : ""}\n\nNext:`);
+console.log(`\nCreated ${name}${copy ? " (halokit source in src/halokit/)" : ""}\n\nNext:`);
 console.log(`  cd ${relative(process.cwd(), target)}\n  npm install\n  npm run dev\n`);
