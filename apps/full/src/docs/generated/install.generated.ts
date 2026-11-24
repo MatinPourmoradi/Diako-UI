@@ -754,6 +754,34 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "OTPInput": {
+    "items": [
+      "otp-input"
+    ],
+    "files": [
+      "components/ui/otp-input.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "OTPInputProps": {
+    "items": [
+      "otp-input"
+    ],
+    "files": [
+      "components/ui/otp-input.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "PasswordInput": {
     "items": [
       "password-input"
@@ -905,6 +933,34 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "Rating": {
+    "items": [
+      "rating"
+    ],
+    "files": [
+      "components/ui/rating.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "RatingProps": {
+    "items": [
+      "rating"
+    ],
+    "files": [
+      "components/ui/rating.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "Select": {
     "items": [
       "select"
@@ -976,6 +1032,34 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/skeleton.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Slider": {
+    "items": [
+      "slider"
+    ],
+    "files": [
+      "components/ui/slider.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SliderProps": {
+    "items": [
+      "slider"
+    ],
+    "files": [
+      "components/ui/slider.tsx"
     ],
     "dependencies": [
       "@base-ui/react",

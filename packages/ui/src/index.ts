@@ -29,6 +29,7 @@ export { Kbd, type KbdProps } from "./components/ui/kbd.tsx";
 export { LoadingOverlay, type LoadingOverlayProps } from "./components/ui/loading-overlay.tsx";
 export { Link, type LinkProps } from "./components/ui/link.tsx";
 export { NumberInput, type NumberInputProps } from "./components/ui/number-input.tsx";
+export { OTPInput, type OTPInputProps } from "./components/ui/otp-input.tsx";
 export {
   PasswordInput,
   type PasswordInputProps,
@@ -36,8 +37,10 @@ export {
 } from "./components/ui/password-input.tsx";
 export { Progress, type ProgressProps } from "./components/ui/progress.tsx";
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from "./components/ui/radio.tsx";
+export { Rating, type RatingProps } from "./components/ui/rating.tsx";
 export { Select, type SelectOption, type SelectProps } from "./components/ui/select.tsx";
 export { Skeleton, type SkeletonProps } from "./components/ui/skeleton.tsx";
+export { Slider, type SliderProps } from "./components/ui/slider.tsx";
 export { Spinner, type SpinnerProps } from "./components/ui/spinner.tsx";
 export { StatCard, type StatCardProps } from "./components/ui/stat-card.tsx";
 export { StatusDot, type StatusDotProps } from "./components/ui/status-dot.tsx";
