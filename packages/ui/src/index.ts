@@ -100,7 +100,20 @@ export {
   type DropdownMenuItem,
   type DropdownMenuProps,
 } from "./components/ui/dropdown-menu.tsx";
+export {
+  HoverCard,
+  HoverCardStats,
+  type HoverCardProps,
+  type HoverCardStat,
+} from "./components/ui/hover-card.tsx";
 export { Modal, type ModalProps } from "./components/ui/modal.tsx";
+export {
+  Popover,
+  PopoverActions,
+  PopoverClose,
+  PopoverText,
+  type PopoverProps,
+} from "./components/ui/popover.tsx";
 export { SplitButton, type SplitButtonProps } from "./components/ui/split-button.tsx";
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./components/layout/grid.tsx";
 export { PageHeader, type PageHeaderProps } from "./components/layout/page-header.tsx";

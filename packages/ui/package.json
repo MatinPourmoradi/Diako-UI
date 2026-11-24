@@ -167,6 +167,10 @@
       "halokit-source": "./src/components/signature/hero-band.tsx",
       "default": "./dist/hero-band.js"
     },
+    "./hover-card": {
+      "halokit-source": "./src/components/ui/hover-card.tsx",
+      "default": "./dist/hover-card.js"
+    },
     "./icon-button": {
       "halokit-source": "./src/components/ui/icon-button.tsx",
       "default": "./dist/icon-button.js"
@@ -222,6 +226,10 @@
     "./password-input": {
       "halokit-source": "./src/components/ui/password-input.tsx",
       "default": "./dist/password-input.js"
+    },
+    "./popover": {
+      "halokit-source": "./src/components/ui/popover.tsx",
+      "default": "./dist/popover.js"
     },
     "./progress": {
       "halokit-source": "./src/components/ui/progress.tsx",
@@ -371,6 +379,7 @@
       "./grid": "./dist/grid.js",
       "./halo-provider": "./dist/halo-provider.js",
       "./hero-band": "./dist/hero-band.js",
+      "./hover-card": "./dist/hover-card.js",
       "./icon-button": "./dist/icon-button.js",
       "./input": "./dist/input.js",
       "./kbd": "./dist/kbd.js",
@@ -385,6 +394,7 @@
       "./page-header": "./dist/page-header.js",
       "./pagination": "./dist/pagination.js",
       "./password-input": "./dist/password-input.js",
+      "./popover": "./dist/popover.js",
       "./progress": "./dist/progress.js",
       "./promo-tile": "./dist/promo-tile.js",
       "./radio": "./dist/radio.js",
