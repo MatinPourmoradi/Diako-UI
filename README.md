@@ -32,13 +32,10 @@ npm run dev        # generate tokens and docs data, then start the docs site
 ## Start a new panel
 
 ```bash
-npm run create-panel -- acme-admin                       # apps/acme-admin, uses the workspace halokit
-npm run create-panel -- acme-admin --standalone          # ../acme-admin, its own project, halokit from npm
-npm run create-panel -- acme-admin --standalone --copy   # same, with halokit's source in src/halokit/ to edit
+npm run create-panel -- acme-admin   # apps/acme-admin, uses the workspace halokit's live source
+npm install
+npm run dev -w acme-admin
 ```
-
-Add `--out <dir>` to put a standalone panel somewhere else. Then `npm install` and `npm run dev`
-(inside the workspace: `npm run dev -w acme-admin`).
 
 ## Branches
 
