@@ -2060,20 +2060,24 @@ export const api: Record<string, ApiEntry> = {
   "NumberInputProps": {
     "kind": "interface",
     "name": "NumberInputProps",
-    "extends": [
-      "Omit<InputProps, \"type\" | \"value\" | \"onChange\">"
-    ],
+    "extends": [],
     "members": [
       {
         "name": "value",
+        "type": "number | null",
+        "optional": true,
+        "description": "Controlled value; null while the field is empty."
+      },
+      {
+        "name": "defaultValue",
         "type": "number",
-        "optional": false,
+        "optional": true,
         "description": ""
       },
       {
         "name": "onValueChange",
-        "type": "(value: number) => void",
-        "optional": false,
+        "type": "(value: number | null) => void",
+        "optional": true,
         "description": ""
       },
       {
@@ -2096,6 +2100,78 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "unit",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Shown inside the field at inline-end (\"GB\", \"days\")."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "optional": true,
+        "description": "Number formatting (e.g. { style: \"percent\" }); digits follow the locale."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": "Needed when there is no FormField label."
+      },
+      {
+        "name": "decrementLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "incrementLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
         "type": "string",
         "optional": true,
         "description": ""
