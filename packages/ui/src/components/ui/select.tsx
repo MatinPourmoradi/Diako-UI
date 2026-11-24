@@ -2,6 +2,7 @@ import { Select as BaseSelect } from "@base-ui/react/select";
 import { cn } from "../../lib/cn.ts";
 import { fieldBox, type FieldBoxVariants } from "./field-box.ts";
 import { useFormField } from "./form-field.tsx";
+import { useInputGroupDescribedBy } from "./input-group.tsx";
 
 export interface SelectOption<T extends string = string> {
   value: T;
@@ -39,7 +40,7 @@ const ChevronIcon = () => (
     <path d="m6 9 6 6 6-6" />
   </svg>
 );
-const CheckIcon = () => (
+export const CheckIcon = () => (
   <svg
     aria-hidden
     viewBox="0 0 24 24"
@@ -60,6 +61,18 @@ export const popupMotion = cn(
   "data-ending-style:opacity-0 data-ending-style:duration-(--duration-fast) data-ending-style:ease-exit",
 );
 
+/** The list surface shared by Select and Combobox: menu tokens, scrolls within the available height. */
+export const listPopupClass = cn(
+  "max-h-(--available-height) min-w-(--anchor-width) overflow-y-auto rounded-popover border border-menu-line",
+  "bg-menu p-(--pad-menu) text-body text-primary shadow-popover outline-none",
+  popupMotion,
+);
+
+/** One option row in a Select or Combobox list: highlighted by pointer or arrows, check at inline-end. */
+export const listItemClass =
+  "flex min-h-(--menu-item-height) cursor-default items-center justify-between gap-3 rounded-item px-3 outline-none select-none " +
+  "data-highlighted:bg-menu-item-hover data-selected:font-semibold data-disabled:cursor-not-allowed data-disabled:text-disabled";
+
 /** A pill trigger that opens a list of options (Base UI Select): type-ahead, arrow keys, Escape returns focus. */
 export function Select<T extends string = string>({
   options,
@@ -76,6 +89,7 @@ export function Select<T extends string = string>({
   ...props
 }: SelectProps<T>) {
   const field = useFormField();
+  const describedBy = useInputGroupDescribedBy();
   return (
     <BaseSelect.Root<T>
       {...props}
@@ -87,6 +101,7 @@ export function Select<T extends string = string>({
     >
       <BaseSelect.Trigger
         aria-label={ariaLabel}
+        aria-describedby={describedBy}
         aria-required={required || field.required || undefined}
         {...(invalid && { "aria-invalid": true })}
         className={cn(
@@ -111,24 +126,14 @@ export function Select<T extends string = string>({
           align="start"
           className="z-(--z-dropdown) outline-none"
         >
-          <BaseSelect.Popup
-            className={cn(
-              "max-h-(--available-height) min-w-(--anchor-width) overflow-y-auto rounded-popover border border-menu-line",
-              "bg-menu p-(--pad-menu) text-body text-primary shadow-popover outline-none",
-              popupMotion,
-            )}
-          >
+          <BaseSelect.Popup className={listPopupClass}>
             <BaseSelect.List>
               {options.map((option) => (
                 <BaseSelect.Item
                   key={option.value}
                   value={option.value}
                   disabled={option.disabled}
-                  className={cn(
-                    "flex h-(--menu-item-height) cursor-default items-center justify-between gap-3 rounded-item px-3 outline-none select-none",
-                    "data-highlighted:bg-menu-item-hover data-selected:font-semibold",
-                    "data-disabled:cursor-not-allowed data-disabled:text-disabled",
-                  )}
+                  className={listItemClass}
                 >
                   <BaseSelect.ItemText>{option.label}</BaseSelect.ItemText>
                   <BaseSelect.ItemIndicator className="inline-flex size-(--icon-sm) shrink-0">

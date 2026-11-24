@@ -111,6 +111,10 @@
       "halokit-source": "./src/components/ui/coachmark.tsx",
       "default": "./dist/coachmark.js"
     },
+    "./combobox": {
+      "halokit-source": "./src/components/ui/combobox.tsx",
+      "default": "./dist/combobox.js"
+    },
     "./confirm-dialog": {
       "halokit-source": "./src/components/ui/confirm-dialog.tsx",
       "default": "./dist/confirm-dialog.js"
@@ -186,6 +190,10 @@
     "./input": {
       "halokit-source": "./src/components/ui/input.tsx",
       "default": "./dist/input.js"
+    },
+    "./input-group": {
+      "halokit-source": "./src/components/ui/input-group.tsx",
+      "default": "./dist/input-group.js"
     },
     "./kbd": {
       "halokit-source": "./src/components/ui/kbd.tsx",
@@ -331,6 +339,10 @@
       "halokit-source": "./src/components/ui/tabs.tsx",
       "default": "./dist/tabs.js"
     },
+    "./tag-input": {
+      "halokit-source": "./src/components/ui/tag-input.tsx",
+      "default": "./dist/tag-input.js"
+    },
     "./textarea": {
       "halokit-source": "./src/components/ui/textarea.tsx",
       "default": "./dist/textarea.js"
@@ -389,6 +401,7 @@
       "./chip": "./dist/chip.js",
       "./cn": "./dist/cn.js",
       "./coachmark": "./dist/coachmark.js",
+      "./combobox": "./dist/combobox.js",
       "./confirm-dialog": "./dist/confirm-dialog.js",
       "./cta-button": "./dist/cta-button.js",
       "./dash-pager": "./dist/dash-pager.js",
@@ -408,6 +421,7 @@
       "./hover-card": "./dist/hover-card.js",
       "./icon-button": "./dist/icon-button.js",
       "./input": "./dist/input.js",
+      "./input-group": "./dist/input-group.js",
       "./kbd": "./dist/kbd.js",
       "./link": "./dist/link.js",
       "./loading-overlay": "./dist/loading-overlay.js",
@@ -444,6 +458,7 @@
       "./status-dot": "./dist/status-dot.js",
       "./switch": "./dist/switch.js",
       "./tabs": "./dist/tabs.js",
+      "./tag-input": "./dist/tag-input.js",
       "./textarea": "./dist/textarea.js",
       "./tile": "./dist/tile.js",
       "./toast": "./dist/toast.js",
