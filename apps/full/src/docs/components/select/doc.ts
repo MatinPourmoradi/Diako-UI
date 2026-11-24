@@ -27,7 +27,7 @@ const doc: ComponentDoc = {
   ],
   responsive: [
     "The list is at least as wide as the trigger and never taller than the space available.",
-    "Below sm, long lists read better in a BottomSheet (built later).",
+    "Below sm, long lists read better in a BottomSheet.",
   ],
 };
 

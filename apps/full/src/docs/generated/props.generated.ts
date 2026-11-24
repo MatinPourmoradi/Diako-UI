@@ -5336,6 +5336,33 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "BottomSheetItemProps": {
+    "kind": "interface",
+    "name": "BottomSheetItemProps",
+    "extends": [
+      "ButtonHTMLAttributes<HTMLButtonElement>"
+    ],
+    "members": [
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "tone",
+        "type": "\"neutral\" | \"danger\"",
+        "optional": true,
+        "description": "danger for a destructive action; keep it last."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      }
+    ]
+  },
   "BreadcrumbItem": {
     "kind": "interface",
     "name": "BreadcrumbItem",
@@ -5436,6 +5463,37 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "TourStep": {
+    "kind": "interface",
+    "name": "TourStep",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "target",
+        "type": "RefObject<HTMLElement | null>",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      }
+    ]
+  },
   "HoverCardStat": {
     "kind": "interface",
     "name": "HoverCardStat",
@@ -5449,6 +5507,27 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "value",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      }
+    ]
+  },
+  "NotificationPanelItem": {
+    "kind": "interface",
+    "name": "NotificationPanelItem",
+    "extends": [
+      "Omit<NotificationItemProps, \"children\" | \"onClick\">"
+    ],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "content",
         "type": "ReactNode",
         "optional": false,
         "description": ""
