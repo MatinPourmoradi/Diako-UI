@@ -6,6 +6,7 @@ TypeScript, Tailwind CSS v4 and Base UI, with English (LTR) and Persian (RTL) fr
 - `halo-ui/` — the design spec (source of truth)
 - `packages/ui` — `halokit`, the component library
 - `apps/full` — the docs site: a handoff page for every component
+- `apps/starter` — a bare panel (shell, sign-in, 404, theme and language toggles) to start new panels from
 - `scripts/` — generate tokens and docs data from the spec
 
 The docs site's **Project structure** page explains every folder in detail.
@@ -27,6 +28,14 @@ npm run dev        # generate tokens and docs data, then start the docs site
 | `npm run typecheck` | Type-check scripts, the library and the apps           |
 | `npm run lint`      | ESLint (including the RTL rule)                        |
 | `npm run format`    | Prettier                                               |
+
+## Start a new panel
+
+```bash
+npm run create-panel -- acme-admin   # apps/acme-admin, uses the workspace halokit's live source
+npm install
+npm run dev -w acme-admin
+```
 
 ## Branches
 
