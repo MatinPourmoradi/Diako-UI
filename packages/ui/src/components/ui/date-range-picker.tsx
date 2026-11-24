@@ -1,0 +1,242 @@
+import { Popover as BasePopover } from "@base-ui/react/popover";
+import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { formatDay, isoToDay, type CalendarSystem } from "../../lib/calendar.ts";
+import { cn } from "../../lib/cn.ts";
+import { useLocale } from "../../lib/halo-provider.tsx";
+import { Button } from "./button.tsx";
+import { Calendar, type DateRange } from "./calendar.tsx";
+import { CalendarIcon, calendarPopupClass, type DatePickerProps } from "./date-picker.tsx";
+import { fieldBox } from "./field-box.ts";
+import { useFormField } from "./form-field.tsx";
+import { useInputGroupDescribedBy } from "./input-group.tsx";
+import { listItemClass } from "./select.tsx";
+
+export interface DateRangeValue {
+  from: string;
+  to: string;
+}
+
+export interface DateRangePreset {
+  id: string;
+  label: string;
+  range: () => DateRangeValue;
+}
+
+export interface DateRangePickerProps extends Omit<
+  DatePickerProps,
+  "value" | "onValueChange" | "openLabel" | "todayLabel"
+> {
+  value?: DateRangeValue;
+  onValueChange: (value: DateRangeValue) => void;
+  /** Quick ranges at inline-start ("Last 7 days"…); picking one applies it at once. */
+  presets?: DateRangePreset[];
+  /** Two months side by side on screens ≥ 640px (default); one on phones. */
+  months?: 1 | 2;
+  startLabel?: string;
+  endLabel?: string;
+  presetsLabel?: string;
+}
+
+const WIDE = "(min-width: 640px)";
+const subscribe = (notify: () => void) => {
+  const query = window.matchMedia(WIDE);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+};
+const useWide = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(WIDE).matches,
+    () => true,
+  );
+
+/**
+ * Presets beside a calendar for choosing a start and an end date. The first click sets the start, hovering
+ * previews the band, the second click sets the end (an earlier end is swapped, never rejected). Only a
+ * complete range is emitted. Two months on wide screens, one under 640px with the presets above.
+ */
+export function DateRangePicker({
+  value,
+  onValueChange,
+  presets,
+  calendar,
+  min,
+  max,
+  disabledDates,
+  showFooter = false,
+  placeholder = "Select dates",
+  months = 2,
+  size = "md",
+  invalid = false,
+  disabled = false,
+  required,
+  id,
+  "aria-label": ariaLabel,
+  startLabel,
+  endLabel,
+  presetsLabel = "Presets",
+  applyLabel = "Apply",
+  cancelLabel = "Cancel",
+  className,
+}: DateRangePickerProps) {
+  const locale = useLocale();
+  const field = useFormField();
+  const describedBy = useInputGroupDescribedBy();
+  const wide = useWide();
+  const system: CalendarSystem = calendar ?? (locale === "fa" ? "persian" : "gregory");
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState<DateRange | undefined>(value);
+  const popupRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [popupDir, setPopupDir] = useState<string>();
+
+  const format = (iso: string) => {
+    const day = isoToDay(iso);
+    return day === null ? iso : formatDay(day, locale, system, { dateStyle: "medium" });
+  };
+  const label = value ? `${format(value.from)} – ${format(value.to)}` : null;
+  const activePreset = presets?.find((preset) => {
+    const range = preset.range();
+    return value && range.from === value.from && range.to === value.to;
+  });
+
+  const apply = (range: DateRangeValue) => {
+    onValueChange(range);
+    setOpen(false);
+  };
+
+  const onPresetKey = (event: KeyboardEvent<HTMLButtonElement>) => {
+    const keys: Record<string, number> = { ArrowDown: 1, ArrowUp: -1, ArrowRight: 1, ArrowLeft: -1 };
+    const step = keys[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const items = Array.from(
+      event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("[role=option]") ?? [],
+    );
+    const at = items.indexOf(event.currentTarget);
+    items[(at + step + items.length) % items.length]?.focus();
+  };
+
+  return (
+    <BasePopover.Root
+      open={open}
+      onOpenChange={(next) => {
+        if (next) {
+          setDraft(value);
+          // The popup is portalled: it copies the trigger's direction (a local dir="rtl" carries over).
+          if (triggerRef.current) setPopupDir(getComputedStyle(triggerRef.current).direction);
+        }
+        setOpen(next);
+      }}
+    >
+      <BasePopover.Trigger
+        ref={triggerRef}
+        id={id}
+        disabled={disabled}
+        aria-label={ariaLabel}
+        aria-describedby={describedBy}
+        aria-required={required || field.required || undefined}
+        {...(invalid && { "aria-invalid": true })}
+        className={cn(
+          fieldBox({ size }),
+          "cursor-pointer justify-between text-start outline-none data-popup-open:border-field-line-focus data-popup-open:shadow-focus",
+          className,
+        )}
+      >
+        <span className={cn("min-w-0 flex-1 truncate tabular-nums", !label && "text-field-placeholder")}>
+          {label ?? placeholder}
+        </span>
+        <span className="inline-flex shrink-0 text-muted">
+          <CalendarIcon />
+        </span>
+      </BasePopover.Trigger>
+      <BasePopover.Portal>
+        <BasePopover.Positioner
+          side="bottom"
+          align="start"
+          sideOffset={6}
+          collisionPadding={16}
+          className="z-(--z-dropdown) outline-none"
+        >
+          <BasePopover.Popup
+            ref={popupRef}
+            dir={popupDir}
+            initialFocus={() =>
+              popupRef.current?.querySelector<HTMLElement>("[data-day][tabindex='0']") ?? true
+            }
+            className={cn(calendarPopupClass, "flex flex-col gap-4 p-0 sm:flex-row sm:gap-0")}
+          >
+            {presets && presets.length > 0 && (
+              <div
+                role="listbox"
+                aria-label={presetsLabel}
+                className={cn(
+                  "flex flex-wrap gap-1 border-b border-subtle p-3",
+                  "sm:grid sm:min-w-37 sm:content-start sm:gap-0.5 sm:border-e sm:border-b-0",
+                )}
+              >
+                {presets.map((preset, index) => {
+                  const selected = preset === activePreset;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      role="option"
+                      aria-selected={selected}
+                      tabIndex={selected || (!activePreset && index === 0) ? 0 : -1}
+                      data-selected={selected ? "" : undefined}
+                      onKeyDown={onPresetKey}
+                      onClick={() => apply(preset.range())}
+                      className={cn(listItemClass, "cursor-pointer text-body-sm focus-visible:shadow-focus")}
+                    >
+                      {preset.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            <div className="p-4">
+              <Calendar
+                mode="range"
+                value={draft}
+                onValueChange={(next) => {
+                  const range = next as DateRange;
+                  setDraft(range);
+                  if (range.to && !showFooter) apply({ from: range.from, to: range.to });
+                }}
+                calendar={system}
+                min={min}
+                max={max}
+                disabledDates={disabledDates}
+                months={wide ? months : 1}
+                startLabel={startLabel}
+                endLabel={endLabel}
+                footer={
+                  showFooter && (
+                    <>
+                      <span className="text-body-sm text-muted tabular-nums">
+                        {draft ? `${format(draft.from)} – ${draft.to ? format(draft.to) : "…"}` : null}
+                      </span>
+                      <span className="flex gap-2">
+                        <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>
+                          {cancelLabel}
+                        </Button>
+                        <Button
+                          size="sm"
+                          disabled={!draft?.to}
+                          onClick={() => draft?.to && apply({ from: draft.from, to: draft.to })}
+                        >
+                          {applyLabel}
+                        </Button>
+                      </span>
+                    </>
+                  )
+                }
+              />
+            </div>
+          </BasePopover.Popup>
+        </BasePopover.Positioner>
+      </BasePopover.Portal>
+    </BasePopover.Root>
+  );
+}

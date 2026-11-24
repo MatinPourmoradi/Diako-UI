@@ -516,6 +516,48 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "Calendar": {
+    "items": [
+      "calendar"
+    ],
+    "files": [
+      "components/ui/calendar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CalendarProps": {
+    "items": [
+      "calendar"
+    ],
+    "files": [
+      "components/ui/calendar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DateRange": {
+    "items": [
+      "calendar"
+    ],
+    "files": [
+      "components/ui/calendar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "Combobox": {
     "items": [
       "combobox"
@@ -570,6 +612,142 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/select.tsx",
       "components/ui/spinner.tsx",
       "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DatePicker": {
+    "items": [
+      "date-picker"
+    ],
+    "files": [
+      "components/ui/date-picker.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/calendar.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DatePickerProps": {
+    "items": [
+      "date-picker"
+    ],
+    "files": [
+      "components/ui/date-picker.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/calendar.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DateRangePicker": {
+    "items": [
+      "date-range-picker"
+    ],
+    "files": [
+      "components/ui/date-range-picker.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/calendar.tsx",
+      "components/ui/date-picker.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DateRangePickerProps": {
+    "items": [
+      "date-range-picker"
+    ],
+    "files": [
+      "components/ui/date-range-picker.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/calendar.tsx",
+      "components/ui/date-picker.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DateRangePreset": {
+    "items": [
+      "date-range-picker"
+    ],
+    "files": [
+      "components/ui/date-range-picker.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/calendar.tsx",
+      "components/ui/date-picker.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DateRangeValue": {
+    "items": [
+      "date-range-picker"
+    ],
+    "files": [
+      "components/ui/date-range-picker.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/calendar.tsx",
+      "components/ui/date-picker.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -3886,6 +4064,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
 };
 
 export const coreFiles: string[] = [
+  "lib/calendar.ts",
   "lib/cn.ts",
   "lib/format.ts",
   "lib/halo-provider.tsx",
