@@ -114,10 +114,19 @@ export function FileThumb({ name, type, src, size = "md", className }: FileThumb
   }
   const ext = extension(name).slice(0, 4).toUpperCase();
   return (
-    <span aria-hidden className={cn(box, "content-center gap-0 [&_svg]:size-(--icon-md)", TONE[kind])}>
+    <span
+      aria-hidden
+      className={cn(
+        box,
+        // Icon and extension stacked with a gap; with no extension the icon is centred alone.
+        "flex flex-col items-center justify-center gap-0.5",
+        size === "lg" ? "[&_svg]:size-5" : "[&_svg]:size-4",
+        TONE[kind],
+      )}
+    >
       {kind === "zip" ? <FolderIcon /> : kind === "audio" ? <WaveIcon /> : <PageIcon />}
       {ext && kind !== "audio" && (
-        <span className="-mt-0.5 text-[9px] leading-none font-bold tracking-wide">{ext}</span>
+        <span className="text-[8px] leading-none font-bold tracking-wide">{ext}</span>
       )}
     </span>
   );
