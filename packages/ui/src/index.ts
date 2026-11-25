@@ -23,6 +23,12 @@ export { Checkbox, type CheckboxProps } from "./components/ui/checkbox.tsx";
 export { Divider, type DividerProps } from "./components/ui/divider.tsx";
 export { EmptyState, type EmptyStateProps } from "./components/ui/empty-state.tsx";
 export { Calendar, type CalendarProps, type DateRange } from "./components/ui/calendar.tsx";
+export {
+  ChoiceCard,
+  ChoiceCardGroup,
+  type ChoiceCardGroupProps,
+  type ChoiceCardProps,
+} from "./components/ui/choice-card.tsx";
 export { Combobox, type ComboboxOption, type ComboboxProps } from "./components/ui/combobox.tsx";
 export { DatePicker, type DatePickerProps } from "./components/ui/date-picker.tsx";
 export {
@@ -31,6 +37,20 @@ export {
   type DateRangePreset,
   type DateRangeValue,
 } from "./components/ui/date-range-picker.tsx";
+export {
+  FileItem,
+  FileUpload,
+  formatFileSize,
+  type FileItemProps,
+  type FileRejection,
+  type FileUploadProps,
+} from "./components/ui/file-upload.tsx";
+export {
+  FormActions,
+  FormSection,
+  type FormActionsProps,
+  type FormSectionProps,
+} from "./components/ui/form-section.tsx";
 export { FormField, useFormField, type FormFieldProps } from "./components/ui/form-field.tsx";
 export { IconButton, type IconButtonProps } from "./components/ui/icon-button.tsx";
 export { Input, type InputProps } from "./components/ui/input.tsx";
