@@ -1,9 +1,11 @@
-import { useId, useState, type DragEvent, type ReactNode } from "react";
+import { useId, useState, type ReactElement, type DragEvent, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
-import { formatNumber } from "../../lib/format.ts";
 import { useLocale } from "../../lib/halo-provider.tsx";
 import { buttonVariants } from "./button.tsx";
+import { FilePreview, FileThumb, useObjectUrl } from "./file-preview.tsx";
+import { formatFileSize } from "./file-size.ts";
 import { IconButton } from "./icon-button.tsx";
+import { Modal } from "./modal.tsx";
 import { Progress } from "./progress.tsx";
 import { CloseIcon } from "./status-icons.tsx";
 
@@ -202,14 +204,19 @@ export interface FileItemProps {
   error?: string;
   onRemove?: () => void;
   onRetry?: () => void;
-  /** Icon in the leading disc; default a document. */
+  /** The File itself: the row shows a thumbnail (image, video frame) or a tinted icon by kind, and a Preview button. */
+  file?: File;
+  /** A remote image or video URL for the thumbnail, when there is no local File. */
+  src?: string;
+  /** Replaces the automatic thumbnail. */
   icon?: ReactNode;
+  previewLabel?: string;
   removeLabel?: string;
   retryLabel?: string;
   className?: string;
 }
 
-const DocIcon = () => (
+const EyeIcon = () => (
   <svg
     aria-hidden
     viewBox="0 0 24 24"
@@ -219,8 +226,8 @@ const DocIcon = () => (
     strokeLinecap="round"
     strokeLinejoin="round"
   >
-    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-    <path d="M14 3v5h5" />
+    <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+    <circle cx="12" cy="12" r="3" />
   </svg>
 );
 const RetryIcon = () => (
@@ -237,18 +244,6 @@ const RetryIcon = () => (
   </svg>
 );
 
-/** Formats bytes as B / KB / MB / GB with locale digits. */
-export function formatFileSize(bytes: number, locale: "en" | "fa"): string {
-  const units = ["B", "KB", "MB", "GB"];
-  let value = bytes;
-  let unit = 0;
-  while (value >= 1024 && unit < units.length - 1) {
-    value /= 1024;
-    unit++;
-  }
-  return `${formatNumber(value, locale, { maximumFractionDigits: unit === 0 ? 0 : 1 })} ${units[unit]}`;
-}
-
 /** One file row: icon, name, then meta, a Progress bar or the error; retry and remove at inline-end. */
 export function FileItem({
   name,
@@ -259,13 +254,32 @@ export function FileItem({
   error,
   onRemove,
   onRetry,
+  file,
+  src,
   icon,
+  previewLabel,
   removeLabel,
   retryLabel,
   className,
 }: FileItemProps) {
   const locale = useLocale();
-  const details = meta ?? (size !== undefined ? formatFileSize(size, locale) : undefined);
+  const bytes = size ?? file?.size;
+  const details = meta ?? (bytes !== undefined ? formatFileSize(bytes, locale) : undefined);
+  const objectUrl = useObjectUrl(file);
+  const [open, setOpen] = useState(false);
+  const canPreview = !!file && state === "done";
+  const thumb: ReactElement = icon ? (
+    <span className="inline-grid size-10 shrink-0 place-items-center rounded-full bg-sunken text-secondary [&_svg]:size-(--icon-md)">
+      {icon}
+    </span>
+  ) : (
+    <FileThumb
+      name={name}
+      type={file?.type}
+      src={src ?? objectUrl}
+      className={cn(state === "error" && "opacity-60")}
+    />
+  );
   return (
     <div
       data-status={state}
@@ -275,14 +289,20 @@ export function FileItem({
         className,
       )}
     >
-      <span
-        className={cn(
-          "inline-grid size-10 shrink-0 place-items-center rounded-full bg-sunken text-secondary [&_svg]:size-(--icon-md)",
-          state === "error" && "bg-danger-subtle text-danger-ink",
-        )}
-      >
-        {icon ?? <DocIcon />}
-      </span>
+      {canPreview ? (
+        // Mouse shortcut to the Preview button; keyboard users reach that button instead.
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-hidden
+          onClick={() => setOpen(true)}
+          className="shrink-0 cursor-zoom-in rounded-item"
+        >
+          {thumb}
+        </button>
+      ) : (
+        thumb
+      )}
       <div className="grid min-w-0 flex-1 gap-1 text-body-sm">
         <span dir="auto" className="truncate font-medium text-primary">
           {name}
@@ -295,6 +315,15 @@ export function FileItem({
           details && <span className="text-caption text-muted">{details}</span>
         )}
       </div>
+      {canPreview && (
+        <IconButton
+          size="sm"
+          variant="ghost"
+          icon={<EyeIcon />}
+          aria-label={previewLabel ?? `Preview ${name}`}
+          onClick={() => setOpen(true)}
+        />
+      )}
       {state === "error" && onRetry && (
         <IconButton
           size="sm"
@@ -312,6 +341,11 @@ export function FileItem({
           aria-label={removeLabel ?? `Remove ${name}`}
           onClick={onRemove}
         />
+      )}
+      {file && (
+        <Modal open={open} onOpenChange={setOpen} title={name} size="xl">
+          {open && <FilePreview file={file} />}
+        </Modal>
       )}
     </div>
   );

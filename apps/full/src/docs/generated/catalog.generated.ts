@@ -1270,7 +1270,9 @@ export const catalog: CatalogEntry[] = [
     },
     "api": [
       "FileUpload",
-      "FileItem"
+      "FileItem",
+      "FilePreview",
+      "FileThumb"
     ],
     "related": []
   },
