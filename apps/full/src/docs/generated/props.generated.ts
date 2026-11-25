@@ -2786,13 +2786,25 @@ export const api: Record<string, ApiEntry> = {
         "name": "onFiles",
         "type": "(files: File[]) => void",
         "optional": false,
-        "description": ""
+        "description": "Accepted files (type and size checked)."
+      },
+      {
+        "name": "onReject",
+        "type": "(rejections: { file: File; reason: \"type\" | \"size\" }[]) => void",
+        "optional": true,
+        "description": "Files that failed accept or maxSizeMb, with the reason."
+      },
+      {
+        "name": "label",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Main line. Default \"Drop files here or browse\"."
       },
       {
         "name": "hint",
         "type": "string",
         "optional": true,
-        "description": ""
+        "description": "Accepted types and size limit; always state them."
       },
       {
         "name": "variant",
@@ -2803,6 +2815,18 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "disabled",
         "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -2826,6 +2850,12 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "size",
+        "type": "number",
+        "optional": true,
+        "description": "Bytes, shown locale-formatted when meta is not given."
+      },
+      {
         "name": "state",
         "type": "\"uploading\" | \"done\" | \"error\"",
         "optional": true,
@@ -2833,9 +2863,9 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "progress",
-        "type": "number",
+        "type": "number | null",
         "optional": true,
-        "description": ""
+        "description": "0–100; null for unknown."
       },
       {
         "name": "error",
@@ -2852,6 +2882,30 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "onRetry",
         "type": "() => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "removeLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "retryLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -2922,7 +2976,7 @@ export const api: Record<string, ApiEntry> = {
     "kind": "interface",
     "name": "ChoiceCardProps",
     "extends": [
-      "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"title\">"
+      "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"title\" | \"type\">"
     ],
     "members": [
       {
@@ -2946,6 +3000,49 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "end",
         "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "ChoiceCardGroupProps": {
+    "kind": "interface",
+    "name": "ChoiceCardGroupProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "legend",
+        "type": "React.ReactNode",
+        "optional": false,
+        "description": "The fieldset legend."
+      },
+      {
+        "name": "hideLegend",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "layout",
+        "type": "\"stack\" | \"grid\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "columns",
+        "type": "2 | 3",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -3010,6 +3107,12 @@ export const api: Record<string, ApiEntry> = {
         "name": "children",
         "type": "React.ReactNode",
         "optional": false,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]
@@ -5268,31 +5371,6 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
-  "FormActionsProps": {
-    "kind": "interface",
-    "name": "FormActionsProps",
-    "extends": [],
-    "members": [
-      {
-        "name": "children",
-        "type": "React.ReactNode",
-        "optional": false,
-        "description": "Cancel / secondary actions first, the confirming action last (reading order)."
-      },
-      {
-        "name": "sticky",
-        "type": "boolean",
-        "optional": true,
-        "description": "Stick to the bottom of the viewport while the form is dirty."
-      },
-      {
-        "name": "dirtyLabel",
-        "type": "string",
-        "optional": true,
-        "description": ""
-      }
-    ]
-  },
   "TimelineItemProps": {
     "kind": "interface",
     "name": "TimelineItemProps",
@@ -6014,6 +6092,56 @@ export const api: Record<string, ApiEntry> = {
         "name": "range",
         "type": "() => DateRangeValue",
         "optional": false,
+        "description": ""
+      }
+    ]
+  },
+  "FileRejection": {
+    "kind": "interface",
+    "name": "FileRejection",
+    "extends": [],
+    "members": [
+      {
+        "name": "file",
+        "type": "File",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "reason",
+        "type": "\"type\" | \"size\"",
+        "optional": false,
+        "description": ""
+      }
+    ]
+  },
+  "FormActionsProps": {
+    "kind": "interface",
+    "name": "FormActionsProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "optional": false,
+        "description": "Cancel / secondary actions first, the confirming action last (reading order)."
+      },
+      {
+        "name": "sticky",
+        "type": "boolean",
+        "optional": true,
+        "description": "Stick to the bottom of the viewport while the form is dirty, with dirtyLabel at inline-start."
+      },
+      {
+        "name": "dirtyLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]

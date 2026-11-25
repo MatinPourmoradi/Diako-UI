@@ -558,6 +558,62 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "ChoiceCard": {
+    "items": [
+      "choice-card"
+    ],
+    "files": [
+      "components/ui/choice-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ChoiceCardGroup": {
+    "items": [
+      "choice-card"
+    ],
+    "files": [
+      "components/ui/choice-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ChoiceCardGroupProps": {
+    "items": [
+      "choice-card"
+    ],
+    "files": [
+      "components/ui/choice-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ChoiceCardProps": {
+    "items": [
+      "choice-card"
+    ],
+    "files": [
+      "components/ui/choice-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "Combobox": {
     "items": [
       "combobox"
@@ -752,6 +808,200 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     "dependencies": [
       "@base-ui/react",
       "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FileItem": {
+    "items": [
+      "file-upload"
+    ],
+    "files": [
+      "components/ui/file-upload.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/progress.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FileUpload": {
+    "items": [
+      "file-upload"
+    ],
+    "files": [
+      "components/ui/file-upload.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/progress.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "formatFileSize": {
+    "items": [
+      "file-upload"
+    ],
+    "files": [
+      "components/ui/file-upload.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/progress.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FileItemProps": {
+    "items": [
+      "file-upload"
+    ],
+    "files": [
+      "components/ui/file-upload.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/progress.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FileRejection": {
+    "items": [
+      "file-upload"
+    ],
+    "files": [
+      "components/ui/file-upload.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/progress.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FileUploadProps": {
+    "items": [
+      "file-upload"
+    ],
+    "files": [
+      "components/ui/file-upload.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/progress.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FormActions": {
+    "items": [
+      "form-section"
+    ],
+    "files": [
+      "components/ui/form-section.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FormSection": {
+    "items": [
+      "form-section"
+    ],
+    "files": [
+      "components/ui/form-section.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FormActionsProps": {
+    "items": [
+      "form-section"
+    ],
+    "files": [
+      "components/ui/form-section.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FormSectionProps": {
+    "items": [
+      "form-section"
+    ],
+    "files": [
+      "components/ui/form-section.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
       "clsx",
       "gsap",
       "tailwind-merge"
