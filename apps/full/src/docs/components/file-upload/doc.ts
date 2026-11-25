@@ -9,7 +9,7 @@ const doc: ComponentDoc = {
     {
       title: "Dropzone with file rows",
       description:
-        "Drop or browse. accept and maxSizeMb are checked: accepted files go to onFiles, the rest to onReject with a reason.",
+        "Drop or browse. accept and maxSizeMb are checked: accepted files go to onFiles, the rest to onReject with a reason. Pass the File to FileItem for a thumbnail by kind and a Preview: image, video, audio, PDF, a CSV table, text, or a ZIP's folder tree.",
       Component: Import,
       code: importCode,
     },

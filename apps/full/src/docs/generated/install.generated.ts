@@ -813,6 +813,100 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "FilePreview": {
+    "items": [
+      "file-preview"
+    ],
+    "files": [
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FileThumb": {
+    "items": [
+      "file-preview"
+    ],
+    "files": [
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "useObjectUrl": {
+    "items": [
+      "file-preview"
+    ],
+    "files": [
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FilePreviewProps": {
+    "items": [
+      "file-preview"
+    ],
+    "files": [
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FileThumbProps": {
+    "items": [
+      "file-preview"
+    ],
+    "files": [
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "formatFileSize": {
+    "items": [
+      "file-size"
+    ],
+    "files": [
+      "components/ui/file-size.ts"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "FileItem": {
     "items": [
       "file-upload"
@@ -821,12 +915,16 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/file-upload.tsx",
       "components/ui/button.tsx",
       "components/ui/spinner.tsx",
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
       "components/ui/icon-button.tsx",
       "components/ui/tooltip.tsx",
       "components/ui/unread-dot.tsx",
+      "components/ui/modal.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/status-icons.tsx",
       "components/ui/progress.tsx",
-      "components/ui/skeleton.tsx",
-      "components/ui/status-icons.tsx"
+      "components/ui/skeleton.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -844,35 +942,16 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/file-upload.tsx",
       "components/ui/button.tsx",
       "components/ui/spinner.tsx",
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
       "components/ui/icon-button.tsx",
       "components/ui/tooltip.tsx",
       "components/ui/unread-dot.tsx",
+      "components/ui/modal.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/status-icons.tsx",
       "components/ui/progress.tsx",
-      "components/ui/skeleton.tsx",
-      "components/ui/status-icons.tsx"
-    ],
-    "dependencies": [
-      "@base-ui/react",
-      "class-variance-authority",
-      "clsx",
-      "gsap",
-      "tailwind-merge"
-    ]
-  },
-  "formatFileSize": {
-    "items": [
-      "file-upload"
-    ],
-    "files": [
-      "components/ui/file-upload.tsx",
-      "components/ui/button.tsx",
-      "components/ui/spinner.tsx",
-      "components/ui/icon-button.tsx",
-      "components/ui/tooltip.tsx",
-      "components/ui/unread-dot.tsx",
-      "components/ui/progress.tsx",
-      "components/ui/skeleton.tsx",
-      "components/ui/status-icons.tsx"
+      "components/ui/skeleton.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -890,12 +969,16 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/file-upload.tsx",
       "components/ui/button.tsx",
       "components/ui/spinner.tsx",
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
       "components/ui/icon-button.tsx",
       "components/ui/tooltip.tsx",
       "components/ui/unread-dot.tsx",
+      "components/ui/modal.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/status-icons.tsx",
       "components/ui/progress.tsx",
-      "components/ui/skeleton.tsx",
-      "components/ui/status-icons.tsx"
+      "components/ui/skeleton.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -913,12 +996,16 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/file-upload.tsx",
       "components/ui/button.tsx",
       "components/ui/spinner.tsx",
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
       "components/ui/icon-button.tsx",
       "components/ui/tooltip.tsx",
       "components/ui/unread-dot.tsx",
+      "components/ui/modal.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/status-icons.tsx",
       "components/ui/progress.tsx",
-      "components/ui/skeleton.tsx",
-      "components/ui/status-icons.tsx"
+      "components/ui/skeleton.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -936,12 +1023,16 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/file-upload.tsx",
       "components/ui/button.tsx",
       "components/ui/spinner.tsx",
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
       "components/ui/icon-button.tsx",
       "components/ui/tooltip.tsx",
       "components/ui/unread-dot.tsx",
+      "components/ui/modal.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/status-icons.tsx",
       "components/ui/progress.tsx",
-      "components/ui/skeleton.tsx",
-      "components/ui/status-icons.tsx"
+      "components/ui/skeleton.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -4316,6 +4407,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
 export const coreFiles: string[] = [
   "lib/calendar.ts",
   "lib/cn.ts",
+  "lib/file-preview.ts",
   "lib/format.ts",
   "lib/halo-provider.tsx",
   "lib/merge-refs.ts",

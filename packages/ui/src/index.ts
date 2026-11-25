@@ -38,13 +38,21 @@ export {
   type DateRangeValue,
 } from "./components/ui/date-range-picker.tsx";
 export {
+  FilePreview,
+  FileThumb,
+  useObjectUrl,
+  type FilePreviewProps,
+  type FileThumbProps,
+} from "./components/ui/file-preview.tsx";
+export { formatFileSize } from "./components/ui/file-size.ts";
+export {
   FileItem,
   FileUpload,
-  formatFileSize,
   type FileItemProps,
   type FileRejection,
   type FileUploadProps,
 } from "./components/ui/file-upload.tsx";
+export { fileKind, type FileKind } from "./lib/file-preview.ts";
 export {
   FormActions,
   FormSection,

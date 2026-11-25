@@ -171,6 +171,14 @@
       "halokit-source": "./src/components/signature/figure.tsx",
       "default": "./dist/figure.js"
     },
+    "./file-preview": {
+      "halokit-source": "./src/lib/file-preview.ts",
+      "default": "./dist/file-preview.js"
+    },
+    "./file-size": {
+      "halokit-source": "./src/components/ui/file-size.ts",
+      "default": "./dist/file-size.js"
+    },
     "./file-upload": {
       "halokit-source": "./src/components/ui/file-upload.tsx",
       "default": "./dist/file-upload.js"
@@ -440,6 +448,8 @@
       "./dropdown-menu": "./dist/dropdown-menu.js",
       "./empty-state": "./dist/empty-state.js",
       "./figure": "./dist/figure.js",
+      "./file-preview": "./dist/file-preview.js",
+      "./file-size": "./dist/file-size.js",
       "./file-upload": "./dist/file-upload.js",
       "./floating-rail": "./dist/floating-rail.js",
       "./form-field": "./dist/form-field.js",

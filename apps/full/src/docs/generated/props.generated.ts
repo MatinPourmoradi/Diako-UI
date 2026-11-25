@@ -2886,8 +2886,26 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "file",
+        "type": "File",
+        "optional": true,
+        "description": "The File: a thumbnail by kind (image, video frame, tinted icon) and a Preview button that opens FilePreview."
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "optional": true,
+        "description": "Remote image or video URL for the thumbnail."
+      },
+      {
         "name": "icon",
         "type": "React.ReactNode",
+        "optional": true,
+        "description": "Replaces the automatic thumbnail."
+      },
+      {
+        "name": "previewLabel",
+        "type": "string",
         "optional": true,
         "description": ""
       },
@@ -2900,6 +2918,74 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "retryLabel",
         "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "FilePreviewProps": {
+    "kind": "interface",
+    "name": "FilePreviewProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "file",
+        "type": "File",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "zipCountLabel",
+        "type": "(files: number, folders: number) => string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "unsupportedLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "FileThumbProps": {
+    "kind": "interface",
+    "name": "FileThumbProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "name",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "size",
+        "type": "\"md\" | \"lg\"",
         "optional": true,
         "description": ""
       },
