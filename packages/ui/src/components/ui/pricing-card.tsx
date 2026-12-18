@@ -30,7 +30,7 @@ const CheckIcon = () => (
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth={2}
+    strokeWidth={2.5}
     strokeLinecap="round"
     strokeLinejoin="round"
     className="mt-0.5 size-(--icon-sm) shrink-0"
@@ -85,9 +85,16 @@ export function PricingCard({
       <ul className="m-0 grid flex-1 list-none content-start gap-3 p-0 text-body-sm">
         {features.map((feature, index) => (
           <li key={index} className="flex items-start gap-2">
-            <span className={featured ? "text-accent" : "text-success-ink"}>
-              <CheckIcon />
-            </span>
+            {featured ? (
+              // A lime disc with a dark check: readable on the ink card in both themes (lime alone is not on the light inverse of dark mode).
+              <span className="mt-0.5 grid size-(--icon-sm) shrink-0 place-items-center rounded-full bg-accent text-on-accent [&_svg]:mt-0 [&_svg]:size-3">
+                <CheckIcon />
+              </span>
+            ) : (
+              <span className="text-success-ink">
+                <CheckIcon />
+              </span>
+            )}
             <span className="min-w-0">{feature}</span>
           </li>
         ))}
