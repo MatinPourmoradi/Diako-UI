@@ -2191,15 +2191,51 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "groups",
-        "type": "{ label: string; items: { id: string; label: string; icon?: React.ReactNode; shortcut?: string[]; onSelect: () => void }[] }[]",
+        "type": "{ label: string; items: { id: string; label: string; icon?: React.ReactNode; /** Extra search words. */ keywords?: string[]; shortcut?: string[]; hint?: string; onSelect: () => void }[] }[]",
         "optional": false,
         "description": ""
+      },
+      {
+        "name": "recent",
+        "type": "{ id: string; label: string; icon?: React.ReactNode; keywords?: string[]; shortcut?: string[]; hint?: string; onSelect: () => void }[]",
+        "optional": true,
+        "description": "\"Recent\" group while the search is empty."
+      },
+      {
+        "name": "recentLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "hotkey",
+        "type": "boolean",
+        "optional": true,
+        "description": "⌘K / Ctrl+K toggles it. Default true."
       },
       {
         "name": "placeholder",
         "type": "string",
         "optional": true,
         "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "emptyText",
+        "type": "(query: string) => React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "hints",
+        "type": "{ navigate: string; select: string; close: string } | null",
+        "optional": true,
+        "description": "null hides the footer."
       }
     ]
   },
@@ -6803,6 +6839,74 @@ export const api: Record<string, ApiEntry> = {
         "name": "disabled",
         "type": "boolean",
         "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "CommandItem": {
+    "kind": "interface",
+    "name": "CommandItem",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "keywords",
+        "type": "string[]",
+        "optional": true,
+        "description": "Extra words that should find this item (\"invoices\" for Billing)."
+      },
+      {
+        "name": "shortcut",
+        "type": "string[]",
+        "optional": true,
+        "description": "Shown at inline-end, e.g. [\"Mod\", \"B\"]. Display only: wire the shortcut yourself."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "optional": true,
+        "description": "Short text after the label (\"Page\", \"Customer\")."
+      },
+      {
+        "name": "onSelect",
+        "type": "() => void",
+        "optional": false,
+        "description": ""
+      }
+    ]
+  },
+  "CommandGroup": {
+    "kind": "interface",
+    "name": "CommandGroup",
+    "extends": [],
+    "members": [
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "items",
+        "type": "CommandItem[]",
+        "optional": false,
         "description": ""
       }
     ]
