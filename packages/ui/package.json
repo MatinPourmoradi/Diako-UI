@@ -255,6 +255,10 @@
       "halokit-source": "./src/components/ui/input-group.tsx",
       "default": "./dist/input-group.js"
     },
+    "./kanban-board": {
+      "halokit-source": "./src/components/ui/kanban-board.tsx",
+      "default": "./dist/kanban-board.js"
+    },
     "./kbd": {
       "halokit-source": "./src/components/ui/kbd.tsx",
       "default": "./dist/kbd.js"
@@ -529,6 +533,7 @@
       "./inline-edit": "./dist/inline-edit.js",
       "./input": "./dist/input.js",
       "./input-group": "./dist/input-group.js",
+      "./kanban-board": "./dist/kanban-board.js",
       "./kbd": "./dist/kbd.js",
       "./link": "./dist/link.js",
       "./list": "./dist/list.js",
