@@ -3151,6 +3151,201 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "DonutChart": {
+    "items": [
+      "donut-chart"
+    ],
+    "files": [
+      "components/ui/donut-chart.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DonutChartPart": {
+    "items": [
+      "donut-chart"
+    ],
+    "files": [
+      "components/ui/donut-chart.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DonutChartProps": {
+    "items": [
+      "donut-chart"
+    ],
+    "files": [
+      "components/ui/donut-chart.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Heatmap": {
+    "items": [
+      "heatmap"
+    ],
+    "files": [
+      "components/ui/heatmap.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "HeatmapProps": {
+    "items": [
+      "heatmap"
+    ],
+    "files": [
+      "components/ui/heatmap.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ChartCard": {
+    "items": [
+      "chart-card"
+    ],
+    "files": [
+      "components/ui/chart-card.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/segmented-control.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/stat-card.tsx",
+      "components/signature/figure.tsx",
+      "components/ui/badge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ChartCardMarker": {
+    "items": [
+      "chart-card"
+    ],
+    "files": [
+      "components/ui/chart-card.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/segmented-control.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/stat-card.tsx",
+      "components/signature/figure.tsx",
+      "components/ui/badge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ChartCardProps": {
+    "items": [
+      "chart-card"
+    ],
+    "files": [
+      "components/ui/chart-card.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/segmented-control.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/stat-card.tsx",
+      "components/signature/figure.tsx",
+      "components/ui/badge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ChartCardSeries": {
+    "items": [
+      "chart-card"
+    ],
+    "files": [
+      "components/ui/chart-card.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/segmented-control.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/stat-card.tsx",
+      "components/signature/figure.tsx",
+      "components/ui/badge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ChartCardX": {
+    "items": [
+      "chart-card"
+    ],
+    "files": [
+      "components/ui/chart-card.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/segmented-control.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/stat-card.tsx",
+      "components/signature/figure.tsx",
+      "components/ui/badge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "InlineEdit": {
     "items": [
       "inline-edit"

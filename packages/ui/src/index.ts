@@ -162,6 +162,15 @@ export { ProgressRing, type ProgressRingProps } from "./components/ui/progress-r
 export { Sparkline, type SparklineProps } from "./components/ui/sparkline.tsx";
 export { BarChart, type BarChartProps, type BarChartSeries } from "./components/ui/bar-chart.tsx";
 export { LineChart, type LineChartProps, type LineChartSeries } from "./components/ui/line-chart.tsx";
+export { DonutChart, type DonutChartPart, type DonutChartProps } from "./components/ui/donut-chart.tsx";
+export { Heatmap, type HeatmapProps } from "./components/ui/heatmap.tsx";
+export {
+  ChartCard,
+  type ChartCardMarker,
+  type ChartCardProps,
+  type ChartCardSeries,
+  type ChartCardX,
+} from "./components/ui/chart-card.tsx";
 export { InlineEdit, type InlineEditProps } from "./components/ui/inline-edit.tsx";
 export { Rating, type RatingProps } from "./components/ui/rating.tsx";
 export { Select, type SelectOption, type SelectProps } from "./components/ui/select.tsx";
