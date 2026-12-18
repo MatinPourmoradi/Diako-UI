@@ -4,6 +4,7 @@ import { cn } from "../../lib/cn.ts";
 import { mergeRefs } from "../../lib/merge-refs.ts";
 import { fieldBox, fieldControl, type FieldBoxVariants } from "./field-box.ts";
 import { useFormField } from "./form-field.tsx";
+import { useInputGroupDescribedBy } from "./input-group.tsx";
 import { Kbd } from "./kbd.tsx";
 
 export interface InputProps extends Omit<ComponentProps<"input">, "size"> {
@@ -62,6 +63,7 @@ export function Input({
   ...props
 }: InputProps) {
   const field = useFormField();
+  const describedBy = useInputGroupDescribedBy(props["aria-describedby"]);
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Clicking the box's padding or icons focuses the input, like a native field.
@@ -85,6 +87,7 @@ export function Input({
         readOnly={readOnly}
         required={required}
         aria-required={required || field.required || undefined}
+        aria-describedby={describedBy}
         {...(invalid && { "aria-invalid": true })}
         className={cn(fieldControl, "h-full", inputClassName)}
       />

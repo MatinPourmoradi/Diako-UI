@@ -516,6 +516,588 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "Calendar": {
+    "items": [
+      "calendar"
+    ],
+    "files": [
+      "components/ui/calendar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CalendarProps": {
+    "items": [
+      "calendar"
+    ],
+    "files": [
+      "components/ui/calendar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DateRange": {
+    "items": [
+      "calendar"
+    ],
+    "files": [
+      "components/ui/calendar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ChoiceCard": {
+    "items": [
+      "choice-card"
+    ],
+    "files": [
+      "components/ui/choice-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ChoiceCardGroup": {
+    "items": [
+      "choice-card"
+    ],
+    "files": [
+      "components/ui/choice-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ChoiceCardGroupProps": {
+    "items": [
+      "choice-card"
+    ],
+    "files": [
+      "components/ui/choice-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ChoiceCardProps": {
+    "items": [
+      "choice-card"
+    ],
+    "files": [
+      "components/ui/choice-card.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Combobox": {
+    "items": [
+      "combobox"
+    ],
+    "files": [
+      "components/ui/combobox.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ComboboxOption": {
+    "items": [
+      "combobox"
+    ],
+    "files": [
+      "components/ui/combobox.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ComboboxProps": {
+    "items": [
+      "combobox"
+    ],
+    "files": [
+      "components/ui/combobox.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DatePicker": {
+    "items": [
+      "date-picker"
+    ],
+    "files": [
+      "components/ui/date-picker.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/calendar.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DatePickerProps": {
+    "items": [
+      "date-picker"
+    ],
+    "files": [
+      "components/ui/date-picker.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/calendar.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DateRangePicker": {
+    "items": [
+      "date-range-picker"
+    ],
+    "files": [
+      "components/ui/date-range-picker.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/calendar.tsx",
+      "components/ui/date-picker.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DateRangePickerProps": {
+    "items": [
+      "date-range-picker"
+    ],
+    "files": [
+      "components/ui/date-range-picker.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/calendar.tsx",
+      "components/ui/date-picker.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DateRangePreset": {
+    "items": [
+      "date-range-picker"
+    ],
+    "files": [
+      "components/ui/date-range-picker.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/calendar.tsx",
+      "components/ui/date-picker.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DateRangeValue": {
+    "items": [
+      "date-range-picker"
+    ],
+    "files": [
+      "components/ui/date-range-picker.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/calendar.tsx",
+      "components/ui/date-picker.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FilePreview": {
+    "items": [
+      "file-preview"
+    ],
+    "files": [
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FileThumb": {
+    "items": [
+      "file-preview"
+    ],
+    "files": [
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "useObjectUrl": {
+    "items": [
+      "file-preview"
+    ],
+    "files": [
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FilePreviewProps": {
+    "items": [
+      "file-preview"
+    ],
+    "files": [
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FileThumbProps": {
+    "items": [
+      "file-preview"
+    ],
+    "files": [
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "formatFileSize": {
+    "items": [
+      "file-size"
+    ],
+    "files": [
+      "components/ui/file-size.ts"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FileItem": {
+    "items": [
+      "file-upload"
+    ],
+    "files": [
+      "components/ui/file-upload.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/modal.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/status-icons.tsx",
+      "components/ui/progress.tsx",
+      "components/ui/skeleton.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FileUpload": {
+    "items": [
+      "file-upload"
+    ],
+    "files": [
+      "components/ui/file-upload.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/modal.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/status-icons.tsx",
+      "components/ui/progress.tsx",
+      "components/ui/skeleton.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FileItemProps": {
+    "items": [
+      "file-upload"
+    ],
+    "files": [
+      "components/ui/file-upload.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/modal.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/status-icons.tsx",
+      "components/ui/progress.tsx",
+      "components/ui/skeleton.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FileRejection": {
+    "items": [
+      "file-upload"
+    ],
+    "files": [
+      "components/ui/file-upload.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/modal.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/status-icons.tsx",
+      "components/ui/progress.tsx",
+      "components/ui/skeleton.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FileUploadProps": {
+    "items": [
+      "file-upload"
+    ],
+    "files": [
+      "components/ui/file-upload.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/modal.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/status-icons.tsx",
+      "components/ui/progress.tsx",
+      "components/ui/skeleton.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FormActions": {
+    "items": [
+      "form-section"
+    ],
+    "files": [
+      "components/ui/form-section.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FormSection": {
+    "items": [
+      "form-section"
+    ],
+    "files": [
+      "components/ui/form-section.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FormActionsProps": {
+    "items": [
+      "form-section"
+    ],
+    "files": [
+      "components/ui/form-section.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FormSectionProps": {
+    "items": [
+      "form-section"
+    ],
+    "files": [
+      "components/ui/form-section.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "FormField": {
     "items": [
       "form-field"
@@ -604,6 +1186,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/input.tsx",
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
       "components/ui/kbd.tsx"
     ],
     "dependencies": [
@@ -622,11 +1205,68 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/input.tsx",
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
       "components/ui/kbd.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
       "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "InputGroup": {
+    "items": [
+      "input-group"
+    ],
+    "files": [
+      "components/ui/input-group.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "InputGroupAddon": {
+    "items": [
+      "input-group"
+    ],
+    "files": [
+      "components/ui/input-group.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "InputGroupAddonProps": {
+    "items": [
+      "input-group"
+    ],
+    "files": [
+      "components/ui/input-group.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "InputGroupProps": {
+    "items": [
+      "input-group"
+    ],
+    "files": [
+      "components/ui/input-group.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
       "clsx",
       "gsap",
       "tailwind-merge"
@@ -727,7 +1367,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     "files": [
       "components/ui/number-input.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -744,11 +1385,40 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     "files": [
       "components/ui/number-input.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
       "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "OTPInput": {
+    "items": [
+      "otp-input"
+    ],
+    "files": [
+      "components/ui/otp-input.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "OTPInputProps": {
+    "items": [
+      "otp-input"
+    ],
+    "files": [
+      "components/ui/otp-input.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
       "clsx",
       "gsap",
       "tailwind-merge"
@@ -763,6 +1433,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/input.tsx",
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
       "components/ui/kbd.tsx"
     ],
     "dependencies": [
@@ -782,6 +1453,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/input.tsx",
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
       "components/ui/kbd.tsx"
     ],
     "dependencies": [
@@ -801,6 +1473,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/input.tsx",
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
       "components/ui/kbd.tsx"
     ],
     "dependencies": [
@@ -905,6 +1578,84 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "InlineEdit": {
+    "items": [
+      "inline-edit"
+    ],
+    "files": [
+      "components/ui/inline-edit.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/input.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/kbd.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "InlineEditProps": {
+    "items": [
+      "inline-edit"
+    ],
+    "files": [
+      "components/ui/inline-edit.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/input.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/kbd.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Rating": {
+    "items": [
+      "rating"
+    ],
+    "files": [
+      "components/ui/rating.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "RatingProps": {
+    "items": [
+      "rating"
+    ],
+    "files": [
+      "components/ui/rating.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "Select": {
     "items": [
       "select"
@@ -912,7 +1663,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     "files": [
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -929,7 +1681,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     "files": [
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -946,7 +1699,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     "files": [
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -976,6 +1730,34 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/skeleton.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Slider": {
+    "items": [
+      "slider"
+    ],
+    "files": [
+      "components/ui/slider.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SliderProps": {
+    "items": [
+      "slider"
+    ],
+    "files": [
+      "components/ui/slider.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -1103,6 +1885,114 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "dependencies": [
       "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SwatchPicker": {
+    "items": [
+      "swatch-picker"
+    ],
+    "files": [
+      "components/ui/swatch-picker.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SwatchOption": {
+    "items": [
+      "swatch-picker"
+    ],
+    "files": [
+      "components/ui/swatch-picker.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SwatchPickerProps": {
+    "items": [
+      "swatch-picker"
+    ],
+    "files": [
+      "components/ui/swatch-picker.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TagInput": {
+    "items": [
+      "tag-input"
+    ],
+    "files": [
+      "components/ui/tag-input.tsx",
+      "components/ui/combobox.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TagInputOption": {
+    "items": [
+      "tag-input"
+    ],
+    "files": [
+      "components/ui/tag-input.tsx",
+      "components/ui/combobox.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TagInputProps": {
+    "items": [
+      "tag-input"
+    ],
+    "files": [
+      "components/ui/tag-input.tsx",
+      "components/ui/combobox.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/select.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
       "clsx",
       "gsap",
       "tailwind-merge"
@@ -1711,6 +2601,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
       "components/signature/figure.tsx",
       "components/signature/tile.tsx"
     ],
@@ -1731,6 +2622,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
       "components/signature/figure.tsx",
       "components/signature/tile.tsx"
     ],
@@ -2075,7 +2967,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/popover.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2094,7 +2987,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/popover.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2113,7 +3007,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/popover.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2132,7 +3027,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/popover.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2151,7 +3047,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/popover.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2172,6 +3069,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/input.tsx",
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
       "components/ui/kbd.tsx",
       "components/ui/overlay.tsx",
       "components/ui/icon-button.tsx",
@@ -2198,6 +3096,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/input.tsx",
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
       "components/ui/kbd.tsx",
       "components/ui/overlay.tsx",
       "components/ui/icon-button.tsx",
@@ -2265,7 +3164,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/dropdown-menu.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2283,7 +3183,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/dropdown-menu.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2301,7 +3202,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/dropdown-menu.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2320,7 +3222,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/popover.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2339,7 +3242,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/popover.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2358,7 +3262,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/popover.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2377,7 +3282,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/popover.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2441,6 +3347,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
       "components/ui/tabs.tsx",
       "components/ui/badge.tsx"
     ],
@@ -2462,6 +3369,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
       "components/ui/tabs.tsx",
       "components/ui/badge.tsx"
     ],
@@ -2483,6 +3391,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
       "components/ui/tabs.tsx",
       "components/ui/badge.tsx"
     ],
@@ -2504,6 +3413,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
       "components/ui/tabs.tsx",
       "components/ui/badge.tsx"
     ],
@@ -2525,6 +3435,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
       "components/ui/tabs.tsx",
       "components/ui/badge.tsx"
     ],
@@ -2544,7 +3455,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/popover.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2562,7 +3474,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/popover.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2580,7 +3493,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/popover.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2598,7 +3512,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/popover.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2616,7 +3531,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/popover.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2638,7 +3554,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/dropdown-menu.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2660,7 +3577,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/dropdown-menu.tsx",
       "components/ui/select.tsx",
       "components/ui/field-box.ts",
-      "components/ui/form-field.tsx"
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -3579,7 +4497,9 @@ export const installByExport: Record<string, { items: string[]; files: string[];
 };
 
 export const coreFiles: string[] = [
+  "lib/calendar.ts",
   "lib/cn.ts",
+  "lib/file-preview.ts",
   "lib/format.ts",
   "lib/halo-provider.tsx",
   "lib/merge-refs.ts",

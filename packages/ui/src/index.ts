@@ -22,13 +22,57 @@ export { Card, type CardProps } from "./components/ui/card.tsx";
 export { Checkbox, type CheckboxProps } from "./components/ui/checkbox.tsx";
 export { Divider, type DividerProps } from "./components/ui/divider.tsx";
 export { EmptyState, type EmptyStateProps } from "./components/ui/empty-state.tsx";
+export { Calendar, type CalendarProps, type DateRange } from "./components/ui/calendar.tsx";
+export {
+  ChoiceCard,
+  ChoiceCardGroup,
+  type ChoiceCardGroupProps,
+  type ChoiceCardProps,
+} from "./components/ui/choice-card.tsx";
+export { Combobox, type ComboboxOption, type ComboboxProps } from "./components/ui/combobox.tsx";
+export { DatePicker, type DatePickerProps } from "./components/ui/date-picker.tsx";
+export {
+  DateRangePicker,
+  type DateRangePickerProps,
+  type DateRangePreset,
+  type DateRangeValue,
+} from "./components/ui/date-range-picker.tsx";
+export {
+  FilePreview,
+  FileThumb,
+  useObjectUrl,
+  type FilePreviewProps,
+  type FileThumbProps,
+} from "./components/ui/file-preview.tsx";
+export { formatFileSize } from "./components/ui/file-size.ts";
+export {
+  FileItem,
+  FileUpload,
+  type FileItemProps,
+  type FileRejection,
+  type FileUploadProps,
+} from "./components/ui/file-upload.tsx";
+export { fileKind, type FileKind } from "./lib/file-preview.ts";
+export {
+  FormActions,
+  FormSection,
+  type FormActionsProps,
+  type FormSectionProps,
+} from "./components/ui/form-section.tsx";
 export { FormField, useFormField, type FormFieldProps } from "./components/ui/form-field.tsx";
 export { IconButton, type IconButtonProps } from "./components/ui/icon-button.tsx";
 export { Input, type InputProps } from "./components/ui/input.tsx";
+export {
+  InputGroup,
+  InputGroupAddon,
+  type InputGroupAddonProps,
+  type InputGroupProps,
+} from "./components/ui/input-group.tsx";
 export { Kbd, type KbdProps } from "./components/ui/kbd.tsx";
 export { LoadingOverlay, type LoadingOverlayProps } from "./components/ui/loading-overlay.tsx";
 export { Link, type LinkProps } from "./components/ui/link.tsx";
 export { NumberInput, type NumberInputProps } from "./components/ui/number-input.tsx";
+export { OTPInput, type OTPInputProps } from "./components/ui/otp-input.tsx";
 export {
   PasswordInput,
   type PasswordInputProps,
@@ -36,12 +80,17 @@ export {
 } from "./components/ui/password-input.tsx";
 export { Progress, type ProgressProps } from "./components/ui/progress.tsx";
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from "./components/ui/radio.tsx";
+export { InlineEdit, type InlineEditProps } from "./components/ui/inline-edit.tsx";
+export { Rating, type RatingProps } from "./components/ui/rating.tsx";
 export { Select, type SelectOption, type SelectProps } from "./components/ui/select.tsx";
 export { Skeleton, type SkeletonProps } from "./components/ui/skeleton.tsx";
+export { Slider, type SliderProps } from "./components/ui/slider.tsx";
 export { Spinner, type SpinnerProps } from "./components/ui/spinner.tsx";
 export { StatCard, type StatCardProps } from "./components/ui/stat-card.tsx";
 export { StatusDot, type StatusDotProps } from "./components/ui/status-dot.tsx";
 export { Switch, type SwitchProps } from "./components/ui/switch.tsx";
+export { SwatchPicker, type SwatchOption, type SwatchPickerProps } from "./components/ui/swatch-picker.tsx";
+export { TagInput, type TagInputOption, type TagInputProps } from "./components/ui/tag-input.tsx";
 export { Textarea, type TextareaProps } from "./components/ui/textarea.tsx";
 export {
   BentoGrid,

@@ -18,4 +18,4 @@ A dashed dropzone plus a list of files with progress, success and error rows.
 
 **Don't.** Always state accepted types and size limit in the dropzone.
 
-**React API.** `FileUpload`, `FileItem` — props in `index.d.ts`. The consumer provides content (labels, icons, data) and handlers; the component owns layout, states and tokens. Markup and class names in `preview.html` are the reference to port.
+**React API.** `FileUpload`, `FileItem`, `FilePreview`, `FileThumb` — props in `index.d.ts`. The consumer provides content (labels, icons, data) and handlers; the component owns layout, states and tokens. Markup and class names in `preview.html` are the reference to port.
