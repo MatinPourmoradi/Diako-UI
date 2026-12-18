@@ -2239,6 +2239,37 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "CommandPaletteTriggerProps": {
+    "kind": "interface",
+    "name": "CommandPaletteTriggerProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "onClick",
+        "type": "() => void",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": true,
+        "description": "Default \"Search…\"."
+      },
+      {
+        "name": "showShortcut",
+        "type": "boolean",
+        "optional": true,
+        "description": "⌘K chip. Default true."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
   "TreeNode": {
     "kind": "interface",
     "name": "TreeNode",

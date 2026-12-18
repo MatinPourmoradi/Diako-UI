@@ -7,7 +7,7 @@ const doc: ComponentDoc = {
     {
       title: "Global quick navigation",
       description:
-        "Press ⌘K (Ctrl+K) anywhere, or the button. Groups of pages and actions; recent items while the search is empty; keywords find items by other words (“invoices” finds Billing). The highlight follows arrows and the pointer; Enter runs the item and closes.",
+        "Press ⌘K (Ctrl+K) anywhere, or CommandPaletteTrigger: a soft search field with the shortcut chip, made for the Topbar. Groups of pages and actions; recent items while the search is empty; keywords find items by other words (“invoices” finds Billing). The highlight follows arrows and the pointer; Enter runs the item and closes.",
       Component: Global,
       code: globalCode,
     },

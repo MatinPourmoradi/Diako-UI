@@ -2,6 +2,7 @@ import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Dialog } from "@base-ui/react/dialog";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
+import { fieldBox } from "./field-box.ts";
 import { Kbd } from "./kbd.tsx";
 import { backdropClass, surfaceClass } from "./overlay.tsx";
 
@@ -38,6 +39,15 @@ export interface CommandPaletteProps {
   emptyText?: (query: string) => ReactNode;
   /** Footer hints. Pass null to hide the footer. */
   hints?: { navigate: string; select: string; close: string } | null;
+}
+
+export interface CommandPaletteTriggerProps {
+  onClick: () => void;
+  /** Placeholder-style text. Default "Search…". */
+  label?: string;
+  /** Show the ⌘K / Ctrl+K chip at inline-end. Default true. */
+  showShortcut?: boolean;
+  className?: string;
 }
 
 const SearchIcon = () => (
@@ -235,5 +245,34 @@ export function CommandPalette({
         </Dialog.Viewport>
       </Dialog.Portal>
     </Dialog.Root>
+  );
+}
+
+/**
+ * The button that opens a CommandPalette, drawn as a soft search field: icon, muted text, and the ⌘K chip at
+ * inline-end. Put it in the Topbar. Below 640px pass className="w-auto" and a short label, or use an
+ * IconButton.
+ */
+export function CommandPaletteTrigger({
+  onClick,
+  label = "Search…",
+  showShortcut = true,
+  className,
+}: CommandPaletteTriggerProps) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-haspopup="dialog"
+      className={cn(
+        fieldBox({ variant: "soft", size: "md" }),
+        "w-60 max-w-full cursor-pointer text-start text-field-placeholder outline-none hover:text-secondary focus-visible:shadow-focus",
+        className,
+      )}
+    >
+      <SearchIcon />
+      <span className="min-w-0 flex-1 truncate text-body-sm">{label}</span>
+      {showShortcut && <Kbd keys={["Mod", "K"]} />}
+    </button>
   );
 }
