@@ -1578,6 +1578,56 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "InlineEdit": {
+    "items": [
+      "inline-edit"
+    ],
+    "files": [
+      "components/ui/inline-edit.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/input.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/kbd.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "InlineEditProps": {
+    "items": [
+      "inline-edit"
+    ],
+    "files": [
+      "components/ui/inline-edit.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/input.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/kbd.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "Rating": {
     "items": [
       "rating"
@@ -1832,6 +1882,48 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/switch.tsx",
       "components/ui/checkbox.tsx",
       "components/ui/form-field.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SwatchPicker": {
+    "items": [
+      "swatch-picker"
+    ],
+    "files": [
+      "components/ui/swatch-picker.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SwatchOption": {
+    "items": [
+      "swatch-picker"
+    ],
+    "files": [
+      "components/ui/swatch-picker.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SwatchPickerProps": {
+    "items": [
+      "swatch-picker"
+    ],
+    "files": [
+      "components/ui/swatch-picker.tsx"
     ],
     "dependencies": [
       "@base-ui/react",

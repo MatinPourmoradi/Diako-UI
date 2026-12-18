@@ -80,6 +80,7 @@ export {
 } from "./components/ui/password-input.tsx";
 export { Progress, type ProgressProps } from "./components/ui/progress.tsx";
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from "./components/ui/radio.tsx";
+export { InlineEdit, type InlineEditProps } from "./components/ui/inline-edit.tsx";
 export { Rating, type RatingProps } from "./components/ui/rating.tsx";
 export { Select, type SelectOption, type SelectProps } from "./components/ui/select.tsx";
 export { Skeleton, type SkeletonProps } from "./components/ui/skeleton.tsx";
@@ -88,6 +89,7 @@ export { Spinner, type SpinnerProps } from "./components/ui/spinner.tsx";
 export { StatCard, type StatCardProps } from "./components/ui/stat-card.tsx";
 export { StatusDot, type StatusDotProps } from "./components/ui/status-dot.tsx";
 export { Switch, type SwitchProps } from "./components/ui/switch.tsx";
+export { SwatchPicker, type SwatchOption, type SwatchPickerProps } from "./components/ui/swatch-picker.tsx";
 export { TagInput, type TagInputOption, type TagInputProps } from "./components/ui/tag-input.tsx";
 export { Textarea, type TextareaProps } from "./components/ui/textarea.tsx";
 export {
