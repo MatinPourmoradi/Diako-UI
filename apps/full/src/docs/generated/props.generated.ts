@@ -1187,6 +1187,36 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "pageSize",
+        "type": "number",
+        "optional": true,
+        "description": "Rows per page; adds Pagination below."
+      },
+      {
+        "name": "page",
+        "type": "number",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onPageChange",
+        "type": "(page: number) => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "totalRows",
+        "type": "number",
+        "optional": true,
+        "description": "Server-side paging: total count; rows = current page."
+      },
+      {
+        "name": "rangeLabel",
+        "type": "(from: string, to: string, total: string) => string",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "className",
         "type": "string",
         "optional": true,
