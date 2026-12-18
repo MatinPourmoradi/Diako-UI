@@ -1,4 +1,4 @@
-import { Button, CommandPalette, Kbd, type CommandItem } from "halokit";
+import { CommandPalette, CommandPaletteTrigger, type CommandItem } from "halokit";
 import { useState } from "react";
 
 const icon = (d: string) => (
@@ -45,9 +45,7 @@ export default function Global() {
 
   return (
     <div className="grid justify-items-start gap-3">
-      <Button variant="secondary" onClick={() => setOpen(true)}>
-        Search… <Kbd keys={["Mod", "K"]} />
-      </Button>
+      <CommandPaletteTrigger onClick={() => setOpen(true)} />
       <p className="m-0 text-body-sm text-secondary">Last chosen: {last}</p>
       <CommandPalette
         open={open}

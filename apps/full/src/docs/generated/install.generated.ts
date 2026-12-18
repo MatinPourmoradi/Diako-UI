@@ -2819,6 +2819,31 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/command-palette.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/kbd.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CommandPaletteTrigger": {
+    "items": [
+      "command-palette"
+    ],
+    "files": [
+      "components/ui/command-palette.tsx",
+      "components/ui/field-box.ts",
       "components/ui/kbd.tsx",
       "components/ui/overlay.tsx",
       "components/ui/icon-button.tsx",
@@ -2842,6 +2867,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/command-palette.tsx",
+      "components/ui/field-box.ts",
       "components/ui/kbd.tsx",
       "components/ui/overlay.tsx",
       "components/ui/icon-button.tsx",
@@ -2865,6 +2891,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/command-palette.tsx",
+      "components/ui/field-box.ts",
       "components/ui/kbd.tsx",
       "components/ui/overlay.tsx",
       "components/ui/icon-button.tsx",
@@ -2888,6 +2915,31 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/command-palette.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/kbd.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CommandPaletteTriggerProps": {
+    "items": [
+      "command-palette"
+    ],
+    "files": [
+      "components/ui/command-palette.tsx",
+      "components/ui/field-box.ts",
       "components/ui/kbd.tsx",
       "components/ui/overlay.tsx",
       "components/ui/icon-button.tsx",

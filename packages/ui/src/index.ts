@@ -151,9 +151,11 @@ export { FilterBar, type AppliedFilter, type FilterBarProps } from "./components
 export { TreeView, type TreeNode, type TreeViewProps } from "./components/ui/tree-view.tsx";
 export {
   CommandPalette,
+  CommandPaletteTrigger,
   type CommandGroup,
   type CommandItem,
   type CommandPaletteProps,
+  type CommandPaletteTriggerProps,
 } from "./components/ui/command-palette.tsx";
 export { InlineEdit, type InlineEditProps } from "./components/ui/inline-edit.tsx";
 export { Rating, type RatingProps } from "./components/ui/rating.tsx";
