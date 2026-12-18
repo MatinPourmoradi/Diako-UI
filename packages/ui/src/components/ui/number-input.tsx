@@ -5,6 +5,7 @@ import { intlLocale } from "../../lib/format.ts";
 import { useLocale } from "../../lib/halo-provider.tsx";
 import { fieldBox, fieldControl, type FieldBoxVariants } from "./field-box.ts";
 import { useFormField } from "./form-field.tsx";
+import { useInInputGroup, useInputGroupDescribedBy } from "./input-group.tsx";
 
 export interface NumberInputProps {
   /** Controlled value; `null` when the field is empty. */
@@ -82,11 +83,21 @@ export function NumberInput({
 }: NumberInputProps) {
   const field = useFormField();
   const locale = useLocale();
+  const describedBy = useInputGroupDescribedBy();
+  const inGroup = useInInputGroup();
   return (
-    <NumberField.Root {...props} required={required} locale={intlLocale(locale)}>
-      <NumberField.Group className={cn(fieldBox({ size }), "pe-1", className)}>
+    <NumberField.Root
+      {...props}
+      required={required}
+      locale={intlLocale(locale)}
+      className={inGroup ? "flex" : undefined}
+    >
+      <NumberField.Group
+        className={cn(fieldBox({ size }), "pe-1", inGroup && "rounded-[inherit]", className)}
+      >
         <NumberField.Input
           aria-label={ariaLabel}
+          aria-describedby={describedBy}
           aria-required={required || field.required || undefined}
           {...(invalid && { "aria-invalid": true })}
           className={cn(fieldControl, "h-full tabular-nums")}

@@ -316,6 +316,7 @@
   --delta-down-text: var(--on-brand);
   --switch-track-off: var(--border-strong);
   --switch-thumb: var(--bg-raised);
+  --slider-thumb: var(--bg-raised);
   --progress-track: var(--bg-sunken);
   --progress-fill: var(--brand);
   --skeleton-base: var(--bg-sunken);
@@ -479,6 +480,7 @@
   --delta-down-text: var(--on-brand);
   --switch-track-off: var(--border-strong);
   --switch-thumb: var(--bg-raised);
+  --slider-thumb: var(--neutral-100);
   --progress-track: var(--bg-sunken);
   --progress-fill: var(--brand);
   --skeleton-base: var(--bg-sunken);

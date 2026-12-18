@@ -864,8 +864,7 @@ export const catalog: CatalogEntry[] = [
       "Don't": "Don't use for more than six steps or for non-linear sections (use Tabs)."
     },
     "api": [
-      "Stepper",
-      "Step"
+      "Stepper"
     ],
     "related": []
   },
@@ -885,7 +884,8 @@ export const catalog: CatalogEntry[] = [
       "Don't": "Not a replacement for visible navigation."
     },
     "api": [
-      "CommandPalette"
+      "CommandPalette",
+      "CommandPaletteTrigger"
     ],
     "related": []
   },
@@ -905,8 +905,7 @@ export const catalog: CatalogEntry[] = [
       "Don't": "Don't nest deeper than four levels."
     },
     "api": [
-      "TreeView",
-      "TreeItem"
+      "TreeView"
     ],
     "related": []
   },
@@ -1270,7 +1269,9 @@ export const catalog: CatalogEntry[] = [
     },
     "api": [
       "FileUpload",
-      "FileItem"
+      "FileItem",
+      "FilePreview",
+      "FileThumb"
     ],
     "related": []
   },
@@ -1525,6 +1526,10 @@ export const catalog: CatalogEntry[] = [
     },
     "api": [
       "DataTable",
+      "Table",
+      "TableRow",
+      "TableHeaderCell",
+      "TableCell",
       "TableToolbar"
     ],
     "related": []
@@ -1791,7 +1796,6 @@ export const catalog: CatalogEntry[] = [
     },
     "api": [
       "KanbanBoard",
-      "KanbanColumn",
       "KanbanCard"
     ],
     "related": []

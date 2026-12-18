@@ -1,11 +1,32 @@
 [
-  { "name": "Button", "path": "dist/index.js", "import": "{ Button }", "limit": "12.5 kB" },
-  { "name": "Modal", "path": "dist/index.js", "import": "{ Modal }", "limit": "50 kB" },
+  {
+    "name": "Button",
+    "path": "dist/index.js",
+    "import": "{ Button }",
+    "limit": "12.5 kB"
+  },
+  {
+    "name": "Modal",
+    "path": "dist/index.js",
+    "import": "{ Modal }",
+    "limit": "50 kB"
+  },
   {
     "name": "AppShell + Sidebar",
     "path": "dist/index.js",
     "import": "{ AppShell, Sidebar, NavItem }",
     "limit": "63 kB"
   },
-  { "name": "Everything", "path": "dist/index.js", "import": "*", "limit": "133 kB" }
+  {
+    "name": "Combobox",
+    "path": "dist/index.js",
+    "import": "{ Combobox }",
+    "limit": "52 kB"
+  },
+  {
+    "name": "Everything",
+    "path": "dist/index.js",
+    "import": "*",
+    "limit": "180 kB"
+  }
 ]

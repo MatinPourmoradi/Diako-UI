@@ -18,4 +18,4 @@ Shows progress through a fixed sequence of steps.
 
 **Don't.** Don't use for more than six steps or for non-linear sections (use Tabs).
 
-**React API.** `Stepper`, `Step` — props in `index.d.ts`. The consumer provides content (labels, icons, data) and handlers; the component owns layout, states and tokens. Markup and class names in `preview.html` are the reference to port.
+**React API.** `Stepper` — props in `index.d.ts`. The consumer provides content (labels, icons, data) and handlers; the component owns layout, states and tokens. Markup and class names in `preview.html` are the reference to port.

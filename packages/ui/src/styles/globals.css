@@ -61,6 +61,14 @@
   }
 
   --animate-rise-in: hl-rise-in var(--duration-base) var(--ease-expo) both;
+  --animate-drop-in: hl-drop-in var(--duration-base) var(--ease-expo) both;
+
+  @keyframes hl-drop-in {
+    from {
+      transform: translateY(calc(var(--travel-sm) * -1));
+      opacity: 0;
+    }
+  }
 
   @keyframes hl-rise-in {
     from {
@@ -202,6 +210,12 @@
   ::selection {
     background-color: var(--brand-subtle);
     color: var(--text-primary);
+  }
+
+  /* The element a Coachmark points at. */
+  [data-hl-coach-target] {
+    box-shadow: var(--shadow-focus);
+    transition: box-shadow var(--duration-base) var(--ease-standard);
   }
 }
 
