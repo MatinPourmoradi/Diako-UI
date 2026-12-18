@@ -3478,8 +3478,51 @@ export const api: Record<string, ApiEntry> = {
     "extends": [],
     "members": [
       {
+        "name": "variant",
+        "type": "\"icons\" | \"compact\"",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "items",
-        "type": "{ id: string; icon?: React.ReactNode; tone?: \"neutral\" | \"brand\" | \"success\" | \"danger\" | \"ink\"; content: React.ReactNode; time: string; quote?: React.ReactNode }[]",
+        "type": "{ id: string; icon?: React.ReactNode; tone?: \"neutral\" | \"brand\" | \"success\" | \"danger\" | \"ink\"; content: React.ReactNode; time: string; dateTime?: string; quote?: React.ReactNode }[]",
+        "optional": true,
+        "description": "Shorthand for TimelineItem children."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TimelineGroupProps": {
+    "kind": "interface",
+    "name": "TimelineGroupProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "label",
+        "type": "React.ReactNode",
+        "optional": false,
+        "description": "Day label."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
         "optional": false,
         "description": ""
       }
@@ -3504,13 +3547,43 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "items",
-        "type": "{ id: string; title: string; content: React.ReactNode; disabled?: boolean }[]",
-        "optional": false,
-        "description": ""
+        "type": "{ id: string; title: React.ReactNode; content: React.ReactNode; disabled?: boolean }[]",
+        "optional": true,
+        "description": "Shorthand for AccordionItem children."
       },
       {
         "name": "defaultOpen",
         "type": "string[]",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "string[]",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string[]) => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "headingLevel",
+        "type": "2 | 3 | 4 | 5 | 6",
+        "optional": true,
+        "description": "Heading level around each trigger. Default 3."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -3669,6 +3742,12 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "dateTime",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "children",
         "type": "React.ReactNode",
         "optional": false,
@@ -3684,6 +3763,12 @@ export const api: Record<string, ApiEntry> = {
         "name": "replies",
         "type": "React.ReactNode",
         "optional": true,
+        "description": "Reply Comments, one level only."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]
@@ -3697,7 +3782,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "onSubmit",
         "type": "(text: string) => void | Promise<void>",
         "optional": false,
-        "description": ""
+        "description": "Trimmed text; a promise shows sending, a rejection shows its message."
       },
       {
         "name": "placeholder",
@@ -3706,8 +3791,38 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
-        "name": "attachments",
+        "name": "label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onAttach",
+        "type": "() => void",
+        "optional": true,
+        "description": "Shows an attach button."
+      },
+      {
+        "name": "sendLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "attachLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
         "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -5677,6 +5792,12 @@ export const api: Record<string, ApiEntry> = {
         "type": "React.ReactNode",
         "optional": false,
         "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
       }
     ]
   },
@@ -5707,6 +5828,12 @@ export const api: Record<string, ApiEntry> = {
         "name": "children",
         "type": "React.ReactNode",
         "optional": false,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]

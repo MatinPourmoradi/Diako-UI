@@ -39,6 +39,10 @@
       "halokit-source": "./src/index.ts",
       "default": "./dist/index.js"
     },
+    "./accordion": {
+      "halokit-source": "./src/components/ui/accordion.tsx",
+      "default": "./dist/accordion.js"
+    },
     "./alert": {
       "halokit-source": "./src/components/ui/alert.tsx",
       "default": "./dist/alert.js"
@@ -126,6 +130,10 @@
     "./combobox": {
       "halokit-source": "./src/components/ui/combobox.tsx",
       "default": "./dist/combobox.js"
+    },
+    "./comment": {
+      "halokit-source": "./src/components/ui/comment.tsx",
+      "default": "./dist/comment.js"
     },
     "./confirm-dialog": {
       "halokit-source": "./src/components/ui/confirm-dialog.tsx",
@@ -411,6 +419,10 @@
       "halokit-source": "./src/components/signature/tile.tsx",
       "default": "./dist/tile.js"
     },
+    "./timeline": {
+      "halokit-source": "./src/components/ui/timeline.tsx",
+      "default": "./dist/timeline.js"
+    },
     "./toast": {
       "halokit-source": "./src/components/ui/toast.tsx",
       "default": "./dist/toast.js"
@@ -447,6 +459,7 @@
   "publishConfig": {
     "exports": {
       ".": "./dist/index.js",
+      "./accordion": "./dist/accordion.js",
       "./alert": "./dist/alert.js",
       "./anchor": "./dist/anchor.js",
       "./app-shell": "./dist/app-shell.js",
@@ -469,6 +482,7 @@
       "./coachmark": "./dist/coachmark.js",
       "./code-block": "./dist/code-block.js",
       "./combobox": "./dist/combobox.js",
+      "./comment": "./dist/comment.js",
       "./confirm-dialog": "./dist/confirm-dialog.js",
       "./copy-button": "./dist/copy-button.js",
       "./cta-button": "./dist/cta-button.js",
@@ -540,6 +554,7 @@
       "./tag-input": "./dist/tag-input.js",
       "./textarea": "./dist/textarea.js",
       "./tile": "./dist/tile.js",
+      "./timeline": "./dist/timeline.js",
       "./toast": "./dist/toast.js",
       "./tokens": "./dist/tokens.js",
       "./tooltip": "./dist/tooltip.js",
