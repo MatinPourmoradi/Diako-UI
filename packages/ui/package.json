@@ -71,6 +71,10 @@
       "halokit-source": "./src/components/ui/banner.tsx",
       "default": "./dist/banner.js"
     },
+    "./bar-chart": {
+      "halokit-source": "./src/components/ui/bar-chart.tsx",
+      "default": "./dist/bar-chart.js"
+    },
     "./bento-grid": {
       "halokit-source": "./src/components/signature/bento-grid.tsx",
       "default": "./dist/bento-grid.js"
@@ -102,6 +106,10 @@
     "./card": {
       "halokit-source": "./src/components/ui/card.tsx",
       "default": "./dist/card.js"
+    },
+    "./chart-card": {
+      "halokit-source": "./src/components/ui/chart-card.tsx",
+      "default": "./dist/chart-card.js"
     },
     "./checkbox": {
       "halokit-source": "./src/components/ui/checkbox.tsx",
@@ -179,6 +187,10 @@
       "halokit-source": "./src/components/ui/divider.tsx",
       "default": "./dist/divider.js"
     },
+    "./donut-chart": {
+      "halokit-source": "./src/components/ui/donut-chart.tsx",
+      "default": "./dist/donut-chart.js"
+    },
     "./dot-matrix": {
       "halokit-source": "./src/components/signature/dot-matrix.tsx",
       "default": "./dist/dot-matrix.js"
@@ -231,6 +243,10 @@
       "halokit-source": "./src/lib/format.ts",
       "default": "./dist/format.js"
     },
+    "./gauge": {
+      "halokit-source": "./src/components/ui/gauge.tsx",
+      "default": "./dist/gauge.js"
+    },
     "./grid": {
       "halokit-source": "./src/components/layout/grid.tsx",
       "default": "./dist/grid.js"
@@ -238,6 +254,10 @@
     "./halo-provider": {
       "halokit-source": "./src/lib/halo-provider.tsx",
       "default": "./dist/halo-provider.js"
+    },
+    "./heatmap": {
+      "halokit-source": "./src/components/ui/heatmap.tsx",
+      "default": "./dist/heatmap.js"
     },
     "./hero-band": {
       "halokit-source": "./src/components/signature/hero-band.tsx",
@@ -270,6 +290,10 @@
     "./kbd": {
       "halokit-source": "./src/components/ui/kbd.tsx",
       "default": "./dist/kbd.js"
+    },
+    "./line-chart": {
+      "halokit-source": "./src/components/ui/line-chart.tsx",
+      "default": "./dist/line-chart.js"
     },
     "./link": {
       "halokit-source": "./src/components/ui/link.tsx",
@@ -343,6 +367,10 @@
       "halokit-source": "./src/components/ui/progress.tsx",
       "default": "./dist/progress.js"
     },
+    "./progress-ring": {
+      "halokit-source": "./src/components/ui/progress-ring.tsx",
+      "default": "./dist/progress-ring.js"
+    },
     "./promo-tile": {
       "halokit-source": "./src/components/signature/promo-tile.tsx",
       "default": "./dist/promo-tile.js"
@@ -402,6 +430,10 @@
     "./slider": {
       "halokit-source": "./src/components/ui/slider.tsx",
       "default": "./dist/slider.js"
+    },
+    "./sparkline": {
+      "halokit-source": "./src/components/ui/sparkline.tsx",
+      "default": "./dist/sparkline.js"
     },
     "./spinner": {
       "halokit-source": "./src/components/ui/spinner.tsx",
@@ -507,6 +539,7 @@
       "./avatar": "./dist/avatar.js",
       "./badge": "./dist/badge.js",
       "./banner": "./dist/banner.js",
+      "./bar-chart": "./dist/bar-chart.js",
       "./bento-grid": "./dist/bento-grid.js",
       "./bottom-nav": "./dist/bottom-nav.js",
       "./bottom-sheet": "./dist/bottom-sheet.js",
@@ -515,6 +548,7 @@
       "./button-group": "./dist/button-group.js",
       "./calendar": "./dist/calendar.js",
       "./card": "./dist/card.js",
+      "./chart-card": "./dist/chart-card.js",
       "./checkbox": "./dist/checkbox.js",
       "./chip": "./dist/chip.js",
       "./choice-card": "./dist/choice-card.js",
@@ -534,6 +568,7 @@
       "./date-range-picker": "./dist/date-range-picker.js",
       "./description-list": "./dist/description-list.js",
       "./divider": "./dist/divider.js",
+      "./donut-chart": "./dist/donut-chart.js",
       "./dot-matrix": "./dist/dot-matrix.js",
       "./drawer": "./dist/drawer.js",
       "./dropdown-menu": "./dist/dropdown-menu.js",
@@ -547,8 +582,10 @@
       "./form-field": "./dist/form-field.js",
       "./form-section": "./dist/form-section.js",
       "./format": "./dist/format.js",
+      "./gauge": "./dist/gauge.js",
       "./grid": "./dist/grid.js",
       "./halo-provider": "./dist/halo-provider.js",
+      "./heatmap": "./dist/heatmap.js",
       "./hero-band": "./dist/hero-band.js",
       "./hover-card": "./dist/hover-card.js",
       "./icon-button": "./dist/icon-button.js",
@@ -557,6 +594,7 @@
       "./input-group": "./dist/input-group.js",
       "./kanban-board": "./dist/kanban-board.js",
       "./kbd": "./dist/kbd.js",
+      "./line-chart": "./dist/line-chart.js",
       "./link": "./dist/link.js",
       "./list": "./dist/list.js",
       "./loading-overlay": "./dist/loading-overlay.js",
@@ -575,6 +613,7 @@
       "./pricing-card": "./dist/pricing-card.js",
       "./profile-header": "./dist/profile-header.js",
       "./progress": "./dist/progress.js",
+      "./progress-ring": "./dist/progress-ring.js",
       "./promo-tile": "./dist/promo-tile.js",
       "./radio": "./dist/radio.js",
       "./rank-list": "./dist/rank-list.js",
@@ -590,6 +629,7 @@
       "./skeleton": "./dist/skeleton.js",
       "./slide-toggle": "./dist/slide-toggle.js",
       "./slider": "./dist/slider.js",
+      "./sparkline": "./dist/sparkline.js",
       "./spinner": "./dist/spinner.js",
       "./split-button": "./dist/split-button.js",
       "./stat-card": "./dist/stat-card.js",
