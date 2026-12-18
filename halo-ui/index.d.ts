@@ -184,8 +184,8 @@ export interface HeatmapProps { rows: string[]; columns: string[]; /** values[ro
 export interface BannerProps { tone?: "ink" | "brand" | "accent" | "warning" | "danger"; icon?: React.ReactNode; inset?: boolean; onDismiss?: () => void; children: React.ReactNode; }
 export interface SpinnerProps { size?: "sm" | "lg"; tone?: "current" | "brand"; variant?: "ring" | "dots"; label?: string; }
 export interface LoadingOverlayProps { loading: boolean; label?: string; /** ms before it appears; default 300. */ delay?: number; children: React.ReactNode; }
-export interface ErrorStateProps { code?: "404" | "403" | "500" | "offline"; title: string; description?: React.ReactNode; actions?: React.ReactNode; }
-export interface OnboardingChecklistProps { title: string; steps: { id: string; title: string; description?: string; done: boolean; action?: { label: string; onClick: () => void } }[]; onDismiss?: () => void; }
+export interface ErrorStateProps { /** "offline" shows a no-signal glyph; other strings show as is, middle digit in brand. */ code?: "404" | "403" | "500" | "offline" | (string & {}); /** The page heading. */ title: string; description?: React.ReactNode; actions?: React.ReactNode; headingLevel?: 1 | 2 | 3; }
+export interface OnboardingChecklistProps { title: string; /** 3–6; the first not done is current. */ steps: { id: string; title: string; description?: string; done: boolean; action?: { label: string; onClick: () => void } }[]; onDismiss?: () => void; dismissLabel?: string; /** After the card fades out at 100%: confirm with a Toast. */ onComplete?: () => void; completedLabel?: string; countLabel?: (done: number, total: number) => string; }
 export interface PopoverProps { trigger: React.ReactElement; title?: string; side?: "top" | "bottom" | "start" | "end"; align?: "start" | "center" | "end"; open?: boolean; onOpenChange?: (open: boolean) => void; children: React.ReactNode; }
 export interface HoverCardProps { trigger: React.ReactElement; openDelay?: number; closeDelay?: number; children: React.ReactNode; }
 export interface CoachmarkProps { target: React.RefObject<HTMLElement | null>; title: string; description: React.ReactNode; step?: { index: number; count: number }; onNext?: () => void; onSkip?: () => void; nextLabel?: string; }
@@ -222,8 +222,8 @@ export interface PromoTileProps { tone?: "brand" | "ink"; title: string; descrip
 /* ── Motion hooks (lib/motion.ts) ── */
 export declare function useReveal(ref: React.RefObject<HTMLElement | null>, options?: { once?: boolean }): void;
 export declare function useCountUp(ref: React.RefObject<HTMLElement | null>, value: number, options?: { duration?: number; format?: (n: number) => string }): void;
-export declare function useMagnetic(ref: React.RefObject<HTMLElement | null>, options?: { strength?: number; max?: number }): void;
-export declare function useSharedIndicator(listRef: React.RefObject<HTMLElement | null>, activeIndex: number): React.CSSProperties; /* transform + scaleX for one indicator element (FloatingRail, Sidebar pill); Tabs use Base UI Tabs.Indicator */
+export declare function useMagnetic(target: React.RefObject<HTMLElement | null> | HTMLElement | null, options?: { strength?: number; max?: number; enabled?: boolean }): void;
+export declare function useSharedIndicator(containerRef: React.RefObject<HTMLElement | null>, indicatorRef: React.RefObject<HTMLElement | null>, activeKey: string | null | undefined): void; /* glides one indicator onto the item with data-indicator-key = activeKey (FloatingRail disc, Sidebar pill); writes its style directly */
 export declare function useTypeOnce(ref: React.RefObject<HTMLElement | null>, text: string, options?: { key: string; cps?: number }): void;
 
 /* ═════════ v3.2 — parts and contracts named in the READMEs ═════════ */
