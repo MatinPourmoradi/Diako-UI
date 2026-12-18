@@ -157,6 +157,9 @@ export {
   type CommandPaletteProps,
   type CommandPaletteTriggerProps,
 } from "./components/ui/command-palette.tsx";
+export { Gauge, type GaugeProps, type GaugeState } from "./components/ui/gauge.tsx";
+export { ProgressRing, type ProgressRingProps } from "./components/ui/progress-ring.tsx";
+export { Sparkline, type SparklineProps } from "./components/ui/sparkline.tsx";
 export { InlineEdit, type InlineEditProps } from "./components/ui/inline-edit.tsx";
 export { Rating, type RatingProps } from "./components/ui/rating.tsx";
 export { Select, type SelectOption, type SelectProps } from "./components/ui/select.tsx";

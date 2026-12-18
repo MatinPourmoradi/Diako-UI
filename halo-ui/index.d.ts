@@ -167,17 +167,17 @@ export interface KanbanBoardProps<Card extends { id: string }> { columns: { id: 
 export interface KanbanCardProps { title: React.ReactNode; tag?: { label: string; tone?: BadgeProps["tone"] }; assignee?: React.ReactNode; meta?: React.ReactNode; }
 export interface PricingCardProps { name: string; /** Formatted price in locale digits. */ price: React.ReactNode; period?: React.ReactNode; description?: React.ReactNode; features: React.ReactNode[]; cta: { label: string; onClick?: () => void; href?: string; disabled?: boolean; loading?: boolean }; featured?: boolean; badge?: React.ReactNode; /** Action becomes disabled currentLabel. */ current?: boolean; currentLabel?: string; headingLevel?: 2 | 3 | 4; className?: string; }
 export interface StatusDotProps { tone?: Tone; pulse?: boolean; children: React.ReactNode; }
-export interface ProgressRingProps { /** 0–100 */ value: number; size?: Size; tone?: "brand" | "ink" | "success" | "danger"; label?: React.ReactNode; }
+export interface ProgressRingProps { /** 0–100; omit for indeterminate. */ value?: number; size?: "sm" | "md" | "lg"; tone?: "brand" | "ink" | "success" | "danger"; /** Centre text; default the locale percent, null for none. */ label?: React.ReactNode; "aria-label": string; className?: string; }
 export interface RankListProps { items: { label: React.ReactNode; value: React.ReactNode; /** 0–100 */ share: number }[]; tone?: "brand" | "neutral"; "aria-label"?: string; className?: string; }
 export interface ProfileHeaderProps { /** The page <h1>. */ name: string; src?: string; avatarTone?: AvatarProps["tone"]; status?: React.ReactNode; meta?: { icon?: React.ReactNode; label: React.ReactNode; /** Keep LTR (emails). */ ltr?: boolean }[]; actions?: React.ReactNode; /** Content under the header, usually Tabs. */ children?: React.ReactNode; className?: string; }
 
 /* ── Charts (all take already-aggregated data and an aria-label summary) ── */
 type Point = { x: string | number | Date; y: number };
-export interface SparklineProps { data: number[]; tone?: "series" | "positive" | "negative" | "muted"; size?: "md" | "lg"; "aria-label"?: string; }
+export interface SparklineProps { data: number[]; tone?: "series" | "positive" | "negative" | "muted"; size?: "md" | "lg"; /** Omit when the number is beside it (decorative). */ "aria-label"?: string; className?: string; }
 export interface BarChartProps { categories: string[]; series: { id: string; label: string; data: number[] }[]; layout?: "grouped" | "stacked"; orientation?: "vertical" | "horizontal"; focusedIndex?: number; formatValue?: (v: number) => string; "aria-label": string; }
 export interface LineChartProps { series: { id: string; label: string; data: Point[]; dashed?: boolean }[]; smooth?: boolean; formatValue?: (v: number) => string; "aria-label": string; }
 export interface DonutChartProps { parts: { id: string; label: string; value: number }[]; total: string; totalLabel: string; maxParts?: number; "aria-label": string; }
-export interface GaugeProps { value: number; min?: number; max?: number; label: string; thresholds?: { warning?: number; danger?: number }; formatValue?: (v: number) => string; }
+export interface GaugeProps { value: number; min?: number; max?: number; label: string; /** danger < warning means lower is worse. */ thresholds?: { warning?: number; danger?: number }; formatValue?: (v: number) => string; stateLabels?: Record<"normal" | "warning" | "danger", string>; className?: string; }
 export interface HeatmapProps { rows: string[]; columns: string[]; /** values[row][column] */ values: number[][]; steps?: 5; formatValue?: (v: number) => string; "aria-label": string; }
 
 /* ── Feedback / overlay ── */

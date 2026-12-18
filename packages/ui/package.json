@@ -231,6 +231,10 @@
       "halokit-source": "./src/lib/format.ts",
       "default": "./dist/format.js"
     },
+    "./gauge": {
+      "halokit-source": "./src/components/ui/gauge.tsx",
+      "default": "./dist/gauge.js"
+    },
     "./grid": {
       "halokit-source": "./src/components/layout/grid.tsx",
       "default": "./dist/grid.js"
@@ -343,6 +347,10 @@
       "halokit-source": "./src/components/ui/progress.tsx",
       "default": "./dist/progress.js"
     },
+    "./progress-ring": {
+      "halokit-source": "./src/components/ui/progress-ring.tsx",
+      "default": "./dist/progress-ring.js"
+    },
     "./promo-tile": {
       "halokit-source": "./src/components/signature/promo-tile.tsx",
       "default": "./dist/promo-tile.js"
@@ -402,6 +410,10 @@
     "./slider": {
       "halokit-source": "./src/components/ui/slider.tsx",
       "default": "./dist/slider.js"
+    },
+    "./sparkline": {
+      "halokit-source": "./src/components/ui/sparkline.tsx",
+      "default": "./dist/sparkline.js"
     },
     "./spinner": {
       "halokit-source": "./src/components/ui/spinner.tsx",
@@ -547,6 +559,7 @@
       "./form-field": "./dist/form-field.js",
       "./form-section": "./dist/form-section.js",
       "./format": "./dist/format.js",
+      "./gauge": "./dist/gauge.js",
       "./grid": "./dist/grid.js",
       "./halo-provider": "./dist/halo-provider.js",
       "./hero-band": "./dist/hero-band.js",
@@ -575,6 +588,7 @@
       "./pricing-card": "./dist/pricing-card.js",
       "./profile-header": "./dist/profile-header.js",
       "./progress": "./dist/progress.js",
+      "./progress-ring": "./dist/progress-ring.js",
       "./promo-tile": "./dist/promo-tile.js",
       "./radio": "./dist/radio.js",
       "./rank-list": "./dist/rank-list.js",
@@ -590,6 +604,7 @@
       "./skeleton": "./dist/skeleton.js",
       "./slide-toggle": "./dist/slide-toggle.js",
       "./slider": "./dist/slider.js",
+      "./sparkline": "./dist/sparkline.js",
       "./spinner": "./dist/spinner.js",
       "./split-button": "./dist/split-button.js",
       "./stat-card": "./dist/stat-card.js",
