@@ -18,4 +18,4 @@ A borderless data table: muted sortable headers, hairline row dividers, and a to
 
 **Don't.** No zebra stripes, no vertical rules, no outer border. Don't truncate the identifying column.
 
-**React API.** `DataTable`, `TableToolbar` — props in `index.d.ts`. The consumer provides content (labels, icons, data) and handlers; the component owns layout, states and tokens. Markup and class names in `preview.html` are the reference to port.
+**React API.** `DataTable`, `Table`, `TableRow`, `TableHeaderCell`, `TableCell`, `TableToolbar` — props in `index.d.ts`. The consumer provides content (labels, icons, data) and handlers; the component owns layout, states and tokens. Markup and class names in `preview.html` are the reference to port.

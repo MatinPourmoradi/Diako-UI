@@ -18,4 +18,4 @@ Columns of draggable cards for work that moves through stages.
 
 **Don't.** More than six columns needs a different view (Table with a status column).
 
-**React API.** `KanbanBoard`, `KanbanColumn`, `KanbanCard` — props in `index.d.ts`. The consumer provides content (labels, icons, data) and handlers; the component owns layout, states and tokens. Markup and class names in `preview.html` are the reference to port.
+**React API.** `KanbanBoard`, `KanbanCard` — props in `index.d.ts`. The consumer provides content (labels, icons, data) and handlers; the component owns layout, states and tokens. Markup and class names in `preview.html` are the reference to port.

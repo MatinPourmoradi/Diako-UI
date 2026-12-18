@@ -18,4 +18,4 @@ A keyboard-first search dialog (⌘K) over pages, records and actions.
 
 **Don't.** Not a replacement for visible navigation.
 
-**React API.** `CommandPalette` — props in `index.d.ts`. The consumer provides content (labels, icons, data) and handlers; the component owns layout, states and tokens. Markup and class names in `preview.html` are the reference to port.
+**React API.** `CommandPalette`, `CommandPaletteTrigger` — props in `index.d.ts`. The consumer provides content (labels, icons, data) and handlers; the component owns layout, states and tokens. Markup and class names in `preview.html` are the reference to port.
