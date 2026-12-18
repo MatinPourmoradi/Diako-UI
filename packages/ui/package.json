@@ -375,6 +375,10 @@
       "halokit-source": "./src/components/ui/select.tsx",
       "default": "./dist/select.js"
     },
+    "./side-tabs": {
+      "halokit-source": "./src/components/ui/side-tabs.tsx",
+      "default": "./dist/side-tabs.js"
+    },
     "./sidebar": {
       "halokit-source": "./src/components/layout/sidebar.tsx",
       "default": "./dist/sidebar.js"
@@ -410,6 +414,10 @@
     "./status-dot": {
       "halokit-source": "./src/components/ui/status-dot.tsx",
       "default": "./dist/status-dot.js"
+    },
+    "./stepper": {
+      "halokit-source": "./src/components/ui/stepper.tsx",
+      "default": "./dist/stepper.js"
     },
     "./swatch-picker": {
       "halokit-source": "./src/components/ui/swatch-picker.tsx",
@@ -563,6 +571,7 @@
       "./section-header": "./dist/section-header.js",
       "./segmented-control": "./dist/segmented-control.js",
       "./select": "./dist/select.js",
+      "./side-tabs": "./dist/side-tabs.js",
       "./sidebar": "./dist/sidebar.js",
       "./skeleton": "./dist/skeleton.js",
       "./slide-toggle": "./dist/slide-toggle.js",
@@ -572,6 +581,7 @@
       "./stat-card": "./dist/stat-card.js",
       "./stat-tile": "./dist/stat-tile.js",
       "./status-dot": "./dist/status-dot.js",
+      "./stepper": "./dist/stepper.js",
       "./swatch-picker": "./dist/swatch-picker.js",
       "./switch": "./dist/switch.js",
       "./table": "./dist/table.js",
