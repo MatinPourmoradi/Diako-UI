@@ -3903,25 +3903,31 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "price",
-        "type": "string",
+        "type": "React.ReactNode",
         "optional": false,
-        "description": ""
+        "description": "Formatted price in locale digits."
       },
       {
         "name": "period",
-        "type": "string",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "React.ReactNode",
         "optional": true,
         "description": ""
       },
       {
         "name": "features",
-        "type": "string[]",
+        "type": "React.ReactNode[]",
         "optional": false,
         "description": ""
       },
       {
         "name": "cta",
-        "type": "{ label: string; onClick: () => void; disabled?: boolean }",
+        "type": "{ label: string; onClick?: () => void; href?: string; disabled?: boolean; loading?: boolean }",
         "optional": false,
         "description": ""
       },
@@ -3933,6 +3939,30 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "badge",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "current",
+        "type": "boolean",
+        "optional": true,
+        "description": "Action becomes disabled currentLabel."
+      },
+      {
+        "name": "currentLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "headingLevel",
+        "type": "2 | 3 | 4",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
         "type": "string",
         "optional": true,
         "description": ""
@@ -4035,11 +4065,17 @@ export const api: Record<string, ApiEntry> = {
         "name": "name",
         "type": "string",
         "optional": false,
-        "description": ""
+        "description": "The page <h1>."
       },
       {
         "name": "src",
         "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "avatarTone",
+        "type": "AvatarProps[\"tone\"]",
         "optional": true,
         "description": ""
       },
@@ -4051,13 +4087,25 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "meta",
-        "type": "{ icon?: React.ReactNode; label: React.ReactNode }[]",
+        "type": "{ icon?: React.ReactNode; label: React.ReactNode; /** Keep LTR (emails). */ ltr?: boolean }[]",
         "optional": true,
         "description": ""
       },
       {
         "name": "actions",
         "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Content under the header, usually Tabs."
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -6601,6 +6649,31 @@ export const api: Record<string, ApiEntry> = {
         "type": "ReactNode",
         "optional": false,
         "description": ""
+      }
+    ]
+  },
+  "ProfileHeaderMeta": {
+    "kind": "interface",
+    "name": "ProfileHeaderMeta",
+    "extends": [],
+    "members": [
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "ltr",
+        "type": "boolean",
+        "optional": true,
+        "description": "Machine value (email, phone, ID): keep it LTR in an RTL panel."
       }
     ]
   },

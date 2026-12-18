@@ -315,6 +315,14 @@
       "halokit-source": "./src/components/ui/popover.tsx",
       "default": "./dist/popover.js"
     },
+    "./pricing-card": {
+      "halokit-source": "./src/components/ui/pricing-card.tsx",
+      "default": "./dist/pricing-card.js"
+    },
+    "./profile-header": {
+      "halokit-source": "./src/components/ui/profile-header.tsx",
+      "default": "./dist/profile-header.js"
+    },
     "./progress": {
       "halokit-source": "./src/components/ui/progress.tsx",
       "default": "./dist/progress.js"
@@ -528,6 +536,8 @@
       "./pagination": "./dist/pagination.js",
       "./password-input": "./dist/password-input.js",
       "./popover": "./dist/popover.js",
+      "./pricing-card": "./dist/pricing-card.js",
+      "./profile-header": "./dist/profile-header.js",
       "./progress": "./dist/progress.js",
       "./promo-tile": "./dist/promo-tile.js",
       "./radio": "./dist/radio.js",

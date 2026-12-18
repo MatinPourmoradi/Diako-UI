@@ -158,11 +158,11 @@ export interface CommentProps { author: { name: string; src?: string }; time: st
 export interface CommentComposerProps { /** Trimmed text; a promise shows sending, a rejection shows its message. */ onSubmit: (text: string) => void | Promise<void>; placeholder?: string; label?: string; /** Shows an attach button. */ onAttach?: () => void; sendLabel?: string; attachLabel?: string; disabled?: boolean; className?: string; }
 export interface KanbanBoardProps<Card extends { id: string }> { columns: { id: string; title: string; cards: Card[] }[]; renderCard: (card: Card) => React.ReactNode; onMove: (cardId: string, toColumnId: string, index: number) => void; onAdd?: (columnId: string) => void; }
 export interface KanbanCardProps { title: string; tag?: { label: string; tone?: Tone }; assignee?: React.ReactNode; meta?: React.ReactNode; }
-export interface PricingCardProps { name: string; price: string; period?: string; features: string[]; cta: { label: string; onClick: () => void; disabled?: boolean }; featured?: boolean; badge?: string; }
+export interface PricingCardProps { name: string; /** Formatted price in locale digits. */ price: React.ReactNode; period?: React.ReactNode; description?: React.ReactNode; features: React.ReactNode[]; cta: { label: string; onClick?: () => void; href?: string; disabled?: boolean; loading?: boolean }; featured?: boolean; badge?: React.ReactNode; /** Action becomes disabled currentLabel. */ current?: boolean; currentLabel?: string; headingLevel?: 2 | 3 | 4; className?: string; }
 export interface StatusDotProps { tone?: Tone; pulse?: boolean; children: React.ReactNode; }
 export interface ProgressRingProps { /** 0–100 */ value: number; size?: Size; tone?: "brand" | "ink" | "success" | "danger"; label?: React.ReactNode; }
 export interface RankListProps { items: { label: React.ReactNode; value: React.ReactNode; /** 0–100 */ share: number }[]; tone?: "brand" | "neutral"; "aria-label"?: string; className?: string; }
-export interface ProfileHeaderProps { name: string; src?: string; status?: React.ReactNode; meta?: { icon?: React.ReactNode; label: React.ReactNode }[]; actions?: React.ReactNode; }
+export interface ProfileHeaderProps { /** The page <h1>. */ name: string; src?: string; avatarTone?: AvatarProps["tone"]; status?: React.ReactNode; meta?: { icon?: React.ReactNode; label: React.ReactNode; /** Keep LTR (emails). */ ltr?: boolean }[]; actions?: React.ReactNode; /** Content under the header, usually Tabs. */ children?: React.ReactNode; className?: string; }
 
 /* ── Charts (all take already-aggregated data and an aria-label summary) ── */
 type Point = { x: string | number | Date; y: number };
