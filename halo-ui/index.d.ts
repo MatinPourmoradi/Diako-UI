@@ -145,14 +145,14 @@ export interface InlineEditProps { value: string; /** Trimmed new value; return 
 export interface SwatchPickerProps { /** Colour token names, e.g. "chart-1". */ options: { token: string; label: string; light?: boolean }[]; value: string; onValueChange: (token: string) => void; "aria-label": string; name?: string; disabled?: boolean; className?: string; }
 
 /* ── Data display ── */
-export interface ListProps { variant?: "plain" | "card"; interactive?: boolean; children: React.ReactNode; }
-export interface ListItemProps { leading?: React.ReactNode; title: string; description?: React.ReactNode; end?: React.ReactNode; href?: string; }
+export interface ListProps { variant?: "plain" | "card"; interactive?: boolean; "aria-label"?: string; children: React.ReactNode; className?: string; }
+export interface ListItemProps { leading?: React.ReactNode; title: React.ReactNode; description?: React.ReactNode; end?: React.ReactNode; /** Whole row is one link (chevron at the end). */ href?: string; /** Whole row is one button. */ onClick?: () => void; selected?: boolean; className?: string; }
 export interface DescriptionListProps { items: { label: string; value: React.ReactNode; /** Machine value kept LTR. */ ltr?: boolean }[]; layout?: "columns" | "stack"; className?: string; }
 export interface TimelineProps { items: { id: string; icon?: React.ReactNode; tone?: "neutral" | "brand" | "success" | "danger" | "ink"; content: React.ReactNode; time: string; quote?: React.ReactNode }[]; }
 export interface AccordionProps { type?: "single" | "multiple"; variant?: "line" | "card"; items: { id: string; title: string; content: React.ReactNode; disabled?: boolean }[]; defaultOpen?: string[]; }
 export interface KbdProps { /** One key, or several for a chord. */ keys: string | string[]; "aria-label"?: string; }
 export interface CodeBlockProps { code: string; /** "text" turns highlighting off. */ language?: string; title?: string; copyable?: boolean; wrap?: boolean; /** Visible lines before scrolling. Default 20. */ maxLines?: number; "aria-label"?: string; copyLabel?: string; copiedLabel?: string; className?: string; }
-export interface UserCellProps { name: string; meta?: React.ReactNode; src?: string; size?: "sm" | "md"; status?: AvatarProps["status"]; }
+export interface UserCellProps { name: string; meta?: React.ReactNode; /** Keep meta LTR (emails). */ metaLtr?: boolean; src?: string; size?: "sm" | "md"; status?: AvatarProps["status"]; className?: string; }
 export interface CommentProps { author: { name: string; src?: string }; time: string; children: React.ReactNode; actions?: React.ReactNode; replies?: React.ReactNode; }
 export interface CommentComposerProps { onSubmit: (text: string) => void | Promise<void>; placeholder?: string; attachments?: boolean; }
 export interface KanbanBoardProps<Card extends { id: string }> { columns: { id: string; title: string; cards: Card[] }[]; renderCard: (card: Card) => React.ReactNode; onMove: (cardId: string, toColumnId: string, index: number) => void; onAdd?: (columnId: string) => void; }
@@ -160,7 +160,7 @@ export interface KanbanCardProps { title: string; tag?: { label: string; tone?: 
 export interface PricingCardProps { name: string; price: string; period?: string; features: string[]; cta: { label: string; onClick: () => void; disabled?: boolean }; featured?: boolean; badge?: string; }
 export interface StatusDotProps { tone?: Tone; pulse?: boolean; children: React.ReactNode; }
 export interface ProgressRingProps { /** 0–100 */ value: number; size?: Size; tone?: "brand" | "ink" | "success" | "danger"; label?: React.ReactNode; }
-export interface RankListProps { items: { label: string; value: string; /** 0–100 */ share: number }[]; tone?: "brand" | "neutral"; }
+export interface RankListProps { items: { label: React.ReactNode; value: React.ReactNode; /** 0–100 */ share: number }[]; tone?: "brand" | "neutral"; "aria-label"?: string; className?: string; }
 export interface ProfileHeaderProps { name: string; src?: string; status?: React.ReactNode; meta?: { icon?: React.ReactNode; label: React.ReactNode }[]; actions?: React.ReactNode; }
 
 /* ── Charts (all take already-aggregated data and an aria-label summary) ── */
