@@ -1892,6 +1892,236 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "Accordion": {
+    "items": [
+      "accordion"
+    ],
+    "files": [
+      "components/ui/accordion.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AccordionItem": {
+    "items": [
+      "accordion"
+    ],
+    "files": [
+      "components/ui/accordion.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AccordionItemProps": {
+    "items": [
+      "accordion"
+    ],
+    "files": [
+      "components/ui/accordion.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AccordionProps": {
+    "items": [
+      "accordion"
+    ],
+    "files": [
+      "components/ui/accordion.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Comment": {
+    "items": [
+      "comment"
+    ],
+    "files": [
+      "components/ui/comment.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CommentComposer": {
+    "items": [
+      "comment"
+    ],
+    "files": [
+      "components/ui/comment.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CommentComposerProps": {
+    "items": [
+      "comment"
+    ],
+    "files": [
+      "components/ui/comment.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CommentProps": {
+    "items": [
+      "comment"
+    ],
+    "files": [
+      "components/ui/comment.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Timeline": {
+    "items": [
+      "timeline"
+    ],
+    "files": [
+      "components/ui/timeline.tsx",
+      "components/ui/divider.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TimelineGroup": {
+    "items": [
+      "timeline"
+    ],
+    "files": [
+      "components/ui/timeline.tsx",
+      "components/ui/divider.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TimelineItem": {
+    "items": [
+      "timeline"
+    ],
+    "files": [
+      "components/ui/timeline.tsx",
+      "components/ui/divider.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TimelineGroupProps": {
+    "items": [
+      "timeline"
+    ],
+    "files": [
+      "components/ui/timeline.tsx",
+      "components/ui/divider.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TimelineItemProps": {
+    "items": [
+      "timeline"
+    ],
+    "files": [
+      "components/ui/timeline.tsx",
+      "components/ui/divider.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TimelineProps": {
+    "items": [
+      "timeline"
+    ],
+    "files": [
+      "components/ui/timeline.tsx",
+      "components/ui/divider.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "InlineEdit": {
     "items": [
       "inline-edit"
