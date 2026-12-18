@@ -2607,6 +2607,104 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "SideTabs": {
+    "items": [
+      "side-tabs"
+    ],
+    "files": [
+      "components/ui/side-tabs.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SideTabsItem": {
+    "items": [
+      "side-tabs"
+    ],
+    "files": [
+      "components/ui/side-tabs.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SideTabsProps": {
+    "items": [
+      "side-tabs"
+    ],
+    "files": [
+      "components/ui/side-tabs.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Stepper": {
+    "items": [
+      "stepper"
+    ],
+    "files": [
+      "components/ui/stepper.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "StepperProps": {
+    "items": [
+      "stepper"
+    ],
+    "files": [
+      "components/ui/stepper.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "StepperStep": {
+    "items": [
+      "stepper"
+    ],
+    "files": [
+      "components/ui/stepper.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "StepStatus": {
+    "items": [
+      "stepper"
+    ],
+    "files": [
+      "components/ui/stepper.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "InlineEdit": {
     "items": [
       "inline-edit"

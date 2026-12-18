@@ -1915,7 +1915,7 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "items",
-        "type": "(Item & { href: string })[]",
+        "type": "(Item & { href?: string; /** Router link element. */ render?: React.ReactElement })[]",
         "optional": false,
         "description": ""
       },
@@ -1926,9 +1926,27 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "optional": true,
+        "description": "In-page sections without URLs: items become buttons."
+      },
+      {
         "name": "aria-label",
         "type": "string",
         "optional": false,
+        "description": ""
+      },
+      {
+        "name": "sticky",
+        "type": "boolean",
+        "optional": true,
+        "description": "Default true, from 768px."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]
@@ -2088,9 +2106,15 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "steps",
-        "type": "{ id: string; title: string; description?: string; status?: \"upcoming\" | \"current\" | \"done\" | \"error\" }[]",
+        "type": "{ id: string; title: string; description?: React.ReactNode; /** Default: from current. */ status?: \"upcoming\" | \"current\" | \"done\" | \"error\" }[]",
         "optional": false,
         "description": ""
+      },
+      {
+        "name": "current",
+        "type": "string",
+        "optional": true,
+        "description": "Current step id; sets statuses not given."
       },
       {
         "name": "orientation",
@@ -2101,6 +2125,18 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "onStepClick",
         "type": "(id: string) => void",
+        "optional": true,
+        "description": "Done steps become buttons back."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -5915,43 +5951,6 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
-  "StepProps": {
-    "kind": "interface",
-    "name": "StepProps",
-    "extends": [],
-    "members": [
-      {
-        "name": "title",
-        "type": "string",
-        "optional": false,
-        "description": ""
-      },
-      {
-        "name": "description",
-        "type": "React.ReactNode",
-        "optional": true,
-        "description": ""
-      },
-      {
-        "name": "status",
-        "type": "\"upcoming\" | \"current\" | \"done\" | \"error\"",
-        "optional": true,
-        "description": "Halo's own attribute, rendered as data-status."
-      },
-      {
-        "name": "index",
-        "type": "number",
-        "optional": false,
-        "description": ""
-      },
-      {
-        "name": "onClick",
-        "type": "() => void",
-        "optional": true,
-        "description": ""
-      }
-    ]
-  },
   "TreeItemProps": {
     "kind": "interface",
     "name": "TreeItemProps",
@@ -7035,6 +7034,80 @@ export const api: Record<string, ApiEntry> = {
         "type": "boolean",
         "optional": true,
         "description": ""
+      }
+    ]
+  },
+  "SideTabsItem": {
+    "kind": "interface",
+    "name": "SideTabsItem",
+    "extends": [],
+    "members": [
+      {
+        "name": "value",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "render",
+        "type": "ReactElement",
+        "optional": true,
+        "description": "Your router's link, e.g. <NavLink to=\"/settings/billing\" />; href, classes and aria are merged in."
+      }
+    ]
+  },
+  "StepperStep": {
+    "kind": "interface",
+    "name": "StepperStep",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "status",
+        "type": "StepStatus",
+        "optional": true,
+        "description": "Default: done before the current step, upcoming after it."
       }
     ]
   },

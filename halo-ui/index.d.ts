@@ -112,14 +112,14 @@ type Item<T extends string = string> = { value: T; label: string; icon?: React.R
 
 /* ── Layout / navigation / actions ── */
 export interface TopNavProps { brand?: React.ReactNode; items: { href: string; label: string; active?: boolean }[]; end?: React.ReactNode; align?: "center" | "start"; }
-export interface SideTabsProps { items: (Item & { href: string })[]; value: string; "aria-label": string; }
+export interface SideTabsProps { items: (Item & { href?: string; /** Router link element. */ render?: React.ReactElement })[]; value: string; /** In-page sections without URLs: items become buttons. */ onValueChange?: (value: string) => void; "aria-label": string; /** Default true, from 768px. */ sticky?: boolean; className?: string; }
 export interface GridProps extends React.HTMLAttributes<HTMLDivElement> { /** auto = equal cards that wrap (min 240px). */ columns?: 12 | "auto"; }
 export interface GridItemProps extends React.HTMLAttributes<HTMLDivElement> { span?: 3 | 4 | 6 | 8 | 9 | 12; }
 export interface DividerProps { orientation?: "horizontal" | "vertical"; label?: React.ReactNode; }
 export interface SectionHeaderProps { title: string; description?: React.ReactNode; actions?: React.ReactNode; }
 export interface FilterBarProps { filters: { id: string; field: string; value: string }[]; onRemove: (id: string) => void; onAdd?: () => void; onClear?: () => void; end?: React.ReactNode; }
 export interface AuthCardProps { brand?: React.ReactNode; title: string; description?: React.ReactNode; footer?: React.ReactNode; /** The form and alternate-provider buttons. */ children: React.ReactNode; }
-export interface StepperProps { steps: { id: string; title: string; description?: string; status?: "upcoming" | "current" | "done" | "error" }[]; orientation?: "horizontal" | "vertical"; onStepClick?: (id: string) => void; }
+export interface StepperProps { steps: { id: string; title: string; description?: React.ReactNode; /** Default: from current. */ status?: "upcoming" | "current" | "done" | "error" }[]; /** Current step id; sets statuses not given. */ current?: string; orientation?: "horizontal" | "vertical"; /** Done steps become buttons back. */ onStepClick?: (id: string) => void; "aria-label"?: string; className?: string; }
 export interface CommandPaletteProps { open: boolean; onOpenChange: (open: boolean) => void; groups: { label: string; items: { id: string; label: string; icon?: React.ReactNode; shortcut?: string[]; onSelect: () => void }[] }[]; placeholder?: string; }
 export interface TreeNode { id: string; label: string; icon?: React.ReactNode; meta?: React.ReactNode; children?: TreeNode[] }
 export interface TreeViewProps { nodes: TreeNode[]; selectedId?: string; onSelect?: (id: string) => void; expandedIds?: string[]; onExpandedChange?: (ids: string[]) => void; "aria-label": string; }
@@ -228,7 +228,6 @@ export declare function useTypeOnce(ref: React.RefObject<HTMLElement | null>, te
 /* ═════════ v3.2 — parts and contracts named in the READMEs ═════════ */
 export interface RailButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "children"> { icon: React.ReactNode; "aria-label": string; selected?: boolean; render?: RenderProp<{ selected: boolean }>; }
 export interface SplitButtonProps { label: React.ReactNode; leadingIcon?: React.ReactNode; onClick: () => void; variant?: ButtonProps["variant"]; size?: Size; /** Items of the attached menu (DropdownMenu items). */ menu: DropdownMenuProps["items"]; menuLabel: string; disabled?: boolean; }
-export interface StepProps { title: string; description?: React.ReactNode; /** Halo's own attribute, rendered as data-status. */ status?: "upcoming" | "current" | "done" | "error"; index: number; onClick?: () => void; }
 export interface TreeItemProps { id: string; label: React.ReactNode; icon?: React.ReactNode; meta?: React.ReactNode; disabled?: boolean; /** Nested TreeItems; renders a collapsible group. */ children?: React.ReactNode; }
 export interface CalendarProps { /** ISO date (single) or range. */ value?: string | { from: string; to?: string }; onValueChange: (value: string | { from: string; to?: string }) => void; mode?: "single" | "range"; calendar?: "gregory" | "persian"; min?: string; max?: string; disabledDates?: (iso: string) => boolean; month?: string; onMonthChange?: (iso: string) => void; /** Months side by side. */ months?: 1 | 2; /** Content under the grid (Today / Apply buttons). */ footer?: React.ReactNode; /** Focuses the selected day (or today) on mount. */ autoFocus?: boolean; previousLabel?: string; nextLabel?: string; startLabel?: string; endLabel?: string; className?: string; }
 $1dirtyLabel?: string; className?: string; }
