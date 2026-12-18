@@ -1491,6 +1491,12 @@ export const api: Record<string, ApiEntry> = {
         "name": "onFocusedSeriesChange",
         "type": "(id: string) => void",
         "optional": true,
+        "description": "Pass to control focus; without it the legend switches focus itself."
+      },
+      {
+        "name": "variant",
+        "type": "\"line-bars\" | \"line\" | \"bars\"",
+        "optional": true,
         "description": ""
       },
       {
@@ -1512,8 +1518,38 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "rangesLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "markers",
-        "type": "{ x: string | number | Date; icon: React.ReactNode; tone?: \"ink\" | \"brand\" }[]",
+        "type": "{ x: string | number | Date; icon: React.ReactNode; tone?: \"ink\" | \"brand\"; label?: string }[]",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "scrubber",
+        "type": "boolean",
+        "optional": true,
+        "description": "Range scrubber under the plot. Default true."
+      },
+      {
+        "name": "onSelectionChange",
+        "type": "(selection: [number, number] | null) => void",
+        "optional": true,
+        "description": "[first, last] point indexes, or null for the whole period."
+      },
+      {
+        "name": "scrubberLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "legendLabel",
+        "type": "string",
         "optional": true,
         "description": ""
       },
@@ -1524,9 +1560,51 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "emptyTitle",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "emptyDescription",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "formatValue",
+        "type": "(v: number) => string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "formatX",
+        "type": "(x: string | number | Date) => string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "aria-label",
         "type": "string",
         "optional": false,
+        "description": ""
+      },
+      {
+        "name": "tableLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "chartLabel",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]
@@ -4782,7 +4860,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "total",
         "type": "string",
         "optional": false,
-        "description": ""
+        "description": "Already formatted."
       },
       {
         "name": "totalLabel",
@@ -4793,6 +4871,24 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "maxParts",
         "type": "number",
+        "optional": true,
+        "description": "At most 5; the rest folds into otherLabel."
+      },
+      {
+        "name": "otherLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "formatValue",
+        "type": "(v: number) => string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "size",
+        "type": "\"default\" | \"small\"",
         "optional": true,
         "description": ""
       },
@@ -4880,13 +4976,13 @@ export const api: Record<string, ApiEntry> = {
         "name": "values",
         "type": "number[][]",
         "optional": false,
-        "description": "values[row][column]"
+        "description": "values[row][column]; 0 = none."
       },
       {
-        "name": "steps",
-        "type": "5",
+        "name": "max",
+        "type": "number",
         "optional": true,
-        "description": ""
+        "description": "Value of the darkest of the 5 steps. Default: the largest value."
       },
       {
         "name": "formatValue",
@@ -4895,9 +4991,33 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "lessLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "moreLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "aria-label",
         "type": "string",
         "optional": false,
+        "description": ""
+      },
+      {
+        "name": "tableLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "chartLabel",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]
@@ -6915,6 +7035,68 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "ChartCardSeries": {
+    "kind": "interface",
+    "name": "ChartCardSeries",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "optional": true,
+        "description": "Shown in the legend; markers and icons let series differ by more than colour."
+      },
+      {
+        "name": "data",
+        "type": "{ x: ChartCardX; y: number }[]",
+        "optional": false,
+        "description": "Points oldest first. Every series uses the same x values as the focused one."
+      }
+    ]
+  },
+  "ChartCardMarker": {
+    "kind": "interface",
+    "name": "ChartCardMarker",
+    "extends": [],
+    "members": [
+      {
+        "name": "x",
+        "type": "ChartCardX",
+        "optional": false,
+        "description": "An x value from the data."
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "tone",
+        "type": "\"ink\" | \"brand\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": true,
+        "description": "What happened there; read in the tooltip-free table and as a title."
+      }
+    ]
+  },
   "TooltipRow": {
     "kind": "interface",
     "name": "TooltipRow",
@@ -7204,6 +7386,31 @@ export const api: Record<string, ApiEntry> = {
         "type": "boolean",
         "optional": true,
         "description": "Machine value (ID, IP, email): keep it left-to-right in an RTL panel."
+      }
+    ]
+  },
+  "DonutChartPart": {
+    "kind": "interface",
+    "name": "DonutChartPart",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "optional": false,
+        "description": ""
       }
     ]
   },

@@ -34,6 +34,41 @@ export function niceTicks(min: number, max: number, count = 4): number[] {
   return ticks;
 }
 
+/** Monotone cubic (Fritsch–Carlson) through the points: smooth, and never above or below the data. */
+export function curve(points: [number, number][], smooth: boolean): string {
+  if (points.length === 0) return "";
+  const [first] = points;
+  if (!first) return "";
+  if (!smooth || points.length < 3) return points.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join("");
+  const n = points.length;
+  const dx: number[] = [];
+  const slope: number[] = [];
+  for (let i = 0; i < n - 1; i++) {
+    const [x0, y0] = points[i] ?? [0, 0];
+    const [x1, y1] = points[i + 1] ?? [0, 0];
+    dx.push(x1 - x0);
+    slope.push((y1 - y0) / (x1 - x0 || 1));
+  }
+  const tangent: number[] = [slope[0] ?? 0];
+  for (let i = 1; i < n - 1; i++) {
+    const a = slope[i - 1] ?? 0;
+    const b = slope[i] ?? 0;
+    const h0 = dx[i - 1] ?? 1;
+    const h1 = dx[i] ?? 1;
+    // Flat or turning: a level tangent keeps the curve from overshooting the data.
+    tangent.push(a * b <= 0 ? 0 : (3 * (h0 + h1)) / ((2 * h1 + h0) / a + (h1 + 2 * h0) / b));
+  }
+  tangent.push(slope[n - 2] ?? 0);
+  let d = `M${first[0]} ${first[1]}`;
+  for (let i = 0; i < n - 1; i++) {
+    const [x0, y0] = points[i] ?? [0, 0];
+    const [x1, y1] = points[i + 1] ?? [0, 0];
+    const h = (dx[i] ?? 0) / 3;
+    d += `C${x0 + h} ${y0 + h * (tangent[i] ?? 0)} ${x1 - h} ${y1 - h * (tangent[i + 1] ?? 0)} ${x1} ${y1}`;
+  }
+  return d;
+}
+
 /** The element's content width, kept up to date. */
 export function useWidth(ref: RefObject<HTMLElement | null>, fallback = 480): number {
   const [width, setWidth] = useState(fallback);
@@ -154,6 +189,7 @@ export function ChartFrame({
   label,
   plot,
   legend,
+  below,
   table,
   tableLabel,
   chartLabel,
@@ -164,10 +200,13 @@ export function ChartFrame({
   label: string;
   plot: ReactNode;
   legend?: ReactNode;
+  /** Under the plot, hidden with it in table view (a scrubber, an axis). */
+  below?: ReactNode;
   table: { columns: string[]; rows: { label: string; values: string[] }[] };
   tableLabel: string;
   chartLabel: string;
-  height: number;
+  /** Plot height in px; leave out when the plot sizes itself. */
+  height?: number;
   className?: string;
 }) {
   const [asTable, setAsTable] = useState(false);
@@ -185,9 +224,10 @@ export function ChartFrame({
       >
         {plot}
       </div>
+      {below && !asTable && below}
       {asTable && (
         <div id={tableId}>
-          <Table aria-label={label} density="compact" maxHeight={`${height + 40}px`}>
+          <Table aria-label={label} density="compact" maxHeight={`${(height ?? 280) + 40}px`}>
             <TableHead>
               <TableRow>
                 {table.columns.map((column, index) => (

@@ -107,6 +107,10 @@
       "halokit-source": "./src/components/ui/card.tsx",
       "default": "./dist/card.js"
     },
+    "./chart-card": {
+      "halokit-source": "./src/components/ui/chart-card.tsx",
+      "default": "./dist/chart-card.js"
+    },
     "./checkbox": {
       "halokit-source": "./src/components/ui/checkbox.tsx",
       "default": "./dist/checkbox.js"
@@ -183,6 +187,10 @@
       "halokit-source": "./src/components/ui/divider.tsx",
       "default": "./dist/divider.js"
     },
+    "./donut-chart": {
+      "halokit-source": "./src/components/ui/donut-chart.tsx",
+      "default": "./dist/donut-chart.js"
+    },
     "./dot-matrix": {
       "halokit-source": "./src/components/signature/dot-matrix.tsx",
       "default": "./dist/dot-matrix.js"
@@ -246,6 +254,10 @@
     "./halo-provider": {
       "halokit-source": "./src/lib/halo-provider.tsx",
       "default": "./dist/halo-provider.js"
+    },
+    "./heatmap": {
+      "halokit-source": "./src/components/ui/heatmap.tsx",
+      "default": "./dist/heatmap.js"
     },
     "./hero-band": {
       "halokit-source": "./src/components/signature/hero-band.tsx",
@@ -536,6 +548,7 @@
       "./button-group": "./dist/button-group.js",
       "./calendar": "./dist/calendar.js",
       "./card": "./dist/card.js",
+      "./chart-card": "./dist/chart-card.js",
       "./checkbox": "./dist/checkbox.js",
       "./chip": "./dist/chip.js",
       "./choice-card": "./dist/choice-card.js",
@@ -555,6 +568,7 @@
       "./date-range-picker": "./dist/date-range-picker.js",
       "./description-list": "./dist/description-list.js",
       "./divider": "./dist/divider.js",
+      "./donut-chart": "./dist/donut-chart.js",
       "./dot-matrix": "./dist/dot-matrix.js",
       "./drawer": "./dist/drawer.js",
       "./dropdown-menu": "./dist/dropdown-menu.js",
@@ -571,6 +585,7 @@
       "./gauge": "./dist/gauge.js",
       "./grid": "./dist/grid.js",
       "./halo-provider": "./dist/halo-provider.js",
+      "./heatmap": "./dist/heatmap.js",
       "./hero-band": "./dist/hero-band.js",
       "./hover-card": "./dist/hover-card.js",
       "./icon-button": "./dist/icon-button.js",
