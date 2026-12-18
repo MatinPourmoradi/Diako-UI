@@ -16,7 +16,7 @@ jobs:
     permissions:
       contents: write # push the version branch
       pull-requests: write # open the "Version packages" PR
-      id-token: write # npm trusted publishing (OIDC) and provenance
+      id-token: write # npm trusted publishing (OIDC)
     steps:
       - uses: actions/checkout@v4
 
@@ -39,4 +39,5 @@ jobs:
           commit: "chore: version packages"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_CONFIG_PROVENANCE: true
+          # npm accepts provenance only from public repositories; turn back on when Halo-UI goes public.
+          NPM_CONFIG_PROVENANCE: false
