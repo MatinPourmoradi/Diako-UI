@@ -872,7 +872,7 @@ export const catalog: CatalogEntry[] = [
     "name": "CommandPalette",
     "slug": "command-palette",
     "group": "Navigation",
-    "summary": "A keyboard-first search dialog (⌘K) over pages, records and actions.\r",
+    "summary": "A keyboard-first search dialog (⌘K) over pages, records and actions.",
     "sections": {
       "When to use": "Global quick navigation in any panel with more than ~10 destinations.",
       "Anatomy": "`.hl-palette` > `.hl-palette__search` (icon, input, `.hl-kbd`), `.hl-palette__list` (`.hl-menu__label`, `.hl-menu__item`), `.hl-palette__foot`",
