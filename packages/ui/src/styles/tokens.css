@@ -190,6 +190,7 @@
   --delta-down-text: var(--on-brand);
   --switch-track-off: var(--border-strong);
   --switch-thumb: var(--bg-raised);
+  --slider-thumb: var(--bg-raised);
   --progress-track: var(--bg-sunken);
   --progress-fill: var(--brand);
   --skeleton-base: var(--bg-sunken);
@@ -353,6 +354,7 @@
   --delta-down-text: var(--on-brand);
   --switch-track-off: var(--border-strong);
   --switch-thumb: var(--bg-raised);
+  --slider-thumb: var(--neutral-100);
   --progress-track: var(--bg-sunken);
   --progress-fill: var(--brand);
   --skeleton-base: var(--bg-sunken);
@@ -853,6 +855,7 @@
   --color-on-delta-down: var(--delta-down-text);
   --color-switch-track-off: var(--switch-track-off);
   --color-switch-thumb: var(--switch-thumb);
+  --color-slider-thumb: var(--slider-thumb);
   --color-progress-track: var(--progress-track);
   --color-progress-fill: var(--progress-fill);
   --color-skeleton-base: var(--skeleton-base);

@@ -91,6 +91,10 @@
       "halokit-source": "./src/components/ui/button-group.tsx",
       "default": "./dist/button-group.js"
     },
+    "./calendar": {
+      "halokit-source": "./src/components/ui/calendar.tsx",
+      "default": "./dist/calendar.js"
+    },
     "./card": {
       "halokit-source": "./src/components/ui/card.tsx",
       "default": "./dist/card.js"
@@ -103,6 +107,10 @@
       "halokit-source": "./src/components/ui/chip.tsx",
       "default": "./dist/chip.js"
     },
+    "./choice-card": {
+      "halokit-source": "./src/components/ui/choice-card.tsx",
+      "default": "./dist/choice-card.js"
+    },
     "./cn": {
       "halokit-source": "./src/lib/cn.ts",
       "default": "./dist/cn.js"
@@ -110,6 +118,10 @@
     "./coachmark": {
       "halokit-source": "./src/components/ui/coachmark.tsx",
       "default": "./dist/coachmark.js"
+    },
+    "./combobox": {
+      "halokit-source": "./src/components/ui/combobox.tsx",
+      "default": "./dist/combobox.js"
     },
     "./confirm-dialog": {
       "halokit-source": "./src/components/ui/confirm-dialog.tsx",
@@ -126,6 +138,14 @@
     "./date-disc": {
       "halokit-source": "./src/components/signature/date-disc.tsx",
       "default": "./dist/date-disc.js"
+    },
+    "./date-picker": {
+      "halokit-source": "./src/components/ui/date-picker.tsx",
+      "default": "./dist/date-picker.js"
+    },
+    "./date-range-picker": {
+      "halokit-source": "./src/components/ui/date-range-picker.tsx",
+      "default": "./dist/date-range-picker.js"
     },
     "./divider": {
       "halokit-source": "./src/components/ui/divider.tsx",
@@ -151,6 +171,18 @@
       "halokit-source": "./src/components/signature/figure.tsx",
       "default": "./dist/figure.js"
     },
+    "./file-preview": {
+      "halokit-source": "./src/lib/file-preview.ts",
+      "default": "./dist/file-preview.js"
+    },
+    "./file-size": {
+      "halokit-source": "./src/components/ui/file-size.ts",
+      "default": "./dist/file-size.js"
+    },
+    "./file-upload": {
+      "halokit-source": "./src/components/ui/file-upload.tsx",
+      "default": "./dist/file-upload.js"
+    },
     "./floating-rail": {
       "halokit-source": "./src/components/signature/floating-rail.tsx",
       "default": "./dist/floating-rail.js"
@@ -158,6 +190,10 @@
     "./form-field": {
       "halokit-source": "./src/components/ui/form-field.tsx",
       "default": "./dist/form-field.js"
+    },
+    "./form-section": {
+      "halokit-source": "./src/components/ui/form-section.tsx",
+      "default": "./dist/form-section.js"
     },
     "./format": {
       "halokit-source": "./src/lib/format.ts",
@@ -183,9 +219,17 @@
       "halokit-source": "./src/components/ui/icon-button.tsx",
       "default": "./dist/icon-button.js"
     },
+    "./inline-edit": {
+      "halokit-source": "./src/components/ui/inline-edit.tsx",
+      "default": "./dist/inline-edit.js"
+    },
     "./input": {
       "halokit-source": "./src/components/ui/input.tsx",
       "default": "./dist/input.js"
+    },
+    "./input-group": {
+      "halokit-source": "./src/components/ui/input-group.tsx",
+      "default": "./dist/input-group.js"
     },
     "./kbd": {
       "halokit-source": "./src/components/ui/kbd.tsx",
@@ -227,6 +271,10 @@
       "halokit-source": "./src/components/signature/orbit-gauge.tsx",
       "default": "./dist/orbit-gauge.js"
     },
+    "./otp-input": {
+      "halokit-source": "./src/components/ui/otp-input.tsx",
+      "default": "./dist/otp-input.js"
+    },
     "./page-header": {
       "halokit-source": "./src/components/layout/page-header.tsx",
       "default": "./dist/page-header.js"
@@ -254,6 +302,10 @@
     "./radio": {
       "halokit-source": "./src/components/ui/radio.tsx",
       "default": "./dist/radio.js"
+    },
+    "./rating": {
+      "halokit-source": "./src/components/ui/rating.tsx",
+      "default": "./dist/rating.js"
     },
     "./ring-button": {
       "halokit-source": "./src/components/signature/ring-button.tsx",
@@ -291,6 +343,10 @@
       "halokit-source": "./src/components/signature/slide-toggle.tsx",
       "default": "./dist/slide-toggle.js"
     },
+    "./slider": {
+      "halokit-source": "./src/components/ui/slider.tsx",
+      "default": "./dist/slider.js"
+    },
     "./spinner": {
       "halokit-source": "./src/components/ui/spinner.tsx",
       "default": "./dist/spinner.js"
@@ -311,6 +367,10 @@
       "halokit-source": "./src/components/ui/status-dot.tsx",
       "default": "./dist/status-dot.js"
     },
+    "./swatch-picker": {
+      "halokit-source": "./src/components/ui/swatch-picker.tsx",
+      "default": "./dist/swatch-picker.js"
+    },
     "./switch": {
       "halokit-source": "./src/components/ui/switch.tsx",
       "default": "./dist/switch.js"
@@ -318,6 +378,10 @@
     "./tabs": {
       "halokit-source": "./src/components/ui/tabs.tsx",
       "default": "./dist/tabs.js"
+    },
+    "./tag-input": {
+      "halokit-source": "./src/components/ui/tag-input.tsx",
+      "default": "./dist/tag-input.js"
     },
     "./textarea": {
       "halokit-source": "./src/components/ui/textarea.tsx",
@@ -372,30 +436,41 @@
       "./breadcrumb": "./dist/breadcrumb.js",
       "./button": "./dist/button.js",
       "./button-group": "./dist/button-group.js",
+      "./calendar": "./dist/calendar.js",
       "./card": "./dist/card.js",
       "./checkbox": "./dist/checkbox.js",
       "./chip": "./dist/chip.js",
+      "./choice-card": "./dist/choice-card.js",
       "./cn": "./dist/cn.js",
       "./coachmark": "./dist/coachmark.js",
+      "./combobox": "./dist/combobox.js",
       "./confirm-dialog": "./dist/confirm-dialog.js",
       "./cta-button": "./dist/cta-button.js",
       "./dash-pager": "./dist/dash-pager.js",
       "./date-disc": "./dist/date-disc.js",
+      "./date-picker": "./dist/date-picker.js",
+      "./date-range-picker": "./dist/date-range-picker.js",
       "./divider": "./dist/divider.js",
       "./dot-matrix": "./dist/dot-matrix.js",
       "./drawer": "./dist/drawer.js",
       "./dropdown-menu": "./dist/dropdown-menu.js",
       "./empty-state": "./dist/empty-state.js",
       "./figure": "./dist/figure.js",
+      "./file-preview": "./dist/file-preview.js",
+      "./file-size": "./dist/file-size.js",
+      "./file-upload": "./dist/file-upload.js",
       "./floating-rail": "./dist/floating-rail.js",
       "./form-field": "./dist/form-field.js",
+      "./form-section": "./dist/form-section.js",
       "./format": "./dist/format.js",
       "./grid": "./dist/grid.js",
       "./halo-provider": "./dist/halo-provider.js",
       "./hero-band": "./dist/hero-band.js",
       "./hover-card": "./dist/hover-card.js",
       "./icon-button": "./dist/icon-button.js",
+      "./inline-edit": "./dist/inline-edit.js",
       "./input": "./dist/input.js",
+      "./input-group": "./dist/input-group.js",
       "./kbd": "./dist/kbd.js",
       "./link": "./dist/link.js",
       "./loading-overlay": "./dist/loading-overlay.js",
@@ -406,6 +481,7 @@
       "./notification-panel": "./dist/notification-panel.js",
       "./number-input": "./dist/number-input.js",
       "./orbit-gauge": "./dist/orbit-gauge.js",
+      "./otp-input": "./dist/otp-input.js",
       "./page-header": "./dist/page-header.js",
       "./pagination": "./dist/pagination.js",
       "./password-input": "./dist/password-input.js",
@@ -413,6 +489,7 @@
       "./progress": "./dist/progress.js",
       "./promo-tile": "./dist/promo-tile.js",
       "./radio": "./dist/radio.js",
+      "./rating": "./dist/rating.js",
       "./ring-button": "./dist/ring-button.js",
       "./ring-stack": "./dist/ring-stack.js",
       "./scale-rating": "./dist/scale-rating.js",
@@ -422,13 +499,16 @@
       "./sidebar": "./dist/sidebar.js",
       "./skeleton": "./dist/skeleton.js",
       "./slide-toggle": "./dist/slide-toggle.js",
+      "./slider": "./dist/slider.js",
       "./spinner": "./dist/spinner.js",
       "./split-button": "./dist/split-button.js",
       "./stat-card": "./dist/stat-card.js",
       "./stat-tile": "./dist/stat-tile.js",
       "./status-dot": "./dist/status-dot.js",
+      "./swatch-picker": "./dist/swatch-picker.js",
       "./switch": "./dist/switch.js",
       "./tabs": "./dist/tabs.js",
+      "./tag-input": "./dist/tag-input.js",
       "./textarea": "./dist/textarea.js",
       "./tile": "./dist/tile.js",
       "./toast": "./dist/toast.js",

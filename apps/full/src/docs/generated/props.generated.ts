@@ -2060,20 +2060,24 @@ export const api: Record<string, ApiEntry> = {
   "NumberInputProps": {
     "kind": "interface",
     "name": "NumberInputProps",
-    "extends": [
-      "Omit<InputProps, \"type\" | \"value\" | \"onChange\">"
-    ],
+    "extends": [],
     "members": [
       {
         "name": "value",
+        "type": "number | null",
+        "optional": true,
+        "description": "Controlled value; null while the field is empty."
+      },
+      {
+        "name": "defaultValue",
         "type": "number",
-        "optional": false,
+        "optional": true,
         "description": ""
       },
       {
         "name": "onValueChange",
-        "type": "(value: number) => void",
-        "optional": false,
+        "type": "(value: number | null) => void",
+        "optional": true,
         "description": ""
       },
       {
@@ -2096,6 +2100,78 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "unit",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Shown inside the field at inline-end (\"GB\", \"days\")."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "optional": true,
+        "description": "Number formatting (e.g. { style: \"percent\" }); digits follow the locale."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": "Needed when there is no FormField label."
+      },
+      {
+        "name": "decrementLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "incrementLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
         "type": "string",
         "optional": true,
         "description": ""
@@ -2163,6 +2239,42 @@ export const api: Record<string, ApiEntry> = {
         "type": "boolean",
         "optional": true,
         "description": ""
+      },
+      {
+        "name": "validation",
+        "type": "\"numeric\" | \"alphanumeric\"",
+        "optional": true,
+        "description": "\"numeric\" (default) or \"alphanumeric\"."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": "Group name. Default \"Verification code\"."
+      },
+      {
+        "name": "cellLabel",
+        "type": "(position: number) => string",
+        "optional": true,
+        "description": "Name of each cell. Default \"Digit n\"."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
       }
     ]
   },
@@ -2224,6 +2336,42 @@ export const api: Record<string, ApiEntry> = {
         "type": "string",
         "optional": false,
         "description": ""
+      },
+      {
+        "name": "onValueCommitted",
+        "type": "(value: number | [number, number]) => void",
+        "optional": true,
+        "description": "Fires once on release or after a key step: save here."
+      },
+      {
+        "name": "label",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Visible label; the value shows at inline-end of the same row."
+      },
+      {
+        "name": "showScale",
+        "type": "boolean",
+        "optional": true,
+        "description": "Shows min and max under the track."
+      },
+      {
+        "name": "thumbLabels",
+        "type": "[string, string]",
+        "optional": true,
+        "description": "Names of the two range thumbs."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
       }
     ]
   },
@@ -2236,13 +2384,13 @@ export const api: Record<string, ApiEntry> = {
         "name": "value",
         "type": "string",
         "optional": true,
-        "description": "ISO date."
+        "description": "ISO date; \"\" or undefined while empty."
       },
       {
         "name": "onValueChange",
         "type": "(value: string) => void",
         "optional": false,
-        "description": ""
+        "description": "ISO date, or \"\" when cleared."
       },
       {
         "name": "calendar",
@@ -2272,10 +2420,82 @@ export const api: Record<string, ApiEntry> = {
         "name": "showFooter",
         "type": "boolean",
         "optional": true,
-        "description": ""
+        "description": "Today / Cancel / Apply; a day click then only marks the draft."
       },
       {
         "name": "placeholder",
+        "type": "string",
+        "optional": true,
+        "description": "Default: the typed format, \"yyyy/mm/dd\"."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "openLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "todayLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "applyLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "cancelLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
         "type": "string",
         "optional": true,
         "description": ""
@@ -2286,7 +2506,7 @@ export const api: Record<string, ApiEntry> = {
     "kind": "interface",
     "name": "DateRangePickerProps",
     "extends": [
-      "Omit<DatePickerProps, \"value\" | \"onValueChange\">"
+      "Omit<DatePickerProps, \"value\" | \"onValueChange\" | \"openLabel\" | \"todayLabel\">"
     ],
     "members": [
       {
@@ -2299,11 +2519,35 @@ export const api: Record<string, ApiEntry> = {
         "name": "onValueChange",
         "type": "(value: { from: string; to: string }) => void",
         "optional": false,
-        "description": ""
+        "description": "Only complete ranges; an earlier end is swapped."
       },
       {
         "name": "presets",
         "type": "{ id: string; label: string; range: () => { from: string; to: string } }[]",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "months",
+        "type": "1 | 2",
+        "optional": true,
+        "description": "Two months on screens ≥ 640px (default), one on phones."
+      },
+      {
+        "name": "startLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "endLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "presetsLabel",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -2322,13 +2566,13 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "value",
-        "type": "T",
+        "type": "T | null",
         "optional": true,
-        "description": ""
+        "description": "null while nothing is chosen."
       },
       {
         "name": "onValueChange",
-        "type": "(value: T) => void",
+        "type": "(value: T | null) => void",
         "optional": false,
         "description": ""
       },
@@ -2336,7 +2580,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "onSearch",
         "type": "(query: string) => void",
         "optional": true,
-        "description": ""
+        "description": "Async: called as the user types; options are shown as given."
       },
       {
         "name": "loading",
@@ -2354,10 +2598,70 @@ export const api: Record<string, ApiEntry> = {
         "name": "creatable",
         "type": "boolean",
         "optional": true,
+        "description": "Offers \"Create ‘x’\" when nothing matches exactly."
+      },
+      {
+        "name": "onCreate",
+        "type": "(query: string) => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "createLabel",
+        "type": "(query: string) => string",
+        "optional": true,
         "description": ""
       },
       {
         "name": "placeholder",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "clearLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
         "type": "string",
         "optional": true,
         "description": ""
@@ -2385,7 +2689,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "options",
         "type": "Item[]",
         "optional": true,
-        "description": ""
+        "description": "Restricts tags to these options (opens a Combobox list)."
       },
       {
         "name": "placeholder",
@@ -2397,11 +2701,59 @@ export const api: Record<string, ApiEntry> = {
         "name": "validate",
         "type": "(tag: string) => boolean",
         "optional": true,
-        "description": ""
+        "description": "A failing tag stays, shown as invalid (danger)."
       },
       {
         "name": "max",
         "type": "number",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "countLabel",
+        "type": "(count: number) => string",
+        "optional": true,
+        "description": "Announced count. Default \"n selected\"."
+      },
+      {
+        "name": "removeLabel",
+        "type": "(tag: string) => string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "emptyText",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -2434,13 +2786,25 @@ export const api: Record<string, ApiEntry> = {
         "name": "onFiles",
         "type": "(files: File[]) => void",
         "optional": false,
-        "description": ""
+        "description": "Accepted files (type and size checked)."
+      },
+      {
+        "name": "onReject",
+        "type": "(rejections: { file: File; reason: \"type\" | \"size\" }[]) => void",
+        "optional": true,
+        "description": "Files that failed accept or maxSizeMb, with the reason."
+      },
+      {
+        "name": "label",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Main line. Default \"Drop files here or browse\"."
       },
       {
         "name": "hint",
         "type": "string",
         "optional": true,
-        "description": ""
+        "description": "Accepted types and size limit; always state them."
       },
       {
         "name": "variant",
@@ -2451,6 +2815,18 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "disabled",
         "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -2474,6 +2850,12 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "size",
+        "type": "number",
+        "optional": true,
+        "description": "Bytes, shown locale-formatted when meta is not given."
+      },
+      {
         "name": "state",
         "type": "\"uploading\" | \"done\" | \"error\"",
         "optional": true,
@@ -2481,9 +2863,9 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "progress",
-        "type": "number",
+        "type": "number | null",
         "optional": true,
-        "description": ""
+        "description": "0–100; null for unknown."
       },
       {
         "name": "error",
@@ -2500,6 +2882,116 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "onRetry",
         "type": "() => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "file",
+        "type": "File",
+        "optional": true,
+        "description": "The File: a thumbnail by kind (image, video frame, tinted icon) and a Preview button that opens FilePreview."
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "optional": true,
+        "description": "Remote image or video URL for the thumbnail."
+      },
+      {
+        "name": "icon",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Replaces the automatic thumbnail."
+      },
+      {
+        "name": "previewLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "removeLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "retryLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "FilePreviewProps": {
+    "kind": "interface",
+    "name": "FilePreviewProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "file",
+        "type": "File",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "zipCountLabel",
+        "type": "(files: number, folders: number) => string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "unsupportedLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "FileThumbProps": {
+    "kind": "interface",
+    "name": "FileThumbProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "name",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "size",
+        "type": "\"md\" | \"lg\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -2539,6 +3031,30 @@ export const api: Record<string, ApiEntry> = {
         "type": "React.ReactNode",
         "optional": true,
         "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": "Group (input) or image (read-only) name."
+      },
+      {
+        "name": "starLabel",
+        "type": "(count: number) => string",
+        "optional": true,
+        "description": "Name of each star. Default \"n stars\"."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
       }
     ]
   },
@@ -2546,7 +3062,7 @@ export const api: Record<string, ApiEntry> = {
     "kind": "interface",
     "name": "ChoiceCardProps",
     "extends": [
-      "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"title\">"
+      "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"title\" | \"type\">"
     ],
     "members": [
       {
@@ -2575,6 +3091,49 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "ChoiceCardGroupProps": {
+    "kind": "interface",
+    "name": "ChoiceCardGroupProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "legend",
+        "type": "React.ReactNode",
+        "optional": false,
+        "description": "The fieldset legend."
+      },
+      {
+        "name": "hideLegend",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "layout",
+        "type": "\"stack\" | \"grid\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "columns",
+        "type": "2 | 3",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
   "InputGroupProps": {
     "kind": "interface",
     "name": "InputGroupProps",
@@ -2584,7 +3143,32 @@ export const api: Record<string, ApiEntry> = {
         "name": "children",
         "type": "React.ReactNode",
         "optional": false,
-        "description": ".hl-addon text, Input, Select trigger or Button, in order."
+        "description": "Up to three parts in order: InputGroupAddon, Input / NumberInput / Select / Combobox, Button."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "InputGroupAddonProps": {
+    "kind": "interface",
+    "name": "InputGroupAddonProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": false,
+        "description": "Fixed text or an icon; joins the field's aria-describedby."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
       }
     ]
   },
@@ -2610,6 +3194,12 @@ export const api: Record<string, ApiEntry> = {
         "type": "React.ReactNode",
         "optional": false,
         "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
       }
     ]
   },
@@ -2628,17 +3218,59 @@ export const api: Record<string, ApiEntry> = {
         "name": "onSave",
         "type": "(value: string) => void | Promise<void>",
         "optional": false,
-        "description": ""
+        "description": "Trimmed new value; return a promise for the saving state, reject to show its message."
       },
       {
         "name": "aria-label",
         "type": "string",
         "optional": false,
-        "description": ""
+        "description": "Name of the value (\"Name\")."
       },
       {
         "name": "validate",
         "type": "(value: string) => string | undefined",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "type",
+        "type": "\"text\" | \"number\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Read state when value is empty."
+      },
+      {
+        "name": "editLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "saveLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "cancelLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -2671,6 +3303,24 @@ export const api: Record<string, ApiEntry> = {
         "name": "aria-label",
         "type": "string",
         "optional": false,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]
@@ -4818,32 +5468,49 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
-        "name": "showFooter",
+        "name": "months",
+        "type": "1 | 2",
+        "optional": true,
+        "description": "Months side by side."
+      },
+      {
+        "name": "footer",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Content under the grid (Today / Apply buttons)."
+      },
+      {
+        "name": "autoFocus",
         "type": "boolean",
+        "optional": true,
+        "description": "Focuses the selected day (or today) on mount."
+      },
+      {
+        "name": "previousLabel",
+        "type": "string",
         "optional": true,
         "description": ""
-      }
-    ]
-  },
-  "FormActionsProps": {
-    "kind": "interface",
-    "name": "FormActionsProps",
-    "extends": [],
-    "members": [
-      {
-        "name": "children",
-        "type": "React.ReactNode",
-        "optional": false,
-        "description": "Cancel / secondary actions first, the confirming action last (reading order)."
       },
       {
-        "name": "sticky",
-        "type": "boolean",
+        "name": "nextLabel",
+        "type": "string",
         "optional": true,
-        "description": "Stick to the bottom of the viewport while the form is dirty."
+        "description": ""
       },
       {
-        "name": "dirtyLabel",
+        "name": "startLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "endLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
         "type": "string",
         "optional": true,
         "description": ""
@@ -5494,6 +6161,137 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "ComboboxOption": {
+    "kind": "interface",
+    "name": "ComboboxOption",
+    "extends": [],
+    "members": [
+      {
+        "name": "value",
+        "type": "T",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "optional": true,
+        "description": "An icon or Avatar at inline-start of the row."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "optional": true,
+        "description": "A second, muted line under the label."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "DateRangeValue": {
+    "kind": "interface",
+    "name": "DateRangeValue",
+    "extends": [],
+    "members": [
+      {
+        "name": "from",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      }
+    ]
+  },
+  "DateRangePreset": {
+    "kind": "interface",
+    "name": "DateRangePreset",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "range",
+        "type": "() => DateRangeValue",
+        "optional": false,
+        "description": ""
+      }
+    ]
+  },
+  "FileRejection": {
+    "kind": "interface",
+    "name": "FileRejection",
+    "extends": [],
+    "members": [
+      {
+        "name": "file",
+        "type": "File",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "reason",
+        "type": "\"type\" | \"size\"",
+        "optional": false,
+        "description": ""
+      }
+    ]
+  },
+  "FormActionsProps": {
+    "kind": "interface",
+    "name": "FormActionsProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "optional": false,
+        "description": "Cancel / secondary actions first, the confirming action last (reading order)."
+      },
+      {
+        "name": "sticky",
+        "type": "boolean",
+        "optional": true,
+        "description": "Stick to the bottom of the viewport while the form is dirty, with dirtyLabel at inline-start."
+      },
+      {
+        "name": "dirtyLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
   "HoverCardStat": {
     "kind": "interface",
     "name": "HoverCardStat",
@@ -5559,6 +6357,31 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "SwatchOption": {
+    "kind": "interface",
+    "name": "SwatchOption",
+    "extends": [],
+    "members": [
+      {
+        "name": "token",
+        "type": "string",
+        "optional": false,
+        "description": "A colour token name, e.g. \"chart-1\", \"brand\", \"accent\". Never a raw colour."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": "Colour name, read by screen readers and shown as the hover title (\"Violet\")."
+      },
+      {
+        "name": "light",
+        "type": "boolean",
+        "optional": true,
+        "description": "Light colour: draw the check dark."
+      }
+    ]
+  },
   "TabListProps": {
     "kind": "interface",
     "name": "TabListProps",
@@ -5604,6 +6427,31 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "className",
         "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TagInputOption": {
+    "kind": "interface",
+    "name": "TagInputOption",
+    "extends": [],
+    "members": [
+      {
+        "name": "value",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
         "optional": true,
         "description": ""
       }
