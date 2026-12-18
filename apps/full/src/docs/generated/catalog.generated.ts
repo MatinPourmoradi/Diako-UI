@@ -872,7 +872,7 @@ export const catalog: CatalogEntry[] = [
     "name": "CommandPalette",
     "slug": "command-palette",
     "group": "Navigation",
-    "summary": "A keyboard-first search dialog (⌘K) over pages, records and actions.",
+    "summary": "A keyboard-first search dialog (⌘K) over pages, records and actions.\r",
     "sections": {
       "When to use": "Global quick navigation in any panel with more than ~10 destinations.",
       "Anatomy": "`.hl-palette` > `.hl-palette__search` (icon, input, `.hl-kbd`), `.hl-palette__list` (`.hl-menu__label`, `.hl-menu__item`), `.hl-palette__foot`",
@@ -884,7 +884,8 @@ export const catalog: CatalogEntry[] = [
       "Don't": "Not a replacement for visible navigation."
     },
     "api": [
-      "CommandPalette"
+      "CommandPalette",
+      "CommandPaletteTrigger"
     ],
     "related": []
   },
@@ -892,7 +893,7 @@ export const catalog: CatalogEntry[] = [
     "name": "TreeView",
     "slug": "tree-view",
     "group": "Navigation",
-    "summary": "A collapsible hierarchy of rows.\r",
+    "summary": "A collapsible hierarchy of rows.",
     "sections": {
       "When to use": "Folder structures, org units, nested permissions, category pickers.",
       "Anatomy": "`ul.hl-tree[role=tree]` > `li[aria-expanded]` > `.hl-tree__row[aria-selected]` (chevron, icon, label, `.hl-tree__meta`) + nested `ul`",
