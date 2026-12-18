@@ -2406,6 +2406,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/checkbox.tsx",
       "components/ui/form-field.tsx",
       "components/ui/empty-state.tsx",
+      "components/ui/pagination.tsx",
       "components/ui/skeleton.tsx",
       "components/ui/table.tsx"
     ],
@@ -2425,6 +2426,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/checkbox.tsx",
       "components/ui/form-field.tsx",
       "components/ui/empty-state.tsx",
+      "components/ui/pagination.tsx",
       "components/ui/skeleton.tsx",
       "components/ui/table.tsx"
     ],
@@ -2444,6 +2446,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/checkbox.tsx",
       "components/ui/form-field.tsx",
       "components/ui/empty-state.tsx",
+      "components/ui/pagination.tsx",
       "components/ui/skeleton.tsx",
       "components/ui/table.tsx"
     ],
@@ -2463,6 +2466,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/checkbox.tsx",
       "components/ui/form-field.tsx",
       "components/ui/empty-state.tsx",
+      "components/ui/pagination.tsx",
       "components/ui/skeleton.tsx",
       "components/ui/table.tsx"
     ],

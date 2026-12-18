@@ -44,6 +44,70 @@ const members: Member[] = [
     joined: "2026-02-21",
   },
   { id: "u5", name: "Ava Chen", email: "ava@northwind.io", role: "Admin", seats: 6, joined: "2023-11-30" },
+  {
+    id: "u6",
+    name: "Reza Moradi",
+    email: "reza@northwind.io",
+    role: "Member",
+    seats: 3,
+    joined: "2025-05-14",
+  },
+  {
+    id: "u7",
+    name: "Mina Hosseini",
+    email: "mina@northwind.io",
+    role: "Member",
+    seats: 1,
+    joined: "2026-01-03",
+  },
+  {
+    id: "u8",
+    name: "Lucas Silva",
+    email: "lucas@northwind.io",
+    role: "Admin",
+    seats: 5,
+    joined: "2024-09-27",
+  },
+  {
+    id: "u9",
+    name: "Nora Weber",
+    email: "nora@northwind.io",
+    role: "Member",
+    seats: 2,
+    joined: "2025-12-11",
+  },
+  {
+    id: "u10",
+    name: "Kian Jafari",
+    email: "kian@northwind.io",
+    role: "Member",
+    seats: 1,
+    joined: "2026-03-08",
+  },
+  {
+    id: "u11",
+    name: "Emma Rossi",
+    email: "emma@northwind.io",
+    role: "Member",
+    seats: 4,
+    joined: "2024-06-19",
+  },
+  {
+    id: "u12",
+    name: "Arash Tehrani",
+    email: "arash@northwind.io",
+    role: "Admin",
+    seats: 7,
+    joined: "2023-08-05",
+  },
+  {
+    id: "u13",
+    name: "Yuki Sato",
+    email: "yuki@northwind.io",
+    role: "Member",
+    seats: 2,
+    joined: "2025-10-22",
+  },
 ];
 
 const columns: DataTableColumn<Member>[] = [
@@ -105,6 +169,7 @@ export default function Members() {
         onSelectedChange={setSelected}
         rowLabel={(m) => `Select ${m.name}`}
         stackOnMobile
+        pageSize={5}
       />
     </div>
   );

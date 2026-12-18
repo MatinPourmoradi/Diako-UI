@@ -1,7 +1,10 @@
 import { useMemo, useState, type ReactNode } from "react";
+import { cn } from "../../lib/cn.ts";
+import { formatNumber } from "../../lib/format.ts";
 import { useLocale } from "../../lib/halo-provider.tsx";
 import { Checkbox } from "./checkbox.tsx";
 import { EmptyState } from "./empty-state.tsx";
+import { Pagination } from "./pagination.tsx";
 import { Skeleton } from "./skeleton.tsx";
 import {
   Table,
@@ -61,6 +64,15 @@ export interface DataTableProps<T> {
   maxHeight?: string;
   /** Below 640px rows become cards instead of scrolling sideways. */
   stackOnMobile?: boolean;
+  /** Rows per page; turns on Pagination under the table. Client-side unless totalRows is given. */
+  pageSize?: number;
+  /** Controlled page (1-based). Pair with onPageChange. */
+  page?: number;
+  onPageChange?: (page: number) => void;
+  /** Server-side paging: the total row count; rows then holds only the current page. */
+  totalRows?: number;
+  /** "Showing 1–10 of 42". */
+  rangeLabel?: (from: string, to: string, total: string) => string;
   className?: string;
 }
 
@@ -91,11 +103,17 @@ export function DataTable<T>({
   density,
   maxHeight,
   stackOnMobile = false,
+  pageSize,
+  page: pageProp,
+  onPageChange,
+  totalRows,
+  rangeLabel = (from, to, total) => `Showing ${from}–${to} of ${total}`,
   className,
 }: DataTableProps<T>) {
   const locale = useLocale();
   const [innerSort, setInnerSort] = useState(defaultSort);
   const sort = sortProp === undefined ? innerSort : sortProp;
+  const [innerPage, setInnerPage] = useState(1);
 
   const sorted = useMemo(() => {
     const column = sort && columns.find((c) => c.id === sort.column);
@@ -120,9 +138,21 @@ export function DataTable<T>({
     const next = direction ? { column, direction } : null;
     if (sortProp === undefined) setInnerSort(next);
     onSortChange?.(next);
+    goTo(1);
   };
 
-  const ids = sorted.map(getRowId);
+  const serverPaging = totalRows !== undefined;
+  const total = serverPaging ? totalRows : sorted.length;
+  const pageCount = pageSize ? Math.max(1, Math.ceil(total / pageSize)) : 1;
+  // Clamp: filtering can shrink the row count below the current page.
+  const page = Math.min(Math.max(1, pageProp ?? innerPage), pageCount);
+  function goTo(next: number) {
+    if (pageProp === undefined) setInnerPage(next);
+    onPageChange?.(next);
+  }
+  const visible = pageSize && !serverPaging ? sorted.slice((page - 1) * pageSize, page * pageSize) : sorted;
+
+  const ids = visible.map(getRowId);
   const chosen = new Set(selected);
   const allChosen = ids.length > 0 && ids.every((id) => chosen.has(id));
   const someChosen = !allChosen && ids.some((id) => chosen.has(id));
@@ -135,13 +165,13 @@ export function DataTable<T>({
   const labelOf = (column: DataTableColumn<T>) =>
     column.mobileLabel ?? (typeof column.header === "string" ? column.header : undefined);
 
-  return (
+  const table = (
     <Table
       aria-label={ariaLabel}
       density={density}
       maxHeight={maxHeight}
       stackOnMobile={stackOnMobile}
-      className={className}
+      className={pageSize ? undefined : className}
     >
       <TableHead>
         <TableRow>
@@ -185,14 +215,14 @@ export function DataTable<T>({
               ))}
             </TableRow>
           ))
-        ) : sorted.length === 0 ? (
+        ) : visible.length === 0 ? (
           <TableRow>
             <TableCell colSpan={span} primary className="py-10 whitespace-normal">
               {empty ?? <EmptyState title="No results" headingLevel={3} />}
             </TableCell>
           </TableRow>
         ) : (
-          sorted.map((row) => {
+          visible.map((row) => {
             const id = getRowId(row);
             const isChosen = chosen.has(id);
             return (
@@ -223,5 +253,23 @@ export function DataTable<T>({
         )}
       </TableBody>
     </Table>
+  );
+
+  if (!pageSize) return table;
+  const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
+  const to = Math.min(page * pageSize, total);
+  const fmt = (n: number) => formatNumber(n, locale);
+  return (
+    <div className={cn("grid min-w-0 gap-3", className)}>
+      {table}
+      {total > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p aria-live="polite" className="m-0 text-body-sm text-muted">
+            {rangeLabel(fmt(from), fmt(to), fmt(total))}
+          </p>
+          {pageCount > 1 && <Pagination page={page} pageCount={pageCount} onPageChange={goTo} />}
+        </div>
+      )}
+    </div>
   );
 }
