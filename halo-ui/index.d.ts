@@ -141,8 +141,8 @@ export interface ChoiceCardGroupProps { /** The fieldset legend. */ legend: Reac
 export interface InputGroupProps { /** Up to three parts in order: InputGroupAddon, Input / NumberInput / Select / Combobox, Button. */ children: React.ReactNode; className?: string; }
 export interface InputGroupAddonProps { /** Fixed text or an icon; joins the field's aria-describedby. */ children: React.ReactNode; className?: string; }
 export interface FormSectionProps { title: string; description?: React.ReactNode; children: React.ReactNode; className?: string; }
-export interface InlineEditProps { value: string; onSave: (value: string) => void | Promise<void>; "aria-label": string; validate?: (value: string) => string | undefined; }
-export interface SwatchPickerProps { /** Colour token names, e.g. "chart-1". */ options: { token: string; label: string; light?: boolean }[]; value: string; onValueChange: (token: string) => void; "aria-label": string; }
+export interface InlineEditProps { value: string; /** Trimmed new value; return a promise for the saving state, reject to show its message. */ onSave: (value: string) => void | Promise<void>; /** Name of the value ("Name"). */ "aria-label": string; validate?: (value: string) => string | undefined; type?: "text" | "number"; /** Read state when value is empty. */ placeholder?: React.ReactNode; editLabel?: string; saveLabel?: string; cancelLabel?: string; disabled?: boolean; className?: string; }
+export interface SwatchPickerProps { /** Colour token names, e.g. "chart-1". */ options: { token: string; label: string; light?: boolean }[]; value: string; onValueChange: (token: string) => void; "aria-label": string; name?: string; disabled?: boolean; className?: string; }
 
 /* ── Data display ── */
 export interface ListProps { variant?: "plain" | "card"; interactive?: boolean; children: React.ReactNode; }

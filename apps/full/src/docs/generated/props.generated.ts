@@ -3218,17 +3218,59 @@ export const api: Record<string, ApiEntry> = {
         "name": "onSave",
         "type": "(value: string) => void | Promise<void>",
         "optional": false,
-        "description": ""
+        "description": "Trimmed new value; return a promise for the saving state, reject to show its message."
       },
       {
         "name": "aria-label",
         "type": "string",
         "optional": false,
-        "description": ""
+        "description": "Name of the value (\"Name\")."
       },
       {
         "name": "validate",
         "type": "(value: string) => string | undefined",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "type",
+        "type": "\"text\" | \"number\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Read state when value is empty."
+      },
+      {
+        "name": "editLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "saveLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "cancelLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -3261,6 +3303,24 @@ export const api: Record<string, ApiEntry> = {
         "name": "aria-label",
         "type": "string",
         "optional": false,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]
@@ -6294,6 +6354,31 @@ export const api: Record<string, ApiEntry> = {
         "type": "boolean",
         "optional": true,
         "description": ""
+      }
+    ]
+  },
+  "SwatchOption": {
+    "kind": "interface",
+    "name": "SwatchOption",
+    "extends": [],
+    "members": [
+      {
+        "name": "token",
+        "type": "string",
+        "optional": false,
+        "description": "A colour token name, e.g. \"chart-1\", \"brand\", \"accent\". Never a raw colour."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": "Colour name, read by screen readers and shown as the hover title (\"Violet\")."
+      },
+      {
+        "name": "light",
+        "type": "boolean",
+        "optional": true,
+        "description": "Light colour: draw the check dark."
       }
     ]
   },
