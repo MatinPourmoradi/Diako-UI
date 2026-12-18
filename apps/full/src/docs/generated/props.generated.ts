@@ -1915,7 +1915,7 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "items",
-        "type": "(Item & { href: string })[]",
+        "type": "(Item & { href?: string; /** Router link element. */ render?: React.ReactElement })[]",
         "optional": false,
         "description": ""
       },
@@ -1926,9 +1926,27 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "optional": true,
+        "description": "In-page sections without URLs: items become buttons."
+      },
+      {
         "name": "aria-label",
         "type": "string",
         "optional": false,
+        "description": ""
+      },
+      {
+        "name": "sticky",
+        "type": "boolean",
+        "optional": true,
+        "description": "Default true, from 768px."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]
@@ -2025,20 +2043,50 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
-        "name": "onAdd",
-        "type": "() => void",
+        "name": "fields",
+        "type": "{ id: string; label: string }[]",
         "optional": true,
-        "description": ""
+        "description": "Fields offered by the dashed chip menu."
+      },
+      {
+        "name": "onAdd",
+        "type": "(fieldId?: string) => void",
+        "optional": true,
+        "description": "fieldId from fields, or none: open your own picker."
       },
       {
         "name": "onClear",
         "type": "() => void",
         "optional": true,
-        "description": ""
+        "description": "Shown at two or more filters."
       },
       {
         "name": "end",
         "type": "React.ReactNode",
+        "optional": true,
+        "description": "Sort and view controls."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "addLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "clearLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -2088,9 +2136,15 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "steps",
-        "type": "{ id: string; title: string; description?: string; status?: \"upcoming\" | \"current\" | \"done\" | \"error\" }[]",
+        "type": "{ id: string; title: string; description?: React.ReactNode; /** Default: from current. */ status?: \"upcoming\" | \"current\" | \"done\" | \"error\" }[]",
         "optional": false,
         "description": ""
+      },
+      {
+        "name": "current",
+        "type": "string",
+        "optional": true,
+        "description": "Current step id; sets statuses not given."
       },
       {
         "name": "orientation",
@@ -2101,6 +2155,18 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "onStepClick",
         "type": "(id: string) => void",
+        "optional": true,
+        "description": "Done steps become buttons back."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -2125,15 +2191,51 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "groups",
-        "type": "{ label: string; items: { id: string; label: string; icon?: React.ReactNode; shortcut?: string[]; onSelect: () => void }[] }[]",
+        "type": "{ label: string; items: { id: string; label: string; icon?: React.ReactNode; /** Extra search words. */ keywords?: string[]; shortcut?: string[]; hint?: string; onSelect: () => void }[] }[]",
         "optional": false,
         "description": ""
+      },
+      {
+        "name": "recent",
+        "type": "{ id: string; label: string; icon?: React.ReactNode; keywords?: string[]; shortcut?: string[]; hint?: string; onSelect: () => void }[]",
+        "optional": true,
+        "description": "\"Recent\" group while the search is empty."
+      },
+      {
+        "name": "recentLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "hotkey",
+        "type": "boolean",
+        "optional": true,
+        "description": "⌘K / Ctrl+K toggles it. Default true."
       },
       {
         "name": "placeholder",
         "type": "string",
         "optional": true,
         "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "emptyText",
+        "type": "(query: string) => React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "hints",
+        "type": "{ navigate: string; select: string; close: string } | null",
+        "optional": true,
+        "description": "null hides the footer."
       }
     ]
   },
@@ -2167,6 +2269,12 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "children",
         "type": "TreeNode[]",
         "optional": true,
@@ -2182,6 +2290,12 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "nodes",
         "type": "TreeNode[]",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
         "optional": false,
         "description": ""
       },
@@ -2204,15 +2318,39 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "defaultExpandedIds",
+        "type": "string[]",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "onExpandedChange",
         "type": "(ids: string[]) => void",
         "optional": true,
         "description": ""
       },
       {
-        "name": "aria-label",
+        "name": "checkable",
+        "type": "boolean",
+        "optional": true,
+        "description": "Checkboxes; a branch checks everything under it."
+      },
+      {
+        "name": "checkedIds",
+        "type": "string[]",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(ids: string[]) => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
         "type": "string",
-        "optional": false,
+        "optional": true,
         "description": ""
       }
     ]
@@ -5915,86 +6053,6 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
-  "StepProps": {
-    "kind": "interface",
-    "name": "StepProps",
-    "extends": [],
-    "members": [
-      {
-        "name": "title",
-        "type": "string",
-        "optional": false,
-        "description": ""
-      },
-      {
-        "name": "description",
-        "type": "React.ReactNode",
-        "optional": true,
-        "description": ""
-      },
-      {
-        "name": "status",
-        "type": "\"upcoming\" | \"current\" | \"done\" | \"error\"",
-        "optional": true,
-        "description": "Halo's own attribute, rendered as data-status."
-      },
-      {
-        "name": "index",
-        "type": "number",
-        "optional": false,
-        "description": ""
-      },
-      {
-        "name": "onClick",
-        "type": "() => void",
-        "optional": true,
-        "description": ""
-      }
-    ]
-  },
-  "TreeItemProps": {
-    "kind": "interface",
-    "name": "TreeItemProps",
-    "extends": [],
-    "members": [
-      {
-        "name": "id",
-        "type": "string",
-        "optional": false,
-        "description": ""
-      },
-      {
-        "name": "label",
-        "type": "React.ReactNode",
-        "optional": false,
-        "description": ""
-      },
-      {
-        "name": "icon",
-        "type": "React.ReactNode",
-        "optional": true,
-        "description": ""
-      },
-      {
-        "name": "meta",
-        "type": "React.ReactNode",
-        "optional": true,
-        "description": ""
-      },
-      {
-        "name": "disabled",
-        "type": "boolean",
-        "optional": true,
-        "description": ""
-      },
-      {
-        "name": "children",
-        "type": "React.ReactNode",
-        "optional": true,
-        "description": "Nested TreeItems; renders a collapsible group."
-      }
-    ]
-  },
   "CalendarProps": {
     "kind": "interface",
     "name": "CalendarProps",
@@ -6785,6 +6843,74 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "CommandItem": {
+    "kind": "interface",
+    "name": "CommandItem",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "keywords",
+        "type": "string[]",
+        "optional": true,
+        "description": "Extra words that should find this item (\"invoices\" for Billing)."
+      },
+      {
+        "name": "shortcut",
+        "type": "string[]",
+        "optional": true,
+        "description": "Shown at inline-end, e.g. [\"Mod\", \"B\"]. Display only: wire the shortcut yourself."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "optional": true,
+        "description": "Short text after the label (\"Page\", \"Customer\")."
+      },
+      {
+        "name": "onSelect",
+        "type": "() => void",
+        "optional": false,
+        "description": ""
+      }
+    ]
+  },
+  "CommandGroup": {
+    "kind": "interface",
+    "name": "CommandGroup",
+    "extends": [],
+    "members": [
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "items",
+        "type": "CommandItem[]",
+        "optional": false,
+        "description": ""
+      }
+    ]
+  },
   "DataTableSort": {
     "kind": "interface",
     "name": "DataTableSort",
@@ -6889,6 +7015,31 @@ export const api: Record<string, ApiEntry> = {
         "type": "\"type\" | \"size\"",
         "optional": false,
         "description": ""
+      }
+    ]
+  },
+  "AppliedFilter": {
+    "kind": "interface",
+    "name": "AppliedFilter",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "field",
+        "type": "string",
+        "optional": false,
+        "description": "\"Status\"."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "optional": false,
+        "description": "\"Active, Invited\"."
       }
     ]
   },
@@ -7035,6 +7186,80 @@ export const api: Record<string, ApiEntry> = {
         "type": "boolean",
         "optional": true,
         "description": ""
+      }
+    ]
+  },
+  "SideTabsItem": {
+    "kind": "interface",
+    "name": "SideTabsItem",
+    "extends": [],
+    "members": [
+      {
+        "name": "value",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "render",
+        "type": "ReactElement",
+        "optional": true,
+        "description": "Your router's link, e.g. <NavLink to=\"/settings/billing\" />; href, classes and aria are merged in."
+      }
+    ]
+  },
+  "StepperStep": {
+    "kind": "interface",
+    "name": "StepperStep",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "status",
+        "type": "StepStatus",
+        "optional": true,
+        "description": "Default: done before the current step, upcoming after it."
       }
     ]
   },

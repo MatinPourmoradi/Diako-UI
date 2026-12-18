@@ -131,6 +131,10 @@
       "halokit-source": "./src/components/ui/combobox.tsx",
       "default": "./dist/combobox.js"
     },
+    "./command-palette": {
+      "halokit-source": "./src/components/ui/command-palette.tsx",
+      "default": "./dist/command-palette.js"
+    },
     "./comment": {
       "halokit-source": "./src/components/ui/comment.tsx",
       "default": "./dist/comment.js"
@@ -206,6 +210,10 @@
     "./file-upload": {
       "halokit-source": "./src/components/ui/file-upload.tsx",
       "default": "./dist/file-upload.js"
+    },
+    "./filter-bar": {
+      "halokit-source": "./src/components/ui/filter-bar.tsx",
+      "default": "./dist/filter-bar.js"
     },
     "./floating-rail": {
       "halokit-source": "./src/components/signature/floating-rail.tsx",
@@ -375,6 +383,10 @@
       "halokit-source": "./src/components/ui/select.tsx",
       "default": "./dist/select.js"
     },
+    "./side-tabs": {
+      "halokit-source": "./src/components/ui/side-tabs.tsx",
+      "default": "./dist/side-tabs.js"
+    },
     "./sidebar": {
       "halokit-source": "./src/components/layout/sidebar.tsx",
       "default": "./dist/sidebar.js"
@@ -410,6 +422,10 @@
     "./status-dot": {
       "halokit-source": "./src/components/ui/status-dot.tsx",
       "default": "./dist/status-dot.js"
+    },
+    "./stepper": {
+      "halokit-source": "./src/components/ui/stepper.tsx",
+      "default": "./dist/stepper.js"
     },
     "./swatch-picker": {
       "halokit-source": "./src/components/ui/swatch-picker.tsx",
@@ -463,6 +479,10 @@
       "halokit-source": "./src/components/layout/topbar.tsx",
       "default": "./dist/topbar.js"
     },
+    "./tree-view": {
+      "halokit-source": "./src/components/ui/tree-view.tsx",
+      "default": "./dist/tree-view.js"
+    },
     "./user-cell": {
       "halokit-source": "./src/components/ui/user-cell.tsx",
       "default": "./dist/user-cell.js"
@@ -502,6 +522,7 @@
       "./coachmark": "./dist/coachmark.js",
       "./code-block": "./dist/code-block.js",
       "./combobox": "./dist/combobox.js",
+      "./command-palette": "./dist/command-palette.js",
       "./comment": "./dist/comment.js",
       "./confirm-dialog": "./dist/confirm-dialog.js",
       "./copy-button": "./dist/copy-button.js",
@@ -521,6 +542,7 @@
       "./file-preview": "./dist/file-preview.js",
       "./file-size": "./dist/file-size.js",
       "./file-upload": "./dist/file-upload.js",
+      "./filter-bar": "./dist/filter-bar.js",
       "./floating-rail": "./dist/floating-rail.js",
       "./form-field": "./dist/form-field.js",
       "./form-section": "./dist/form-section.js",
@@ -563,6 +585,7 @@
       "./section-header": "./dist/section-header.js",
       "./segmented-control": "./dist/segmented-control.js",
       "./select": "./dist/select.js",
+      "./side-tabs": "./dist/side-tabs.js",
       "./sidebar": "./dist/sidebar.js",
       "./skeleton": "./dist/skeleton.js",
       "./slide-toggle": "./dist/slide-toggle.js",
@@ -572,6 +595,7 @@
       "./stat-card": "./dist/stat-card.js",
       "./stat-tile": "./dist/stat-tile.js",
       "./status-dot": "./dist/status-dot.js",
+      "./stepper": "./dist/stepper.js",
       "./swatch-picker": "./dist/swatch-picker.js",
       "./switch": "./dist/switch.js",
       "./table": "./dist/table.js",
@@ -585,6 +609,7 @@
       "./tooltip": "./dist/tooltip.js",
       "./top-nav": "./dist/top-nav.js",
       "./topbar": "./dist/topbar.js",
+      "./tree-view": "./dist/tree-view.js",
       "./user-cell": "./dist/user-cell.js",
       "./wave-bars": "./dist/wave-bars.js",
       "./package.json": "./package.json",

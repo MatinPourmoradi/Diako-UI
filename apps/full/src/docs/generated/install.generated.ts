@@ -2607,6 +2607,304 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "SideTabs": {
+    "items": [
+      "side-tabs"
+    ],
+    "files": [
+      "components/ui/side-tabs.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SideTabsItem": {
+    "items": [
+      "side-tabs"
+    ],
+    "files": [
+      "components/ui/side-tabs.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SideTabsProps": {
+    "items": [
+      "side-tabs"
+    ],
+    "files": [
+      "components/ui/side-tabs.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Stepper": {
+    "items": [
+      "stepper"
+    ],
+    "files": [
+      "components/ui/stepper.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "StepperProps": {
+    "items": [
+      "stepper"
+    ],
+    "files": [
+      "components/ui/stepper.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "StepperStep": {
+    "items": [
+      "stepper"
+    ],
+    "files": [
+      "components/ui/stepper.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "StepStatus": {
+    "items": [
+      "stepper"
+    ],
+    "files": [
+      "components/ui/stepper.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FilterBar": {
+    "items": [
+      "filter-bar"
+    ],
+    "files": [
+      "components/ui/filter-bar.tsx",
+      "components/ui/chip.tsx",
+      "components/ui/status-icons.tsx",
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AppliedFilter": {
+    "items": [
+      "filter-bar"
+    ],
+    "files": [
+      "components/ui/filter-bar.tsx",
+      "components/ui/chip.tsx",
+      "components/ui/status-icons.tsx",
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FilterBarProps": {
+    "items": [
+      "filter-bar"
+    ],
+    "files": [
+      "components/ui/filter-bar.tsx",
+      "components/ui/chip.tsx",
+      "components/ui/status-icons.tsx",
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TreeView": {
+    "items": [
+      "tree-view"
+    ],
+    "files": [
+      "components/ui/tree-view.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TreeNode": {
+    "items": [
+      "tree-view"
+    ],
+    "files": [
+      "components/ui/tree-view.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TreeViewProps": {
+    "items": [
+      "tree-view"
+    ],
+    "files": [
+      "components/ui/tree-view.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CommandPalette": {
+    "items": [
+      "command-palette"
+    ],
+    "files": [
+      "components/ui/command-palette.tsx",
+      "components/ui/kbd.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CommandGroup": {
+    "items": [
+      "command-palette"
+    ],
+    "files": [
+      "components/ui/command-palette.tsx",
+      "components/ui/kbd.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CommandItem": {
+    "items": [
+      "command-palette"
+    ],
+    "files": [
+      "components/ui/command-palette.tsx",
+      "components/ui/kbd.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CommandPaletteProps": {
+    "items": [
+      "command-palette"
+    ],
+    "files": [
+      "components/ui/command-palette.tsx",
+      "components/ui/kbd.tsx",
+      "components/ui/overlay.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "InlineEdit": {
     "items": [
       "inline-edit"

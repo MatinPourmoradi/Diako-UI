@@ -18,4 +18,4 @@ A collapsible hierarchy of rows.
 
 **Don't.** Don't nest deeper than four levels.
 
-**React API.** `TreeView`, `TreeItem` — props in `index.d.ts`. The consumer provides content (labels, icons, data) and handlers; the component owns layout, states and tokens. Markup and class names in `preview.html` are the reference to port.
+**React API.** `TreeView` — props in `index.d.ts`. The consumer provides content (labels, icons, data) and handlers; the component owns layout, states and tokens. Markup and class names in `preview.html` are the reference to port.

@@ -864,8 +864,7 @@ export const catalog: CatalogEntry[] = [
       "Don't": "Don't use for more than six steps or for non-linear sections (use Tabs)."
     },
     "api": [
-      "Stepper",
-      "Step"
+      "Stepper"
     ],
     "related": []
   },
@@ -893,7 +892,7 @@ export const catalog: CatalogEntry[] = [
     "name": "TreeView",
     "slug": "tree-view",
     "group": "Navigation",
-    "summary": "A collapsible hierarchy of rows.",
+    "summary": "A collapsible hierarchy of rows.\r",
     "sections": {
       "When to use": "Folder structures, org units, nested permissions, category pickers.",
       "Anatomy": "`ul.hl-tree[role=tree]` > `li[aria-expanded]` > `.hl-tree__row[aria-selected]` (chevron, icon, label, `.hl-tree__meta`) + nested `ul`",
@@ -905,8 +904,7 @@ export const catalog: CatalogEntry[] = [
       "Don't": "Don't nest deeper than four levels."
     },
     "api": [
-      "TreeView",
-      "TreeItem"
+      "TreeView"
     ],
     "related": []
   },
@@ -1784,7 +1782,7 @@ export const catalog: CatalogEntry[] = [
     "name": "KanbanBoard",
     "slug": "kanban-board",
     "group": "Data display",
-    "summary": "Columns of draggable cards for work that moves through stages.\r",
+    "summary": "Columns of draggable cards for work that moves through stages.",
     "sections": {
       "When to use": "Request queues, ticket boards, pipelines with 3–6 stages.",
       "Anatomy": "`.hl-kanban` > `.hl-kanban__col` (`.hl-kanban__head`, `.hl-kcard`…, `.hl-kanban__drop`); `.hl-kcard` > Badge, `.hl-kcard__title`, `.hl-kcard__foot`",

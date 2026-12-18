@@ -145,6 +145,16 @@ export {
   type KanbanCardProps,
   type KanbanColumn,
 } from "./components/ui/kanban-board.tsx";
+export { SideTabs, type SideTabsItem, type SideTabsProps } from "./components/ui/side-tabs.tsx";
+export { Stepper, type StepperProps, type StepperStep, type StepStatus } from "./components/ui/stepper.tsx";
+export { FilterBar, type AppliedFilter, type FilterBarProps } from "./components/ui/filter-bar.tsx";
+export { TreeView, type TreeNode, type TreeViewProps } from "./components/ui/tree-view.tsx";
+export {
+  CommandPalette,
+  type CommandGroup,
+  type CommandItem,
+  type CommandPaletteProps,
+} from "./components/ui/command-palette.tsx";
 export { InlineEdit, type InlineEditProps } from "./components/ui/inline-edit.tsx";
 export { Rating, type RatingProps } from "./components/ui/rating.tsx";
 export { Select, type SelectOption, type SelectProps } from "./components/ui/select.tsx";
