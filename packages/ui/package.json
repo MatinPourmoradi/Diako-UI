@@ -1,6 +1,6 @@
 {
   "name": "halokit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "React 19 + Tailwind CSS v4 component kit for admin panels: tokens, light/dark themes, RTL, accessible components with per-component imports.",
   "keywords": [
     "react",
