@@ -171,6 +171,12 @@ export {
   type ChartCardSeries,
   type ChartCardX,
 } from "./components/ui/chart-card.tsx";
+export { ErrorState, type ErrorStateProps } from "./components/ui/error-state.tsx";
+export {
+  OnboardingChecklist,
+  type OnboardingChecklistProps,
+  type OnboardingStep,
+} from "./components/ui/onboarding-checklist.tsx";
 export { InlineEdit, type InlineEditProps } from "./components/ui/inline-edit.tsx";
 export { Rating, type RatingProps } from "./components/ui/rating.tsx";
 export { Select, type SelectOption, type SelectProps } from "./components/ui/select.tsx";

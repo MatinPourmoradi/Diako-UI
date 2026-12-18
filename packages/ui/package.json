@@ -207,6 +207,10 @@
       "halokit-source": "./src/components/ui/empty-state.tsx",
       "default": "./dist/empty-state.js"
     },
+    "./error-state": {
+      "halokit-source": "./src/components/ui/error-state.tsx",
+      "default": "./dist/error-state.js"
+    },
     "./figure": {
       "halokit-source": "./src/components/signature/figure.tsx",
       "default": "./dist/figure.js"
@@ -330,6 +334,10 @@
     "./number-input": {
       "halokit-source": "./src/components/ui/number-input.tsx",
       "default": "./dist/number-input.js"
+    },
+    "./onboarding-checklist": {
+      "halokit-source": "./src/components/ui/onboarding-checklist.tsx",
+      "default": "./dist/onboarding-checklist.js"
     },
     "./orbit-gauge": {
       "halokit-source": "./src/components/signature/orbit-gauge.tsx",
@@ -573,6 +581,7 @@
       "./drawer": "./dist/drawer.js",
       "./dropdown-menu": "./dist/dropdown-menu.js",
       "./empty-state": "./dist/empty-state.js",
+      "./error-state": "./dist/error-state.js",
       "./figure": "./dist/figure.js",
       "./file-preview": "./dist/file-preview.js",
       "./file-size": "./dist/file-size.js",
@@ -604,6 +613,7 @@
       "./notch-card": "./dist/notch-card.js",
       "./notification-panel": "./dist/notification-panel.js",
       "./number-input": "./dist/number-input.js",
+      "./onboarding-checklist": "./dist/onboarding-checklist.js",
       "./orbit-gauge": "./dist/orbit-gauge.js",
       "./otp-input": "./dist/otp-input.js",
       "./page-header": "./dist/page-header.js",
