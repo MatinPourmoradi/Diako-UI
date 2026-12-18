@@ -151,6 +151,10 @@
       "halokit-source": "./src/components/signature/dash-pager.tsx",
       "default": "./dist/dash-pager.js"
     },
+    "./data-table": {
+      "halokit-source": "./src/components/ui/data-table.tsx",
+      "default": "./dist/data-table.js"
+    },
     "./date-disc": {
       "halokit-source": "./src/components/signature/date-disc.tsx",
       "default": "./dist/date-disc.js"
@@ -411,6 +415,10 @@
       "halokit-source": "./src/components/ui/switch.tsx",
       "default": "./dist/switch.js"
     },
+    "./table": {
+      "halokit-source": "./src/components/ui/table.tsx",
+      "default": "./dist/table.js"
+    },
     "./tabs": {
       "halokit-source": "./src/components/ui/tabs.tsx",
       "default": "./dist/tabs.js"
@@ -495,6 +503,7 @@
       "./copy-button": "./dist/copy-button.js",
       "./cta-button": "./dist/cta-button.js",
       "./dash-pager": "./dist/dash-pager.js",
+      "./data-table": "./dist/data-table.js",
       "./date-disc": "./dist/date-disc.js",
       "./date-picker": "./dist/date-picker.js",
       "./date-range-picker": "./dist/date-range-picker.js",
@@ -560,6 +569,7 @@
       "./status-dot": "./dist/status-dot.js",
       "./swatch-picker": "./dist/swatch-picker.js",
       "./switch": "./dist/switch.js",
+      "./table": "./dist/table.js",
       "./tabs": "./dist/tabs.js",
       "./tag-input": "./dist/tag-input.js",
       "./textarea": "./dist/textarea.js",

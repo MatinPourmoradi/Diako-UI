@@ -116,6 +116,28 @@ export {
   type ProfileHeaderMeta,
   type ProfileHeaderProps,
 } from "./components/ui/profile-header.tsx";
+export {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeaderCell,
+  TableRow,
+  TableToolbar,
+  type SortDirection,
+  type TableCellProps,
+  type TableDensity,
+  type TableHeaderCellProps,
+  type TableProps,
+  type TableRowProps,
+  type TableToolbarProps,
+} from "./components/ui/table.tsx";
+export {
+  DataTable,
+  type DataTableColumn,
+  type DataTableProps,
+  type DataTableSort,
+} from "./components/ui/data-table.tsx";
 export { InlineEdit, type InlineEditProps } from "./components/ui/inline-edit.tsx";
 export { Rating, type RatingProps } from "./components/ui/rating.tsx";
 export { Select, type SelectOption, type SelectProps } from "./components/ui/select.tsx";
