@@ -1,0 +1,18 @@
+import type { ComponentDoc } from "../../types.ts";
+import Sizes from "./examples/sizes.tsx";
+import sizesCode from "./examples/sizes.tsx?raw";
+
+const doc: ComponentDoc = {
+  examples: [
+    {
+      title: "In tables and headers",
+      description:
+        "size sm for table cells, md for headers. The avatar is decorative; metaLtr keeps emails in LTR order inside a Persian panel. The meta truncates before the name.",
+      Component: Sizes,
+      code: sizesCode,
+    },
+  ],
+  responsive: ["Shrinks inside narrow cells: the meta truncates first, then the name."],
+};
+
+export default doc;

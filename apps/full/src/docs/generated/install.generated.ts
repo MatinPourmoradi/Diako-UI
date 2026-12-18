@@ -1578,6 +1578,1035 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "Code": {
+    "items": [
+      "code-block"
+    ],
+    "files": [
+      "components/ui/code-block.tsx",
+      "components/ui/copy-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CodeBlock": {
+    "items": [
+      "code-block"
+    ],
+    "files": [
+      "components/ui/code-block.tsx",
+      "components/ui/copy-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CodeBlockProps": {
+    "items": [
+      "code-block"
+    ],
+    "files": [
+      "components/ui/code-block.tsx",
+      "components/ui/copy-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CodeProps": {
+    "items": [
+      "code-block"
+    ],
+    "files": [
+      "components/ui/code-block.tsx",
+      "components/ui/copy-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "copyText": {
+    "items": [
+      "copy-button"
+    ],
+    "files": [
+      "components/ui/copy-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CopyButton": {
+    "items": [
+      "copy-button"
+    ],
+    "files": [
+      "components/ui/copy-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CopyButtonProps": {
+    "items": [
+      "copy-button"
+    ],
+    "files": [
+      "components/ui/copy-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DescriptionList": {
+    "items": [
+      "description-list"
+    ],
+    "files": [
+      "components/ui/description-list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DescriptionListItem": {
+    "items": [
+      "description-list"
+    ],
+    "files": [
+      "components/ui/description-list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DescriptionListProps": {
+    "items": [
+      "description-list"
+    ],
+    "files": [
+      "components/ui/description-list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "List": {
+    "items": [
+      "list"
+    ],
+    "files": [
+      "components/ui/list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ListItem": {
+    "items": [
+      "list"
+    ],
+    "files": [
+      "components/ui/list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ListItemProps": {
+    "items": [
+      "list"
+    ],
+    "files": [
+      "components/ui/list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ListProps": {
+    "items": [
+      "list"
+    ],
+    "files": [
+      "components/ui/list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "RankList": {
+    "items": [
+      "rank-list"
+    ],
+    "files": [
+      "components/ui/rank-list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "RankListItem": {
+    "items": [
+      "rank-list"
+    ],
+    "files": [
+      "components/ui/rank-list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "RankListProps": {
+    "items": [
+      "rank-list"
+    ],
+    "files": [
+      "components/ui/rank-list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "UserCell": {
+    "items": [
+      "user-cell"
+    ],
+    "files": [
+      "components/ui/user-cell.tsx",
+      "components/ui/avatar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "UserCellProps": {
+    "items": [
+      "user-cell"
+    ],
+    "files": [
+      "components/ui/user-cell.tsx",
+      "components/ui/avatar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Accordion": {
+    "items": [
+      "accordion"
+    ],
+    "files": [
+      "components/ui/accordion.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AccordionItem": {
+    "items": [
+      "accordion"
+    ],
+    "files": [
+      "components/ui/accordion.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AccordionItemProps": {
+    "items": [
+      "accordion"
+    ],
+    "files": [
+      "components/ui/accordion.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AccordionProps": {
+    "items": [
+      "accordion"
+    ],
+    "files": [
+      "components/ui/accordion.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Comment": {
+    "items": [
+      "comment"
+    ],
+    "files": [
+      "components/ui/comment.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CommentComposer": {
+    "items": [
+      "comment"
+    ],
+    "files": [
+      "components/ui/comment.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CommentComposerProps": {
+    "items": [
+      "comment"
+    ],
+    "files": [
+      "components/ui/comment.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "CommentProps": {
+    "items": [
+      "comment"
+    ],
+    "files": [
+      "components/ui/comment.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Timeline": {
+    "items": [
+      "timeline"
+    ],
+    "files": [
+      "components/ui/timeline.tsx",
+      "components/ui/divider.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TimelineGroup": {
+    "items": [
+      "timeline"
+    ],
+    "files": [
+      "components/ui/timeline.tsx",
+      "components/ui/divider.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TimelineItem": {
+    "items": [
+      "timeline"
+    ],
+    "files": [
+      "components/ui/timeline.tsx",
+      "components/ui/divider.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TimelineGroupProps": {
+    "items": [
+      "timeline"
+    ],
+    "files": [
+      "components/ui/timeline.tsx",
+      "components/ui/divider.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TimelineItemProps": {
+    "items": [
+      "timeline"
+    ],
+    "files": [
+      "components/ui/timeline.tsx",
+      "components/ui/divider.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TimelineProps": {
+    "items": [
+      "timeline"
+    ],
+    "files": [
+      "components/ui/timeline.tsx",
+      "components/ui/divider.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "PricingCard": {
+    "items": [
+      "pricing-card"
+    ],
+    "files": [
+      "components/ui/pricing-card.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "PricingCardProps": {
+    "items": [
+      "pricing-card"
+    ],
+    "files": [
+      "components/ui/pricing-card.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ProfileHeader": {
+    "items": [
+      "profile-header"
+    ],
+    "files": [
+      "components/ui/profile-header.tsx",
+      "components/ui/avatar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ProfileHeaderMeta": {
+    "items": [
+      "profile-header"
+    ],
+    "files": [
+      "components/ui/profile-header.tsx",
+      "components/ui/avatar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ProfileHeaderProps": {
+    "items": [
+      "profile-header"
+    ],
+    "files": [
+      "components/ui/profile-header.tsx",
+      "components/ui/avatar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Table": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableBody": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableCell": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableHead": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableHeaderCell": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableRow": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableToolbar": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SortDirection": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableCellProps": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableDensity": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableHeaderCellProps": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableProps": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableRowProps": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableToolbarProps": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DataTable": {
+    "items": [
+      "data-table"
+    ],
+    "files": [
+      "components/ui/data-table.tsx",
+      "components/ui/checkbox.tsx",
+      "components/ui/form-field.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/pagination.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DataTableColumn": {
+    "items": [
+      "data-table"
+    ],
+    "files": [
+      "components/ui/data-table.tsx",
+      "components/ui/checkbox.tsx",
+      "components/ui/form-field.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/pagination.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DataTableProps": {
+    "items": [
+      "data-table"
+    ],
+    "files": [
+      "components/ui/data-table.tsx",
+      "components/ui/checkbox.tsx",
+      "components/ui/form-field.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/pagination.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DataTableSort": {
+    "items": [
+      "data-table"
+    ],
+    "files": [
+      "components/ui/data-table.tsx",
+      "components/ui/checkbox.tsx",
+      "components/ui/form-field.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/pagination.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "KanbanBoard": {
+    "items": [
+      "kanban-board"
+    ],
+    "files": [
+      "components/ui/kanban-board.tsx",
+      "components/ui/badge.tsx",
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "KanbanCard": {
+    "items": [
+      "kanban-board"
+    ],
+    "files": [
+      "components/ui/kanban-board.tsx",
+      "components/ui/badge.tsx",
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "KanbanBoardProps": {
+    "items": [
+      "kanban-board"
+    ],
+    "files": [
+      "components/ui/kanban-board.tsx",
+      "components/ui/badge.tsx",
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "KanbanCardProps": {
+    "items": [
+      "kanban-board"
+    ],
+    "files": [
+      "components/ui/kanban-board.tsx",
+      "components/ui/badge.tsx",
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "KanbanColumn": {
+    "items": [
+      "kanban-board"
+    ],
+    "files": [
+      "components/ui/kanban-board.tsx",
+      "components/ui/badge.tsx",
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "InlineEdit": {
     "items": [
       "inline-edit"

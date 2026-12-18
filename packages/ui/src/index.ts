@@ -80,6 +80,71 @@ export {
 } from "./components/ui/password-input.tsx";
 export { Progress, type ProgressProps } from "./components/ui/progress.tsx";
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from "./components/ui/radio.tsx";
+export { Code, CodeBlock, type CodeBlockProps, type CodeProps } from "./components/ui/code-block.tsx";
+export { copyText, CopyButton, type CopyButtonProps } from "./components/ui/copy-button.tsx";
+export {
+  DescriptionList,
+  type DescriptionListItem,
+  type DescriptionListProps,
+} from "./components/ui/description-list.tsx";
+export { List, ListItem, type ListItemProps, type ListProps } from "./components/ui/list.tsx";
+export { RankList, type RankListItem, type RankListProps } from "./components/ui/rank-list.tsx";
+export { UserCell, type UserCellProps } from "./components/ui/user-cell.tsx";
+export {
+  Accordion,
+  AccordionItem,
+  type AccordionItemProps,
+  type AccordionProps,
+} from "./components/ui/accordion.tsx";
+export {
+  Comment,
+  CommentComposer,
+  type CommentComposerProps,
+  type CommentProps,
+} from "./components/ui/comment.tsx";
+export {
+  Timeline,
+  TimelineGroup,
+  TimelineItem,
+  type TimelineGroupProps,
+  type TimelineItemProps,
+  type TimelineProps,
+} from "./components/ui/timeline.tsx";
+export { PricingCard, type PricingCardProps } from "./components/ui/pricing-card.tsx";
+export {
+  ProfileHeader,
+  type ProfileHeaderMeta,
+  type ProfileHeaderProps,
+} from "./components/ui/profile-header.tsx";
+export {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeaderCell,
+  TableRow,
+  TableToolbar,
+  type SortDirection,
+  type TableCellProps,
+  type TableDensity,
+  type TableHeaderCellProps,
+  type TableProps,
+  type TableRowProps,
+  type TableToolbarProps,
+} from "./components/ui/table.tsx";
+export {
+  DataTable,
+  type DataTableColumn,
+  type DataTableProps,
+  type DataTableSort,
+} from "./components/ui/data-table.tsx";
+export {
+  KanbanBoard,
+  KanbanCard,
+  type KanbanBoardProps,
+  type KanbanCardProps,
+  type KanbanColumn,
+} from "./components/ui/kanban-board.tsx";
 export { InlineEdit, type InlineEditProps } from "./components/ui/inline-edit.tsx";
 export { Rating, type RatingProps } from "./components/ui/rating.tsx";
 export { Select, type SelectOption, type SelectProps } from "./components/ui/select.tsx";

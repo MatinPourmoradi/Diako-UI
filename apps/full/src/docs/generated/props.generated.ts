@@ -1019,15 +1019,21 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "header",
-        "type": "string",
+        "type": "React.ReactNode",
         "optional": false,
         "description": ""
       },
       {
         "name": "cell",
-        "type": "(row: Row) => React.ReactNode",
+        "type": "(row: T) => React.ReactNode",
         "optional": false,
         "description": ""
+      },
+      {
+        "name": "sortValue",
+        "type": "(row: T) => string | number | Date | null | undefined",
+        "optional": true,
+        "description": "Makes the column sortable."
       },
       {
         "name": "align",
@@ -1036,20 +1042,26 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
-        "name": "sortable",
+        "name": "muted",
         "type": "boolean",
         "optional": true,
         "description": ""
       },
       {
-        "name": "code",
-        "type": "boolean",
-        "optional": true,
-        "description": "Keep LTR + mono (ids, hostnames)."
-      },
-      {
         "name": "width",
         "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "mobileLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "primary",
+        "type": "boolean",
         "optional": true,
         "description": ""
       }
@@ -1062,55 +1074,79 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "columns",
-        "type": "DataTableColumn<Row>[]",
+        "type": "DataTableColumn<T>[]",
         "optional": false,
         "description": ""
       },
       {
         "name": "rows",
-        "type": "Row[]",
+        "type": "T[]",
         "optional": false,
         "description": ""
       },
       {
         "name": "getRowId",
-        "type": "(row: Row) => string",
+        "type": "(row: T) => string",
         "optional": false,
         "description": ""
       },
       {
-        "name": "density",
-        "type": "\"compact\" | \"default\" | \"relaxed\"",
-        "optional": true,
-        "description": ""
-      },
-      {
-        "name": "stickyHeader",
-        "type": "boolean",
-        "optional": true,
+        "name": "aria-label",
+        "type": "string",
+        "optional": false,
         "description": ""
       },
       {
         "name": "sort",
-        "type": "{ id: string; direction: \"asc\" | \"desc\" }",
+        "type": "{ column: string; direction: \"asc\" | \"desc\" } | null",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "defaultSort",
+        "type": "{ column: string; direction: \"asc\" | \"desc\" } | null",
         "optional": true,
         "description": ""
       },
       {
         "name": "onSortChange",
-        "type": "(sort: { id: string; direction: \"asc\" | \"desc\" }) => void",
+        "type": "(sort: { column: string; direction: \"asc\" | \"desc\" } | null) => void",
         "optional": true,
         "description": ""
       },
       {
-        "name": "selectedIds",
+        "name": "manualSort",
+        "type": "boolean",
+        "optional": true,
+        "description": "Rows come sorted from the server."
+      },
+      {
+        "name": "selectable",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "selected",
         "type": "string[]",
         "optional": true,
         "description": ""
       },
       {
-        "name": "onSelectedIdsChange",
+        "name": "onSelectedChange",
         "type": "(ids: string[]) => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "rowLabel",
+        "type": "(row: T) => string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "selectAllLabel",
+        "type": "string",
         "optional": true,
         "description": ""
       },
@@ -1121,14 +1157,68 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "loadingRows",
+        "type": "number",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "empty",
         "type": "React.ReactNode",
         "optional": true,
-        "description": "Rendered in place of rows when rows is empty."
+        "description": ""
       },
       {
-        "name": "rowActions",
-        "type": "(row: Row) => React.ReactNode",
+        "name": "density",
+        "type": "\"compact\" | \"default\" | \"relaxed\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "maxHeight",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "stackOnMobile",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "pageSize",
+        "type": "number",
+        "optional": true,
+        "description": "Rows per page; adds Pagination below."
+      },
+      {
+        "name": "page",
+        "type": "number",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onPageChange",
+        "type": "(page: number) => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "totalRows",
+        "type": "number",
+        "optional": true,
+        "description": "Server-side paging: total count; rows = current page."
+      },
+      {
+        "name": "rangeLabel",
+        "type": "(from: string, to: string, total: string) => string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -1141,9 +1231,9 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "count",
-        "type": "{ value: string; label: string }",
+        "type": "{ value: React.ReactNode; label: React.ReactNode }",
         "optional": true,
-        "description": ""
+        "description": "Big number with a label."
       },
       {
         "name": "search",
@@ -1156,6 +1246,178 @@ export const api: Record<string, ApiEntry> = {
         "type": "React.ReactNode",
         "optional": true,
         "description": "Filters, export, page size at inline-end."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TableProps": {
+    "kind": "interface",
+    "name": "TableProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "density",
+        "type": "\"compact\" | \"default\" | \"relaxed\"",
+        "optional": true,
+        "description": "compact 44 · default 56 · relaxed 64."
+      },
+      {
+        "name": "maxHeight",
+        "type": "string",
+        "optional": true,
+        "description": "Scroll inside with the header pinned."
+      },
+      {
+        "name": "stackOnMobile",
+        "type": "boolean",
+        "optional": true,
+        "description": "Rows become cards below 640px."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "caption",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TableRowProps": {
+    "kind": "interface",
+    "name": "TableRowProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "selected",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TableHeaderCellProps": {
+    "kind": "interface",
+    "name": "TableHeaderCellProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "align",
+        "type": "\"start\" | \"end\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "sort",
+        "type": "\"asc\" | \"desc\" | \"none\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onSort",
+        "type": "() => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "width",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TableCellProps": {
+    "kind": "interface",
+    "name": "TableCellProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "align",
+        "type": "\"start\" | \"end\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "muted",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": true,
+        "description": "Label in the mobile card view."
+      },
+      {
+        "name": "primary",
+        "type": "boolean",
+        "optional": true,
+        "description": "Card title on mobile."
+      },
+      {
+        "name": "colSpan",
+        "type": "number",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
       }
     ]
   },
@@ -2044,6 +2306,12 @@ export const api: Record<string, ApiEntry> = {
         "description": "Show the value in a field beside the button."
       },
       {
+        "name": "wrap",
+        "type": "boolean",
+        "optional": true,
+        "description": "Wrap a long shown value instead of truncating."
+      },
+      {
         "name": "label",
         "type": "string",
         "optional": true,
@@ -2051,6 +2319,30 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "copiedLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "variant",
+        "type": "\"primary\" | \"secondary\" | \"soft\" | \"ghost\"",
+        "optional": true,
+        "description": "Bare button only."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onCopy",
+        "type": "(value: string) => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
         "type": "string",
         "optional": true,
         "description": ""
@@ -3343,9 +3635,21 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "children",
         "type": "React.ReactNode",
         "optional": false,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]
@@ -3363,7 +3667,7 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "title",
-        "type": "string",
+        "type": "React.ReactNode",
         "optional": false,
         "description": ""
       },
@@ -3383,6 +3687,24 @@ export const api: Record<string, ApiEntry> = {
         "name": "href",
         "type": "string",
         "optional": true,
+        "description": "Whole row is one link (chevron at the end)."
+      },
+      {
+        "name": "onClick",
+        "type": "() => void",
+        "optional": true,
+        "description": "Whole row is one button."
+      },
+      {
+        "name": "selected",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]
@@ -3394,13 +3716,19 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "items",
-        "type": "{ label: string; value: React.ReactNode }[]",
+        "type": "{ label: string; value: React.ReactNode; /** Machine value kept LTR. */ ltr?: boolean }[]",
         "optional": false,
         "description": ""
       },
       {
         "name": "layout",
         "type": "\"columns\" | \"stack\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -3412,8 +3740,51 @@ export const api: Record<string, ApiEntry> = {
     "extends": [],
     "members": [
       {
+        "name": "variant",
+        "type": "\"icons\" | \"compact\"",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "items",
-        "type": "{ id: string; icon?: React.ReactNode; tone?: \"neutral\" | \"brand\" | \"success\" | \"danger\" | \"ink\"; content: React.ReactNode; time: string; quote?: React.ReactNode }[]",
+        "type": "{ id: string; icon?: React.ReactNode; tone?: \"neutral\" | \"brand\" | \"success\" | \"danger\" | \"ink\"; content: React.ReactNode; time: string; dateTime?: string; quote?: React.ReactNode }[]",
+        "optional": true,
+        "description": "Shorthand for TimelineItem children."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TimelineGroupProps": {
+    "kind": "interface",
+    "name": "TimelineGroupProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "label",
+        "type": "React.ReactNode",
+        "optional": false,
+        "description": "Day label."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
         "optional": false,
         "description": ""
       }
@@ -3438,13 +3809,43 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "items",
-        "type": "{ id: string; title: string; content: React.ReactNode; disabled?: boolean }[]",
-        "optional": false,
-        "description": ""
+        "type": "{ id: string; title: React.ReactNode; content: React.ReactNode; disabled?: boolean }[]",
+        "optional": true,
+        "description": "Shorthand for AccordionItem children."
       },
       {
         "name": "defaultOpen",
         "type": "string[]",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "string[]",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string[]) => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "headingLevel",
+        "type": "2 | 3 | 4 | 5 | 6",
+        "optional": true,
+        "description": "Heading level around each trigger. Default 3."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -3484,7 +3885,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "language",
         "type": "string",
         "optional": true,
-        "description": ""
+        "description": "\"text\" turns highlighting off."
       },
       {
         "name": "title",
@@ -3501,6 +3902,36 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "wrap",
         "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "maxLines",
+        "type": "number",
+        "optional": true,
+        "description": "Visible lines before scrolling. Default 20."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "copyLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "copiedLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -3524,6 +3955,12 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "metaLtr",
+        "type": "boolean",
+        "optional": true,
+        "description": "Keep meta LTR (emails)."
+      },
+      {
         "name": "src",
         "type": "string",
         "optional": true,
@@ -3538,6 +3975,12 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "status",
         "type": "AvatarProps[\"status\"]",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -3561,6 +4004,12 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "dateTime",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "children",
         "type": "React.ReactNode",
         "optional": false,
@@ -3576,6 +4025,12 @@ export const api: Record<string, ApiEntry> = {
         "name": "replies",
         "type": "React.ReactNode",
         "optional": true,
+        "description": "Reply Comments, one level only."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]
@@ -3589,7 +4044,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "onSubmit",
         "type": "(text: string) => void | Promise<void>",
         "optional": false,
-        "description": ""
+        "description": "Trimmed text; a promise shows sending, a rejection shows its message."
       },
       {
         "name": "placeholder",
@@ -3598,8 +4053,38 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
-        "name": "attachments",
+        "name": "label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onAttach",
+        "type": "() => void",
+        "optional": true,
+        "description": "Shows an attach button."
+      },
+      {
+        "name": "sendLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "attachLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
         "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -3626,11 +4111,53 @@ export const api: Record<string, ApiEntry> = {
         "name": "onMove",
         "type": "(cardId: string, toColumnId: string, index: number) => void",
         "optional": false,
-        "description": ""
+        "description": "index counted without the moved card."
       },
       {
         "name": "onAdd",
         "type": "(columnId: string) => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "getCardLabel",
+        "type": "(card: Card) => string",
+        "optional": false,
+        "description": "Card name for announcements and the Move menu."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "columnMaxHeight",
+        "type": "string",
+        "optional": true,
+        "description": "Columns scroll independently."
+      },
+      {
+        "name": "moveLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "addLabel",
+        "type": "(columnTitle: string) => string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "instructions",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -3643,13 +4170,13 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "title",
-        "type": "string",
+        "type": "React.ReactNode",
         "optional": false,
         "description": ""
       },
       {
         "name": "tag",
-        "type": "{ label: string; tone?: Tone }",
+        "type": "{ label: string; tone?: BadgeProps[\"tone\"] }",
         "optional": true,
         "description": ""
       },
@@ -3680,25 +4207,31 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "price",
-        "type": "string",
+        "type": "React.ReactNode",
         "optional": false,
-        "description": ""
+        "description": "Formatted price in locale digits."
       },
       {
         "name": "period",
-        "type": "string",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "React.ReactNode",
         "optional": true,
         "description": ""
       },
       {
         "name": "features",
-        "type": "string[]",
+        "type": "React.ReactNode[]",
         "optional": false,
         "description": ""
       },
       {
         "name": "cta",
-        "type": "{ label: string; onClick: () => void; disabled?: boolean }",
+        "type": "{ label: string; onClick?: () => void; href?: string; disabled?: boolean; loading?: boolean }",
         "optional": false,
         "description": ""
       },
@@ -3710,6 +4243,30 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "badge",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "current",
+        "type": "boolean",
+        "optional": true,
+        "description": "Action becomes disabled currentLabel."
+      },
+      {
+        "name": "currentLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "headingLevel",
+        "type": "2 | 3 | 4",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
         "type": "string",
         "optional": true,
         "description": ""
@@ -3779,13 +4336,25 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "items",
-        "type": "{ label: string; value: string; /** 0–100 */ share: number }[]",
+        "type": "{ label: React.ReactNode; value: React.ReactNode; /** 0–100 */ share: number }[]",
         "optional": false,
         "description": ""
       },
       {
         "name": "tone",
         "type": "\"brand\" | \"neutral\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -3800,11 +4369,17 @@ export const api: Record<string, ApiEntry> = {
         "name": "name",
         "type": "string",
         "optional": false,
-        "description": ""
+        "description": "The page <h1>."
       },
       {
         "name": "src",
         "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "avatarTone",
+        "type": "AvatarProps[\"tone\"]",
         "optional": true,
         "description": ""
       },
@@ -3816,13 +4391,25 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "meta",
-        "type": "{ icon?: React.ReactNode; label: React.ReactNode }[]",
+        "type": "{ icon?: React.ReactNode; label: React.ReactNode; /** Keep LTR (emails). */ ltr?: boolean }[]",
         "optional": true,
         "description": ""
       },
       {
         "name": "actions",
         "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Content under the header, usually Tabs."
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -5557,6 +6144,12 @@ export const api: Record<string, ApiEntry> = {
         "type": "React.ReactNode",
         "optional": false,
         "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
       }
     ]
   },
@@ -5588,6 +6181,12 @@ export const api: Record<string, ApiEntry> = {
         "type": "React.ReactNode",
         "optional": false,
         "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
       }
     ]
   },
@@ -5606,9 +6205,9 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
-  "KanbanColumnProps": {
+  "KanbanColumn": {
     "kind": "interface",
-    "name": "KanbanColumnProps",
+    "name": "KanbanColumn",
     "extends": [],
     "members": [
       {
@@ -5624,20 +6223,8 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
-        "name": "count",
-        "type": "number",
-        "optional": true,
-        "description": ""
-      },
-      {
-        "name": "onAdd",
-        "type": "() => void",
-        "optional": true,
-        "description": ""
-      },
-      {
-        "name": "children",
-        "type": "React.ReactNode",
+        "name": "cards",
+        "type": "Card[]",
         "optional": false,
         "description": ""
       }
@@ -6198,6 +6785,25 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "DataTableSort": {
+    "kind": "interface",
+    "name": "DataTableSort",
+    "extends": [],
+    "members": [
+      {
+        "name": "column",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "direction",
+        "type": "SortDirection",
+        "optional": false,
+        "description": ""
+      }
+    ]
+  },
   "DateRangeValue": {
     "kind": "interface",
     "name": "DateRangeValue",
@@ -6239,6 +6845,31 @@ export const api: Record<string, ApiEntry> = {
         "type": "() => DateRangeValue",
         "optional": false,
         "description": ""
+      }
+    ]
+  },
+  "DescriptionListItem": {
+    "kind": "interface",
+    "name": "DescriptionListItem",
+    "extends": [],
+    "members": [
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "ltr",
+        "type": "boolean",
+        "optional": true,
+        "description": "Machine value (ID, IP, email): keep it left-to-right in an RTL panel."
       }
     ]
   },
@@ -6329,6 +6960,56 @@ export const api: Record<string, ApiEntry> = {
         "type": "ReactNode",
         "optional": false,
         "description": ""
+      }
+    ]
+  },
+  "ProfileHeaderMeta": {
+    "kind": "interface",
+    "name": "ProfileHeaderMeta",
+    "extends": [],
+    "members": [
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "ltr",
+        "type": "boolean",
+        "optional": true,
+        "description": "Machine value (email, phone, ID): keep it LTR in an RTL panel."
+      }
+    ]
+  },
+  "RankListItem": {
+    "kind": "interface",
+    "name": "RankListItem",
+    "extends": [],
+    "members": [
+      {
+        "name": "label",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "ReactNode",
+        "optional": false,
+        "description": "The formatted value shown at inline-end (\"12.4k\", \"38%\"). One unit for the whole list."
+      },
+      {
+        "name": "share",
+        "type": "number",
+        "optional": false,
+        "description": "Share of the bar, 0–100."
       }
     ]
   },
