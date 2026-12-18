@@ -2201,6 +2201,278 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "Table": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableBody": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableCell": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableHead": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableHeaderCell": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableRow": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableToolbar": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SortDirection": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableCellProps": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableDensity": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableHeaderCellProps": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableProps": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableRowProps": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TableToolbarProps": {
+    "items": [
+      "table"
+    ],
+    "files": [
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DataTable": {
+    "items": [
+      "data-table"
+    ],
+    "files": [
+      "components/ui/data-table.tsx",
+      "components/ui/checkbox.tsx",
+      "components/ui/form-field.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DataTableColumn": {
+    "items": [
+      "data-table"
+    ],
+    "files": [
+      "components/ui/data-table.tsx",
+      "components/ui/checkbox.tsx",
+      "components/ui/form-field.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DataTableProps": {
+    "items": [
+      "data-table"
+    ],
+    "files": [
+      "components/ui/data-table.tsx",
+      "components/ui/checkbox.tsx",
+      "components/ui/form-field.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "DataTableSort": {
+    "items": [
+      "data-table"
+    ],
+    "files": [
+      "components/ui/data-table.tsx",
+      "components/ui/checkbox.tsx",
+      "components/ui/form-field.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/skeleton.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "InlineEdit": {
     "items": [
       "inline-edit"

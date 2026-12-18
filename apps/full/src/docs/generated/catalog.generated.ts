@@ -1527,6 +1527,10 @@ export const catalog: CatalogEntry[] = [
     },
     "api": [
       "DataTable",
+      "Table",
+      "TableRow",
+      "TableHeaderCell",
+      "TableCell",
       "TableToolbar"
     ],
     "related": []

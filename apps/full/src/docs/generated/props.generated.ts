@@ -1019,15 +1019,21 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "header",
-        "type": "string",
+        "type": "React.ReactNode",
         "optional": false,
         "description": ""
       },
       {
         "name": "cell",
-        "type": "(row: Row) => React.ReactNode",
+        "type": "(row: T) => React.ReactNode",
         "optional": false,
         "description": ""
+      },
+      {
+        "name": "sortValue",
+        "type": "(row: T) => string | number | Date | null | undefined",
+        "optional": true,
+        "description": "Makes the column sortable."
       },
       {
         "name": "align",
@@ -1036,20 +1042,26 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
-        "name": "sortable",
+        "name": "muted",
         "type": "boolean",
         "optional": true,
         "description": ""
       },
       {
-        "name": "code",
-        "type": "boolean",
-        "optional": true,
-        "description": "Keep LTR + mono (ids, hostnames)."
-      },
-      {
         "name": "width",
         "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "mobileLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "primary",
+        "type": "boolean",
         "optional": true,
         "description": ""
       }
@@ -1062,55 +1074,79 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "columns",
-        "type": "DataTableColumn<Row>[]",
+        "type": "DataTableColumn<T>[]",
         "optional": false,
         "description": ""
       },
       {
         "name": "rows",
-        "type": "Row[]",
+        "type": "T[]",
         "optional": false,
         "description": ""
       },
       {
         "name": "getRowId",
-        "type": "(row: Row) => string",
+        "type": "(row: T) => string",
         "optional": false,
         "description": ""
       },
       {
-        "name": "density",
-        "type": "\"compact\" | \"default\" | \"relaxed\"",
-        "optional": true,
-        "description": ""
-      },
-      {
-        "name": "stickyHeader",
-        "type": "boolean",
-        "optional": true,
+        "name": "aria-label",
+        "type": "string",
+        "optional": false,
         "description": ""
       },
       {
         "name": "sort",
-        "type": "{ id: string; direction: \"asc\" | \"desc\" }",
+        "type": "{ column: string; direction: \"asc\" | \"desc\" } | null",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "defaultSort",
+        "type": "{ column: string; direction: \"asc\" | \"desc\" } | null",
         "optional": true,
         "description": ""
       },
       {
         "name": "onSortChange",
-        "type": "(sort: { id: string; direction: \"asc\" | \"desc\" }) => void",
+        "type": "(sort: { column: string; direction: \"asc\" | \"desc\" } | null) => void",
         "optional": true,
         "description": ""
       },
       {
-        "name": "selectedIds",
+        "name": "manualSort",
+        "type": "boolean",
+        "optional": true,
+        "description": "Rows come sorted from the server."
+      },
+      {
+        "name": "selectable",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "selected",
         "type": "string[]",
         "optional": true,
         "description": ""
       },
       {
-        "name": "onSelectedIdsChange",
+        "name": "onSelectedChange",
         "type": "(ids: string[]) => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "rowLabel",
+        "type": "(row: T) => string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "selectAllLabel",
+        "type": "string",
         "optional": true,
         "description": ""
       },
@@ -1121,14 +1157,38 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "loadingRows",
+        "type": "number",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "empty",
         "type": "React.ReactNode",
         "optional": true,
-        "description": "Rendered in place of rows when rows is empty."
+        "description": ""
       },
       {
-        "name": "rowActions",
-        "type": "(row: Row) => React.ReactNode",
+        "name": "density",
+        "type": "\"compact\" | \"default\" | \"relaxed\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "maxHeight",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "stackOnMobile",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -1141,9 +1201,9 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "count",
-        "type": "{ value: string; label: string }",
+        "type": "{ value: React.ReactNode; label: React.ReactNode }",
         "optional": true,
-        "description": ""
+        "description": "Big number with a label."
       },
       {
         "name": "search",
@@ -1156,6 +1216,178 @@ export const api: Record<string, ApiEntry> = {
         "type": "React.ReactNode",
         "optional": true,
         "description": "Filters, export, page size at inline-end."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TableProps": {
+    "kind": "interface",
+    "name": "TableProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "density",
+        "type": "\"compact\" | \"default\" | \"relaxed\"",
+        "optional": true,
+        "description": "compact 44 · default 56 · relaxed 64."
+      },
+      {
+        "name": "maxHeight",
+        "type": "string",
+        "optional": true,
+        "description": "Scroll inside with the header pinned."
+      },
+      {
+        "name": "stackOnMobile",
+        "type": "boolean",
+        "optional": true,
+        "description": "Rows become cards below 640px."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "caption",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TableRowProps": {
+    "kind": "interface",
+    "name": "TableRowProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "selected",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TableHeaderCellProps": {
+    "kind": "interface",
+    "name": "TableHeaderCellProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "align",
+        "type": "\"start\" | \"end\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "sort",
+        "type": "\"asc\" | \"desc\" | \"none\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onSort",
+        "type": "() => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "width",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "TableCellProps": {
+    "kind": "interface",
+    "name": "TableCellProps",
+    "extends": [],
+    "members": [
+      {
+        "name": "align",
+        "type": "\"start\" | \"end\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "muted",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": true,
+        "description": "Label in the mobile card view."
+      },
+      {
+        "name": "primary",
+        "type": "boolean",
+        "optional": true,
+        "description": "Card title on mobile."
+      },
+      {
+        "name": "colSpan",
+        "type": "number",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": ""
       }
     ]
   },
@@ -6489,6 +6721,25 @@ export const api: Record<string, ApiEntry> = {
         "name": "disabled",
         "type": "boolean",
         "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "DataTableSort": {
+    "kind": "interface",
+    "name": "DataTableSort",
+    "extends": [],
+    "members": [
+      {
+        "name": "column",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "direction",
+        "type": "SortDirection",
+        "optional": false,
         "description": ""
       }
     ]
