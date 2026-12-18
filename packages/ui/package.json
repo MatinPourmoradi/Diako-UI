@@ -119,6 +119,10 @@
       "halokit-source": "./src/components/ui/coachmark.tsx",
       "default": "./dist/coachmark.js"
     },
+    "./code-block": {
+      "halokit-source": "./src/components/ui/code-block.tsx",
+      "default": "./dist/code-block.js"
+    },
     "./combobox": {
       "halokit-source": "./src/components/ui/combobox.tsx",
       "default": "./dist/combobox.js"
@@ -126,6 +130,10 @@
     "./confirm-dialog": {
       "halokit-source": "./src/components/ui/confirm-dialog.tsx",
       "default": "./dist/confirm-dialog.js"
+    },
+    "./copy-button": {
+      "halokit-source": "./src/components/ui/copy-button.tsx",
+      "default": "./dist/copy-button.js"
     },
     "./cta-button": {
       "halokit-source": "./src/components/signature/cta-button.tsx",
@@ -146,6 +154,10 @@
     "./date-range-picker": {
       "halokit-source": "./src/components/ui/date-range-picker.tsx",
       "default": "./dist/date-range-picker.js"
+    },
+    "./description-list": {
+      "halokit-source": "./src/components/ui/description-list.tsx",
+      "default": "./dist/description-list.js"
     },
     "./divider": {
       "halokit-source": "./src/components/ui/divider.tsx",
@@ -443,13 +455,16 @@
       "./choice-card": "./dist/choice-card.js",
       "./cn": "./dist/cn.js",
       "./coachmark": "./dist/coachmark.js",
+      "./code-block": "./dist/code-block.js",
       "./combobox": "./dist/combobox.js",
       "./confirm-dialog": "./dist/confirm-dialog.js",
+      "./copy-button": "./dist/copy-button.js",
       "./cta-button": "./dist/cta-button.js",
       "./dash-pager": "./dist/dash-pager.js",
       "./date-disc": "./dist/date-disc.js",
       "./date-picker": "./dist/date-picker.js",
       "./date-range-picker": "./dist/date-range-picker.js",
+      "./description-list": "./dist/description-list.js",
       "./divider": "./dist/divider.js",
       "./dot-matrix": "./dist/dot-matrix.js",
       "./drawer": "./dist/drawer.js",

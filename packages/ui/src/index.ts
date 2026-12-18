@@ -80,6 +80,13 @@ export {
 } from "./components/ui/password-input.tsx";
 export { Progress, type ProgressProps } from "./components/ui/progress.tsx";
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from "./components/ui/radio.tsx";
+export { Code, CodeBlock, type CodeBlockProps, type CodeProps } from "./components/ui/code-block.tsx";
+export { copyText, CopyButton, type CopyButtonProps } from "./components/ui/copy-button.tsx";
+export {
+  DescriptionList,
+  type DescriptionListItem,
+  type DescriptionListProps,
+} from "./components/ui/description-list.tsx";
 export { InlineEdit, type InlineEditProps } from "./components/ui/inline-edit.tsx";
 export { Rating, type RatingProps } from "./components/ui/rating.tsx";
 export { Select, type SelectOption, type SelectProps } from "./components/ui/select.tsx";
