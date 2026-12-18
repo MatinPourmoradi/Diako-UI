@@ -87,6 +87,9 @@ export {
   type DescriptionListItem,
   type DescriptionListProps,
 } from "./components/ui/description-list.tsx";
+export { List, ListItem, type ListItemProps, type ListProps } from "./components/ui/list.tsx";
+export { RankList, type RankListItem, type RankListProps } from "./components/ui/rank-list.tsx";
+export { UserCell, type UserCellProps } from "./components/ui/user-cell.tsx";
 export { InlineEdit, type InlineEditProps } from "./components/ui/inline-edit.tsx";
 export { Rating, type RatingProps } from "./components/ui/rating.tsx";
 export { Select, type SelectOption, type SelectProps } from "./components/ui/select.tsx";

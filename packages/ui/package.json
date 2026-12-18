@@ -251,6 +251,10 @@
       "halokit-source": "./src/components/ui/link.tsx",
       "default": "./dist/link.js"
     },
+    "./list": {
+      "halokit-source": "./src/components/ui/list.tsx",
+      "default": "./dist/list.js"
+    },
     "./loading-overlay": {
       "halokit-source": "./src/components/ui/loading-overlay.tsx",
       "default": "./dist/loading-overlay.js"
@@ -314,6 +318,10 @@
     "./radio": {
       "halokit-source": "./src/components/ui/radio.tsx",
       "default": "./dist/radio.js"
+    },
+    "./rank-list": {
+      "halokit-source": "./src/components/ui/rank-list.tsx",
+      "default": "./dist/rank-list.js"
     },
     "./rating": {
       "halokit-source": "./src/components/ui/rating.tsx",
@@ -423,6 +431,10 @@
       "halokit-source": "./src/components/layout/topbar.tsx",
       "default": "./dist/topbar.js"
     },
+    "./user-cell": {
+      "halokit-source": "./src/components/ui/user-cell.tsx",
+      "default": "./dist/user-cell.js"
+    },
     "./wave-bars": {
       "halokit-source": "./src/components/signature/wave-bars.tsx",
       "default": "./dist/wave-bars.js"
@@ -488,6 +500,7 @@
       "./input-group": "./dist/input-group.js",
       "./kbd": "./dist/kbd.js",
       "./link": "./dist/link.js",
+      "./list": "./dist/list.js",
       "./loading-overlay": "./dist/loading-overlay.js",
       "./milestone-track": "./dist/milestone-track.js",
       "./modal": "./dist/modal.js",
@@ -504,6 +517,7 @@
       "./progress": "./dist/progress.js",
       "./promo-tile": "./dist/promo-tile.js",
       "./radio": "./dist/radio.js",
+      "./rank-list": "./dist/rank-list.js",
       "./rating": "./dist/rating.js",
       "./ring-button": "./dist/ring-button.js",
       "./ring-stack": "./dist/ring-stack.js",
@@ -531,6 +545,7 @@
       "./tooltip": "./dist/tooltip.js",
       "./top-nav": "./dist/top-nav.js",
       "./topbar": "./dist/topbar.js",
+      "./user-cell": "./dist/user-cell.js",
       "./wave-bars": "./dist/wave-bars.js",
       "./package.json": "./package.json",
       "./globals.css": "./dist/styles/globals.css",

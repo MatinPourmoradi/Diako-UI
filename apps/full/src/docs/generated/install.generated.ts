@@ -1764,6 +1764,134 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "List": {
+    "items": [
+      "list"
+    ],
+    "files": [
+      "components/ui/list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ListItem": {
+    "items": [
+      "list"
+    ],
+    "files": [
+      "components/ui/list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ListItemProps": {
+    "items": [
+      "list"
+    ],
+    "files": [
+      "components/ui/list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ListProps": {
+    "items": [
+      "list"
+    ],
+    "files": [
+      "components/ui/list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "RankList": {
+    "items": [
+      "rank-list"
+    ],
+    "files": [
+      "components/ui/rank-list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "RankListItem": {
+    "items": [
+      "rank-list"
+    ],
+    "files": [
+      "components/ui/rank-list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "RankListProps": {
+    "items": [
+      "rank-list"
+    ],
+    "files": [
+      "components/ui/rank-list.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "UserCell": {
+    "items": [
+      "user-cell"
+    ],
+    "files": [
+      "components/ui/user-cell.tsx",
+      "components/ui/avatar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "UserCellProps": {
+    "items": [
+      "user-cell"
+    ],
+    "files": [
+      "components/ui/user-cell.tsx",
+      "components/ui/avatar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "InlineEdit": {
     "items": [
       "inline-edit"

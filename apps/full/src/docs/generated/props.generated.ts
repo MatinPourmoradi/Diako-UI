@@ -3373,9 +3373,21 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "children",
         "type": "React.ReactNode",
         "optional": false,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]
@@ -3393,7 +3405,7 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "title",
-        "type": "string",
+        "type": "React.ReactNode",
         "optional": false,
         "description": ""
       },
@@ -3411,6 +3423,24 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "href",
+        "type": "string",
+        "optional": true,
+        "description": "Whole row is one link (chevron at the end)."
+      },
+      {
+        "name": "onClick",
+        "type": "() => void",
+        "optional": true,
+        "description": "Whole row is one button."
+      },
+      {
+        "name": "selected",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
         "type": "string",
         "optional": true,
         "description": ""
@@ -3590,6 +3620,12 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "metaLtr",
+        "type": "boolean",
+        "optional": true,
+        "description": "Keep meta LTR (emails)."
+      },
+      {
         "name": "src",
         "type": "string",
         "optional": true,
@@ -3604,6 +3640,12 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "status",
         "type": "AvatarProps[\"status\"]",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -3845,13 +3887,25 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "items",
-        "type": "{ label: string; value: string; /** 0–100 */ share: number }[]",
+        "type": "{ label: React.ReactNode; value: React.ReactNode; /** 0–100 */ share: number }[]",
         "optional": false,
         "description": ""
       },
       {
         "name": "tone",
         "type": "\"brand\" | \"neutral\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -6420,6 +6474,31 @@ export const api: Record<string, ApiEntry> = {
         "type": "ReactNode",
         "optional": false,
         "description": ""
+      }
+    ]
+  },
+  "RankListItem": {
+    "kind": "interface",
+    "name": "RankListItem",
+    "extends": [],
+    "members": [
+      {
+        "name": "label",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "ReactNode",
+        "optional": false,
+        "description": "The formatted value shown at inline-end (\"12.4k\", \"38%\"). One unit for the whole list."
+      },
+      {
+        "name": "share",
+        "type": "number",
+        "optional": false,
+        "description": "Share of the bar, 0–100."
       }
     ]
   },
