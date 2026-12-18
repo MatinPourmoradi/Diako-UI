@@ -2043,20 +2043,50 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
-        "name": "onAdd",
-        "type": "() => void",
+        "name": "fields",
+        "type": "{ id: string; label: string }[]",
         "optional": true,
-        "description": ""
+        "description": "Fields offered by the dashed chip menu."
+      },
+      {
+        "name": "onAdd",
+        "type": "(fieldId?: string) => void",
+        "optional": true,
+        "description": "fieldId from fields, or none: open your own picker."
       },
       {
         "name": "onClear",
         "type": "() => void",
         "optional": true,
-        "description": ""
+        "description": "Shown at two or more filters."
       },
       {
         "name": "end",
         "type": "React.ReactNode",
+        "optional": true,
+        "description": "Sort and view controls."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "addLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "clearLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -2203,6 +2233,12 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "children",
         "type": "TreeNode[]",
         "optional": true,
@@ -2218,6 +2254,12 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "nodes",
         "type": "TreeNode[]",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
         "optional": false,
         "description": ""
       },
@@ -2240,15 +2282,39 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "defaultExpandedIds",
+        "type": "string[]",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "onExpandedChange",
         "type": "(ids: string[]) => void",
         "optional": true,
         "description": ""
       },
       {
-        "name": "aria-label",
+        "name": "checkable",
+        "type": "boolean",
+        "optional": true,
+        "description": "Checkboxes; a branch checks everything under it."
+      },
+      {
+        "name": "checkedIds",
+        "type": "string[]",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(ids: string[]) => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
         "type": "string",
-        "optional": false,
+        "optional": true,
         "description": ""
       }
     ]
@@ -5951,49 +6017,6 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
-  "TreeItemProps": {
-    "kind": "interface",
-    "name": "TreeItemProps",
-    "extends": [],
-    "members": [
-      {
-        "name": "id",
-        "type": "string",
-        "optional": false,
-        "description": ""
-      },
-      {
-        "name": "label",
-        "type": "React.ReactNode",
-        "optional": false,
-        "description": ""
-      },
-      {
-        "name": "icon",
-        "type": "React.ReactNode",
-        "optional": true,
-        "description": ""
-      },
-      {
-        "name": "meta",
-        "type": "React.ReactNode",
-        "optional": true,
-        "description": ""
-      },
-      {
-        "name": "disabled",
-        "type": "boolean",
-        "optional": true,
-        "description": ""
-      },
-      {
-        "name": "children",
-        "type": "React.ReactNode",
-        "optional": true,
-        "description": "Nested TreeItems; renders a collapsible group."
-      }
-    ]
-  },
   "CalendarProps": {
     "kind": "interface",
     "name": "CalendarProps",
@@ -6888,6 +6911,31 @@ export const api: Record<string, ApiEntry> = {
         "type": "\"type\" | \"size\"",
         "optional": false,
         "description": ""
+      }
+    ]
+  },
+  "AppliedFilter": {
+    "kind": "interface",
+    "name": "AppliedFilter",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "field",
+        "type": "string",
+        "optional": false,
+        "description": "\"Status\"."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "optional": false,
+        "description": "\"Active, Invited\"."
       }
     ]
   },

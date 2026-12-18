@@ -2705,6 +2705,114 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "FilterBar": {
+    "items": [
+      "filter-bar"
+    ],
+    "files": [
+      "components/ui/filter-bar.tsx",
+      "components/ui/chip.tsx",
+      "components/ui/status-icons.tsx",
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "AppliedFilter": {
+    "items": [
+      "filter-bar"
+    ],
+    "files": [
+      "components/ui/filter-bar.tsx",
+      "components/ui/chip.tsx",
+      "components/ui/status-icons.tsx",
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "FilterBarProps": {
+    "items": [
+      "filter-bar"
+    ],
+    "files": [
+      "components/ui/filter-bar.tsx",
+      "components/ui/chip.tsx",
+      "components/ui/status-icons.tsx",
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TreeView": {
+    "items": [
+      "tree-view"
+    ],
+    "files": [
+      "components/ui/tree-view.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TreeNode": {
+    "items": [
+      "tree-view"
+    ],
+    "files": [
+      "components/ui/tree-view.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "TreeViewProps": {
+    "items": [
+      "tree-view"
+    ],
+    "files": [
+      "components/ui/tree-view.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "InlineEdit": {
     "items": [
       "inline-edit"
