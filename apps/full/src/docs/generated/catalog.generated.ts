@@ -892,7 +892,7 @@ export const catalog: CatalogEntry[] = [
     "name": "TreeView",
     "slug": "tree-view",
     "group": "Navigation",
-    "summary": "A collapsible hierarchy of rows.",
+    "summary": "A collapsible hierarchy of rows.\r",
     "sections": {
       "When to use": "Folder structures, org units, nested permissions, category pickers.",
       "Anatomy": "`ul.hl-tree[role=tree]` > `li[aria-expanded]` > `.hl-tree__row[aria-selected]` (chevron, icon, label, `.hl-tree__meta`) + nested `ul`",
@@ -904,8 +904,7 @@ export const catalog: CatalogEntry[] = [
       "Don't": "Don't nest deeper than four levels."
     },
     "api": [
-      "TreeView",
-      "TreeItem"
+      "TreeView"
     ],
     "related": []
   },
