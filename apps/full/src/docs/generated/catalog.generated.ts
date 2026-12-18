@@ -1784,7 +1784,7 @@ export const catalog: CatalogEntry[] = [
     "name": "KanbanBoard",
     "slug": "kanban-board",
     "group": "Data display",
-    "summary": "Columns of draggable cards for work that moves through stages.",
+    "summary": "Columns of draggable cards for work that moves through stages.\r",
     "sections": {
       "When to use": "Request queues, ticket boards, pipelines with 3–6 stages.",
       "Anatomy": "`.hl-kanban` > `.hl-kanban__col` (`.hl-kanban__head`, `.hl-kcard`…, `.hl-kanban__drop`); `.hl-kcard` > Badge, `.hl-kcard__title`, `.hl-kcard__foot`",
@@ -1797,7 +1797,6 @@ export const catalog: CatalogEntry[] = [
     },
     "api": [
       "KanbanBoard",
-      "KanbanColumn",
       "KanbanCard"
     ],
     "related": []

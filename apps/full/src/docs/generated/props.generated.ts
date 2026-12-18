@@ -4111,11 +4111,53 @@ export const api: Record<string, ApiEntry> = {
         "name": "onMove",
         "type": "(cardId: string, toColumnId: string, index: number) => void",
         "optional": false,
-        "description": ""
+        "description": "index counted without the moved card."
       },
       {
         "name": "onAdd",
         "type": "(columnId: string) => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "getCardLabel",
+        "type": "(card: Card) => string",
+        "optional": false,
+        "description": "Card name for announcements and the Move menu."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "columnMaxHeight",
+        "type": "string",
+        "optional": true,
+        "description": "Columns scroll independently."
+      },
+      {
+        "name": "moveLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "addLabel",
+        "type": "(columnTitle: string) => string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "instructions",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -4128,13 +4170,13 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "title",
-        "type": "string",
+        "type": "React.ReactNode",
         "optional": false,
         "description": ""
       },
       {
         "name": "tag",
-        "type": "{ label: string; tone?: Tone }",
+        "type": "{ label: string; tone?: BadgeProps[\"tone\"] }",
         "optional": true,
         "description": ""
       },
@@ -6163,9 +6205,9 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
-  "KanbanColumnProps": {
+  "KanbanColumn": {
     "kind": "interface",
-    "name": "KanbanColumnProps",
+    "name": "KanbanColumn",
     "extends": [],
     "members": [
       {
@@ -6181,20 +6223,8 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
-        "name": "count",
-        "type": "number",
-        "optional": true,
-        "description": ""
-      },
-      {
-        "name": "onAdd",
-        "type": "() => void",
-        "optional": true,
-        "description": ""
-      },
-      {
-        "name": "children",
-        "type": "React.ReactNode",
+        "name": "cards",
+        "type": "Card[]",
         "optional": false,
         "description": ""
       }

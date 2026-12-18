@@ -138,6 +138,13 @@ export {
   type DataTableProps,
   type DataTableSort,
 } from "./components/ui/data-table.tsx";
+export {
+  KanbanBoard,
+  KanbanCard,
+  type KanbanBoardProps,
+  type KanbanCardProps,
+  type KanbanColumn,
+} from "./components/ui/kanban-board.tsx";
 export { InlineEdit, type InlineEditProps } from "./components/ui/inline-edit.tsx";
 export { Rating, type RatingProps } from "./components/ui/rating.tsx";
 export { Select, type SelectOption, type SelectProps } from "./components/ui/select.tsx";
