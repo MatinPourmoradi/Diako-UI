@@ -131,6 +131,10 @@
       "halokit-source": "./src/components/ui/combobox.tsx",
       "default": "./dist/combobox.js"
     },
+    "./command-palette": {
+      "halokit-source": "./src/components/ui/command-palette.tsx",
+      "default": "./dist/command-palette.js"
+    },
     "./comment": {
       "halokit-source": "./src/components/ui/comment.tsx",
       "default": "./dist/comment.js"
@@ -518,6 +522,7 @@
       "./coachmark": "./dist/coachmark.js",
       "./code-block": "./dist/code-block.js",
       "./combobox": "./dist/combobox.js",
+      "./command-palette": "./dist/command-palette.js",
       "./comment": "./dist/comment.js",
       "./confirm-dialog": "./dist/confirm-dialog.js",
       "./copy-button": "./dist/copy-button.js",
