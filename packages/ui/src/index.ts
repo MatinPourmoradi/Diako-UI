@@ -160,6 +160,8 @@ export {
 export { Gauge, type GaugeProps, type GaugeState } from "./components/ui/gauge.tsx";
 export { ProgressRing, type ProgressRingProps } from "./components/ui/progress-ring.tsx";
 export { Sparkline, type SparklineProps } from "./components/ui/sparkline.tsx";
+export { BarChart, type BarChartProps, type BarChartSeries } from "./components/ui/bar-chart.tsx";
+export { LineChart, type LineChartProps, type LineChartSeries } from "./components/ui/line-chart.tsx";
 export { InlineEdit, type InlineEditProps } from "./components/ui/inline-edit.tsx";
 export { Rating, type RatingProps } from "./components/ui/rating.tsx";
 export { Select, type SelectOption, type SelectProps } from "./components/ui/select.tsx";

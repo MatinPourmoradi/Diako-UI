@@ -71,6 +71,10 @@
       "halokit-source": "./src/components/ui/banner.tsx",
       "default": "./dist/banner.js"
     },
+    "./bar-chart": {
+      "halokit-source": "./src/components/ui/bar-chart.tsx",
+      "default": "./dist/bar-chart.js"
+    },
     "./bento-grid": {
       "halokit-source": "./src/components/signature/bento-grid.tsx",
       "default": "./dist/bento-grid.js"
@@ -274,6 +278,10 @@
     "./kbd": {
       "halokit-source": "./src/components/ui/kbd.tsx",
       "default": "./dist/kbd.js"
+    },
+    "./line-chart": {
+      "halokit-source": "./src/components/ui/line-chart.tsx",
+      "default": "./dist/line-chart.js"
     },
     "./link": {
       "halokit-source": "./src/components/ui/link.tsx",
@@ -519,6 +527,7 @@
       "./avatar": "./dist/avatar.js",
       "./badge": "./dist/badge.js",
       "./banner": "./dist/banner.js",
+      "./bar-chart": "./dist/bar-chart.js",
       "./bento-grid": "./dist/bento-grid.js",
       "./bottom-nav": "./dist/bottom-nav.js",
       "./bottom-sheet": "./dist/bottom-sheet.js",
@@ -570,6 +579,7 @@
       "./input-group": "./dist/input-group.js",
       "./kanban-board": "./dist/kanban-board.js",
       "./kbd": "./dist/kbd.js",
+      "./line-chart": "./dist/line-chart.js",
       "./link": "./dist/link.js",
       "./list": "./dist/list.js",
       "./loading-overlay": "./dist/loading-overlay.js",

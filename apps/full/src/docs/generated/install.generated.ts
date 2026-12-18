@@ -3055,6 +3055,102 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "BarChart": {
+    "items": [
+      "bar-chart"
+    ],
+    "files": [
+      "components/ui/bar-chart.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "BarChartProps": {
+    "items": [
+      "bar-chart"
+    ],
+    "files": [
+      "components/ui/bar-chart.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "BarChartSeries": {
+    "items": [
+      "bar-chart"
+    ],
+    "files": [
+      "components/ui/bar-chart.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "LineChart": {
+    "items": [
+      "line-chart"
+    ],
+    "files": [
+      "components/ui/line-chart.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "LineChartProps": {
+    "items": [
+      "line-chart"
+    ],
+    "files": [
+      "components/ui/line-chart.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "LineChartSeries": {
+    "items": [
+      "line-chart"
+    ],
+    "files": [
+      "components/ui/line-chart.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "InlineEdit": {
     "items": [
       "inline-edit"
