@@ -120,7 +120,7 @@ export interface TreeViewProps { nodes: TreeNode[]; selectedId?: string; onSelec
 export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> { variant?: "standalone" | "inline" | "quiet"; external?: boolean; trailingIcon?: React.ReactNode; /** Render through a router link. */ render?: RenderProp; }
 export interface BottomNavProps { items: { href: string; label: string; icon: React.ReactNode; active?: boolean; dot?: boolean }[]; }
 export interface ButtonGroupProps { variant?: "joined" | "split"; "aria-label": string; children: React.ReactNode; }
-export interface CopyButtonProps { value: string; /** Show the value in a field beside the button. */ showValue?: boolean; label?: string; copiedLabel?: string; }
+export interface CopyButtonProps { value: string; /** Show the value in a field beside the button. */ showValue?: boolean; /** Wrap a long shown value instead of truncating. */ wrap?: boolean; label?: string; copiedLabel?: string; /** Bare button only. */ variant?: "primary" | "secondary" | "soft" | "ghost"; size?: "sm" | "md" | "lg"; onCopy?: (value: string) => void; className?: string; }
 
 /* ── Forms ── */
 export interface NumberInputProps { /** Controlled value; null while the field is empty. */ value?: number | null; defaultValue?: number; onValueChange?: (value: number | null) => void; min?: number; max?: number; step?: number; /** Shown inside the field at inline-end ("GB", "days"). */ unit?: React.ReactNode; /** Number formatting (e.g. { style: "percent" }); digits follow the locale. */ format?: Intl.NumberFormatOptions; size?: "sm" | "md" | "lg"; invalid?: boolean; disabled?: boolean; readOnly?: boolean; required?: boolean; name?: string; id?: string; /** Needed when there is no FormField label. */ "aria-label"?: string; decrementLabel?: string; incrementLabel?: string; className?: string; }
@@ -147,11 +147,11 @@ export interface SwatchPickerProps { /** Colour token names, e.g. "chart-1". */ 
 /* ── Data display ── */
 export interface ListProps { variant?: "plain" | "card"; interactive?: boolean; children: React.ReactNode; }
 export interface ListItemProps { leading?: React.ReactNode; title: string; description?: React.ReactNode; end?: React.ReactNode; href?: string; }
-export interface DescriptionListProps { items: { label: string; value: React.ReactNode }[]; layout?: "columns" | "stack"; }
+export interface DescriptionListProps { items: { label: string; value: React.ReactNode; /** Machine value kept LTR. */ ltr?: boolean }[]; layout?: "columns" | "stack"; className?: string; }
 export interface TimelineProps { items: { id: string; icon?: React.ReactNode; tone?: "neutral" | "brand" | "success" | "danger" | "ink"; content: React.ReactNode; time: string; quote?: React.ReactNode }[]; }
 export interface AccordionProps { type?: "single" | "multiple"; variant?: "line" | "card"; items: { id: string; title: string; content: React.ReactNode; disabled?: boolean }[]; defaultOpen?: string[]; }
 export interface KbdProps { /** One key, or several for a chord. */ keys: string | string[]; "aria-label"?: string; }
-export interface CodeBlockProps { code: string; language?: string; title?: string; copyable?: boolean; wrap?: boolean; }
+export interface CodeBlockProps { code: string; /** "text" turns highlighting off. */ language?: string; title?: string; copyable?: boolean; wrap?: boolean; /** Visible lines before scrolling. Default 20. */ maxLines?: number; "aria-label"?: string; copyLabel?: string; copiedLabel?: string; className?: string; }
 export interface UserCellProps { name: string; meta?: React.ReactNode; src?: string; size?: "sm" | "md"; status?: AvatarProps["status"]; }
 export interface CommentProps { author: { name: string; src?: string }; time: string; children: React.ReactNode; actions?: React.ReactNode; replies?: React.ReactNode; }
 export interface CommentComposerProps { onSubmit: (text: string) => void | Promise<void>; placeholder?: string; attachments?: boolean; }

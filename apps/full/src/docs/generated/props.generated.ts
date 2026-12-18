@@ -2044,6 +2044,12 @@ export const api: Record<string, ApiEntry> = {
         "description": "Show the value in a field beside the button."
       },
       {
+        "name": "wrap",
+        "type": "boolean",
+        "optional": true,
+        "description": "Wrap a long shown value instead of truncating."
+      },
+      {
         "name": "label",
         "type": "string",
         "optional": true,
@@ -2051,6 +2057,30 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "copiedLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "variant",
+        "type": "\"primary\" | \"secondary\" | \"soft\" | \"ghost\"",
+        "optional": true,
+        "description": "Bare button only."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onCopy",
+        "type": "(value: string) => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
         "type": "string",
         "optional": true,
         "description": ""
@@ -3394,13 +3424,19 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "items",
-        "type": "{ label: string; value: React.ReactNode }[]",
+        "type": "{ label: string; value: React.ReactNode; /** Machine value kept LTR. */ ltr?: boolean }[]",
         "optional": false,
         "description": ""
       },
       {
         "name": "layout",
         "type": "\"columns\" | \"stack\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -3484,7 +3520,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "language",
         "type": "string",
         "optional": true,
-        "description": ""
+        "description": "\"text\" turns highlighting off."
       },
       {
         "name": "title",
@@ -3501,6 +3537,36 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "wrap",
         "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "maxLines",
+        "type": "number",
+        "optional": true,
+        "description": "Visible lines before scrolling. Default 20."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "copyLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "copiedLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -6239,6 +6305,31 @@ export const api: Record<string, ApiEntry> = {
         "type": "() => DateRangeValue",
         "optional": false,
         "description": ""
+      }
+    ]
+  },
+  "DescriptionListItem": {
+    "kind": "interface",
+    "name": "DescriptionListItem",
+    "extends": [],
+    "members": [
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "ReactNode",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "ltr",
+        "type": "boolean",
+        "optional": true,
+        "description": "Machine value (ID, IP, email): keep it left-to-right in an RTL panel."
       }
     ]
   },
