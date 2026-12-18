@@ -3346,6 +3346,100 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "ErrorState": {
+    "items": [
+      "error-state"
+    ],
+    "files": [
+      "components/ui/error-state.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ErrorStateProps": {
+    "items": [
+      "error-state"
+    ],
+    "files": [
+      "components/ui/error-state.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "OnboardingChecklist": {
+    "items": [
+      "onboarding-checklist"
+    ],
+    "files": [
+      "components/ui/onboarding-checklist.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/progress-ring.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "OnboardingChecklistProps": {
+    "items": [
+      "onboarding-checklist"
+    ],
+    "files": [
+      "components/ui/onboarding-checklist.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/progress-ring.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "OnboardingStep": {
+    "items": [
+      "onboarding-checklist"
+    ],
+    "files": [
+      "components/ui/onboarding-checklist.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx",
+      "components/ui/progress-ring.tsx",
+      "components/ui/status-icons.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "InlineEdit": {
     "items": [
       "inline-edit"

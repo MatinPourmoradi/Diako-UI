@@ -5128,15 +5128,15 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "code",
-        "type": "\"404\" | \"403\" | \"500\" | \"offline\"",
+        "type": "\"404\" | \"403\" | \"500\" | \"offline\" | (string & {})",
         "optional": true,
-        "description": ""
+        "description": "\"offline\" shows a no-signal glyph; other strings show as is, middle digit in brand."
       },
       {
         "name": "title",
         "type": "string",
         "optional": false,
-        "description": ""
+        "description": "The page heading."
       },
       {
         "name": "description",
@@ -5147,6 +5147,12 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "actions",
         "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "headingLevel",
+        "type": "1 | 2 | 3",
         "optional": true,
         "description": ""
       }
@@ -5167,11 +5173,35 @@ export const api: Record<string, ApiEntry> = {
         "name": "steps",
         "type": "{ id: string; title: string; description?: string; done: boolean; action?: { label: string; onClick: () => void } }[]",
         "optional": false,
-        "description": ""
+        "description": "3–6; the first not done is current."
       },
       {
         "name": "onDismiss",
         "type": "() => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "dismissLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onComplete",
+        "type": "() => void",
+        "optional": true,
+        "description": "After the card fades out at 100%: confirm with a Toast."
+      },
+      {
+        "name": "completedLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "countLabel",
+        "type": "(done: number, total: number) => string",
         "optional": true,
         "description": ""
       }
@@ -6185,13 +6215,13 @@ export const api: Record<string, ApiEntry> = {
   "useMagnetic": {
     "kind": "function",
     "name": "useMagnetic",
-    "signature": "useMagnetic(ref: React.RefObject<HTMLElement | null>, options?: { strength?: number; max?: number }): void",
+    "signature": "useMagnetic(target: React.RefObject<HTMLElement | null> | HTMLElement | null, options?: { strength?: number; max?: number; enabled?: boolean }): void",
     "description": ""
   },
   "useSharedIndicator": {
     "kind": "function",
     "name": "useSharedIndicator",
-    "signature": "useSharedIndicator(listRef: React.RefObject<HTMLElement | null>, activeIndex: number): React.CSSProperties",
+    "signature": "useSharedIndicator(containerRef: React.RefObject<HTMLElement | null>, indicatorRef: React.RefObject<HTMLElement | null>, activeKey: string | null | undefined): void",
     "description": ""
   },
   "useTypeOnce": {
@@ -7557,6 +7587,43 @@ export const api: Record<string, ApiEntry> = {
         "type": "ReactNode",
         "optional": false,
         "description": ""
+      }
+    ]
+  },
+  "OnboardingStep": {
+    "kind": "interface",
+    "name": "OnboardingStep",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "done",
+        "type": "boolean",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "action",
+        "type": "{ label: string; onClick: () => void }",
+        "optional": true,
+        "description": "Shown on the current step only: the one clear next action."
       }
     ]
   },
