@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { cn } from "../../lib/cn.ts";
-import { prefersReducedMotion } from "../../lib/motion.ts";
+import { motionTokens, prefersReducedMotion } from "../../lib/motion.ts";
 import { Badge, type BadgeProps } from "./badge.tsx";
 import { DropdownMenu } from "./dropdown-menu.tsx";
 import { IconButton } from "./icon-button.tsx";
@@ -131,6 +131,8 @@ export function KanbanBoard<Card extends { id: string }>({
   const boardRef = useRef<HTMLDivElement>(null);
   const lists = useRef(new Map<string, HTMLUListElement>());
   const focusId = useRef<string | null>(null);
+  /** Card positions measured just before a change, for the FLIP animation after it. */
+  const before = useRef<Map<string, { left: number; top: number }> | null>(null);
   const helpId = useId();
 
   // The columns as they would look after the current move: the card leaves its column and lands at the target.
@@ -144,6 +146,39 @@ export function KanbanBoard<Card extends { id: string }>({
       return { ...column, cards };
     });
   }, [columns, move]);
+
+  /** Measure every card where it is drawn now (mid-animation included), right before the cards reorder. */
+  const snapshot = () => {
+    const rects = new Map<string, { left: number; top: number }>();
+    for (const element of boardRef.current?.querySelectorAll<HTMLElement>("[data-kanban-card]") ?? []) {
+      const rect = element.getBoundingClientRect();
+      rects.set(element.dataset.kanbanCard ?? "", { left: rect.left, top: rect.top });
+    }
+    before.current = rects;
+    return rects;
+  };
+
+  // FLIP: after a reorder each card starts where it was drawn and glides to its new slot, so nothing jumps.
+  useLayoutEffect(() => {
+    const rects = before.current;
+    if (!rects) return;
+    before.current = null;
+    if (prefersReducedMotion()) return;
+    const { duration, ease } = motionTokens();
+    for (const element of boardRef.current?.querySelectorAll<HTMLElement>("[data-kanban-card]") ?? []) {
+      const old = rects.get(element.dataset.kanbanCard ?? "");
+      if (!old) continue;
+      for (const animation of element.getAnimations()) animation.cancel();
+      const rect = element.getBoundingClientRect();
+      const dx = old.left - rect.left;
+      const dy = old.top - rect.top;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+      element.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "translate(0, 0)" }], {
+        duration: duration.base || 220,
+        easing: ease.standard || "ease",
+      });
+    }
+  }, [preview]);
 
   // A card that moves to another column remounts there; keep keyboard focus on it.
   useLayoutEffect(() => {
@@ -191,10 +226,9 @@ export function KanbanBoard<Card extends { id: string }>({
     const cards = [...best.list.querySelectorAll<HTMLElement>("[data-kanban-card]")].filter(
       (element) => element.dataset.kanbanCard !== id,
     );
-    const index = cards.filter((element) => {
-      const rect = element.getBoundingClientRect();
-      return rect.top + rect.height / 2 < y;
-    }).length;
+    // Layout positions, not drawn ones: a card mid-glide must not flip the target back and forth.
+    const listY = y - best.list.getBoundingClientRect().top + best.list.scrollTop;
+    const index = cards.filter((element) => element.offsetTop + element.offsetHeight / 2 < listY).length;
     return { to: best.to, index };
   };
 
@@ -223,6 +257,9 @@ export function KanbanBoard<Card extends { id: string }>({
     let started = false;
     let held = !touch;
     let current: Move | null = null;
+    const startRect = element.getBoundingClientRect();
+    const offsetX = startX - startRect.left;
+    const offsetY = startY - startRect.top;
     const timer = touch ? setTimeout(() => (held = true), TOUCH_HOLD_MS) : undefined;
 
     const start = (x: number, y: number) => {
@@ -257,14 +294,20 @@ export function KanbanBoard<Card extends { id: string }>({
       const target = targetAt(e.clientX, e.clientY, id);
       if (target && current && (target.to !== current.to || target.index !== current.index)) {
         current = { ...current, ...target };
+        snapshot();
         setMove(current);
       }
     };
     const preventScroll = (e: TouchEvent) => {
       if (started || held) e.preventDefault();
     };
-    const onUp = () => {
-      if (started && current) commit(current);
+    const onUp = (e: PointerEvent) => {
+      if (started && current) {
+        // The card lands from where the floating copy was let go, not from the placeholder.
+        const rects = snapshot();
+        rects.set(current.id, { left: e.clientX - offsetX, top: e.clientY - offsetY });
+        commit(current);
+      }
       stop();
     };
     const onCancel = () => {
@@ -317,6 +360,7 @@ export function KanbanBoard<Card extends { id: string }>({
     if (key === " " || key === "Enter") {
       event.preventDefault();
       focusId.current = id;
+      snapshot();
       commit(lifted);
       return;
     }
@@ -341,6 +385,7 @@ export function KanbanBoard<Card extends { id: string }>({
     } else return;
     event.preventDefault();
     focusId.current = id;
+    snapshot();
     setMove(next);
     setMessage(position(next.to, next.index, id));
   };
@@ -348,6 +393,7 @@ export function KanbanBoard<Card extends { id: string }>({
   const moveTo = (id: string, to: string) => {
     const size = columns.find((c) => c.id === to)?.cards.length ?? 0;
     focusId.current = id;
+    snapshot();
     onMove(id, to, size);
     setMessage(`${labelOf(id)} moved to ${titleOf(to)}.`);
   };
@@ -400,7 +446,7 @@ export function KanbanBoard<Card extends { id: string }>({
             }}
             style={columnMaxHeight ? { maxHeight: columnMaxHeight } : undefined}
             className={cn(
-              "m-0 grid min-h-14 list-none content-start gap-2 p-0",
+              "relative m-0 grid min-h-14 list-none content-start gap-2 p-0",
               columnMaxHeight && "overflow-y-auto",
             )}
           >
