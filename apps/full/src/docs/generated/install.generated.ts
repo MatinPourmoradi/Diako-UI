@@ -2957,6 +2957,104 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "Gauge": {
+    "items": [
+      "gauge"
+    ],
+    "files": [
+      "components/ui/gauge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "GaugeProps": {
+    "items": [
+      "gauge"
+    ],
+    "files": [
+      "components/ui/gauge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "GaugeState": {
+    "items": [
+      "gauge"
+    ],
+    "files": [
+      "components/ui/gauge.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ProgressRing": {
+    "items": [
+      "progress-ring"
+    ],
+    "files": [
+      "components/ui/progress-ring.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ProgressRingProps": {
+    "items": [
+      "progress-ring"
+    ],
+    "files": [
+      "components/ui/progress-ring.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "Sparkline": {
+    "items": [
+      "sparkline"
+    ],
+    "files": [
+      "components/ui/sparkline.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "SparklineProps": {
+    "items": [
+      "sparkline"
+    ],
+    "files": [
+      "components/ui/sparkline.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "InlineEdit": {
     "items": [
       "inline-edit"

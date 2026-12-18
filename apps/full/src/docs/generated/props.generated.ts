@@ -4475,12 +4475,12 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "value",
         "type": "number",
-        "optional": false,
-        "description": "0–100"
+        "optional": true,
+        "description": "0–100; omit for indeterminate."
       },
       {
         "name": "size",
-        "type": "Size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
         "optional": true,
         "description": ""
       },
@@ -4493,6 +4493,18 @@ export const api: Record<string, ApiEntry> = {
       {
         "name": "label",
         "type": "React.ReactNode",
+        "optional": true,
+        "description": "Centre text; default the locale percent, null for none."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -4609,6 +4621,12 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": "Omit when the number is beside it (decorative)."
+      },
+      {
+        "name": "className",
         "type": "string",
         "optional": true,
         "description": ""
@@ -4765,11 +4783,23 @@ export const api: Record<string, ApiEntry> = {
         "name": "thresholds",
         "type": "{ warning?: number; danger?: number }",
         "optional": true,
-        "description": ""
+        "description": "danger < warning means lower is worse."
       },
       {
         "name": "formatValue",
         "type": "(v: number) => string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "stateLabels",
+        "type": "Record<\"normal\" | \"warning\" | \"danger\", string>",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
         "optional": true,
         "description": ""
       }
