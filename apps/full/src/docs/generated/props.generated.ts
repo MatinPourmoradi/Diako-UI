@@ -4648,7 +4648,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "series",
         "type": "{ id: string; label: string; data: number[] }[]",
         "optional": false,
-        "description": ""
+        "description": "Up to five."
       },
       {
         "name": "layout",
@@ -4666,7 +4666,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "focusedIndex",
         "type": "number",
         "optional": true,
-        "description": ""
+        "description": "Highlighted category when nothing is hovered."
       },
       {
         "name": "formatValue",
@@ -4675,9 +4675,33 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "height",
+        "type": "number",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "aria-label",
         "type": "string",
         "optional": false,
+        "description": ""
+      },
+      {
+        "name": "tableLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "chartLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]
@@ -4688,10 +4712,16 @@ export const api: Record<string, ApiEntry> = {
     "extends": [],
     "members": [
       {
-        "name": "series",
-        "type": "{ id: string; label: string; data: Point[]; dashed?: boolean }[]",
+        "name": "labels",
+        "type": "string[]",
         "optional": false,
-        "description": ""
+        "description": "Time points along x, oldest first."
+      },
+      {
+        "name": "series",
+        "type": "{ id: string; label: string; data: (number | null)[]; dashed?: boolean }[]",
+        "optional": false,
+        "description": "Up to five; null leaves a gap."
       },
       {
         "name": "smooth",
@@ -4706,9 +4736,33 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "height",
+        "type": "number",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "aria-label",
         "type": "string",
         "optional": false,
+        "description": ""
+      },
+      {
+        "name": "tableLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "chartLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
         "description": ""
       }
     ]
@@ -6709,6 +6763,31 @@ export const api: Record<string, ApiEntry> = {
       }
     ]
   },
+  "BarChartSeries": {
+    "kind": "interface",
+    "name": "BarChartSeries",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "data",
+        "type": "number[]",
+        "optional": false,
+        "description": "One value per category; 0 or more (bars start at zero)."
+      }
+    ]
+  },
   "BottomSheetItemProps": {
     "kind": "interface",
     "name": "BottomSheetItemProps",
@@ -6832,6 +6911,74 @@ export const api: Record<string, ApiEntry> = {
         "name": "loading",
         "type": "boolean",
         "optional": false,
+        "description": ""
+      }
+    ]
+  },
+  "TooltipRow": {
+    "kind": "interface",
+    "name": "TooltipRow",
+    "extends": [],
+    "members": [
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "swatch",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "dashed",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "LegendItem": {
+    "kind": "interface",
+    "name": "LegendItem",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "swatch",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "dashed",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "hidden",
+        "type": "boolean",
+        "optional": true,
         "description": ""
       }
     ]
@@ -7151,6 +7298,37 @@ export const api: Record<string, ApiEntry> = {
         "type": "ReactNode",
         "optional": false,
         "description": ""
+      }
+    ]
+  },
+  "LineChartSeries": {
+    "kind": "interface",
+    "name": "LineChartSeries",
+    "extends": [],
+    "members": [
+      {
+        "name": "id",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "data",
+        "type": "(number | null)[]",
+        "optional": false,
+        "description": "One value per label; null leaves a gap."
+      },
+      {
+        "name": "dashed",
+        "type": "boolean",
+        "optional": true,
+        "description": "The previous period: a thin dashed muted line (dashed, not only lighter)."
       }
     ]
   },
