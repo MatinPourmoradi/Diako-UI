@@ -2122,6 +2122,85 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "PricingCard": {
+    "items": [
+      "pricing-card"
+    ],
+    "files": [
+      "components/ui/pricing-card.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "PricingCardProps": {
+    "items": [
+      "pricing-card"
+    ],
+    "files": [
+      "components/ui/pricing-card.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ProfileHeader": {
+    "items": [
+      "profile-header"
+    ],
+    "files": [
+      "components/ui/profile-header.tsx",
+      "components/ui/avatar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ProfileHeaderMeta": {
+    "items": [
+      "profile-header"
+    ],
+    "files": [
+      "components/ui/profile-header.tsx",
+      "components/ui/avatar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "ProfileHeaderProps": {
+    "items": [
+      "profile-header"
+    ],
+    "files": [
+      "components/ui/profile-header.tsx",
+      "components/ui/avatar.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "InlineEdit": {
     "items": [
       "inline-edit"

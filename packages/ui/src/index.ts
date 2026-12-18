@@ -110,6 +110,12 @@ export {
   type TimelineItemProps,
   type TimelineProps,
 } from "./components/ui/timeline.tsx";
+export { PricingCard, type PricingCardProps } from "./components/ui/pricing-card.tsx";
+export {
+  ProfileHeader,
+  type ProfileHeaderMeta,
+  type ProfileHeaderProps,
+} from "./components/ui/profile-header.tsx";
 export { InlineEdit, type InlineEditProps } from "./components/ui/inline-edit.tsx";
 export { Rating, type RatingProps } from "./components/ui/rating.tsx";
 export { Select, type SelectOption, type SelectProps } from "./components/ui/select.tsx";
