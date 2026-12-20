@@ -1,6 +1,6 @@
 {
   "name": "create-halokit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Create a React admin panel with halokit: npm create halokit@latest my-panel",
   "keywords": [
     "halokit",

@@ -1,5 +1,5 @@
 import { Dialog } from "@base-ui/react/dialog";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { OverlayHeader, backdropClass, footerClass, surfaceClass } from "./overlay.tsx";
 
@@ -21,6 +21,9 @@ export interface ModalProps {
   /** The close button's name. Default "Close". */
   closeLabel?: string;
 }
+
+const FOCUSABLE =
+  'input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
 
 const WIDTH = {
   sm: "max-w-100",
@@ -48,6 +51,14 @@ export function Modal({
 }: ModalProps) {
   // A full-screen dialog has no page around it to scroll.
   const inside = scrollBehavior === "inside" || size === "full";
+  const popupRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const footerRef = useRef<HTMLDivElement>(null);
+  // First focusable in the body, then the footer, else the dialog itself: never the Close button.
+  const initialFocus = () =>
+    bodyRef.current?.querySelector<HTMLElement>(FOCUSABLE) ??
+    footerRef.current?.querySelector<HTMLElement>(FOCUSABLE) ??
+    popupRef.current;
   return (
     <Dialog.Root open={open} onOpenChange={(next) => onOpenChange(next)}>
       <Dialog.Portal>
@@ -61,6 +72,8 @@ export function Modal({
           )}
         >
           <Dialog.Popup
+            ref={popupRef}
+            initialFocus={initialFocus}
             className={cn(
               surfaceClass,
               WIDTH[size],
@@ -79,6 +92,7 @@ export function Modal({
               className="px-6 pt-6"
             />
             <div
+              ref={bodyRef}
               className={cn(
                 "grid content-start gap-4 px-6 py-5 text-body",
                 inside && "min-h-0 flex-1 overflow-y-auto",
@@ -86,7 +100,11 @@ export function Modal({
             >
               {children}
             </div>
-            {footer && <div className={cn(footerClass, "px-6 pb-6")}>{footer}</div>}
+            {footer && (
+              <div ref={footerRef} className={cn(footerClass, "px-6 pb-6")}>
+                {footer}
+              </div>
+            )}
           </Dialog.Popup>
         </Dialog.Viewport>
       </Dialog.Portal>
