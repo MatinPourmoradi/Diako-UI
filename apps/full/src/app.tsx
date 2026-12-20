@@ -1,12 +1,19 @@
 import { HaloProvider, ToastRegion } from "halokit";
+import { lazy } from "react";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { PreferenceControls } from "./components/preference-controls.tsx";
 import { usePreferences } from "./hooks/use-preferences.ts";
 import { DocsLayout } from "./layout/docs-layout.tsx";
-import { ComponentPage } from "./pages/component-page.tsx";
 import { NotFoundPage } from "./pages/not-found-page.tsx";
-import { ProjectStructurePage } from "./pages/project-structure-page.tsx";
-import { TokensPage } from "./pages/tokens-page.tsx";
+
+// Each page loads on first visit (DocsLayout's Suspense shows the fallback meanwhile).
+const ComponentPage = lazy(() =>
+  import("./pages/component-page.tsx").then((m) => ({ default: m.ComponentPage })),
+);
+const ProjectStructurePage = lazy(() =>
+  import("./pages/project-structure-page.tsx").then((m) => ({ default: m.ProjectStructurePage })),
+);
+const TokensPage = lazy(() => import("./pages/tokens-page.tsx").then((m) => ({ default: m.TokensPage })));
 
 export function App() {
   const [preferences, update] = usePreferences();
