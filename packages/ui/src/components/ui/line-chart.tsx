@@ -13,7 +13,6 @@ import {
   niceTicks,
   SERIES,
   useWidth,
-  useChartMorph,
 } from "./chart-kit.tsx";
 
 export interface LineChartSeries {
@@ -75,25 +74,18 @@ export function LineChart({
   const shown = series.filter((s) => !hidden.includes(s.id));
   const values = shown.flatMap((s) => s.data.filter((v): v is number => v !== null));
   const ticks = niceTicks(Math.min(0, ...values), Math.max(0, ...values));
-  // On a data change the lines and the value range glide from what is on screen to the new data.
-  const frame = useChartMorph({
-    data: series.map((s) => (hidden.includes(s.id) ? [] : s.data)),
-    low: ticks[0] ?? 0,
-    high: ticks.at(-1) ?? 1,
-  });
-  const { low, high } = frame;
+  const low = ticks[0] ?? 0;
+  const high = ticks.at(-1) ?? 1;
   const plotW = width - AXIS;
   const plotH = height - BASE - TOP;
   const x = (i: number) => AXIS + (labels.length > 1 ? (i / (labels.length - 1)) * plotW : plotW / 2);
   const y = (v: number) => TOP + (1 - (v - low) / (high - low || 1)) * plotH;
-  /** What is drawn for a series right now (its data, or a frame of the glide toward it). */
-  const drawn = (s: LineChartSeries) => frame.data[series.indexOf(s)] ?? s.data;
   const step = labelStep(labels.length, plotW);
 
   /** Each series' paths, split at gaps. */
   const pathsOf = (s: LineChartSeries) => {
     const runs: [number, number][][] = [[]];
-    drawn(s).forEach((v, i) => {
+    s.data.forEach((v, i) => {
       if (v === null) runs.push([]);
       else runs.at(-1)?.push([x(i), y(v)]);
     });
@@ -141,16 +133,14 @@ export function LineChart({
         onPointerDown={(event) => onMove(event.clientX)}
         onPointerLeave={() => setHover(null)}
       >
-        {ticks
-          .filter((t) => t >= low - 1e-9 && t <= high + 1e-9)
-          .map((t) => (
-            <g key={t}>
-              <line x1={AXIS} x2={width} y1={y(t)} y2={y(t)} className="stroke-chart-grid" />
-              <text x={0} y={y(t) + 4} className="fill-(--text-muted) text-[11px]">
-                {axisFmt(t)}
-              </text>
-            </g>
-          ))}
+        {ticks.map((t) => (
+          <g key={t}>
+            <line x1={AXIS} x2={width} y1={y(t)} y2={y(t)} className="stroke-chart-grid" />
+            <text x={0} y={y(t) + 4} className="fill-(--text-muted) text-[11px]">
+              {axisFmt(t)}
+            </text>
+          </g>
+        ))}
         {labels.map((label, i) =>
           i % step === 0 ? (
             <text
@@ -195,7 +185,7 @@ export function LineChart({
           )}
         {hover !== null &&
           shown.map((s) => {
-            const v = drawn(s)[hover];
+            const v = s.data[hover];
             return v == null ? null : (
               <circle
                 key={s.id}
