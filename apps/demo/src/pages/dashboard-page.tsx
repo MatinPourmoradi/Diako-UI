@@ -12,7 +12,7 @@ import {
   StatCard,
   UserCell,
   type DataTableColumn,
-} from "halokit";
+} from "diakokit";
 import { useState } from "react";
 import { Link } from "react-router";
 import { MoreInsights, SetupSection } from "../components/dashboard-extras.tsx";

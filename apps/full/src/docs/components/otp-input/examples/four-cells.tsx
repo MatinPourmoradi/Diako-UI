@@ -1,4 +1,4 @@
-import { OTPInput } from "halokit";
+import { OTPInput } from "diakokit";
 import { useState } from "react";
 
 export default function FourCells() {

@@ -1,4 +1,4 @@
-import { Button, Stepper } from "halokit";
+import { Button, Stepper } from "diakokit";
 import { useState } from "react";
 
 const steps = [

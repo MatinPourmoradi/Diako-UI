@@ -1,4 +1,4 @@
-import { Button, Comment, CommentComposer } from "halokit";
+import { Button, Comment, CommentComposer } from "diakokit";
 import { useState } from "react";
 
 interface Note {

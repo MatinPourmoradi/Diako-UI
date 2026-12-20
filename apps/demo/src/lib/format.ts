@@ -1,4 +1,4 @@
-import { formatDate, formatNumber, useLocale } from "halokit";
+import { formatDate, formatNumber, useLocale } from "diakokit";
 
 /** Money, counts and dates in the panel's language (Persian digits in Persian). */
 export function useFormat() {

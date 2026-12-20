@@ -1,4 +1,4 @@
-import { Button, ProgressRing } from "halokit";
+import { Button, ProgressRing } from "diakokit";
 import { useState } from "react";
 
 export default function Sizes() {

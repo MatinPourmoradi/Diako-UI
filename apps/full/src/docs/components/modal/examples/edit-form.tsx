@@ -1,4 +1,4 @@
-import { Button, FormField, Input, Modal, useToast } from "halokit";
+import { Button, FormField, Input, Modal, useToast } from "diakokit";
 import { useState, type FormEvent } from "react";
 
 export default function EditForm() {

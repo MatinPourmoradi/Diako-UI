@@ -1,4 +1,4 @@
-import { Rating } from "halokit";
+import { Rating } from "diakokit";
 
 export default function ReadOnly() {
   return (

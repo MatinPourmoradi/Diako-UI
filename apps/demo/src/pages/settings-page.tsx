@@ -22,7 +22,7 @@ import {
   Switch,
   useToast,
   type PasswordStrength,
-} from "halokit";
+} from "diakokit";
 import { Bell, CreditCard, Plug, Shield, Store } from "lucide-react";
 import { useState } from "react";
 import { usePreferences } from "../hooks/use-preferences.ts";

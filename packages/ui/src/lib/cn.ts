@@ -2,7 +2,7 @@ import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 import { easingTokens, radiusTokens, shadowTokens, trackingTokens, typeStyles } from "./tokens.generated.ts";
 
-/** tailwind-merge must know Halo's theme names, or it treats `text-label` (a size) and `text-primary` (a colour) as one group. */
+/** tailwind-merge must know Diako's theme names, or it treats `text-label` (a size) and `text-primary` (a colour) as one group. */
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {

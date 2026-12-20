@@ -1,4 +1,4 @@
-import { BottomSheet, Button, Checkbox } from "halokit";
+import { BottomSheet, Button, Checkbox } from "diakokit";
 import { useState } from "react";
 
 const STATUSES = ["Pending", "Paid", "Shipped", "Delivered", "Refunded", "Cancelled"];

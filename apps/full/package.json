@@ -1,5 +1,5 @@
 {
-  "name": "halokit-docs",
+  "name": "diakokit-docs",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
   "dependencies": {
     "@fontsource/urbanist": "^5.3.0",
     "@fontsource/vazirmatn": "^5.3.0",
-    "halokit": "^0.2.1",
+    "diakokit": "^0.2.1",
     "lucide-react": "^1.72.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

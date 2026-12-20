@@ -1,4 +1,4 @@
-import { SwatchPicker } from "halokit";
+import { SwatchPicker } from "diakokit";
 import { useState } from "react";
 
 const colours = [

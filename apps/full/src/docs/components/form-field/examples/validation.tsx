@@ -1,4 +1,4 @@
-import { Button, FormField, Input } from "halokit";
+import { Button, FormField, Input } from "diakokit";
 import { useState, type FormEvent } from "react";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

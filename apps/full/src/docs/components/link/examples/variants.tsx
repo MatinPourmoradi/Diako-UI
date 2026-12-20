@@ -1,4 +1,4 @@
-import { Link } from "halokit";
+import { Link } from "diakokit";
 
 export default function Variants() {
   return (

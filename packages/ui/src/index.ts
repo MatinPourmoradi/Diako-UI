@@ -333,16 +333,16 @@ export { Tooltip, type TooltipProps } from "./components/ui/tooltip.tsx";
 export { cn } from "./lib/cn.ts";
 export { formatDate, formatNumber, formatPercent, intlLocale } from "./lib/format.ts";
 export {
-  HaloProvider,
+  DiakoProvider,
   useDirection,
   useLocale,
   useResolvedTheme,
   type Dir,
-  type HaloProviderProps,
+  type DiakoProviderProps,
   type Locale,
   type ResolvedTheme,
   type Theme,
-} from "./lib/halo-provider.tsx";
+} from "./lib/diako-provider.tsx";
 export {
   GSAP_EASE,
   motionTokens,

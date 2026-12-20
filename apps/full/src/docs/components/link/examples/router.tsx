@@ -1,4 +1,4 @@
-import { Link } from "halokit";
+import { Link } from "diakokit";
 import { Link as RouterLink } from "react-router";
 
 export default function Router() {

@@ -1,4 +1,4 @@
-import { LineChart } from "halokit";
+import { LineChart } from "diakokit";
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 

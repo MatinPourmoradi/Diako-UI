@@ -1,4 +1,4 @@
-import { Heatmap } from "halokit";
+import { Heatmap } from "diakokit";
 
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const hours = Array.from({ length: 24 }, (_, h) => String(h).padStart(2, "0"));

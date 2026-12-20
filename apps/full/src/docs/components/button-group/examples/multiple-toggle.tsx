@@ -1,4 +1,4 @@
-import { ToggleButton, ToggleButtonGroup } from "halokit";
+import { ToggleButton, ToggleButtonGroup } from "diakokit";
 import { Bold, Italic, Underline } from "lucide-react";
 
 export default function MultipleToggle() {

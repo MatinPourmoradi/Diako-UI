@@ -1,4 +1,4 @@
-import { SplitButton, useToast } from "halokit";
+import { SplitButton, useToast } from "diakokit";
 import { Download } from "lucide-react";
 
 export default function Split() {

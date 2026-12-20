@@ -1,4 +1,4 @@
-import { Badge, Button, DataTable, Input, TableToolbar, UserCell, type DataTableColumn } from "halokit";
+import { Badge, Button, DataTable, Input, TableToolbar, UserCell, type DataTableColumn } from "diakokit";
 import { useState } from "react";
 
 interface Member {

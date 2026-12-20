@@ -1,4 +1,4 @@
-import { Button, useMagnetic } from "halokit";
+import { Button, useMagnetic } from "diakokit";
 import { useRef } from "react";
 
 export default function Magnetic() {

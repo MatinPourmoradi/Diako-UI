@@ -1,4 +1,4 @@
-import { Select } from "halokit";
+import { Select } from "diakokit";
 
 const PAGE_SIZES = ["10", "25", "50", "100"].map((value) => ({ value, label: `${value} per page` }));
 const RANGES = [

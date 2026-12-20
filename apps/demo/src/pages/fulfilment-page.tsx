@@ -8,7 +8,7 @@ import {
   StatusDot,
   useToast,
   type KanbanColumn,
-} from "halokit";
+} from "diakokit";
 import { Printer } from "lucide-react";
 import { useState } from "react";
 import { orders } from "../data/shop.ts";

@@ -1,4 +1,4 @@
-import { BarChart } from "halokit";
+import { BarChart } from "diakokit";
 
 export default function Horizontal() {
   return (

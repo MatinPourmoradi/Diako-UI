@@ -8,7 +8,7 @@ import {
   Input,
   Link,
   PasswordInput,
-} from "halokit";
+} from "diakokit";
 import { Mail } from "lucide-react";
 import type { FormEvent } from "react";
 import { useNavigate } from "react-router";

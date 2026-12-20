@@ -1,4 +1,4 @@
-import { Card, Grid, GridItem, StatCard } from "halokit";
+import { Card, Grid, GridItem, StatCard } from "diakokit";
 
 const KPIS = [
   {

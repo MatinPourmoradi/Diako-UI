@@ -1,4 +1,4 @@
-import { Badge } from "halokit";
+import { Badge } from "diakokit";
 import { STATUS_LABEL, type OrderStatus } from "../data/shop.ts";
 
 const TONE = {

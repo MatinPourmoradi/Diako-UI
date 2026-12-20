@@ -1,4 +1,4 @@
-import { Checkbox } from "halokit";
+import { Checkbox } from "diakokit";
 import { useState } from "react";
 
 const PERMISSIONS = ["Read", "Write", "Delete"] as const;

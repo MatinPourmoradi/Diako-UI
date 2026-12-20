@@ -1,4 +1,4 @@
-import { List, ListItem } from "halokit";
+import { List, ListItem } from "diakokit";
 
 const icon = (d: string) => (
   <span className="grid size-9 place-items-center rounded-item bg-sunken text-secondary">

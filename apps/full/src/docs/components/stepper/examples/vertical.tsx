@@ -1,4 +1,4 @@
-import { Stepper } from "halokit";
+import { Stepper } from "diakokit";
 
 export default function Vertical() {
   return (

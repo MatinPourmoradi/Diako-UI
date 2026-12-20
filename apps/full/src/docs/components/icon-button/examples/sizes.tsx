@@ -1,4 +1,4 @@
-import { IconButton } from "halokit";
+import { IconButton } from "diakokit";
 import { Pencil } from "lucide-react";
 
 export default function Sizes() {

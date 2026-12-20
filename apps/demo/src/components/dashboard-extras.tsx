@@ -15,7 +15,7 @@ import {
   SectionHeader,
   Sparkline,
   Tooltip,
-} from "halokit";
+} from "diakokit";
 import { Info, Rocket } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";

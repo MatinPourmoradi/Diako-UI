@@ -13,7 +13,7 @@ import {
   SectionHeader,
   useToast,
   type DataTableColumn,
-} from "halokit";
+} from "diakokit";
 import { Download, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { useFormat } from "../lib/format.ts";

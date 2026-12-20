@@ -1,9 +1,9 @@
-import { RankList } from "halokit";
+import { RankList } from "diakokit";
 
 const pages = [
   { label: "/pricing", visits: 12400 },
   { label: "/docs/getting-started", visits: 9800 },
-  { label: "/blog/halo-2", visits: 6100 },
+  { label: "/blog/diako-2", visits: 6100 },
   { label: "/changelog", visits: 3900 },
   { label: "/careers", visits: 1700 },
 ];

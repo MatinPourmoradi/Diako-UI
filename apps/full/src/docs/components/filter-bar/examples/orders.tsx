@@ -1,4 +1,4 @@
-import { FilterBar, SegmentedControl, type AppliedFilter } from "halokit";
+import { FilterBar, SegmentedControl, type AppliedFilter } from "diakokit";
 import { useState } from "react";
 
 const fields = [

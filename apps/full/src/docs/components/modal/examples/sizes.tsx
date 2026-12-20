@@ -1,4 +1,4 @@
-import { Button, Modal, type ModalProps } from "halokit";
+import { Button, Modal, type ModalProps } from "diakokit";
 import { useState } from "react";
 
 type Size = NonNullable<ModalProps["size"]>;

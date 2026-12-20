@@ -1,4 +1,4 @@
-import { CtaButton, Tile } from "halokit";
+import { CtaButton, Tile } from "diakokit";
 
 export default function Tones() {
   // Hover: the arrow disc slides toward inline-end. `magnetic` adds a small pull toward the pointer.

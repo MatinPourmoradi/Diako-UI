@@ -2,7 +2,7 @@ import { NumberField } from "@base-ui/react/number-field";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { intlLocale } from "../../lib/format.ts";
-import { useLocale } from "../../lib/halo-provider.tsx";
+import { useLocale } from "../../lib/diako-provider.tsx";
 import { fieldBox, fieldControl, type FieldBoxVariants } from "./field-box.ts";
 import { useFormField } from "./form-field.tsx";
 import { useInInputGroup, useInputGroupDescribedBy } from "./input-group.tsx";

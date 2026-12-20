@@ -1,4 +1,4 @@
-import { NotchCard, TileHead, TileLabel } from "halokit";
+import { NotchCard, TileHead, TileLabel } from "diakokit";
 import { Server, ShieldCheck } from "lucide-react";
 import { Link } from "react-router";
 

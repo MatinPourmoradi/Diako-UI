@@ -1,4 +1,4 @@
-import { Textarea } from "halokit";
+import { Textarea } from "diakokit";
 
 const DRAFT =
   "The sync job failed three times overnight because the token expired before the batch finished.";

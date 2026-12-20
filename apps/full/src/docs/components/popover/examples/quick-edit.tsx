@@ -1,4 +1,4 @@
-import { Button, FormField, Input, Popover, PopoverActions, PopoverClose, PopoverText } from "halokit";
+import { Button, FormField, Input, Popover, PopoverActions, PopoverClose, PopoverText } from "diakokit";
 import { Pencil } from "lucide-react";
 import { useState } from "react";
 

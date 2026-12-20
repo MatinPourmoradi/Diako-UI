@@ -343,7 +343,7 @@ export function useTypeOnce(
   useLayoutEffect(() => {
     const element = ref.current;
     if (!element) return;
-    const storageKey = `halo-typed:${key}`;
+    const storageKey = `diako-typed:${key}`;
     let typedBefore = false;
     try {
       typedBefore = sessionStorage.getItem(storageKey) === "1";

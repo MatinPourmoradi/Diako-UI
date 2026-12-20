@@ -1,4 +1,4 @@
-import { IconButton } from "halokit";
+import { IconButton } from "diakokit";
 import { RefreshCw } from "lucide-react";
 import { useState } from "react";
 

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/halo-provider.tsx";
+import { useLocale } from "../../lib/diako-provider.tsx";
 import { useSeen } from "../../lib/motion.ts";
 import {
   ChartFrame,

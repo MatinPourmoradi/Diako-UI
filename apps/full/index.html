@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Halo UI</title>
+    <title>Diako UI</title>
     <link rel="icon" href="data:," />
     <script>
       // Apply saved preferences before first paint, so the page never flashes the wrong theme or direction.
       try {
-        const prefs = JSON.parse(localStorage.getItem("halo-prefs") || "{}");
+        const prefs = JSON.parse(localStorage.getItem("diako-prefs") || "{}");
         const html = document.documentElement;
         const dark = matchMedia("(prefers-color-scheme: dark)").matches;
         html.dataset.theme =
