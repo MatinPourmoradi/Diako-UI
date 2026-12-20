@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.2.1 — two leftovers fixed
+
+- PageHeader's summary said "closed by a hairline", but its Variants section and the `components.css` override (a quiet tile, no border) say otherwise. The summary now says "on a quiet tile". The tile is the default; `--plain` drops it.
+- The Button sample in IMPLEMENTATION.md now defaults to `type="button"` and is inactive while loading (`aria-disabled`, clicks ignored, focus kept), as the library's Button is.
+
 ## v3.2 — consistency and implementation-readiness pass
 
 No visual changes beyond fixing contradictions: colours, type, spacing and the signature look are as in v3.1.

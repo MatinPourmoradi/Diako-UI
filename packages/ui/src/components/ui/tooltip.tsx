@@ -1,5 +1,5 @@
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
-import type { ReactElement, ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 
 export interface TooltipProps {
@@ -42,9 +42,24 @@ export function Tooltip({
   closeDelay = 0,
   children,
 }: TooltipProps) {
+  const [open, setOpen] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Base UI counts its delay from when the pointer stops moving, so a moving pointer kept pushing the
+  // open back. It is asked to open at once instead, and the hover open is held here from arrival.
+  const onOpenChange = (next: boolean, details: BaseTooltip.Root.ChangeEventDetails) => {
+    clearTimeout(timer.current);
+    if (next && details.reason === "trigger-hover" && delay > 0) {
+      timer.current = setTimeout(() => setOpen(true), delay);
+      return;
+    }
+    setOpen(next);
+  };
+
   return (
-    <BaseTooltip.Root>
-      <BaseTooltip.Trigger delay={delay} closeDelay={closeDelay} render={children} />
+    <BaseTooltip.Root open={open} onOpenChange={onOpenChange}>
+      <BaseTooltip.Trigger delay={0} closeDelay={closeDelay} render={children} />
       <BaseTooltip.Portal>
         <BaseTooltip.Positioner side={SIDE[side]} sideOffset={8} className="z-(--z-tooltip)">
           <BaseTooltip.Popup
