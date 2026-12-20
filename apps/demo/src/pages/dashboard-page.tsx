@@ -15,6 +15,7 @@ import {
 } from "halokit";
 import { useState } from "react";
 import { Link } from "react-router";
+import { MoreInsights, SetupSection } from "../components/dashboard-extras.tsx";
 import { OrderStatusBadge } from "../components/order-status.tsx";
 import { ordersInRange, revenueOf, revenueSeries, type Order } from "../data/shop.ts";
 import { useFormat } from "../lib/format.ts";
@@ -56,7 +57,7 @@ export function DashboardPage() {
   const byProduct = [...Map.groupBy(current, (o) => o.product.name)]
     .map(([name, list]) => ({ name, revenue: revenueOf(list) }))
     .sort((a, b) => b.revenue - a.revenue)
-    .slice(0, 5);
+    .slice(0, 8);
   const best = byProduct[0]?.revenue ?? 1;
 
   const columns: DataTableColumn<Order>[] = [
@@ -85,6 +86,7 @@ export function DashboardPage() {
           />
         }
       />
+      <SetupSection />
       <Grid>
         <GridItem span={3} mobileSpan={6}>
           <StatCard
@@ -125,6 +127,7 @@ export function DashboardPage() {
           <Card title="Revenue" description={days > 30 ? "Per week" : "Per day"}>
             <LineChart
               aria-label={`Revenue over the last ${days} days`}
+              height={300}
               labels={series.labels.map(format.date)}
               series={[{ id: "revenue", label: "Revenue", data: series.values }]}
               formatValue={(v) => format.money(v)}
@@ -134,13 +137,15 @@ export function DashboardPage() {
         </GridItem>
         <GridItem span={4}>
           <Card title="Sales by category">
-            <DonutChart
-              aria-label="Revenue by category"
-              parts={byCategory}
-              total={format.money(revenue)}
-              totalLabel="Revenue"
-              formatValue={(v) => format.money(v)}
-            />
+            <div className="grid flex-1 place-items-center">
+              <DonutChart
+                aria-label="Revenue by category"
+                parts={byCategory}
+                total={format.money(revenue)}
+                totalLabel="Revenue"
+                formatValue={(v) => format.money(v)}
+              />
+            </div>
           </Card>
         </GridItem>
 
@@ -175,6 +180,7 @@ export function DashboardPage() {
           </Card>
         </GridItem>
       </Grid>
+      <MoreInsights />
     </>
   );
 }

@@ -3,7 +3,7 @@ import { cn } from "../../lib/cn.ts";
 import { useReveal } from "../../lib/motion.ts";
 
 export interface WaveBarsProps {
-  /** 0–1 per bar; 12–32 bars. */
+  /** 12–32 bars. Shares (0–1) are drawn as given; any other numbers (counts, money) are scaled to the largest. */
   data: number[];
   /** Bars in the highlight colour: a list of indices or a range. */
   highlight?: number[] | { from: number; to: number };
@@ -35,6 +35,9 @@ export function WaveBars({
 }: WaveBarsProps) {
   const ref = useRef<HTMLDivElement>(null);
   useReveal(ref, { cap: BAR_STAGGER_CAP });
+  // Raw counts would all clip to full height; scale them to the tallest bar instead.
+  const peak = Math.max(...data);
+  const scale = peak > 1 ? peak : 1;
   return (
     <div
       ref={ref}
@@ -50,7 +53,7 @@ export function WaveBars({
           key={index}
           title={formatValue?.(value, index)}
           data-on={isHighlighted(index, highlight) || undefined}
-          style={{ blockSize: `${Math.max(0.08, Math.min(1, value)) * 100}%` }}
+          style={{ blockSize: `${Math.max(0.08, Math.min(1, value / scale)) * 100}%` }}
           className={cn(
             "max-w-1.5 flex-1 rounded-full bg-(--mark-off,var(--chart-bar-muted))",
             "transition-colors duration-(--duration-fast) hover:bg-(--mark-on,var(--chart-1))",

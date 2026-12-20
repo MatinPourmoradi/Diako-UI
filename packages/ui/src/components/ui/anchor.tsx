@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type RefObject } from "react";
 import { cn } from "../../lib/cn.ts";
 import { prefersReducedMotion } from "../../lib/motion.ts";
 
@@ -14,7 +14,7 @@ export interface AnchorProps {
   items: AnchorItem[];
   /** Visible title above the list; also the navigation's accessible name. */
   title?: string;
-  /** Scrolling element that holds the targets. Defaults to the window. */
+  /** Scrolling element that holds the targets. Default: the nearest scrolling ancestor (AppShell's content column), else the window. */
   container?: HTMLElement | null;
   /** Distance from the top of the scroll area (px) at which a section becomes current. */
   offset?: number;
@@ -55,7 +55,22 @@ const USER_SCROLL_EVENTS = ["wheel", "touchstart", "keydown", "pointerdown"] as 
  * A jump (a click, or a deep link in the URL hash) pins its section as current until the reader scrolls
  * by hand; otherwise a short section near the bottom would hand "current" to the last one.
  */
-function useCurrentSection(ids: string[], container: HTMLElement | null, offset: number) {
+/** The nearest ancestor that scrolls vertically, e.g. AppShell's content column; null means the window. */
+function scrollParent(element: HTMLElement | null): HTMLElement | null {
+  for (let node = element?.parentElement; node; node = node.parentElement) {
+    // overflow-x: auto alone also computes overflow-y to auto, so the box must really be taller than it shows.
+    if (/(auto|scroll)/.test(getComputedStyle(node).overflowY) && node.scrollHeight > node.clientHeight)
+      return node;
+  }
+  return null;
+}
+
+function useCurrentSection(
+  ids: string[],
+  container: HTMLElement | null,
+  offset: number,
+  selfRef: RefObject<HTMLElement | null>,
+) {
   const [current, setCurrent] = useState<string | undefined>(() =>
     ids.includes(hashId()) ? hashId() : ids[0],
   );
@@ -65,13 +80,14 @@ function useCurrentSection(ids: string[], container: HTMLElement | null, offset:
   useEffect(() => {
     const targetIds = idsKey.split("\n");
     if (targetIds.includes(hashId())) pinned.current = hashId();
-    const scroller: HTMLElement | Window = container ?? window;
+    const box = container ?? scrollParent(selfRef.current);
+    const scroller: HTMLElement | Window = box ?? window;
     let frame = 0;
     const schedule = () => {
       if (frame || pinned.current) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        setCurrent(findCurrent(targetIds, container, offset));
+        setCurrent(findCurrent(targetIds, box, offset));
       });
     };
     const unpin = () => {
@@ -95,7 +111,7 @@ function useCurrentSection(ids: string[], container: HTMLElement | null, offset:
       window.removeEventListener("hashchange", followHash);
       USER_SCROLL_EVENTS.forEach((type) => window.removeEventListener(type, unpin));
     };
-  }, [idsKey, container, offset]);
+  }, [idsKey, container, offset, selfRef]);
 
   /** Marks a section current right away and keeps it until the reader scrolls by hand. */
   const pin = (id: string) => {
@@ -144,7 +160,8 @@ export function Anchor({
   className,
 }: AnchorProps) {
   const ids = items.map((item) => item.id);
-  const [current, pin] = useCurrentSection(ids, container, offset);
+  const navRef = useRef<HTMLElement>(null);
+  const [current, pin] = useCurrentSection(ids, container, offset, navRef);
   const { listRef, indicatorRef } = useIndicator(current);
 
   const navigate = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -160,7 +177,7 @@ export function Anchor({
   };
 
   return (
-    <nav aria-label={title} className={cn("flex flex-col gap-2", className)}>
+    <nav ref={navRef} aria-label={title} className={cn("flex flex-col gap-2", className)}>
       <p className="text-overline text-muted uppercase rtl:normal-case">{title}</p>
       <div className="relative">
         <span aria-hidden className="absolute inset-y-0 inset-s-0 w-px bg-subtle" />

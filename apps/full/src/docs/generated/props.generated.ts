@@ -6060,7 +6060,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "data",
         "type": "number[]",
         "optional": false,
-        "description": "0–1 per bar."
+        "description": "Shares (0–1) as given; other numbers are scaled to the largest."
       },
       {
         "name": "highlight",
@@ -6903,7 +6903,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "container",
         "type": "HTMLElement | null",
         "optional": true,
-        "description": "Scrolling element that holds the targets. Defaults to the window."
+        "description": "Scrolling element that holds the targets. Default: the nearest scrolling ancestor (AppShell's content column), else the window."
       },
       {
         "name": "offset",
@@ -7203,31 +7203,6 @@ export const api: Record<string, ApiEntry> = {
         "name": "hidden",
         "type": "boolean",
         "optional": true,
-        "description": ""
-      }
-    ]
-  },
-  "ChartFrame": {
-    "kind": "interface",
-    "name": "ChartFrame",
-    "extends": [],
-    "members": [
-      {
-        "name": "data",
-        "type": "(number | null)[][]",
-        "optional": false,
-        "description": "One array per series, index-aligned with the input; null leaves a gap."
-      },
-      {
-        "name": "low",
-        "type": "number",
-        "optional": false,
-        "description": ""
-      },
-      {
-        "name": "high",
-        "type": "number",
-        "optional": false,
         "description": ""
       }
     ]

@@ -23,7 +23,10 @@ const SPAN = {
   12: "md:col-span-12",
 } as const;
 
-/** The page grid: 12 columns with one gutter (gap-grid). Columns flow from inline-start. Nest at most once. */
+/**
+ * The page grid: 12 columns with one gutter (gap-grid). Columns flow from inline-start. Nest at most once.
+ * Every item in a row is as tall as the tallest, and a single child stretches to fill it.
+ */
 export function Grid({ columns = 12, className, ...props }: GridProps) {
   return (
     <div
@@ -41,7 +44,13 @@ export function GridItem({ span = 12, mobileSpan = 12, className, ...props }: Gr
   return (
     <div
       {...props}
-      className={cn(mobileSpan === 6 ? "col-span-6" : "col-span-12", "min-w-0", SPAN[span], className)}
+      className={cn(
+        mobileSpan === 6 ? "col-span-6" : "col-span-12",
+        // Items in a row share its height; a lone child (a Card, a Tile) fills it, so no gap is left under it.
+        "flex min-w-0 flex-col *:only:flex-1",
+        SPAN[span],
+        className,
+      )}
     />
   );
 }

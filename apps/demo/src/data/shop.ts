@@ -26,6 +26,11 @@ export interface Product {
   category: Category;
   price: number;
   stock: number;
+  sku: string;
+  rating: number;
+  reviews: number;
+  published: boolean;
+  tags: string[];
 }
 
 export interface Order {
@@ -101,6 +106,11 @@ export const products: Product[] = PRODUCT_NAMES.map(([name, category, price], i
   category,
   price,
   stock: Math.floor(random() * 60),
+  sku: `NW-${category.slice(0, 3).toUpperCase()}-${100 + i}`,
+  rating: Math.round((3.4 + random() * 1.6) * 2) / 2,
+  reviews: 4 + Math.floor(random() * 180),
+  published: i % 5 !== 3,
+  tags: i % 3 === 0 ? ["bestseller"] : i % 4 === 0 ? ["new", "eco"] : ["eco"],
 }));
 
 const STATUSES: OrderStatus[] = [
@@ -160,3 +170,24 @@ export function revenueSeries(days: number) {
 
 export const revenueOf = (list: Order[]) =>
   list.reduce((sum, o) => (o.status === "refunded" ? sum : sum + o.total), 0);
+
+export const CATEGORIES: Category[] = ["Apparel", "Footwear", "Accessories", "Home", "Beauty"];
+
+export interface Notification {
+  id: string;
+  kind: "order" | "stock" | "review" | "system";
+  text: string;
+  time: string;
+  read: boolean;
+}
+
+export const notifications: Notification[] = [
+  { id: "n1", kind: "order", text: "New order #6200 from Sara Karimi", time: "2 min ago", read: false },
+  { id: "n2", kind: "stock", text: "Steel watch is down to 3 in stock", time: "1 h ago", read: false },
+  { id: "n3", kind: "review", text: "Trail runners got a 5-star review", time: "3 h ago", read: false },
+  { id: "n4", kind: "order", text: "Order #6188 was refunded", time: "Yesterday", read: true },
+  { id: "n5", kind: "system", text: "Your payout of $4,210 is on its way", time: "2 days ago", read: true },
+];
+
+/** Orders of one customer, newest first. */
+export const ordersOf = (customerId: string) => orders.filter((o) => o.customer.id === customerId);

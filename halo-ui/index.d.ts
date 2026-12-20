@@ -213,7 +213,7 @@ export interface OrbitGaugeProps { /** 0–100 */ value: number; display: string
 export interface DotMatrixProps { total: number; filled: number; current?: number; columns?: number; tone?: "brand" | "ink"; "aria-label": string; }
 export interface RingStackProps { rings: [RingDatum, RingDatum] | [RingDatum, RingDatum, RingDatum]; center?: React.ReactNode; "aria-label": string; }
 export interface RingDatum { label: string; /** 0–100 */ value: number; display: string; }
-export interface WaveBarsProps { /** 0–1 per bar. */ data: number[]; highlight?: number[] | { from: number; to: number }; formatValue?: (v: number, i: number) => string; "aria-label": string; }
+export interface WaveBarsProps { /** Shares (0–1) as given; other numbers are scaled to the largest. */ data: number[]; highlight?: number[] | { from: number; to: number }; formatValue?: (v: number, i: number) => string; "aria-label": string; }
 export interface MilestoneTrackProps { items: { id: string; label: string; date: string; /** 0–1 along the track. */ position: number; state?: "past" | "current" | "next" }[]; }
 export interface ScaleRatingProps { value?: number; onValueChange: (value: number) => void; /** Five word labels, lowest first. */ labels: [string, string, string, string, string]; minLabel?: string; maxLabel?: string; "aria-label": string; }
 export interface NotchCardProps { href: string; tone?: TileTone; buttonVariant?: "solid" | "ink"; /** Colour behind the card, for the notch halo. Default bg-canvas. */ ground?: string; children: React.ReactNode; }

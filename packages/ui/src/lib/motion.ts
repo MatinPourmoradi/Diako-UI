@@ -49,7 +49,21 @@ export function prefersReducedMotion(): boolean {
 // ── Entrances ─────────────────────────────────────────────────────────────────
 
 /** MOTION.md rule 6: one shared observer for every entrance in the page. */
-const REVEAL_OPTIONS: IntersectionObserverInit = { threshold: 0.2, rootMargin: "0px 0px -10% 0px" };
+/** Several steps, so a tall element (a bento grid on a phone) is checked again as more of it shows. */
+const REVEAL_OPTIONS: IntersectionObserverInit = {
+  threshold: [0, 0.02, 0.05, 0.1, 0.2],
+  rootMargin: "0px 0px -10% 0px",
+};
+const REVEAL_SHARE = 0.2;
+
+/**
+ * Seen once 20% of the element is visible, or once it fills 20% of the viewport: an element taller than
+ * five viewports could never show 20% of itself at once.
+ */
+const isSeen = (entry: IntersectionObserverEntry) =>
+  entry.isIntersecting &&
+  (entry.intersectionRatio >= REVEAL_SHARE ||
+    entry.intersectionRect.height >= (entry.rootBounds?.height ?? window.innerHeight) * REVEAL_SHARE);
 /** Rule 7: a stagger animates at most 12 siblings; the rest arrive with the twelfth. */
 const STAGGER_CAP = 11;
 
@@ -64,7 +78,7 @@ export function observeOnce(element: Element, callback: () => void): () => void 
   }
   sharedObserver ??= new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
+      if (!isSeen(entry)) continue;
       sharedObserver?.unobserve(entry.target);
       onEnter.get(entry.target)?.();
       onEnter.delete(entry.target);
