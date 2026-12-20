@@ -12,6 +12,8 @@ import {
   InlineEdit,
   PageHeader,
   Popover,
+  PopoverActions,
+  PopoverClose,
   PopoverText,
   Rating,
   Select,
@@ -190,6 +192,9 @@ function ProductList() {
                 In the list view, click a stock number to change it, and switch a product off to hide it from
                 the shop.
               </PopoverText>
+              <PopoverActions>
+                <PopoverClose render={<Button size="sm" />}>Got it</PopoverClose>
+              </PopoverActions>
             </Popover>
             <ToggleButtonGroup
               aria-label="View"
