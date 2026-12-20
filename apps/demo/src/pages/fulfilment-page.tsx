@@ -4,10 +4,12 @@ import {
   KanbanBoard,
   KanbanCard,
   PageHeader,
+  RailButton,
   StatusDot,
   useToast,
   type KanbanColumn,
 } from "halokit";
+import { Printer } from "lucide-react";
 import { useState } from "react";
 import { orders } from "../data/shop.ts";
 import { useFormat } from "../lib/format.ts";
@@ -80,6 +82,11 @@ export function FulfilmentPage() {
             <StatusDot tone="success" pulse>
               Courier pickup at 16:00
             </StatusDot>
+            <RailButton
+              icon={<Printer />}
+              aria-label="Print all packing slips"
+              onClick={() => toast.show({ title: "Packing slips sent to the printer" })}
+            />
             <AvatarGroup max={3} size="sm">
               {TEAM.map((name) => (
                 <Avatar key={name} name={name} status="online" />
