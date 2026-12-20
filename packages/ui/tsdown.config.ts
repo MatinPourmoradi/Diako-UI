@@ -4,7 +4,7 @@ import { defineConfig } from "tsdown";
 
 /**
  * One public entry per module that src/index.ts re-exports, named after its file:
- * `import { Button } from "halokit/button"`. Bundlers then pull in only what is imported.
+ * `import { Button } from "diakokit/button"`. Bundlers then pull in only what is imported.
  */
 const modules = [...readFileSync("src/index.ts", "utf8").matchAll(/from "\.\/([^"]+)"/g)].flatMap((m) =>
   m[1] ? [m[1]] : [],
@@ -38,8 +38,8 @@ export default defineConfig({
     { from: "src/themes", to: "dist" },
   ],
   exports: {
-    // Inside this monorepo the docs app resolves the "halokit-source" condition straight to src/.
-    devExports: "halokit-source",
+    // Inside this monorepo the docs app resolves the "diakokit-source" condition straight to src/.
+    devExports: "diakokit-source",
     customExports: (exports) => ({
       ...exports,
       // CSS resolvers ignore custom conditions; the docs app maps these to src/ with a Vite alias.

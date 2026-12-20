@@ -1,4 +1,4 @@
-import { IconButton } from "halokit";
+import { IconButton } from "diakokit";
 import { Languages, Moon, Sun } from "lucide-react";
 import { usePreferences } from "../hooks/use-preferences.ts";
 

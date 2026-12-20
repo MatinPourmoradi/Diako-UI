@@ -1,4 +1,4 @@
-import { Button, useReveal } from "halokit";
+import { Button, useReveal } from "diakokit";
 import { useRef, useState } from "react";
 
 function Tiles() {

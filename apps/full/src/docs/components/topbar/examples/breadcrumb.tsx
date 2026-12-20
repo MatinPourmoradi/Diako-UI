@@ -1,4 +1,4 @@
-import { Avatar, Breadcrumb, IconButton, Topbar } from "halokit";
+import { Avatar, Breadcrumb, IconButton, Topbar } from "diakokit";
 import { Bell, PanelLeft } from "lucide-react";
 
 export default function WithBreadcrumb() {

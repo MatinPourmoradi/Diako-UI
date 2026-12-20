@@ -2,7 +2,7 @@ import { Field } from "@base-ui/react/field";
 import { useState, type ChangeEvent, type ComponentProps } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/halo-provider.tsx";
+import { useLocale } from "../../lib/diako-provider.tsx";
 import { fieldBox, fieldControl } from "./field-box.ts";
 import { useFormField } from "./form-field.tsx";
 

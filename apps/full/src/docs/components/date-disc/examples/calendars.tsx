@@ -1,4 +1,4 @@
-import { DateDisc } from "halokit";
+import { DateDisc } from "diakokit";
 
 const TODAY = new Date();
 

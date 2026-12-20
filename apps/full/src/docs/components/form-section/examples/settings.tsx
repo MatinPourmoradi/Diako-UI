@@ -1,4 +1,4 @@
-import { Button, FormActions, FormField, FormSection, Input, Select, Switch } from "halokit";
+import { Button, FormActions, FormField, FormSection, Input, Select, Switch } from "diakokit";
 import { useState } from "react";
 
 const initial = { name: "Acme Inc.", url: "acme", language: "en", digest: true };
@@ -20,7 +20,7 @@ export default function Settings() {
             value={form.url}
             onChange={(event) => set("url", event.target.value)}
             dir="ltr"
-            affix=".halo.app"
+            affix=".diako.app"
           />
         </FormField>
       </FormSection>

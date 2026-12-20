@@ -1,4 +1,4 @@
-import { SplitTile, Tile, TileHead, TileLabel } from "halokit";
+import { SplitTile, Tile, TileHead, TileLabel } from "diakokit";
 import { ArrowUpRight, Server } from "lucide-react";
 import { Link } from "react-router";
 

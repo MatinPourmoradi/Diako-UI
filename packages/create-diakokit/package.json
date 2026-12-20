@@ -1,0 +1,41 @@
+{
+  "name": "create-diakokit",
+  "version": "0.2.1",
+  "description": "Create a React admin panel with diakokit: npm create diakokit@latest my-panel",
+  "keywords": [
+    "diakokit",
+    "create",
+    "starter",
+    "template",
+    "react",
+    "admin",
+    "dashboard",
+    "tailwindcss"
+  ],
+  "license": "MIT",
+  "author": "Matin Poormoradi",
+  "homepage": "https://matinpourmoradi.github.io/diakokit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MatinPourmoradi/Diako-UI.git",
+    "directory": "packages/create-diakokit"
+  },
+  "bugs": {
+    "url": "https://github.com/MatinPourmoradi/Diako-UI/issues"
+  },
+  "type": "module",
+  "bin": {
+    "create-diakokit": "index.js"
+  },
+  "files": [
+    "index.js",
+    "template"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build-template.js",
+    "prepack": "node scripts/build-template.js"
+  }
+}

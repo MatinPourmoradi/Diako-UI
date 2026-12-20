@@ -1,4 +1,4 @@
-import { Button } from "halokit";
+import { Button } from "diakokit";
 import { Save } from "lucide-react";
 import { useState } from "react";
 

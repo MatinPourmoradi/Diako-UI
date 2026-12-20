@@ -1,4 +1,4 @@
-import { Breadcrumb } from "halokit";
+import { Breadcrumb } from "diakokit";
 import { Link } from "react-router";
 
 export default function Router() {

@@ -1,4 +1,4 @@
-import { RingStack } from "halokit";
+import { RingStack } from "diakokit";
 
 export default function Compliance() {
   // Point at a legend row: the other rings dim.

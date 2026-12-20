@@ -1,4 +1,4 @@
-import { CodeBlock } from "halokit";
+import { CodeBlock } from "diakokit";
 
 const logs = Array.from(
   { length: 14 },

@@ -1,6 +1,6 @@
 ## What and why
 
-<!-- One or two sentences. Link the spec page in halo-ui/ when a component is involved. -->
+<!-- One or two sentences. Link the spec page in diako-ui/ when a component is involved. -->
 
 ## Checklist
 

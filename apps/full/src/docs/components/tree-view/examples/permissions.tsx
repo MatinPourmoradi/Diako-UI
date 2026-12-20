@@ -1,4 +1,4 @@
-import { TreeView, type TreeNode } from "halokit";
+import { TreeView, type TreeNode } from "diakokit";
 import { useState } from "react";
 
 const nodes: TreeNode[] = [

@@ -1,4 +1,4 @@
-import { Button } from "halokit";
+import { Button } from "diakokit";
 import { Link } from "react-router";
 
 export default function AsLink() {

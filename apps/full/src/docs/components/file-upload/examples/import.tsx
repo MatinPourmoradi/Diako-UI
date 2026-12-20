@@ -1,4 +1,4 @@
-import { FileItem, FileUpload } from "halokit";
+import { FileItem, FileUpload } from "diakokit";
 import { useEffect, useState } from "react";
 
 interface Row {
@@ -19,7 +19,7 @@ const sampleCsv = new File(
   [
     [
       "name,email,plan,seats",
-      "Ava Moradi,ava@halo.app,Team,12",
+      "Ava Moradi,ava@diako.app,Team,12",
       "Ben Carter,ben@acme.com,Starter,3",
       "Chloe Kim,chloe@kim.dev,Scale,40",
     ].join("\n"),
@@ -31,7 +31,7 @@ const sampleLogo = new File(
   [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#6d5dfc"/><circle cx="60" cy="60" r="26" fill="none" stroke="#fff" stroke-width="10"/></svg>',
   ],
-  "halo-logo.svg",
+  "diako-logo.svg",
   { type: "image/svg+xml" },
 );
 

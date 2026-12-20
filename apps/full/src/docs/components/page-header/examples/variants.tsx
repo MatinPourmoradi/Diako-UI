@@ -1,4 +1,4 @@
-import { Breadcrumb, Button, PageHeader, Tab, TabList, Tabs } from "halokit";
+import { Breadcrumb, Button, PageHeader, Tab, TabList, Tabs } from "diakokit";
 import { Download, Plus } from "lucide-react";
 
 export default function Variants() {

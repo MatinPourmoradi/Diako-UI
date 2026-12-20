@@ -1,4 +1,4 @@
-import { FormField, PasswordInput } from "halokit";
+import { FormField, PasswordInput } from "diakokit";
 
 export default function SignIn() {
   // Sign-in: the toggle only, no strength meter.

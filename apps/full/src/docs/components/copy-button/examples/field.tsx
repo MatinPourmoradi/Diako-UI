@@ -1,4 +1,4 @@
-import { CopyButton } from "halokit";
+import { CopyButton } from "diakokit";
 
 export default function Field() {
   return (

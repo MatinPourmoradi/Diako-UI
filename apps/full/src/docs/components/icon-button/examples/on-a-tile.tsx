@@ -1,4 +1,4 @@
-import { IconButton } from "halokit";
+import { IconButton } from "diakokit";
 import { Bell, ChevronRight, MoreHorizontal } from "lucide-react";
 
 export default function OnATile() {

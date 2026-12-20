@@ -1,4 +1,4 @@
-import { IconButton, Popover, PopoverText } from "halokit";
+import { IconButton, Popover, PopoverText } from "diakokit";
 import { Info } from "lucide-react";
 
 export default function InfoPopovers() {

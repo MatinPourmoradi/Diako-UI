@@ -7,7 +7,7 @@ import { PageHeader } from "../components/page-header.tsx";
 import { REGISTRY_URL } from "../docs/generated/install.generated.ts";
 
 const TREE = `template-panel/
-├── halo-ui/                     Design spec (source of truth). Read-only: change it, then regenerate.
+├── diako-ui/                     Design spec (source of truth). Read-only: change it, then regenerate.
 │   ├── tokens.json              Every value: colours, type, spacing, radius, motion …
 │   ├── naming-map.md            Token → Tailwind utility names
 │   ├── index.d.ts               Props contract of every component
@@ -15,16 +15,16 @@ const TREE = `template-panel/
 │   └── DESIGN.md · IMPLEMENTATION.md · MOTION.md
 │
 ├── packages/
-│   └── ui/                      halokit — the component library every panel uses
+│   └── ui/                      diakokit — the component library every panel uses
 │       └── src/
 │           ├── components/      Components, by family (added as they are built)
 │           │   ├── ui/          Buttons, forms, overlays, feedback, data display
 │           │   ├── charts/      Sparkline, BarChart, LineChart …
-│           │   ├── signature/   Tile, BentoGrid, OrbitGauge … (the Halo look)
+│           │   ├── signature/   Tile, BentoGrid, OrbitGauge … (the Diako look)
 │           │   └── layout/      AppShell, Sidebar, Topbar, PageHeader …
 │           ├── lib/
-│           │   ├── halo-provider.tsx   Theme, direction, locale, panel → <html> attributes
-│           │   ├── cn.ts               Class merging (knows Halo's token names)
+│           │   ├── diako-provider.tsx   Theme, direction, locale, panel → <html> attributes
+│           │   ├── cn.ts               Class merging (knows Diako's token names)
 │           │   ├── format.ts           Numbers, percents, dates (Persian digits, Jalali calendar)
 │           │   ├── motion.ts           Motion tokens and hooks
 │           │   └── tokens.generated.ts GENERATED — token names
@@ -48,8 +48,8 @@ const TREE = `template-panel/
 │   └── starter/                 (planned) Raw panel shell to start a new project from
 │
 └── scripts/
-    ├── build-tokens.ts          halo-ui/tokens.json → packages/ui/src/styles + tokens.generated.ts
-    ├── build-docs-data.ts       halo-ui/ → apps/full/src/docs/generated
+    ├── build-tokens.ts          diako-ui/tokens.json → packages/ui/src/styles + tokens.generated.ts
+    ├── build-docs-data.ts       diako-ui/ → apps/full/src/docs/generated
     └── build-registry.ts        packages/ui imports → public/r/*.json + install data`;
 
 const COMMANDS = [
@@ -57,7 +57,7 @@ const COMMANDS = [
   ["npm run build", "Generate, type-check and build the docs site for production."],
   [
     "npm run generate",
-    "Regenerate tokens, docs data and the registry after changing halo-ui/ or packages/ui.",
+    "Regenerate tokens, docs data and the registry after changing diako-ui/ or packages/ui.",
   ],
   ["npm run typecheck", "Type-check scripts, the library and the apps."],
   ["npm run lint", "ESLint, including the ban on physical-direction classes (margin-left and friends)."],
@@ -69,7 +69,7 @@ const WHERE = [
   ["A new component", "packages/ui/src/components/<family>/<name>.tsx, exported from src/index.ts"],
   ["Its docs page", "apps/full/src/docs/components/<slug>/doc.ts (+ examples/*.tsx)"],
   ["A new panel theme", 'packages/ui/src/themes/<panel>.css, scoped to [data-panel="<panel>"]'],
-  ["A token value", "halo-ui/tokens.json, then npm run generate — never the generated CSS"],
+  ["A token value", "diako-ui/tokens.json, then npm run generate — never the generated CSS"],
   ["A new panel (app)", "apps/<name>/ — copy apps/starter (or use create-panel when it exists)"],
 ] as const;
 
@@ -130,8 +130,8 @@ export function ProjectStructurePage() {
       >
         <ol className="flex list-decimal flex-col gap-1 ps-5 text-body text-secondary">
           <li>
-            <strong className="text-primary">halo-ui/</strong> is the design spec: tokens, rules and component
-            specs.
+            <strong className="text-primary">diako-ui/</strong> is the design spec: tokens, rules and
+            component specs.
           </li>
           <li>
             <strong className="text-primary">scripts/</strong> turn the spec into code: CSS tokens and docs
@@ -158,7 +158,7 @@ export function ProjectStructurePage() {
         <CodeBlock
           language="text"
           label="Token pipeline"
-          code={`halo-ui/tokens.json ──► scripts/build-tokens.ts ──► tokens.css        (Tailwind: bg-surface, rounded-card, text-label …)
+          code={`diako-ui/tokens.json ──► scripts/build-tokens.ts ──► tokens.css        (Tailwind: bg-surface, rounded-card, text-label …)
                                                ├──► tokens.vars.css   (plain CSS variables)
                                                └──► tokens.generated.ts (names for cn() and the docs)`}
         />
@@ -172,7 +172,7 @@ export function ProjectStructurePage() {
       </DocSection>
       <DocSection
         id="install"
-        title="Using halokit in a project"
+        title="Using diakokit in a project"
         description="Two setups. Either way the code is yours: nothing is fetched at runtime and nothing needs a private registry."
       >
         <h3 className="text-h4 text-primary">Inside this monorepo</h3>
@@ -180,13 +180,13 @@ export function ProjectStructurePage() {
           Apps under <code className={inlineCodeClass}>apps/</code> depend on the workspace package and import
           from it directly. A change in the library reaches every app.
         </p>
-        <CodeBlock language="tsx" code={`import { Pagination } from "halokit";`} />
+        <CodeBlock language="tsx" code={`import { Pagination } from "diakokit";`} />
         <h3 className="text-h4 text-primary">In any other project (copy-in)</h3>
         <p className="text-body text-secondary">
-          The shadcn CLI copies the source into <code className={inlineCodeClass}>src/halokit/</code>, keeping
-          the library layout so its relative imports work. The project needs React 19, Tailwind CSS v4 and{" "}
-          <code className={inlineCodeClass}>allowImportingTsExtensions</code> (on in Vite templates). The
-          first component also installs <strong className="text-primary">halokit core</strong>: lib/ (cn,
+          The shadcn CLI copies the source into <code className={inlineCodeClass}>src/diakokit/</code>,
+          keeping the library layout so its relative imports work. The project needs React 19, Tailwind CSS v4
+          and <code className={inlineCodeClass}>allowImportingTsExtensions</code> (on in Vite templates). The
+          first component also installs <strong className="text-primary">diakokit core</strong>: lib/ (cn,
           format, provider, motion) and the token styles. Everything a component builds on comes along.
         </p>
         <CodeBlock
@@ -199,18 +199,18 @@ npx shadcn@latest add ${REGISTRY_URL}/all.json   # everything, with the index.ts
           language="tsx"
           label="Wire it up once"
           code={`/* src/index.css */
-@import "./halokit/styles/globals.css"; /* brings in Tailwind CSS */
+@import "./diakokit/styles/globals.css"; /* brings in Tailwind CSS */
 
 /* src/main.tsx */
-import { HaloProvider } from "./halokit/lib/halo-provider.tsx";
+import { DiakoProvider } from "./diakokit/lib/diako-provider.tsx";
 
 /* a page */
-import { Pagination } from "./halokit/components/ui/pagination.tsx";`}
+import { Pagination } from "./diakokit/components/ui/pagination.tsx";`}
         />
         <p className="text-body text-secondary">
           After <code className={inlineCodeClass}>all.json</code>, alias{" "}
-          <code className={inlineCodeClass}>halokit</code> to{" "}
-          <code className={inlineCodeClass}>src/halokit/index.ts</code> in tsconfig and Vite, and every
+          <code className={inlineCodeClass}>diakokit</code> to{" "}
+          <code className={inlineCodeClass}>src/diakokit/index.ts</code> in tsconfig and Vite, and every
           example in these docs works unchanged.
         </p>
       </DocSection>

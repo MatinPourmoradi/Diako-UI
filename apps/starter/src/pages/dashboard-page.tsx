@@ -1,4 +1,4 @@
-import { EmptyState, Grid, GridItem, PageHeader, StatCard } from "halokit";
+import { EmptyState, Grid, GridItem, PageHeader, StatCard } from "diakokit";
 import { Inbox } from "lucide-react";
 
 /** Replace with your first real page. */

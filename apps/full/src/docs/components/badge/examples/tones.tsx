@@ -1,4 +1,4 @@
-import { Badge } from "halokit";
+import { Badge } from "diakokit";
 
 const TONES = ["neutral", "brand", "success", "warning", "danger", "info", "inverse"] as const;
 

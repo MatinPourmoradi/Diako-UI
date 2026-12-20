@@ -1,4 +1,4 @@
-import { Badge, Button } from "halokit";
+import { Badge, Button } from "diakokit";
 import { useState } from "react";
 
 export default function CountsAndDeltas() {

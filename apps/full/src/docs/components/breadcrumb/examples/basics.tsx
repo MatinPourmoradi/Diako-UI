@@ -1,4 +1,4 @@
-import { Breadcrumb } from "halokit";
+import { Breadcrumb } from "diakokit";
 
 export default function Basics() {
   return (

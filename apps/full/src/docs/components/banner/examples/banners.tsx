@@ -1,4 +1,4 @@
-import { Banner, Button } from "halokit";
+import { Banner, Button } from "diakokit";
 import { Megaphone, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 
@@ -8,7 +8,7 @@ export default function Banners() {
     <div className="flex w-full flex-col gap-3">
       {shown ? (
         <Banner icon={<Megaphone />} onDismiss={() => setShown(false)}>
-          Halo 2.0 is here. <a href="#whats-new">See what changed</a>
+          Diako 2.0 is here. <a href="#whats-new">See what changed</a>
         </Banner>
       ) : (
         <Button size="sm" variant="ghost" className="self-start" onClick={() => setShown(true)}>

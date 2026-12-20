@@ -1,7 +1,7 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/halo-provider.tsx";
+import { useLocale } from "../../lib/diako-provider.tsx";
 import { useSeen } from "../../lib/motion.ts";
 import {
   ChartFrame,
@@ -11,7 +11,7 @@ import {
   MAX_SERIES,
   niceTicks,
   SERIES,
-  useWidth,
+  useSize,
 } from "./chart-kit.tsx";
 
 export interface BarChartSeries {
@@ -31,7 +31,7 @@ export interface BarChartProps {
   /** The highlighted category when nothing is hovered. Default: the last for one series, none for several. */
   focusedIndex?: number;
   formatValue?: (value: number) => string;
-  /** Plot height in px (vertical) or per-row height × rows (horizontal). Default 240. */
+  /** Least plot height in px (vertical; horizontal also fits 36px per row); grows to fill a taller card. Default 240. */
   height?: number;
   /** One-line summary of what the chart shows. */
   "aria-label": string;
@@ -77,7 +77,7 @@ export function BarChart({
   const locale = useLocale();
   const series = allSeries.slice(0, MAX_SERIES);
   const plotRef = useRef<HTMLDivElement>(null);
-  const width = useWidth(plotRef);
+  const [width, boxHeight] = useSize(plotRef);
   const seen = useSeen(plotRef);
   const [hover, setHover] = useState<number | null>(null);
   const fmt = formatValue ?? ((v: number) => formatNumber(v, locale));
@@ -92,7 +92,8 @@ export function BarChart({
   const active = hover ?? focusedIndex ?? (single ? categories.length - 1 : null);
   const horizontal = orientation === "horizontal";
   // Horizontal bars get at least 36px per row.
-  const height = horizontal ? Math.max(heightProp, categories.length * 36 + BASE) : heightProp;
+  const minHeight = horizontal ? Math.max(heightProp, categories.length * 36 + BASE) : heightProp;
+  const height = Math.max(minHeight, boxHeight);
 
   // Geometry: the value axis runs along y (vertical) or x (horizontal).
   const labelRoom = horizontal ? Math.min(140, width * 0.3) : AXIS;
@@ -168,7 +169,7 @@ export function BarChart({
     <>
       <svg
         width={width}
-        height={height}
+        height={minHeight}
         className="block overflow-visible"
         onPointerLeave={() => setHover(null)}
       >
@@ -246,7 +247,7 @@ export function BarChart({
       plotRef={plotRef}
       label={ariaLabel}
       plot={plot}
-      height={height}
+      height={minHeight}
       legend={
         series.length > 1 ? (
           <ChartLegend

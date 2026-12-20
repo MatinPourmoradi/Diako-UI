@@ -1,4 +1,4 @@
-import { Kbd } from "halokit";
+import { Kbd } from "diakokit";
 
 export default function Keys() {
   return (

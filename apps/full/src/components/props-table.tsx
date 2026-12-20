@@ -64,7 +64,7 @@ function InterfaceTable({ entry }: { entry: Extract<ApiEntry, { kind: "interface
   );
 }
 
-/** Props tables generated from halo-ui/index.d.ts, one per exported name of the component. */
+/** Props tables generated from diako-ui/index.d.ts, one per exported name of the component. */
 export function PropsTable({ names }: { names: string[] }) {
   return (
     <div className="flex flex-col gap-(--gap-section)">

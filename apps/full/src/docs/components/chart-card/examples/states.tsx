@@ -1,4 +1,4 @@
-import { ChartCard, SegmentedControl } from "halokit";
+import { ChartCard, SegmentedControl } from "diakokit";
 import { useState } from "react";
 
 const weeks = ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"];

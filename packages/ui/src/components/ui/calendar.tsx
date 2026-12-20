@@ -13,7 +13,7 @@ import {
   type CalendarSystem,
 } from "../../lib/calendar.ts";
 import { cn } from "../../lib/cn.ts";
-import { useLocale } from "../../lib/halo-provider.tsx";
+import { useLocale } from "../../lib/diako-provider.tsx";
 
 export type DateRange = { from: string; to?: string };
 
@@ -66,8 +66,16 @@ const navButton = cn(
   "disabled:pointer-events-none disabled:opacity-(--opacity-disabled)",
 );
 
+/**
+ * Zero-height, seven days wide but never wider than its box: a popover sizes the calendar to it, while a
+ * card can stretch the days wider or squeeze them narrower.
+ */
+const NaturalWidth = ({ className }: { className?: string }) => (
+  <div aria-hidden className={cn("h-0 w-[calc(var(--calendar-day)*7)] max-w-full", className)} />
+);
+
 const dayButton = cn(
-  "relative grid size-(--calendar-day) cursor-pointer place-items-center rounded-full text-body-sm text-primary tabular-nums outline-none",
+  "relative grid aspect-square max-h-(--calendar-day) w-full min-w-0 cursor-pointer place-items-center rounded-full text-body-sm text-primary tabular-nums outline-none",
   "transition-[background-color,color] duration-(--duration-fast) hover:bg-hover focus-visible:z-1 focus-visible:shadow-focus",
   "data-outside:text-disabled",
   "data-today:font-semibold data-today:shadow-[inset_0_0_0_1px_var(--border-strong)]",
@@ -211,8 +219,9 @@ export function Calendar({
     const leading = (weekday(start) - weekStart(system) + 7) % 7;
     const first = start - leading;
     return (
-      <div role="grid" aria-label={title(start)} className="grid gap-0.5">
-        <div role="row" className="grid grid-cols-[repeat(7,var(--calendar-day))]">
+      <div role="grid" aria-label={title(start)} className="grid grid-cols-[minmax(0,1fr)] gap-0.5">
+        <NaturalWidth className="-mb-0.5" />
+        <div role="row" className="grid grid-cols-[repeat(7,minmax(0,1fr))]">
           {weekdays.map((ref) => (
             <span
               key={ref}
@@ -225,7 +234,7 @@ export function Calendar({
           ))}
         </div>
         {Array.from({ length: 6 }, (_, row) => (
-          <div key={row} role="row" className="grid grid-cols-[repeat(7,var(--calendar-day))]">
+          <div key={row} role="row" className="grid grid-cols-[repeat(7,minmax(0,1fr))]">
             {Array.from({ length: 7 }, (_, col) => {
               const day = first + row * 7 + col;
               const outside = toParts(day, system).month !== toParts(start, system).month;
@@ -283,10 +292,11 @@ export function Calendar({
   const nextDisabled = maxDay !== null && addMonths(lastView, 1, system) > maxDay;
 
   return (
+    // Fills the width it is given (days stretch or shrink); in a popover it keeps its natural size.
     <div
       ref={gridRef}
       onPointerLeave={() => setHover(null)}
-      className={cn("grid w-max max-w-full gap-3 text-body-sm text-primary", className)}
+      className={cn("grid w-full grid-cols-[minmax(0,1fr)] gap-3 text-body-sm text-primary", className)}
     >
       {picking === "months" ? (
         <>
@@ -311,7 +321,8 @@ export function Calendar({
               <Chevron flip />
             </button>
           </div>
-          <div className="grid w-[calc(var(--calendar-day)*7)] grid-cols-3 gap-1">
+          <div className="grid w-full grid-cols-3 gap-1">
+            <NaturalWidth className="col-span-3 -mb-1" />
             {Array.from({ length: 12 }, (_, index) => {
               const start = addMonths(yearStart, index, system);
               const current = start === view;
@@ -380,7 +391,9 @@ export function Calendar({
           </div>
           <div className="flex flex-wrap gap-6">
             {Array.from({ length: months }, (_, index) => (
-              <div key={index}>{renderMonth(addMonths(view, index, system))}</div>
+              <div key={index} className="min-w-0 flex-1 basis-[calc(var(--calendar-day)*7)]">
+                {renderMonth(addMonths(view, index, system))}
+              </div>
             ))}
           </div>
         </>

@@ -46,7 +46,8 @@ export function List({
       <ul
         aria-label={ariaLabel}
         className={cn(
-          "m-0 grid list-none p-0",
+          // In a taller box (a stretched Card) the rows spread out instead of leaving a gap below.
+          "m-0 grid flex-1 list-none content-between p-0",
           card && "overflow-hidden rounded-card border border-card-line bg-card",
           className,
         )}

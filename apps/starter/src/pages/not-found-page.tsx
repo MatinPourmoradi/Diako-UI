@@ -1,4 +1,4 @@
-import { Button, EmptyState } from "halokit";
+import { Button, EmptyState } from "diakokit";
 import { SearchX } from "lucide-react";
 import { Link } from "react-router";
 

@@ -1,4 +1,4 @@
-import { Card, Grid } from "halokit";
+import { Card, Grid } from "diakokit";
 
 const TEAMS = ["Design", "Engineering", "Support", "Sales", "Finance"];
 

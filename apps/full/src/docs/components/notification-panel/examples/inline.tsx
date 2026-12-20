@@ -1,4 +1,4 @@
-import { NotificationPanel } from "halokit";
+import { NotificationPanel } from "diakokit";
 
 export default function Inline() {
   return (

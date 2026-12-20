@@ -1,4 +1,4 @@
-import { Button, ErrorState } from "halokit";
+import { Button, ErrorState } from "diakokit";
 import { useState } from "react";
 
 export default function Server() {

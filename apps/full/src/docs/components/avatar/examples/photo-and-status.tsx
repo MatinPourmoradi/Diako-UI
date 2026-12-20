@@ -1,4 +1,4 @@
-import { Avatar } from "halokit";
+import { Avatar } from "diakokit";
 
 const PHOTO = "https://i.pravatar.cc/160?img=47";
 

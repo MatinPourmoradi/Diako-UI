@@ -24,7 +24,11 @@ export function DashPager({
   className,
 }: DashPagerProps) {
   return (
-    <div role="group" aria-label={ariaLabel} className={cn("inline-flex items-center gap-0.5", className)}>
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      className={cn("mt-auto inline-flex items-center gap-0.5 self-start", className)}
+    >
       {Array.from({ length: count }, (_, position) => {
         const current = position === index;
         return (

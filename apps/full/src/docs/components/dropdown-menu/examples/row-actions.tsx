@@ -1,4 +1,4 @@
-import { DropdownMenu, IconButton, useToast } from "halokit";
+import { DropdownMenu, IconButton, useToast } from "diakokit";
 import { Copy, Ellipsis, Pencil, Trash2 } from "lucide-react";
 
 export default function RowActions() {

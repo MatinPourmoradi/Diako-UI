@@ -41,7 +41,7 @@ export type FieldBoxVariants = VariantProps<typeof fieldBox>;
 
 /**
  * The native control inside the box: transparent, borderless, text at the reading edge. The browser's own
- * number spinners are removed; steppers come from NumberInput, in Halo's design.
+ * number spinners are removed; steppers come from NumberInput, in Diako's design.
  */
 export const fieldControl =
   "min-w-0 flex-1 bg-transparent text-start outline-none placeholder:text-field-placeholder disabled:cursor-not-allowed " +
