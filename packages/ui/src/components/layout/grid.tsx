@@ -9,6 +9,8 @@ export interface GridProps extends ComponentProps<"div"> {
 export interface GridItemProps extends ComponentProps<"div"> {
   /** Columns out of 12 from bp-md up; below it every item spans the full row. KPI rows are 4 × 3, a chart beside a list 8 + 4. */
   span?: 3 | 4 | 6 | 8 | 9 | 12;
+  /** Columns out of 12 below bp-md. Default 12 (full row); 6 puts two side by side, e.g. a KPI row as 2 × 2. */
+  mobileSpan?: 6 | 12;
 }
 
 /** Literal classes, so Tailwind sees each one. */
@@ -35,6 +37,11 @@ export function Grid({ columns = 12, className, ...props }: GridProps) {
   );
 }
 
-export function GridItem({ span = 12, className, ...props }: GridItemProps) {
-  return <div {...props} className={cn("col-span-12 min-w-0", SPAN[span], className)} />;
+export function GridItem({ span = 12, mobileSpan = 12, className, ...props }: GridItemProps) {
+  return (
+    <div
+      {...props}
+      className={cn(mobileSpan === 6 ? "col-span-6" : "col-span-12", "min-w-0", SPAN[span], className)}
+    />
+  );
 }

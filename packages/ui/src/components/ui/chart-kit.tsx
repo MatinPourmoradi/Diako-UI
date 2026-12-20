@@ -1,5 +1,6 @@
-import { useEffect, useId, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { cn } from "../../lib/cn.ts";
+import { motionTokens, prefersReducedMotion } from "../../lib/motion.ts";
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "./table.tsx";
 
 /**
@@ -266,4 +267,74 @@ export function ChartFrame({
       </div>
     </figure>
   );
+}
+
+// ── Morph between data sets ───────────────────────────────────────────────────
+
+export interface ChartFrame {
+  /** One array per series, index-aligned with the input; null leaves a gap. */
+  data: (number | null)[][];
+  low: number;
+  high: number;
+}
+
+/** Reads `from` at n evenly spaced points, so lines of different lengths can be blended. */
+function resample(from: (number | null)[], n: number): (number | null)[] {
+  if (from.length === 0) return Array.from({ length: n }, () => null);
+  return Array.from({ length: n }, (_, i) => {
+    const pos = n > 1 ? (i / (n - 1)) * (from.length - 1) : 0;
+    const a = from[Math.floor(pos)] ?? null;
+    const b = from[Math.ceil(pos)] ?? null;
+    if (a === null || b === null) return a ?? b;
+    return a + (b - a) * (pos - Math.floor(pos));
+  });
+}
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/**
+ * The frame to draw: equal to `target` at rest; when it changes, glides there from what is on screen
+ * (each line resampled to the new length, the value range eased too). duration-slower × 1.5, ease-standard
+ * (MOTION.md, value change); instant under reduced motion. Re-renders per animation frame while moving.
+ */
+export function useChartMorph(target: ChartFrame): ChartFrame {
+  // A string key: the inputs are new arrays on every render, the data inside them is what matters.
+  const key = JSON.stringify(target);
+  const [frame, setFrame] = useState(target);
+  const onScreen = useRef<ChartFrame | null>(null);
+
+  useEffect(() => {
+    const to = JSON.parse(key) as ChartFrame;
+    const from = onScreen.current;
+    if (!from || prefersReducedMotion()) {
+      onScreen.current = to;
+      setFrame(to);
+      return;
+    }
+    const start = from.data.map((line, k) => resample(line, to.data[k]?.length ?? 0));
+    const duration = motionTokens().duration.slower * 1.5;
+    const began = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - began) / duration);
+      const t = 1 - (1 - p) ** 2; // power2.out, ease-standard
+      const next: ChartFrame = {
+        data: to.data.map((line, k) =>
+          line.map((v, i) => {
+            const was = start[k]?.[i] ?? null;
+            return v === null || was === null ? v : lerp(was, v, t);
+          }),
+        ),
+        low: lerp(from.low, to.low, t),
+        high: lerp(from.high, to.high, t),
+      };
+      onScreen.current = next;
+      setFrame(next);
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [key]);
+
+  return frame;
 }

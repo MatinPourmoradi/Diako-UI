@@ -178,6 +178,12 @@ export const api: Record<string, ApiEntry> = {
         "type": "boolean",
         "optional": true,
         "description": ""
+      },
+      {
+        "name": "scrim",
+        "type": "boolean",
+        "optional": true,
+        "description": "While sticky, content under the bar fades into the page colour. Default true."
       }
     ]
   },
@@ -2056,6 +2062,12 @@ export const api: Record<string, ApiEntry> = {
         "type": "3 | 4 | 6 | 8 | 9 | 12",
         "optional": true,
         "description": ""
+      },
+      {
+        "name": "mobileSpan",
+        "type": "6 | 12",
+        "optional": true,
+        "description": "Columns below bp-md; 6 = two side by side (KPI rows 2 × 2). Default 12."
       }
     ]
   },
@@ -7191,6 +7203,31 @@ export const api: Record<string, ApiEntry> = {
         "name": "hidden",
         "type": "boolean",
         "optional": true,
+        "description": ""
+      }
+    ]
+  },
+  "ChartFrame": {
+    "kind": "interface",
+    "name": "ChartFrame",
+    "extends": [],
+    "members": [
+      {
+        "name": "data",
+        "type": "(number | null)[][]",
+        "optional": false,
+        "description": "One array per series, index-aligned with the input; null leaves a gap."
+      },
+      {
+        "name": "low",
+        "type": "number",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "high",
+        "type": "number",
+        "optional": false,
         "description": ""
       }
     ]

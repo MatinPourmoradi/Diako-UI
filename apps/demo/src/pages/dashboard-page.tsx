@@ -20,6 +20,8 @@ import { ordersInRange, revenueOf, revenueSeries, type Order } from "../data/sho
 import { useFormat } from "../lib/format.ts";
 
 type Range = "7" | "30" | "90";
+/** StatCard counts numbers (not preformatted strings) from the old value to the new one. */
+const USD = { style: "currency", currency: "USD", maximumFractionDigits: 0 } as const;
 const RANGES: { value: Range; label: string }[] = [
   { value: "7", label: "7 days" },
   { value: "30", label: "30 days" },
@@ -84,34 +86,36 @@ export function DashboardPage() {
         }
       />
       <Grid>
-        <GridItem span={3}>
+        <GridItem span={3} mobileSpan={6}>
           <StatCard
             label="Revenue"
-            value={format.money(revenue)}
+            value={revenue}
+            format={USD}
             delta={delta(revenue, revenueOf(previous))}
             meta={`Last ${days} days`}
           />
         </GridItem>
-        <GridItem span={3}>
+        <GridItem span={3} mobileSpan={6}>
           <StatCard
             label="Orders"
-            value={format.count(current.length)}
+            value={current.length}
             delta={delta(current.length, previous.length)}
             meta={`Last ${days} days`}
           />
         </GridItem>
-        <GridItem span={3}>
+        <GridItem span={3} mobileSpan={6}>
           <StatCard
             label="Average order"
-            value={format.money(average)}
+            value={Math.round(average)}
+            format={USD}
             delta={delta(average, previousAverage)}
             meta="Refunds left out"
           />
         </GridItem>
-        <GridItem span={3}>
+        <GridItem span={3} mobileSpan={6}>
           <StatCard
             label="Customers"
-            value={format.count(customers)}
+            value={customers}
             delta={delta(customers, previousCustomers)}
             meta="Who ordered at least once"
           />

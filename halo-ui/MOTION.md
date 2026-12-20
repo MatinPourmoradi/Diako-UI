@@ -61,7 +61,7 @@ Each row is one interaction. "Trigger → motion" is the whole spec; tokens are 
 | Input, Select, OTP cell | focus → border colour and focus ring fade in | `duration-fast` | CSS |
 | FormField error | invalid → message fades in and rises `travel-sm`; the field does not shake | `travel-sm`, `duration-base`, `ease-expo` | CSS |
 | Badge count, delta badge | mount or value change → pop | `scale-pop`, `duration-slow`, `ease-spring` | CSS keyframe |
-| StatTile / Figure, StatCard | first view → number counts up (from the old value on change); delta badge pops after | `duration-slower`, `ease-expo` | `useCountUp` (GSAP on a number, written to `textContent`; `tabular-nums` keeps width stable) |
+| StatTile / Figure, StatCard | first view → number counts up; delta badge pops after. Value change → counts from the old value, slower so the digits read as ticking | first view `duration-slower`, `ease-expo`; change `duration-slower` × 1.5, `ease-standard` | `useCountUp` (GSAP on a number, written to `textContent`; `tabular-nums` keeps width stable) |
 | StatTile period change | value cross-fades | `duration-fast` out, `duration-base` in | CSS, no reference rule (render old and new value stacked during the swap) |
 | ScaleRating | hover → disc to `scale-hover` (exception, rule 2); select → disc turns `selected-bg`, dot pops | `scale-hover`, `ease-spring` | CSS |
 | Slider thumb | hover → `scale-hover` (exception, rule 2) | `scale-hover`, `duration-fast`, `ease-spring` | CSS |

@@ -8,6 +8,11 @@ export interface TopbarProps {
   end?: ReactNode;
   /** Stick to the top of the scrolling content. Default true. */
   sticky?: boolean;
+  /**
+   * While sticky, content scrolling under the bar fades into the page colour behind it (solid at the top of
+   * the viewport, clear at the bar's bottom edge). Default true.
+   */
+  scrim?: boolean;
   /** Names the landmark when a page has more than one header. */
   "aria-label"?: string;
   className?: string;
@@ -17,19 +22,37 @@ export interface TopbarProps {
  * The bar above the content: a quiet tile for global tools only (page actions belong in PageHeader).
  * Soft fields and soft buttons on it take bg-raised, and unread dots get a halo of the bar's colour.
  */
-export function Topbar({ start, end, sticky = true, "aria-label": ariaLabel, className }: TopbarProps) {
+export function Topbar({
+  start,
+  end,
+  sticky = true,
+  scrim = true,
+  "aria-label": ariaLabel,
+  className,
+}: TopbarProps) {
   return (
     <header
       aria-label={ariaLabel}
       className={cn(
-        "flex h-(--topbar-height) shrink-0 items-center gap-3 rounded-tile border border-topbar-line bg-topbar px-(--pad-tile)",
-        "[--button-soft-bg:var(--bg-raised)] [--field-bg-soft:var(--bg-raised)] [--icon-button-dot-halo:var(--topbar-bg)]",
+        "relative shrink-0",
         sticky && "sticky top-0 z-(--z-sticky)",
-        className,
+        // The scrim sits behind the bar and reaches up through the content column's top padding and out to
+        // its side gutters, so content scrolling under the bar fades out instead of cutting off.
+        sticky &&
+          scrim &&
+          "before:pointer-events-none before:absolute before:-inset-x-(--gap-bento) before:-top-(--gap-bento) before:bottom-0 before:-z-1 before:bg-linear-to-b before:from-(--topbar-scrim,var(--color-page)) before:from-35% before:to-transparent",
       )}
     >
-      <div className="flex min-w-0 flex-1 items-center gap-3">{start}</div>
-      {end && <div className="flex shrink-0 items-center gap-2">{end}</div>}
+      <div
+        className={cn(
+          "flex h-(--topbar-height) items-center gap-3 rounded-tile border border-topbar-line bg-topbar px-(--pad-tile)",
+          "[--button-soft-bg:var(--bg-raised)] [--field-bg-soft:var(--bg-raised)] [--icon-button-dot-halo:var(--topbar-bg)]",
+          className,
+        )}
+      >
+        <div className="flex min-w-0 flex-1 items-center gap-3">{start}</div>
+        {end && <div className="flex shrink-0 items-center gap-2">{end}</div>}
+      </div>
     </header>
   );
 }
