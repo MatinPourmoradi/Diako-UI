@@ -10,7 +10,7 @@
 - Reveal: an element counts as seen when 20% of it shows or it fills 20% of the viewport.
 - WaveBars: values outside 0–1 are scaled to the largest.
 - AppShell: the topbar shares the content column's max width, so their edges line up at any width.
-- Fill the box: no component leaves empty space in a taller or wider card. Charts take `height` as a minimum and grow; DonutChart lays its legend beside the ring when the box is wide enough, else below; Gauge, ProgressRing (`size="fill"`), RingStack, WaveBars, DotMatrix, MilestoneTrack, RankList, List and DescriptionList stretch or spread; DashPager sits at the bottom of a tile.
+- Fill the box: no component leaves empty space in a taller or wider card. Charts take `height` as a minimum and grow; DonutChart lays its legend beside the ring when the box is wide enough, else below; Gauge, ProgressRing (`size="fill"`), RingStack, WaveBars, DotMatrix, MilestoneTrack, RankList, List and DescriptionList stretch or spread; DashPager sits at the bottom of a tile; Calendar spans its box (day columns stretch or shrink, round days become pills when wide) and keeps seven 36px columns in a popover.
 - MilestoneTrack: positions above 1 are read as 0–100.
 - Anchor: when the page cannot scroll, the first section in view stays current (the last one was marked).
 
