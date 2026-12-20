@@ -4570,7 +4570,7 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "size",
-        "type": "\"sm\" | \"md\" | \"lg\"",
+        "type": "\"sm\" | \"md\" | \"lg\" | \"fill\"",
         "optional": true,
         "description": ""
       },
