@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { cn } from "../../lib/cn.ts";
+import { useSize } from "./chart-kit.tsx";
 import { formatNumber } from "../../lib/format.ts";
 import { useLocale } from "../../lib/halo-provider.tsx";
 import { useSeen } from "../../lib/motion.ts";
@@ -66,44 +67,63 @@ export function Gauge({
       ? formatNumber(value / 100, locale, { style: "percent", maximumFractionDigits: 0 })
       : formatNumber(value, locale);
 
+  // The box takes spare room (a stretched card); the gauge, out of flow, keeps its 200:108 arc and grows
+  // to fit the box, from 220px up to 400px wide.
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [boxWidth, boxHeight] = useSize(boxRef, 220);
+  const gaugeWidth = Math.round(Math.min(400, Math.max(220, Math.min(boxWidth, (boxHeight - 8) * 1.6))));
+  const big = gaugeWidth >= 300;
+
   return (
-    <div
-      ref={ref}
-      role="meter"
-      aria-label={label}
-      aria-valuenow={value}
-      aria-valuemin={min}
-      aria-valuemax={max}
-      aria-valuetext={`${text}, ${stateLabels[state]}`}
-      className={cn("relative grid w-55 max-w-full justify-items-center", className)}
-    >
-      <svg aria-hidden viewBox="0 0 200 108" className="h-auto w-full overflow-visible">
-        <path
-          d="M 12 100 A 88 88 0 0 1 188 100"
-          fill="none"
-          strokeWidth={12}
-          strokeLinecap="round"
-          className="stroke-progress-track"
-        />
-        <path
-          d="M 12 100 A 88 88 0 0 1 188 100"
-          fill="none"
-          strokeWidth={12}
-          strokeLinecap="round"
-          pathLength={100}
-          strokeDasharray={100}
-          strokeDashoffset={100 - (seen ? share : 0)}
-          className={cn(
-            TONE[state].stroke,
-            "transition-[stroke-dashoffset,stroke] duration-(--duration-slower) ease-expo motion-reduce:transition-none",
-          )}
-        />
-      </svg>
-      <div className="absolute bottom-0 grid justify-items-center">
-        <b className="text-display-md font-medium text-primary tabular-nums rtl:tracking-normal">{text}</b>
-        <span className="text-caption text-muted">
-          {label} · <span className={cn("font-medium", TONE[state].text)}>{stateLabels[state]}</span>
-        </span>
+    <div ref={boxRef} className={cn("relative min-h-36 flex-1", className)}>
+      <div className="absolute inset-0 grid place-items-center">
+        <div
+          ref={ref}
+          role="meter"
+          aria-label={label}
+          aria-valuenow={value}
+          aria-valuemin={min}
+          aria-valuemax={max}
+          aria-valuetext={`${text}, ${stateLabels[state]}`}
+          className="relative grid max-w-full justify-items-center"
+          style={{ width: gaugeWidth }}
+        >
+          <svg aria-hidden viewBox="0 0 200 108" className="h-auto w-full overflow-visible">
+            <path
+              d="M 12 100 A 88 88 0 0 1 188 100"
+              fill="none"
+              strokeWidth={12}
+              strokeLinecap="round"
+              className="stroke-progress-track"
+            />
+            <path
+              d="M 12 100 A 88 88 0 0 1 188 100"
+              fill="none"
+              strokeWidth={12}
+              strokeLinecap="round"
+              pathLength={100}
+              strokeDasharray={100}
+              strokeDashoffset={100 - (seen ? share : 0)}
+              className={cn(
+                TONE[state].stroke,
+                "transition-[stroke-dashoffset,stroke] duration-(--duration-slower) ease-expo motion-reduce:transition-none",
+              )}
+            />
+          </svg>
+          <div className="absolute bottom-0 grid justify-items-center">
+            <b
+              className={cn(
+                big ? "text-display-lg" : "text-display-md",
+                "font-medium text-primary tabular-nums rtl:tracking-normal",
+              )}
+            >
+              {text}
+            </b>
+            <span className="text-caption text-muted">
+              {label} · <span className={cn("font-medium", TONE[state].text)}>{stateLabels[state]}</span>
+            </span>
+          </div>
+        </div>
       </div>
     </div>
   );

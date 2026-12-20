@@ -3,7 +3,7 @@ import { cn } from "../../lib/cn.ts";
 import { formatNumber, formatPercent } from "../../lib/format.ts";
 import { useLocale } from "../../lib/halo-provider.tsx";
 import { useSeen } from "../../lib/motion.ts";
-import { MAX_SERIES, SERIES } from "./chart-kit.tsx";
+import { MAX_SERIES, SERIES, useSize } from "./chart-kit.tsx";
 
 export interface DonutChartPart {
   id: string;
@@ -22,7 +22,7 @@ export interface DonutChartProps {
   /** Label of the folded remainder. Default "Other". */
   otherLabel?: string;
   formatValue?: (value: number) => string;
-  /** "small" is a thinner, 120px ring for small cards. */
+  /** The least ring size: "small" 120px, default 168px. The ring grows into spare room (a stretched card). */
   size?: "default" | "small";
   /** One-line summary of the shares. */
   "aria-label": string;
@@ -34,7 +34,8 @@ const MUTED = { stroke: "stroke-chart-bar-muted", bg: "bg-chart-bar-muted" };
 /**
  * A ring split into up to five parts, with the total in the centre and a list of values beside it. The ring
  * starts at 12 o'clock and runs clockwise in every direction; parts sweep in the first time it is seen.
- * Hovering a part or its row fades the others and shows that part's value in the centre.
+ * Hovering a part or its row fades the others and shows that part's value in the centre. The legend sits
+ * beside the ring when there is room and below it otherwise; the ring grows to use a taller box.
  */
 export function DonutChart({
   parts: allParts,
@@ -72,8 +73,15 @@ export function DonutChart({
   const sum = parts.reduce((s, p) => s + Math.max(0, p.value), 0);
   const colourOf = (index: number, other: boolean) => (other ? MUTED : (SERIES[index] ?? SERIES[0]));
 
-  const box = size === "small" ? 120 : 168;
-  const stroke = size === "small" ? 14 : 20;
+  // The least ring; it grows into the room the parent gives (beside the legend, or above it when narrow).
+  const minBox = size === "small" ? 120 : 168;
+  const [width, height] = useSize(ref, 360);
+  const legendHeight = parts.length * 28;
+  const beside = width >= minBox + 32 + 200;
+  const minHeight = beside ? Math.max(minBox, legendHeight) : minBox + 16 + legendHeight;
+  const room = beside ? Math.min(height, width - 32 - 220) : Math.min(width, height - 16 - legendHeight);
+  const box = Math.round(Math.min(beside ? 280 : 240, Math.max(minBox, room)));
+  const stroke = ((size === "small" ? 14 : 20) * box) / minBox;
   const r = (box - stroke) / 2;
   // A 2px surface gap between parts, in pathLength (100) units.
   const gap = parts.length > 1 ? (2 / (2 * Math.PI * r)) * 100 : 0;
@@ -87,85 +95,99 @@ export function DonutChart({
   const focus = arcs.find((a) => a.part.id === active);
 
   return (
-    <div ref={ref} className={cn("flex flex-wrap items-center gap-x-8 gap-y-4", className)}>
+    // The box takes its least height from the content and grows with the parent; the drawing sits out of
+    // flow, so a larger ring never props the box open (it can shrink again).
+    <div ref={ref} className={cn("relative min-h-0 flex-1", className)} style={{ minHeight }}>
       <div
-        role="img"
-        aria-label={ariaLabel}
-        className="relative shrink-0"
-        style={{ width: box, height: box }}
+        className={cn(
+          "absolute inset-0 flex items-center justify-center gap-x-8 gap-y-4",
+          beside ? "flex-row" : "flex-col",
+        )}
       >
-        <svg width={box} height={box} className="block -rotate-90">
-          <circle
-            cx={box / 2}
-            cy={box / 2}
-            r={r}
-            fill="none"
-            strokeWidth={stroke}
-            className="stroke-chart-grid"
-          />
-          {arcs.map(({ part, index, length, start: from }) => (
+        <div
+          role="img"
+          aria-label={ariaLabel}
+          className="relative shrink-0"
+          style={{ width: box, height: box }}
+        >
+          <svg width={box} height={box} className="block -rotate-90">
             <circle
-              key={part.id}
               cx={box / 2}
               cy={box / 2}
               r={r}
               fill="none"
-              pathLength={100}
               strokeWidth={stroke}
-              onPointerEnter={() => setActive(part.id)}
-              onPointerLeave={() => setActive(null)}
-              style={{
-                strokeDasharray: `${seen ? length : 0} 100`,
-                strokeDashoffset: seen ? -from : 0,
-              }}
-              className={cn(
-                colourOf(index, part.other).stroke,
-                "transition-[stroke-dasharray,stroke-dashoffset,opacity] duration-(--duration-slower) ease-standard motion-reduce:transition-none",
-                active && active !== part.id && "opacity-40",
-              )}
+              className="stroke-chart-grid"
             />
-          ))}
-        </svg>
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 grid place-content-center text-center"
-        >
-          <span
-            className={cn(
-              "font-medium text-primary tabular-nums",
-              size === "small" ? "text-stat-sm" : "text-stat",
-            )}
-          >
-            {focus ? fmt(focus.part.value) : total}
-          </span>
-          <span className="max-w-24 truncate text-caption text-muted">
-            {focus ? focus.part.label : totalLabel}
-          </span>
-        </div>
-      </div>
-      <ul className="m-0 grid min-w-40 flex-1 list-none gap-2 p-0 text-body-sm">
-        {arcs.map(({ part, index, share }) => (
-          <li
-            key={part.id}
-            onPointerEnter={() => setActive(part.id)}
-            onPointerLeave={() => setActive(null)}
-            className={cn(
-              "flex items-center gap-2 transition-opacity duration-(--duration-fast)",
-              active && active !== part.id && "opacity-40",
-            )}
+            {arcs.map(({ part, index, length, start: from }) => (
+              <circle
+                key={part.id}
+                cx={box / 2}
+                cy={box / 2}
+                r={r}
+                fill="none"
+                pathLength={100}
+                strokeWidth={stroke}
+                onPointerEnter={() => setActive(part.id)}
+                onPointerLeave={() => setActive(null)}
+                style={{
+                  strokeDasharray: `${seen ? length : 0} 100`,
+                  strokeDashoffset: seen ? -from : 0,
+                }}
+                className={cn(
+                  colourOf(index, part.other).stroke,
+                  "transition-[stroke-dasharray,stroke-dashoffset,opacity] duration-(--duration-slower) ease-standard motion-reduce:transition-none",
+                  active && active !== part.id && "opacity-40",
+                )}
+              />
+            ))}
+          </svg>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 grid place-content-center text-center"
           >
             <span
-              aria-hidden
-              className={cn("size-2.5 shrink-0 rounded-[3px]", colourOf(index, part.other).bg)}
-            />
-            <span className="min-w-0 flex-1 truncate text-secondary">{part.label}</span>
-            <span className="font-medium text-primary tabular-nums">{fmt(part.value)}</span>
-            <span className="w-12 text-end text-caption text-muted tabular-nums">
-              {formatPercent(share, locale, { maximumFractionDigits: 0 })}
+              className={cn(
+                "font-medium text-primary tabular-nums",
+                size === "small" ? "text-stat-sm" : "text-stat",
+              )}
+            >
+              {focus ? fmt(focus.part.value) : total}
             </span>
-          </li>
-        ))}
-      </ul>
+            <span className="max-w-24 truncate text-caption text-muted">
+              {focus ? focus.part.label : totalLabel}
+            </span>
+          </div>
+        </div>
+        <ul
+          className={cn(
+            "m-0 grid list-none gap-2 p-0 text-body-sm",
+            beside ? "max-w-80 min-w-40 flex-1" : "w-full",
+          )}
+        >
+          {arcs.map(({ part, index, share }) => (
+            <li
+              key={part.id}
+              onPointerEnter={() => setActive(part.id)}
+              onPointerLeave={() => setActive(null)}
+              className={cn(
+                "flex items-center gap-2 transition-opacity duration-(--duration-fast)",
+                active && active !== part.id && "opacity-40",
+              )}
+            >
+              <span
+                aria-hidden
+                className={cn("size-2.5 shrink-0 rounded-[3px]", colourOf(index, part.other).bg)}
+              />
+              <span className="min-w-0 flex-1 truncate text-secondary">{part.label}</span>
+              <span className="font-medium text-primary tabular-nums">{fmt(part.value)}</span>
+              <span className="w-12 text-end text-caption text-muted tabular-nums">
+                {formatPercent(share, locale, { maximumFractionDigits: 0 })}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

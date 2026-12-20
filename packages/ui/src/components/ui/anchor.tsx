@@ -26,11 +26,18 @@ export interface AnchorProps {
 const BOTTOM_TOLERANCE_PX = 2;
 
 function isScrolledToBottom(container: HTMLElement | null): boolean {
+  // A box that cannot scroll is "at the bottom" trivially; that must not hand "current" to the last section.
   if (container) {
-    return container.scrollTop + container.clientHeight >= container.scrollHeight - BOTTOM_TOLERANCE_PX;
+    return (
+      container.scrollHeight > container.clientHeight + BOTTOM_TOLERANCE_PX &&
+      container.scrollTop + container.clientHeight >= container.scrollHeight - BOTTOM_TOLERANCE_PX
+    );
   }
   const root = document.documentElement;
-  return window.scrollY + window.innerHeight >= root.scrollHeight - BOTTOM_TOLERANCE_PX;
+  return (
+    root.scrollHeight > window.innerHeight + BOTTOM_TOLERANCE_PX &&
+    window.scrollY + window.innerHeight >= root.scrollHeight - BOTTOM_TOLERANCE_PX
+  );
 }
 
 /** The current section is the last one whose top has passed `offset`; at the very bottom, the last one. */

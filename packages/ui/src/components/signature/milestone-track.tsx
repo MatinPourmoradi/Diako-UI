@@ -9,7 +9,7 @@ export interface Milestone {
   date: string;
   /** ISO date for the <time> element. */
   dateTime?: string;
-  /** 0–1 along the track. */
+  /** 0–1 along the track; if any position is above 1, all are read as 0–100. */
   position: number;
   state?: "past" | "current" | "next";
 }
@@ -21,8 +21,8 @@ export interface MilestoneTrackProps {
   className?: string;
 }
 
-/** Stem heights cycle so neighbouring flags never collide. */
-const STEM_HEIGHTS = ["h-7", "h-12", "h-9", "h-14"] as const;
+/** Flag heights, as shares of the track, cycle so neighbouring flags never collide. */
+const FLAG_HEIGHTS = [0.45, 0.85, 0.6, 1] as const;
 
 const FLAG = {
   past: "bg-sunken text-secondary",
@@ -47,6 +47,7 @@ export function MilestoneTrack({
 }: MilestoneTrackProps) {
   const ref = useRef<HTMLOListElement>(null);
   useReveal(ref);
+  const scale = items.some((item) => item.position > 1) ? 100 : 1;
   return (
     <ol
       ref={ref}
@@ -55,7 +56,8 @@ export function MilestoneTrack({
       data-reveal="pending"
       data-reveal-style="milestones"
       className={cn(
-        "relative h-24 min-w-64",
+        // Grows with its box: the ruler stays at the bottom, the stems stretch.
+        "relative min-h-28 min-w-64 flex-1",
         // The ruler: short ticks every 12px along the base.
         "before:absolute before:inset-x-0 before:bottom-3 before:h-1.5 before:opacity-60",
         "before:bg-[repeating-linear-gradient(90deg,var(--border-strong)_0_1px,transparent_1px_12px)]",
@@ -65,8 +67,11 @@ export function MilestoneTrack({
       {items.map(({ id, label, date, dateTime, position, state = "past" }, index) => (
         <li
           key={id}
-          style={{ insetInlineStart: `${Math.min(1, Math.max(0, position)) * 100}%` }}
-          className="absolute bottom-3 grid -translate-x-1/2 justify-items-center"
+          style={{
+            insetInlineStart: `${Math.min(1, Math.max(0, position / scale)) * 100}%`,
+            height: `calc(${(FLAG_HEIGHTS[index % 4] ?? 1) * 100}% - 0.75rem)`,
+          }}
+          className="absolute bottom-3 flex -translate-x-1/2 flex-col items-center"
         >
           <span
             data-part="flag"
@@ -78,11 +83,7 @@ export function MilestoneTrack({
           >
             {label}
           </span>
-          <span
-            data-part="stem"
-            aria-hidden
-            className={cn("w-0 border-s-2", STEM_HEIGHTS[index % 4], STEM[state])}
-          />
+          <span data-part="stem" aria-hidden className={cn("min-h-3 w-0 flex-1 border-s-2", STEM[state])} />
           <span aria-hidden className={cn("-mt-1 size-2 rounded-full ring-3 ring-(--tile-bg)", DOT[state])} />
           <time dateTime={dateTime} className="sr-only">
             {date}

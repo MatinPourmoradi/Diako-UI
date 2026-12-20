@@ -159,27 +159,23 @@ export function MoreInsights() {
 
         <GridItem span={4}>
           <Card title="December goal">
-            <div className="grid flex-1 place-items-center">
-              <Gauge
-                value={monthRevenue}
-                max={MONTHLY_GOAL}
-                label={`of ${format.money(MONTHLY_GOAL)}`}
-                formatValue={(v) => format.money(v)}
-              />
-            </div>
+            <Gauge
+              value={monthRevenue}
+              max={MONTHLY_GOAL}
+              label={`of ${format.money(MONTHLY_GOAL)}`}
+              formatValue={(v) => format.money(v)}
+            />
           </Card>
         </GridItem>
         <GridItem span={4}>
           <Card title="Shipped on time" description="Orders sent within two days">
-            <div className="grid flex-1 place-items-center">
-              <ProgressRing
-                value={onTime}
-                size="lg"
-                tone="success"
-                label={`${onTime}%`}
-                aria-label="Shipped on time"
-              />
-            </div>
+            <ProgressRing
+              value={onTime}
+              size="fill"
+              tone="success"
+              label={`${onTime}%`}
+              aria-label="Shipped on time"
+            />
           </Card>
         </GridItem>
         <GridItem span={4}>

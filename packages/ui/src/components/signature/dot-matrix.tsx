@@ -44,8 +44,9 @@ export function DotMatrix({
       aria-label={ariaLabel}
       data-reveal="pending"
       data-reveal-style="pop"
-      style={{ gridTemplateColumns: `repeat(${columns}, 0.625rem)` } as CSSProperties}
-      className={cn("grid w-fit gap-1.25", className)}
+      // Dots grow with the box (10px up to 20px) and the field sits at the bottom of a tile.
+      style={{ gridTemplateColumns: `repeat(${columns}, minmax(0.625rem, 1.25rem))` } as CSSProperties}
+      className={cn("mt-auto grid w-full gap-1.5", className)}
     >
       {Array.from({ length: total }, (_, index) => {
         const unit = index + 1;
@@ -57,7 +58,7 @@ export function DotMatrix({
             data-now={isCurrent || undefined}
             style={{ "--dot-on-default": onColour } as CSSProperties}
             className={cn(
-              "size-2.5 rounded-full bg-(--mark-off,var(--chart-bar-muted))",
+              "aspect-square w-full rounded-full bg-(--mark-off,var(--chart-bar-muted))",
               "data-on:bg-(--mark-on,var(--dot-on-default))",
               "data-now:bg-accent data-now:ring-2 data-now:ring-chart-2",
             )}

@@ -6847,7 +6847,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "position",
         "type": "number",
         "optional": false,
-        "description": "0–1 along the track."
+        "description": "0–1 along the track; if any position is above 1, all are read as 0–100."
       },
       {
         "name": "state",
