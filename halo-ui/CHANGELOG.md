@@ -5,6 +5,10 @@
 - `GridItem` gains `mobileSpan` (6 | 12): a KPI row reads 2 × 2 on phones.
 - `Topbar` gains `scrim` (default true): while sticky, content scrolling under the bar fades into the page colour (solid at the top edge, clear at the bar's bottom).
 - MOTION.md: a figure whose value changes counts from the old value over `duration-slower` × 1.5 with `ease-standard`, so the digits read as ticking; the first-view count keeps `ease-expo`.
+- Grid: items in a row share its height; a lone child fills the item. Card: the footer sits at the bottom.
+- Anchor: default scroll container is the nearest scrolling ancestor (AppShell's content column), else the window.
+- Reveal: an element counts as seen when 20% of it shows or it fills 20% of the viewport.
+- WaveBars: values outside 0–1 are scaled to the largest.
 - AppShell: the topbar shares the content column's max width, so their edges line up at any width.
 
 ## v3.2.1 — two leftovers fixed
