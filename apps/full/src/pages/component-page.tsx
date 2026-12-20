@@ -1,5 +1,5 @@
 import { DocPage } from "../components/doc-page.tsx";
-import { SegmentedControl } from "halokit";
+import { SegmentedControl } from "diakokit";
 import { use, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router";
 import { CodeBlock } from "../components/code-block.tsx";
@@ -76,7 +76,7 @@ function FileList({ files }: { files: string[] }) {
     <List
       items={files.map((file) => (
         <code className={inlineCodeClass} dir="ltr">
-          src/halokit/{file}
+          src/diakokit/{file}
         </code>
       ))}
     />
@@ -93,14 +93,14 @@ function Installation({ api }: { api: string[] }) {
   const [method, setMethod] = useState<"npm" | "copy">("npm");
   if (!items.length) return null;
   const command = items.map((item) => `npx shadcn@latest add ${REGISTRY_URL}/${item}.json`).join("\n");
-  // Each export's own module is its npm entry point: Button lives in "halokit/button".
+  // Each export's own module is its npm entry point: Button lives in "diakokit/button".
   const byEntry = new Map<string, string[]>();
   for (const name of api) {
     const entry = installByExport[name]?.items[0];
     if (entry) byEntry.set(entry, [...(byEntry.get(entry) ?? []), name]);
   }
   const imports = [...byEntry]
-    .map(([entry, names]) => `import { ${names.join(", ")} } from "halokit/${entry}";`)
+    .map(([entry, names]) => `import { ${names.join(", ")} } from "diakokit/${entry}";`)
     .join("\n");
   return (
     <DocSection
@@ -109,7 +109,7 @@ function Installation({ api }: { api: string[] }) {
       description={
         method === "npm"
           ? "Install the package and import from this component's own entry point; your bundle gets only what you import."
-          : "Copies the source into src/halokit/ of your project. The first component also brings in halokit core; anything it builds on comes along too."
+          : "Copies the source into src/diakokit/ of your project. The first component also brings in diakokit core; anything it builds on comes along too."
       }
     >
       <SegmentedControl
@@ -124,11 +124,11 @@ function Installation({ api }: { api: string[] }) {
       />
       {method === "npm" ? (
         <>
-          <CodeBlock code="npm install halokit" language="bash" label="Terminal" />
+          <CodeBlock code="npm install diakokit" language="bash" label="Terminal" />
           <CodeBlock code={imports} language="tsx" label="Import" />
           <p className="text-body text-secondary">
             Needs React 19 and Tailwind CSS v4. Once per project, put{" "}
-            <code className={inlineCodeClass}>@import "halokit/globals.css";</code> in your main CSS file in
+            <code className={inlineCodeClass}>@import "diakokit/globals.css";</code> in your main CSS file in
             place of <code className={inlineCodeClass}>@import "tailwindcss";</code>.
             {dependencies.includes("gsap") && (
               <>
@@ -144,7 +144,7 @@ function Installation({ api }: { api: string[] }) {
       )}
       <p className="text-body text-secondary">
         Inside this monorepo nothing is copied: import it from{" "}
-        <code className={inlineCodeClass}>halokit</code>. See{" "}
+        <code className={inlineCodeClass}>diakokit</code>. See{" "}
         <Link to="/#install" className="text-link underline">
           Project structure
         </Link>{" "}
@@ -171,7 +171,7 @@ function CopyInstall({
           Manual installation
         </summary>
         <div className="flex flex-col gap-4 border-t border-subtle px-4 py-4">
-          <p className="text-body text-secondary">1. Halokit core, once per project:</p>
+          <p className="text-body text-secondary">1. DiakoKit core, once per project:</p>
           <FileList files={coreFiles} />
           <p className="text-body text-secondary">2. This component and the components it uses:</p>
           <FileList files={files} />
@@ -211,7 +211,7 @@ function SpecOnlyNotice() {
   return (
     <DocSection id="status" title="Not implemented yet">
       <p className="text-body text-secondary">
-        This page shows the spec from <code className={inlineCodeClass}>halo-ui/</code>. The live preview,
+        This page shows the spec from <code className={inlineCodeClass}>diako-ui/</code>. The live preview,
         examples, installation, keyboard and responsive notes appear when the component is built.
       </p>
     </DocSection>
@@ -232,7 +232,7 @@ function ComponentDocView({ entry }: { entry: CatalogEntry }) {
             <div className="flex flex-wrap gap-2">
               {entry.extension && (
                 <span className="inline-flex h-(--badge-height) items-center rounded-badge bg-brand-subtle px-2.5 text-label-sm text-brand-ink">
-                  Halo extension
+                  Diako extension
                 </span>
               )}
               <StatusBadge implemented={Boolean(doc)} />
@@ -254,7 +254,7 @@ function ComponentDocView({ entry }: { entry: CatalogEntry }) {
         </DocSection>
       )}
 
-      <DocSection id="props" title="Props" description="Generated from halo-ui/index.d.ts.">
+      <DocSection id="props" title="Props" description="Generated from diako-ui/index.d.ts.">
         <PropsTable names={entry.api} />
       </DocSection>
       <DocSection id="tokens" title="Tokens">
@@ -309,7 +309,7 @@ function ComponentDocView({ entry }: { entry: CatalogEntry }) {
   );
 }
 
-/** The handoff page of one component: spec text from halo-ui/, live parts from src/docs/components/<slug>/doc.ts. */
+/** The handoff page of one component: spec text from diako-ui/, live parts from src/docs/components/<slug>/doc.ts. */
 export function ComponentPage() {
   const { slug = "" } = useParams();
   const entry = findEntry(slug);

@@ -1,5 +1,5 @@
 import { DocPage } from "../components/doc-page.tsx";
-import { formatDate, formatNumber, formatPercent, tokens, useLocale } from "halokit";
+import { formatDate, formatNumber, formatPercent, tokens, useLocale } from "diakokit";
 import type { CSSProperties } from "react";
 import { DocSection as Section } from "../components/doc-section.tsx";
 import { PageHeader } from "../components/page-header.tsx";
@@ -126,7 +126,7 @@ export function TokensPage() {
         <PageHeader
           overline="Foundations"
           title="Tokens"
-          description="Every value in Halo comes from a token. Generated from halo-ui/tokens.json by npm run tokens."
+          description="Every value in Diako comes from a token. Generated from diako-ui/tokens.json by npm run tokens."
         />
       }
     >

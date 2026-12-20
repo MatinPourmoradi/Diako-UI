@@ -1,4 +1,4 @@
-import { Avatar, Button, HoverCard, HoverCardStats, Link } from "halokit";
+import { Avatar, Button, HoverCard, HoverCardStats, Link } from "diakokit";
 
 export default function Person() {
   return (

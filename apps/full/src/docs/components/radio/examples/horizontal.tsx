@@ -1,4 +1,4 @@
-import { Radio, RadioGroup } from "halokit";
+import { Radio, RadioGroup } from "diakokit";
 import { useState } from "react";
 
 export default function Horizontal() {

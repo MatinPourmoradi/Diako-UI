@@ -1,4 +1,4 @@
-import { StatCard } from "halokit";
+import { StatCard } from "diakokit";
 
 export default function Hero() {
   // One hero figure per page.

@@ -1,4 +1,4 @@
-import { ChartCard } from "halokit";
+import { ChartCard } from "diakokit";
 import { AlertTriangle, ShieldCheck, Zap } from "lucide-react";
 import { useState } from "react";
 

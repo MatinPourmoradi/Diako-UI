@@ -1,4 +1,4 @@
-import { Spinner } from "halokit";
+import { Spinner } from "diakokit";
 
 export default function Dots() {
   return (

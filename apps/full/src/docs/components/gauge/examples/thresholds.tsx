@@ -1,4 +1,4 @@
-import { Gauge } from "halokit";
+import { Gauge } from "diakokit";
 
 export default function Thresholds() {
   return (

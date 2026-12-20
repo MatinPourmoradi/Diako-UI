@@ -1,4 +1,4 @@
-import { Checkbox } from "halokit";
+import { Checkbox } from "diakokit";
 
 export default function Basics() {
   return (

@@ -1,4 +1,4 @@
-import { IconButton, NotificationPanel, type NotificationPanelItem } from "halokit";
+import { IconButton, NotificationPanel, type NotificationPanelItem } from "diakokit";
 import { AlertTriangle, AtSign, Bell, Package } from "lucide-react";
 import { useState } from "react";
 

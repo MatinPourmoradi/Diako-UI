@@ -10,7 +10,7 @@ import {
   type FileKind,
   type ZipNode,
 } from "../../lib/file-preview.ts";
-import { useLocale } from "../../lib/halo-provider.tsx";
+import { useLocale } from "../../lib/diako-provider.tsx";
 import { formatFileSize } from "./file-size.ts";
 import { Spinner } from "./spinner.tsx";
 

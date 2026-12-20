@@ -1,4 +1,4 @@
-import { Button, useTypeOnce } from "halokit";
+import { Button, useTypeOnce } from "diakokit";
 import { useRef, useState } from "react";
 
 const TEXT = "Good morning. Three alerts need a look today.";

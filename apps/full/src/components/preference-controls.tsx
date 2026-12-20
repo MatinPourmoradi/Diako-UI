@@ -1,4 +1,4 @@
-import { SlideToggle } from "halokit";
+import { SlideToggle } from "diakokit";
 import type { Panel, Preferences } from "../hooks/use-preferences.ts";
 
 const THEMES = [

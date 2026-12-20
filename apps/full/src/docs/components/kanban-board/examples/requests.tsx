@@ -1,4 +1,4 @@
-import { Avatar, KanbanBoard, KanbanCard, type KanbanColumn } from "halokit";
+import { Avatar, KanbanBoard, KanbanCard, type KanbanColumn } from "diakokit";
 import { useState } from "react";
 
 interface Task {

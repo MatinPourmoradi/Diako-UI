@@ -1,4 +1,4 @@
-import { DescriptionList } from "halokit";
+import { DescriptionList } from "diakokit";
 
 export default function Stack() {
   return (

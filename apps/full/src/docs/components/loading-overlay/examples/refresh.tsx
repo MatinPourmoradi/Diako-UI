@@ -1,7 +1,7 @@
-import { Button, Card, LoadingOverlay, StatusDot } from "halokit";
+import { Button, Card, LoadingOverlay, StatusDot } from "diakokit";
 import { useState } from "react";
 
-const SESSIONS = ["sara@halo.dev — Tehran", "mina@halo.dev — Berlin", "reza@halo.dev — Toronto"];
+const SESSIONS = ["sara@diako.dev — Tehran", "mina@diako.dev — Berlin", "reza@diako.dev — Toronto"];
 
 export default function Refresh() {
   const [loading, setLoading] = useState(false);

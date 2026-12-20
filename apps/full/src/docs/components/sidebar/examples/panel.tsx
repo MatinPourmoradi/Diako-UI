@@ -1,4 +1,4 @@
-import { Badge, NavItem, Sidebar, SidebarSection, SidebarUser } from "halokit";
+import { Badge, NavItem, Sidebar, SidebarSection, SidebarUser } from "diakokit";
 import { ChartColumn, LayoutDashboard, Package, Settings, ShoppingCart, Users, Wallet } from "lucide-react";
 import { useState, type MouseEvent } from "react";
 
@@ -22,7 +22,7 @@ export default function Panel() {
         brand={
           <>
             <span className="size-6 shrink-0 rounded-full border-6 border-current" />
-            <span>Halo</span>
+            <span>Diako</span>
           </>
         }
         footer={<SidebarUser name="Sara Ahmadi" detail="sara@example.com" />}

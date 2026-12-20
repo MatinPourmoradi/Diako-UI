@@ -1,9 +1,9 @@
 /**
  * Creates a new panel app in this workspace from apps/starter:
  *
- *   npm run create-panel -- <name>   → apps/<name>, using the workspace halokit's live source
+ *   npm run create-panel -- <name>   → apps/<name>, using the workspace diakokit's live source
  *
- * For a project outside this repo, use `npm create halokit@latest <name>`.
+ * For a project outside this repo, use `npm create diakokit@latest <name>`.
  */
 import { cpSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, resolve } from "node:path";

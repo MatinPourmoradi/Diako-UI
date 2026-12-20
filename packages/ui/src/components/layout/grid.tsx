@@ -9,6 +9,8 @@ export interface GridProps extends ComponentProps<"div"> {
 export interface GridItemProps extends ComponentProps<"div"> {
   /** Columns out of 12 from bp-md up; below it every item spans the full row. KPI rows are 4 × 3, a chart beside a list 8 + 4. */
   span?: 3 | 4 | 6 | 8 | 9 | 12;
+  /** Columns out of 12 below bp-md. Default 12 (full row); 6 puts two side by side, e.g. a KPI row as 2 × 2. */
+  mobileSpan?: 6 | 12;
 }
 
 /** Literal classes, so Tailwind sees each one. */
@@ -21,7 +23,10 @@ const SPAN = {
   12: "md:col-span-12",
 } as const;
 
-/** The page grid: 12 columns with one gutter (gap-grid). Columns flow from inline-start. Nest at most once. */
+/**
+ * The page grid: 12 columns with one gutter (gap-grid). Columns flow from inline-start. Nest at most once.
+ * Every item in a row is as tall as the tallest, and a single child stretches to fill it.
+ */
 export function Grid({ columns = 12, className, ...props }: GridProps) {
   return (
     <div
@@ -35,6 +40,17 @@ export function Grid({ columns = 12, className, ...props }: GridProps) {
   );
 }
 
-export function GridItem({ span = 12, className, ...props }: GridItemProps) {
-  return <div {...props} className={cn("col-span-12 min-w-0", SPAN[span], className)} />;
+export function GridItem({ span = 12, mobileSpan = 12, className, ...props }: GridItemProps) {
+  return (
+    <div
+      {...props}
+      className={cn(
+        mobileSpan === 6 ? "col-span-6" : "col-span-12",
+        // Items in a row share its height; a lone child (a Card, a Tile) fills it, so no gap is left under it.
+        "flex min-w-0 flex-col *:only:flex-1",
+        SPAN[span],
+        className,
+      )}
+    />
+  );
 }

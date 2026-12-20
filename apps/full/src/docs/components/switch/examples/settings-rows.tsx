@@ -1,4 +1,4 @@
-import { Switch } from "halokit";
+import { Switch } from "diakokit";
 
 export default function SettingsRows() {
   // Settings lists: the label states the setting, the switch sits at inline-end.

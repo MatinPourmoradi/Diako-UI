@@ -1,8 +1,8 @@
-import type { Locale } from "./halo-provider.tsx";
+import type { Locale } from "./diako-provider.tsx";
 
 /** Persian numbers use Persian digits; Persian dates use the Jalali calendar. */
 const INTL_LOCALE: Record<Locale, string> = { en: "en-US", fa: "fa-IR" };
-/** The Intl locale tag for a Halo locale (Persian digits for fa). */
+/** The Intl locale tag for a Diako locale (Persian digits for fa). */
 export const intlLocale = (locale: Locale): string => INTL_LOCALE[locale];
 
 const DATE_LOCALE: Record<Locale, string> = { en: "en-US", fa: "fa-IR-u-ca-persian" };
@@ -30,7 +30,7 @@ export function formatPercent(value: number, locale: Locale, options: Intl.Numbe
   return formatNumber(value / 100, locale, { style: "percent", maximumFractionDigits: 1, ...options });
 }
 
-/** Accepts a Date or an ISO string; Halo stores ISO dates and formats at the edge. */
+/** Accepts a Date or an ISO string; Diako stores ISO dates and formats at the edge. */
 export function formatDate(
   date: Date | string,
   locale: Locale,

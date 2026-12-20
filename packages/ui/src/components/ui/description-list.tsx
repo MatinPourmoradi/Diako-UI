@@ -24,7 +24,7 @@ export function DescriptionList({ items, layout = "columns", className }: Descri
   return (
     <dl
       className={cn(
-        "m-0 grid grid-cols-1 text-body",
+        "m-0 grid flex-1 grid-cols-1 content-between text-body",
         columns && "sm:grid-cols-[minmax(120px,1fr)_minmax(0,2fr)]",
         className,
       )}

@@ -2,7 +2,7 @@ import { Popover as BasePopover } from "@base-ui/react/popover";
 import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { formatDay, isoToDay, type CalendarSystem } from "../../lib/calendar.ts";
 import { cn } from "../../lib/cn.ts";
-import { useLocale } from "../../lib/halo-provider.tsx";
+import { useLocale } from "../../lib/diako-provider.tsx";
 import { Button } from "./button.tsx";
 import { Calendar, type DateRange } from "./calendar.tsx";
 import { CalendarIcon, calendarPopupClass, type DatePickerProps } from "./date-picker.tsx";

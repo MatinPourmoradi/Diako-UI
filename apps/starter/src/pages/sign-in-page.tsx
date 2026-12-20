@@ -1,4 +1,4 @@
-import { AuthCard, AuthLayout, Button, FormField, Input, PasswordInput } from "halokit";
+import { AuthCard, AuthLayout, Button, FormField, Input, PasswordInput } from "diakokit";
 import { Mail } from "lucide-react";
 import type { FormEvent } from "react";
 import { useNavigate } from "react-router";

@@ -1,4 +1,4 @@
-import { Chip } from "halokit";
+import { Chip } from "diakokit";
 import { useState } from "react";
 
 const STATUSES = ["Paid", "Pending", "Refunded", "Failed"];

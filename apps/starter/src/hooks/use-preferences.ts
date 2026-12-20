@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import type { Locale, Theme } from "halokit";
+import type { Locale, Theme } from "diakokit";
 
 export interface Preferences {
   theme: Theme;

@@ -1,4 +1,4 @@
-import { Avatar, AvatarGroup } from "halokit";
+import { Avatar, AvatarGroup } from "diakokit";
 
 const TEAM = ["Sara Ahmadi", "Mina Karimi", "Reza Tehrani", "Ali Rad", "Neda Pour", "Omid Zand"];
 

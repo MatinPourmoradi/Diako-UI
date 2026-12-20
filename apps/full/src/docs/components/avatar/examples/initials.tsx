@@ -1,4 +1,4 @@
-import { Avatar } from "halokit";
+import { Avatar } from "diakokit";
 
 export default function Initials() {
   return (

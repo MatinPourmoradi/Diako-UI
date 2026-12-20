@@ -1,4 +1,4 @@
-import { SideTabs } from "halokit";
+import { SideTabs } from "diakokit";
 import { useState } from "react";
 
 const icon = (d: string) => (

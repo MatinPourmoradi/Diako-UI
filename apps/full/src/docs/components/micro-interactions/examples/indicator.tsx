@@ -1,4 +1,4 @@
-import { useSharedIndicator } from "halokit";
+import { useSharedIndicator } from "diakokit";
 import { useRef, useState } from "react";
 
 const ITEMS = ["Overview", "Activity", "Billing", "Settings"];

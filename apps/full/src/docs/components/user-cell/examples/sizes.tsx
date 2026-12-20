@@ -1,4 +1,4 @@
-import { UserCell } from "halokit";
+import { UserCell } from "diakokit";
 
 export default function Sizes() {
   return (

@@ -1,4 +1,4 @@
-import { Badge, Button, Divider, Drawer, type DrawerProps } from "halokit";
+import { Badge, Button, Divider, Drawer, type DrawerProps } from "diakokit";
 import { useState } from "react";
 
 type Side = NonNullable<DrawerProps["side"]>;
