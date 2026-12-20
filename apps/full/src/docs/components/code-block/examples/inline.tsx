@@ -1,4 +1,4 @@
-import { Code } from "halokit";
+import { Code } from "diakokit";
 
 export default function Inline() {
   return (

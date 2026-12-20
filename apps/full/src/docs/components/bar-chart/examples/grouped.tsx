@@ -1,4 +1,4 @@
-import { BarChart, SegmentedControl } from "halokit";
+import { BarChart, SegmentedControl } from "diakokit";
 import { useState } from "react";
 
 export default function Grouped() {

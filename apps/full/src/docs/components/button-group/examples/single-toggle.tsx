@@ -1,4 +1,4 @@
-import { ToggleButton, ToggleButtonGroup } from "halokit";
+import { ToggleButton, ToggleButtonGroup } from "diakokit";
 import { useState } from "react";
 
 export default function SingleToggle() {

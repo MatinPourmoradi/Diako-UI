@@ -1,10 +1,10 @@
-import { FormField, TagInput } from "halokit";
+import { FormField, TagInput } from "diakokit";
 import { useState } from "react";
 
 const isDomain = (tag: string) => /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(tag);
 
 export default function FreeText() {
-  const [domains, setDomains] = useState(["halo.app", "acme.com", "not a domain"]);
+  const [domains, setDomains] = useState(["diako.app", "acme.com", "not a domain"]);
   return (
     <div className="w-full max-w-md">
       {/* Enter, comma or ، adds; paste "a, b, c" to add several. Backspace twice removes the last chip. */}

@@ -27,7 +27,11 @@ export function RankList({ items, tone = "brand", "aria-label": ariaLabel, class
   const ref = useRef<HTMLOListElement>(null);
   const seen = useSeen(ref);
   return (
-    <ol ref={ref} aria-label={ariaLabel} className={cn("m-0 grid list-none gap-1 p-0", className)}>
+    <ol
+      ref={ref}
+      aria-label={ariaLabel}
+      className={cn("m-0 flex flex-1 list-none flex-col justify-between gap-1 p-0", className)}
+    >
       {items.map((item, index) => (
         <li
           key={index}

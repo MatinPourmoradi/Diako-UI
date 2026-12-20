@@ -1,4 +1,4 @@
-import { DatePicker, FormField } from "halokit";
+import { DatePicker, FormField } from "diakokit";
 import { useState } from "react";
 
 const isWeekend = (iso: string) => [0, 6].includes(new Date(`${iso}T00:00:00Z`).getUTCDay());

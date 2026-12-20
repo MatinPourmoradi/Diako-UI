@@ -1,4 +1,4 @@
-import { MilestoneTrack, Tile, TileLabel } from "halokit";
+import { MilestoneTrack, Tile, TileLabel } from "diakokit";
 
 export default function Releases() {
   return (

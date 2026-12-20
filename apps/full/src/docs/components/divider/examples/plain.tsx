@@ -1,4 +1,4 @@
-import { Divider } from "halokit";
+import { Divider } from "diakokit";
 
 export default function Plain() {
   return (

@@ -10,7 +10,7 @@ concurrency:
 
 jobs:
   release:
-    name: Version or publish halokit
+    name: Version or publish diakokit
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -39,5 +39,5 @@ jobs:
           commit: "chore: version packages"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # npm accepts provenance only from public repositories; turn back on when Halo-UI goes public.
+          # npm accepts provenance only from public repositories; turn back on when Diako-UI goes public.
           NPM_CONFIG_PROVENANCE: false

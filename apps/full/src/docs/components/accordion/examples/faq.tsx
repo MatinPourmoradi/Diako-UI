@@ -1,4 +1,4 @@
-import { Accordion } from "halokit";
+import { Accordion } from "diakokit";
 
 export default function Faq() {
   return (

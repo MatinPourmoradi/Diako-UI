@@ -1,4 +1,4 @@
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "halokit";
+import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "diakokit";
 
 const regions = Array.from({ length: 12 }, (_, i) => ({
   code: `eu-${["west", "central", "north"][i % 3]}-${Math.floor(i / 3) + 1}`,

@@ -1,0 +1,17 @@
+<!-- @dsCard group="Data display" height=300 -->
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../tokens.vars.css"><link rel="stylesheet" href="../../components.css"><title>ProfileHeader</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet"><style>html,body{margin:0}body{padding:24px;background:var(--bg-surface)}
+.pv-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pv-stack{display:grid;gap:16px;align-content:start}
+.pv-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.pv-label{margin:0 0 12px;font:500 11px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+[dir=rtl] .pv-label{letter-spacing:0;font-family:var(--font-fa)}
+.pv-cols+.pv-label,.pv-frame+.pv-label{margin-block-start:28px}
+.pv-frame{border:1px solid var(--border-subtle);border-radius:var(--radius-lg);overflow:hidden;margin-block-end:24px}
+.pv-states{display:grid;grid-template-columns:repeat(6,max-content);gap:12px 20px;align-items:center;justify-items:start}
+.pv-states--4{grid-template-columns:repeat(4,minmax(0,1fr));justify-items:stretch}
+.pv-states>span{font:500 11px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}</style></head>
+<body class="hl-root">
+<div class="pv-cols"><section dir="ltr" lang="en"><p class="pv-label">LTR · English</p><div class="hl-profile"><span class="hl-avatar">GB</span><div class="hl-profile__text"><h1 class="hl-profile__name">Greg Barnes<span class="hl-badge hl-badge--soft hl-badge--success">Active</span></h1><div class="hl-profile__meta"><span><svg class="hl-icon hl-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6z"/></svg>Administrator</span><span dir="ltr"><svg class="hl-icon hl-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>greg@diako.app</span></div></div><div class="hl-profile__actions"><button class="hl-btn hl-btn--secondary">Message</button><button class="hl-btn hl-btn--soft hl-btn--icon" aria-label="More"><svg class="hl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/></svg></button></div></div></section><section dir="rtl" lang="fa"><p class="pv-label">RTL · فارسی</p><div class="hl-profile"><span class="hl-avatar">م‌ر</span><div class="hl-profile__text"><h1 class="hl-profile__name">مریم رضایی<span class="hl-badge hl-badge--soft hl-badge--success">فعال</span></h1><div class="hl-profile__meta"><span><svg class="hl-icon hl-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6z"/></svg>مدیر سامانه</span><span><svg class="hl-icon hl-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>عضویت از ۱۴۰۲</span></div></div><div class="hl-profile__actions"><button class="hl-btn hl-btn--secondary">پیام</button></div></div></section></div>
+</body>
+</html>

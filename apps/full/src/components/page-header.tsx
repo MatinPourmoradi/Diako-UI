@@ -8,7 +8,7 @@ interface PageHeaderProps {
   end?: ReactNode;
 }
 
-/** Docs-site page title tile. Replaced by Halo's PageHeader once it is implemented. */
+/** Docs-site page title tile. Replaced by Diako's PageHeader once it is implemented. */
 export function PageHeader({ overline, title, description, end }: PageHeaderProps) {
   return (
     <header className="flex flex-wrap items-start justify-between gap-4 rounded-tile bg-tile-quiet p-(--pad-tile)">

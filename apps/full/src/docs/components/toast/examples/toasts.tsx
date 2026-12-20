@@ -1,4 +1,4 @@
-import { Button, useToast } from "halokit";
+import { Button, useToast } from "diakokit";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

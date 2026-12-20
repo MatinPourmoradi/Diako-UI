@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/halo-provider.tsx";
+import { useLocale } from "../../lib/diako-provider.tsx";
 import { useCountUp } from "../../lib/motion.ts";
 
 export interface FigureProps {
@@ -33,7 +33,7 @@ const SIZE = {
 } as const;
 
 /**
- * The Halo figure signature: digits in text-primary, only the unit tinted (unit-accent; the tile tone can
+ * The Diako figure signature: digits in text-primary, only the unit tinted (unit-accent; the tile tone can
  * re-point it through --figure-unit). Tabular digits keep the width steady while counting.
  */
 export function Figure({

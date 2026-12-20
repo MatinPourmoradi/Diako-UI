@@ -1,4 +1,4 @@
-import { Avatar, Combobox, FormField } from "halokit";
+import { Avatar, Combobox, FormField } from "diakokit";
 import { useState } from "react";
 
 const people = [
@@ -13,7 +13,7 @@ const people = [
 ].map((name) => ({
   value: name.toLowerCase().replace(" ", "-"),
   label: name,
-  description: `${name.split(" ")[0]?.toLowerCase()}@halo.app`,
+  description: `${name.split(" ")[0]?.toLowerCase()}@diako.app`,
   icon: <Avatar name={name} size="xs" />,
 }));
 

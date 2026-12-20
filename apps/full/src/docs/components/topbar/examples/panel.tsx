@@ -1,4 +1,4 @@
-import { Avatar, ContextSwitcher, DropdownMenu, IconButton, Input, Kbd, Topbar, useToast } from "halokit";
+import { Avatar, ContextSwitcher, DropdownMenu, IconButton, Input, Kbd, Topbar, useToast } from "diakokit";
 import { Bell, Boxes, PanelLeft, Search, Settings } from "lucide-react";
 
 export default function Panel() {

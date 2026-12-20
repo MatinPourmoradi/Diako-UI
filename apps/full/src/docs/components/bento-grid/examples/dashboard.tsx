@@ -1,4 +1,4 @@
-import { Badge, BentoGrid, BentoItem, Link, StatTile, Tile, TileHead, TileLabel } from "halokit";
+import { Badge, BentoGrid, BentoItem, Link, StatTile, Tile, TileHead, TileLabel } from "diakokit";
 import { Activity, Clock, ShieldCheck, Users } from "lucide-react";
 import { useState } from "react";
 

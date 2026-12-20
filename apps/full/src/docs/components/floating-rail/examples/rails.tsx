@@ -1,4 +1,4 @@
-import { FloatingRail } from "halokit";
+import { FloatingRail } from "diakokit";
 import { BarChart3, Filter, LayoutGrid, List, Plus, Share2 } from "lucide-react";
 import { useState } from "react";
 

@@ -1,4 +1,4 @@
-import { Button, Divider } from "halokit";
+import { Button, Divider } from "diakokit";
 
 export default function Labelled() {
   return (

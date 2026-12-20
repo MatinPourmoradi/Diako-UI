@@ -84,6 +84,29 @@ export function useWidth(ref: RefObject<HTMLElement | null>, fallback = 480): nu
   return width;
 }
 
+/**
+ * Width and height of the plot box. The box is at least the chart's `height` and grows with the space its
+ * parent gives it (a stretched Card), so a chart fills its card instead of leaving a gap under it.
+ */
+export function useSize(ref: RefObject<HTMLElement | null>, fallbackWidth = 480): [number, number] {
+  const [size, setSize] = useState<[number, number]>([fallbackWidth, 0]);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const observer = new ResizeObserver(([entry]) => {
+      if (!entry) return;
+      const next: [number, number] = [
+        Math.max(120, Math.round(entry.contentRect.width)),
+        Math.round(entry.contentRect.height),
+      ];
+      setSize((prev) => (prev[0] === next[0] && prev[1] === next[1] ? prev : next));
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [ref]);
+  return size;
+}
+
 /** Show every k-th label so they don't collide (about 56px per label). */
 export function labelStep(count: number, span: number, perLabel = 56): number {
   return Math.max(1, Math.ceil((count * perLabel) / Math.max(span, 1)));
@@ -205,24 +228,26 @@ export function ChartFrame({
   table: { columns: string[]; rows: { label: string; values: string[] }[] };
   tableLabel: string;
   chartLabel: string;
-  /** Plot height in px; leave out when the plot sizes itself. */
+  /** Least plot height in px; the plot grows into spare height. Leave out when the plot sizes itself. */
   height?: number;
   className?: string;
 }) {
   const [asTable, setAsTable] = useState(false);
   const tableId = useId();
   return (
-    <figure className={cn("m-0 grid min-w-0 gap-3", className)}>
+    // A flex column that grows: in a stretched Card the plot takes the spare height.
+    <figure className={cn("m-0 flex min-h-0 min-w-0 flex-1 flex-col gap-3", className)}>
       {/* The plot stays mounted (hidden) so its width tracking survives the switch. */}
       <div
         ref={plotRef}
         role="img"
         aria-label={label}
         hidden={asTable}
-        className="relative min-w-0"
-        style={{ height }}
+        className={cn("relative min-w-0", height !== undefined && "flex-1")}
+        style={{ minHeight: height }}
       >
-        {plot}
+        {/* Out of flow, so the drawing never props the box open: the box can shrink again. */}
+        {height !== undefined ? <div className="absolute inset-0">{plot}</div> : plot}
       </div>
       {below && !asTable && below}
       {asTable && (

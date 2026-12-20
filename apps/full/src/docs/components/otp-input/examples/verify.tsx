@@ -1,4 +1,4 @@
-import { Button, OTPInput } from "halokit";
+import { Button, OTPInput } from "diakokit";
 import { useState } from "react";
 
 export default function Verify() {
@@ -19,7 +19,7 @@ export default function Verify() {
       {status === "invalid" ? (
         <span className="text-body-sm text-danger-ink">That code has expired. Request a new one.</span>
       ) : (
-        <span className="text-body-sm text-muted">Code sent to g•••@halo.app</span>
+        <span className="text-body-sm text-muted">Code sent to g•••@diako.app</span>
       )}
       {/* Never auto-submit: the user confirms. */}
       <Button

@@ -1,4 +1,4 @@
-import { Slider } from "halokit";
+import { Slider } from "diakokit";
 import { useState } from "react";
 
 export default function Single() {

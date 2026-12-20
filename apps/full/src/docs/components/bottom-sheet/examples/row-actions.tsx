@@ -1,4 +1,4 @@
-import { BottomSheet, BottomSheetItem, Button } from "halokit";
+import { BottomSheet, BottomSheetItem, Button } from "diakokit";
 import { Copy, Pencil, Share2, Trash2 } from "lucide-react";
 import { useState } from "react";
 

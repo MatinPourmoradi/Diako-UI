@@ -1,4 +1,4 @@
-import { Badge, CopyButton, DescriptionList, InlineEdit } from "halokit";
+import { Badge, CopyButton, DescriptionList, InlineEdit } from "diakokit";
 import { useState } from "react";
 
 export default function Session() {

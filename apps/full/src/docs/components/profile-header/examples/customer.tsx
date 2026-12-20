@@ -1,4 +1,4 @@
-import { Badge, Button, ProfileHeader, Tab, TabList, Tabs } from "halokit";
+import { Badge, Button, ProfileHeader, Tab, TabList, Tabs } from "diakokit";
 
 const icon = (d: string) => (
   <svg

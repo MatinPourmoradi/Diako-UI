@@ -8,11 +8,11 @@ import globals from "globals";
 const PHYSICAL_DIRECTION_CLASS = String.raw`(^|\s)-?(ml|mr|pl|pr|left|right|rounded-l|rounded-r|border-l|border-r)-|text-(left|right)\b`;
 
 export default tseslint.config(
-  { ignores: ["**/dist", "halo-ui", "**/*.generated.ts", "packages/create-halokit/template"] },
+  { ignores: ["**/dist", "diako-ui", "**/*.generated.ts", "packages/create-diakokit/template"] },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {
-    files: ["packages/create-halokit/**/*.js"],
+    files: ["packages/create-diakokit/**/*.js"],
     languageOptions: { globals: globals.node },
   },
   {

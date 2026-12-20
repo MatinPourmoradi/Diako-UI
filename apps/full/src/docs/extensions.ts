@@ -1,7 +1,7 @@
 import type { CatalogEntry } from "./types.ts";
 
 /**
- * Components that are not in the halo-ui spec but follow its rules. Written in the spec's README format,
+ * Components that are not in the diako-ui spec but follow its rules. Written in the spec's README format,
  * so their pages look and read like every other component page.
  */
 export const extensions: CatalogEntry[] = [

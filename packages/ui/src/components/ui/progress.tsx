@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatPercent } from "../../lib/format.ts";
-import { useLocale } from "../../lib/halo-provider.tsx";
+import { useLocale } from "../../lib/diako-provider.tsx";
 import { shimmerClass } from "./skeleton.tsx";
 
 export interface ProgressProps {

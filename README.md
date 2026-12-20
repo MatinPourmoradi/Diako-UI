@@ -1,10 +1,10 @@
-# Halo UI
+# Diako UI
 
-A React panel template (admin, customer, back-office) built from the Halo UI design system: React 19,
+A React panel template (admin, customer, back-office) built from the Diako UI design system: React 19,
 TypeScript, Tailwind CSS v4 and Base UI, with English (LTR) and Persian (RTL) from one codebase.
 
-- `halo-ui/` — the design spec (source of truth)
-- `packages/ui` — `halokit`, the component library
+- `diako-ui/` — the design spec (source of truth)
+- `packages/ui` — `diakokit`, the component library
 - `apps/full` — the docs site: a handoff page for every component
 - `apps/starter` — a bare panel (shell, sign-in, 404, theme and language toggles) to start new panels from
 - `scripts/` — generate tokens and docs data from the spec
@@ -20,25 +20,25 @@ npm install
 npm run dev        # generate tokens and docs data, then start the docs site
 ```
 
-| Command             | What it does                                           |
-| ------------------- | ------------------------------------------------------ |
-| `npm run dev`       | Generate, then start the docs site                     |
-| `npm run build`     | Generate, type-check and build for production          |
-| `npm run generate`  | Regenerate tokens and docs data after changing halo-ui |
-| `npm run typecheck` | Type-check scripts, the library and the apps           |
-| `npm run lint`      | ESLint (including the RTL rule)                        |
-| `npm run format`    | Prettier                                               |
+| Command             | What it does                                            |
+| ------------------- | ------------------------------------------------------- |
+| `npm run dev`       | Generate, then start the docs site                      |
+| `npm run build`     | Generate, type-check and build for production           |
+| `npm run generate`  | Regenerate tokens and docs data after changing diako-ui |
+| `npm run typecheck` | Type-check scripts, the library and the apps            |
+| `npm run lint`      | ESLint (including the RTL rule)                         |
+| `npm run format`    | Prettier                                                |
 
 ## Start a new panel
 
-Anywhere, from npm (`packages/create-halokit`, its template built from `apps/starter`):
+Anywhere, from npm (`packages/create-diakokit`, its template built from `apps/starter`):
 
 ```bash
-npm create halokit@latest acme-admin              # halokit installed from npm
-npm create halokit@latest acme-admin -- --copy    # halokit's source in src/halokit/ to edit
+npm create diakokit@latest acme-admin              # diakokit installed from npm
+npm create diakokit@latest acme-admin -- --copy    # diakokit's source in src/diakokit/ to edit
 ```
 
-Inside this repo, using the workspace halokit's live source:
+Inside this repo, using the workspace diakokit's live source:
 
 ```bash
 npm run create-panel -- acme-admin   # apps/acme-admin

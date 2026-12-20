@@ -1,4 +1,4 @@
-import { Sparkline } from "halokit";
+import { Sparkline } from "diakokit";
 
 const rows = [
   {

@@ -1,4 +1,4 @@
-import { Badge } from "halokit";
+import { Badge } from "diakokit";
 import { Ban, FileSpreadsheet } from "lucide-react";
 
 export default function DotAndIcon() {

@@ -1,4 +1,4 @@
-import { Button, Card, StatCard } from "halokit";
+import { Button, Card, StatCard } from "diakokit";
 import { useState } from "react";
 
 export default function Kpis() {

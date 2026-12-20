@@ -1,5 +1,5 @@
 import { formatNumber } from "../../lib/format.ts";
-import type { Locale } from "../../lib/halo-provider.tsx";
+import type { Locale } from "../../lib/diako-provider.tsx";
 
 /** Formats bytes as B / KB / MB / GB with locale digits ("2.4 MB", "۲٫۴ MB"). */
 export function formatFileSize(bytes: number, locale: Locale): string {
