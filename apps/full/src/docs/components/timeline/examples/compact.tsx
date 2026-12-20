@@ -1,4 +1,4 @@
-import { Timeline, TimelineGroup, TimelineItem } from "halokit";
+import { Timeline, TimelineGroup, TimelineItem } from "diakokit";
 
 export default function Compact() {
   return (

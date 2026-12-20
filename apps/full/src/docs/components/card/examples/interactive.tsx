@@ -1,4 +1,4 @@
-import { Card } from "halokit";
+import { Card } from "diakokit";
 import { Link } from "react-router";
 
 export default function Interactive() {

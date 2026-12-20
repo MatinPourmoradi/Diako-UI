@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Locale, Theme } from "halokit";
+import type { Locale, Theme } from "diakokit";
 
 export type Panel = "default" | "customer";
 
@@ -10,7 +10,7 @@ export interface Preferences {
 }
 
 /** Same key the pre-paint script in index.html reads. */
-const STORAGE_KEY = "halo-prefs";
+const STORAGE_KEY = "diako-prefs";
 const DEFAULTS: Preferences = { theme: "system", locale: "en", panel: "default" };
 
 function load(): Preferences {

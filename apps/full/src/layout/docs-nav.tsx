@@ -1,4 +1,4 @@
-import { Input, Kbd, SegmentedControl } from "halokit";
+import { Input, Kbd, SegmentedControl } from "diakokit";
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { NavLink, useLocation } from "react-router";

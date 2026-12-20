@@ -1,4 +1,4 @@
-import { StatusDot } from "halokit";
+import { StatusDot } from "diakokit";
 
 export default function Tones() {
   return (

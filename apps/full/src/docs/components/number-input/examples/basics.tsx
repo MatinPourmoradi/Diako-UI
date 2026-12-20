@@ -1,4 +1,4 @@
-import { FormField, NumberInput } from "halokit";
+import { FormField, NumberInput } from "diakokit";
 import { useState } from "react";
 
 export default function Basics() {

@@ -1,4 +1,4 @@
-import { IconButton } from "halokit";
+import { IconButton } from "diakokit";
 import { Plus, Trash2 } from "lucide-react";
 
 export default function Variants() {

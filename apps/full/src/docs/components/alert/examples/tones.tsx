@@ -1,4 +1,4 @@
-import { Alert, Button } from "halokit";
+import { Alert, Button } from "diakokit";
 import { useState } from "react";
 
 export default function Tones() {

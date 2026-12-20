@@ -1,4 +1,4 @@
-import { Switch } from "halokit";
+import { Switch } from "diakokit";
 
 export default function Basics() {
   return (

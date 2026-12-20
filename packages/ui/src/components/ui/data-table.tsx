@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/halo-provider.tsx";
+import { useLocale } from "../../lib/diako-provider.tsx";
 import { Checkbox } from "./checkbox.tsx";
 import { EmptyState } from "./empty-state.tsx";
 import { Pagination } from "./pagination.tsx";

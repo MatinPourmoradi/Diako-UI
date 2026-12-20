@@ -1,4 +1,4 @@
-import { Tab, TabList, TabPanel, Tabs } from "halokit";
+import { Tab, TabList, TabPanel, Tabs } from "diakokit";
 
 export default function Pill() {
   return (

@@ -1,4 +1,4 @@
-import { Button, OnboardingChecklist, ToastRegion, useToast } from "halokit";
+import { Button, OnboardingChecklist, ToastRegion, useToast } from "diakokit";
 import { useState } from "react";
 
 const STEPS = [

@@ -1,4 +1,4 @@
-import { SlideToggle } from "halokit";
+import { SlideToggle } from "diakokit";
 import { useState, type ReactNode } from "react";
 
 type PreviewTheme = "page" | "light" | "dark";

@@ -1,4 +1,4 @@
-import { NumberInput } from "halokit";
+import { NumberInput } from "diakokit";
 
 export default function FormatsAndSizes() {
   return (

@@ -1,4 +1,4 @@
-import { Button, IconButton, Input, Tour } from "halokit";
+import { Button, IconButton, Input, Tour } from "diakokit";
 import { Bell, Search } from "lucide-react";
 import { useRef, useState } from "react";
 

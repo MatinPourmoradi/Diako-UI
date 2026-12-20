@@ -1,4 +1,4 @@
-import { Button, Rating } from "halokit";
+import { Button, Rating } from "diakokit";
 import { useState } from "react";
 
 export default function Input() {

@@ -16,7 +16,7 @@ import {
   Topbar,
   Tour,
   type CommandGroup,
-} from "halokit";
+} from "diakokit";
 import {
   Bell,
   LogOut,

@@ -1,4 +1,4 @@
-import { BottomNav } from "halokit";
+import { BottomNav } from "diakokit";
 import { Bell, House, Menu, ShoppingCart, Users } from "lucide-react";
 import { useState } from "react";
 

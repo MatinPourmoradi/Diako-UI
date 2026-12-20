@@ -12,14 +12,14 @@
     "registry": "node scripts/build-registry.ts",
     "create-panel": "node scripts/create-panel.ts",
     "generate": "npm run tokens && npm run docs-data && npm run registry",
-    "dev": "npm run generate && npm run dev -w halokit-docs",
-    "build": "npm run generate && npm run build -w halokit-docs",
+    "dev": "npm run generate && npm run dev -w diakokit-docs",
+    "build": "npm run generate && npm run build -w diakokit-docs",
     "typecheck": "tsc -p tsconfig.json && tsc -p packages/ui && tsc -p apps/full && tsc -p apps/starter && tsc -p apps/demo",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "build:package": "npm run build -w halokit",
+    "build:package": "npm run build -w diakokit",
     "changeset": "changeset",
-    "release": "npm run build -w halokit && changeset publish"
+    "release": "npm run build -w diakokit && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

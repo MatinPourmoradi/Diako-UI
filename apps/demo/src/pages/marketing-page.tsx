@@ -16,7 +16,7 @@ import {
   TopNav,
   useToast,
   type DateRange,
-} from "halokit";
+} from "diakokit";
 import { Mail, MessageCircle, Plus, Smartphone } from "lucide-react";
 import { useRef, useState } from "react";
 import { useFormat } from "../lib/format.ts";

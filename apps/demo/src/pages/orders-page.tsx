@@ -27,7 +27,7 @@ import {
   type AppliedFilter,
   type DataTableColumn,
   type DateRangeValue,
-} from "halokit";
+} from "diakokit";
 import {
   CircleCheck,
   CreditCard,

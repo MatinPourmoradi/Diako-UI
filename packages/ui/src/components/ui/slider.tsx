@@ -2,7 +2,7 @@ import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { useId, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/halo-provider.tsx";
+import { useLocale } from "../../lib/diako-provider.tsx";
 
 export interface SliderProps {
   /** One number, or a [start, end] pair for a range with two thumbs. */

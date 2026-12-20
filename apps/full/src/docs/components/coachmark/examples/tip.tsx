@@ -1,4 +1,4 @@
-import { Button, Coachmark } from "halokit";
+import { Button, Coachmark } from "diakokit";
 import { Download } from "lucide-react";
 import { useRef, useState } from "react";
 

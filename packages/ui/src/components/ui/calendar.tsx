@@ -13,7 +13,7 @@ import {
   type CalendarSystem,
 } from "../../lib/calendar.ts";
 import { cn } from "../../lib/cn.ts";
-import { useLocale } from "../../lib/halo-provider.tsx";
+import { useLocale } from "../../lib/diako-provider.tsx";
 
 export type DateRange = { from: string; to?: string };
 

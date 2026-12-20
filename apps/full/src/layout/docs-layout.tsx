@@ -28,7 +28,7 @@ export function DocsLayout({ toolbar }: { toolbar: ReactNode }) {
           {navOpen ? "Close menu" : "Menu"}
         </button>
         <Link to="/" className="text-h4 text-primary focus-visible:shadow-focus">
-          Halo UI
+          Diako UI
         </Link>
         <div className="flex flex-1 flex-wrap items-center justify-end gap-2">{toolbar}</div>
       </header>

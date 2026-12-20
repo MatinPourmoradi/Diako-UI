@@ -1,4 +1,4 @@
-import { Button, useCountUp } from "halokit";
+import { Button, useCountUp } from "diakokit";
 import { useRef, useState } from "react";
 
 export default function CountUp() {

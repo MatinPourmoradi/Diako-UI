@@ -29,7 +29,7 @@ import {
   ToggleButtonGroup,
   TreeView,
   type TreeNode,
-} from "halokit";
+} from "diakokit";
 import { ArrowDownUp, Info, LayoutGrid, List as ListIcon, PackageSearch, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, Route, Routes } from "react-router";

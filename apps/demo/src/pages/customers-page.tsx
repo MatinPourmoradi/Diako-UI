@@ -12,7 +12,7 @@ import {
   Grid,
   GridItem,
   Input,
-  Link as HaloLink,
+  Link as DiakoLink,
   List,
   ListItem,
   PageHeader,
@@ -26,7 +26,7 @@ import {
   TimelineItem,
   UserCell,
   type DataTableColumn,
-} from "halokit";
+} from "diakokit";
 import { Calendar, Home, Mail, MapPin, Search, ShoppingBag, Star, Truck } from "lucide-react";
 import { useState } from "react";
 import { Link, Route, Routes, useParams } from "react-router";
@@ -245,7 +245,7 @@ function CustomerProfile() {
                     content: (
                       <>
                         Export or delete this customer's data from{" "}
-                        <HaloLink render={<Link to="/settings" />}>Settings</HaloLink>.
+                        <DiakoLink render={<Link to="/settings" />}>Settings</DiakoLink>.
                       </>
                     ),
                   },

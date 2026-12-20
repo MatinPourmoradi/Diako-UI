@@ -27,7 +27,7 @@ import {
   TagInput,
   Textarea,
   useToast,
-} from "halokit";
+} from "diakokit";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { CATEGORIES, products } from "../data/shop.ts";

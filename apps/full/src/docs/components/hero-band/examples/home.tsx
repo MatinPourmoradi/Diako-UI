@@ -1,4 +1,4 @@
-import { CtaButton, HeroBand, RingButton } from "halokit";
+import { CtaButton, HeroBand, RingButton } from "diakokit";
 import { Bell, Plus } from "lucide-react";
 
 export default function Home() {

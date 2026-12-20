@@ -1,4 +1,4 @@
-import { Avatar, IconButton, TopNav } from "halokit";
+import { Avatar, IconButton, TopNav } from "diakokit";
 import { Bell } from "lucide-react";
 
 export default function Portal() {
@@ -8,7 +8,7 @@ export default function Portal() {
         brand={
           <>
             <span className="size-6 shrink-0 rounded-full border-6 border-current" />
-            <span>Halo</span>
+            <span>Diako</span>
           </>
         }
         items={[

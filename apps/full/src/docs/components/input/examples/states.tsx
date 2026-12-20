@@ -1,4 +1,4 @@
-import { Input } from "halokit";
+import { Input } from "diakokit";
 
 export default function States() {
   return (

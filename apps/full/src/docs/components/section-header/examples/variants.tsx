@@ -1,4 +1,4 @@
-import { Button, DropdownMenu, IconButton, SectionHeader } from "halokit";
+import { Button, DropdownMenu, IconButton, SectionHeader } from "diakokit";
 import { Ellipsis, Plus } from "lucide-react";
 
 export default function Variants() {

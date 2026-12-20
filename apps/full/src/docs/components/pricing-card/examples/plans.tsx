@@ -1,4 +1,4 @@
-import { Badge, PricingCard, SegmentedControl } from "halokit";
+import { Badge, PricingCard, SegmentedControl } from "diakokit";
 import { useState } from "react";
 
 export default function Plans() {

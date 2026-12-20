@@ -1,4 +1,4 @@
-import { Button, FormField, Input, InputGroup, InputGroupAddon, NumberInput, Select } from "halokit";
+import { Button, FormField, Input, InputGroup, InputGroupAddon, NumberInput, Select } from "diakokit";
 import { useState } from "react";
 
 const currencies = [
@@ -18,7 +18,7 @@ export default function Parts() {
           <InputGroup>
             <InputGroupAddon>https://</InputGroupAddon>
             <Input placeholder="acme" />
-            <InputGroupAddon>.halo.app</InputGroupAddon>
+            <InputGroupAddon>.diako.app</InputGroupAddon>
           </InputGroup>
         </div>
       </FormField>

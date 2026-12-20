@@ -1,4 +1,4 @@
-import { SlideToggle } from "halokit";
+import { SlideToggle } from "diakokit";
 import { useState } from "react";
 
 const PERIODS = [

@@ -24,12 +24,12 @@ export default defineConfig({
     },
   },
   resolve: {
-    // Use the workspace halokit's src/, not a built dist/: JS through the "halokit-source" export condition,
+    // Use the workspace diakokit's src/, not a built dist/: JS through the "diakokit-source" export condition,
     // CSS through aliases (CSS resolvers ignore custom conditions).
-    conditions: ["halokit-source", ...defaultClientConditions],
+    conditions: ["diakokit-source", ...defaultClientConditions],
     alias: [
-      { find: /^halokit\/(globals|tokens\.vars)\.css$/, replacement: ui("styles/$1.css") },
-      { find: /^halokit\/themes\/(.+)$/, replacement: ui("themes/$1") },
+      { find: /^diakokit\/(globals|tokens\.vars)\.css$/, replacement: ui("styles/$1.css") },
+      { find: /^diakokit\/themes\/(.+)$/, replacement: ui("themes/$1") },
     ],
   },
 });

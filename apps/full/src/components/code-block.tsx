@@ -48,7 +48,7 @@ function CopyButton({ code }: { code: string }) {
 }
 
 /**
- * Source code for the docs: a header with the language (or a label) and Copy, syntax colours from Halo
+ * Source code for the docs: a header with the language (or a label) and Copy, syntax colours from Diako
  * tokens with line numbers, and long blocks collapsed to 16 lines. Always LTR, in every locale; Copy always
  * copies the whole code.
  */

@@ -15,7 +15,7 @@ export interface PromoTileProps {
   className?: string;
 }
 
-/** The Halo pill pattern; static, at inline-end, mirrored in RTL. */
+/** The Diako pill pattern; static, at inline-end, mirrored in RTL. */
 function PillPattern() {
   const pills = [
     [20, 12, 90],

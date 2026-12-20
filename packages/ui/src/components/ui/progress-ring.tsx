@@ -2,7 +2,7 @@ import { useRef, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { useSize } from "./chart-kit.tsx";
 import { formatPercent } from "../../lib/format.ts";
-import { useLocale } from "../../lib/halo-provider.tsx";
+import { useLocale } from "../../lib/diako-provider.tsx";
 import { useSeen } from "../../lib/motion.ts";
 
 export interface ProgressRingProps {

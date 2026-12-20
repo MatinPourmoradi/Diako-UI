@@ -1,4 +1,4 @@
-import { Button, IconButton, Tooltip } from "halokit";
+import { Button, IconButton, Tooltip } from "diakokit";
 import { Info } from "lucide-react";
 
 export default function Delays() {

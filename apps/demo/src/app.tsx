@@ -1,4 +1,4 @@
-import { HaloProvider, ToastRegion } from "halokit";
+import { DiakoProvider, ToastRegion } from "diakokit";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { PreferenceContext, usePreferenceState } from "./hooks/use-preferences.ts";
 import { PanelLayout } from "./layout/panel-layout.tsx";
@@ -12,7 +12,7 @@ export function App() {
 
   return (
     <PreferenceContext value={state}>
-      <HaloProvider theme={preferences.theme} locale={preferences.locale}>
+      <DiakoProvider theme={preferences.theme} locale={preferences.locale}>
         <ToastRegion>
           <BrowserRouter>
             <Routes>
@@ -30,7 +30,7 @@ export function App() {
             </Routes>
           </BrowserRouter>
         </ToastRegion>
-      </HaloProvider>
+      </DiakoProvider>
     </PreferenceContext>
   );
 }

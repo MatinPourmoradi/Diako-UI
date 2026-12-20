@@ -23,7 +23,7 @@ import {
   TileLabel,
   WaveBars,
   useToast,
-} from "halokit";
+} from "diakokit";
 import {
   ArrowUpRight,
   BarChart3,

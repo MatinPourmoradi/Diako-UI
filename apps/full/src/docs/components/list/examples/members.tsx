@@ -1,4 +1,4 @@
-import { Avatar, Badge, List, ListItem } from "halokit";
+import { Avatar, Badge, List, ListItem } from "diakokit";
 
 const members = [
   { name: "Sara Ahmadi", email: "sara@northwind.io", role: "Owner" },

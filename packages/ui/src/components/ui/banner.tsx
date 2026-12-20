@@ -28,7 +28,7 @@ const TONE = {
   danger: "bg-danger text-on-danger",
 } as const;
 
-const STORAGE_PREFIX = "halo-banner-dismissed:";
+const STORAGE_PREFIX = "diako-banner-dismissed:";
 
 function wasDismissed(key: string | undefined) {
   if (!key) return false;

@@ -1,4 +1,4 @@
-import { CommandPalette, CommandPaletteTrigger, type CommandItem } from "halokit";
+import { CommandPalette, CommandPaletteTrigger, type CommandItem } from "diakokit";
 import { useState } from "react";
 
 const icon = (d: string) => (

@@ -1,0 +1,31 @@
+<!-- @dsCard group="Layout" height=780 -->
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../tokens.vars.css"><link rel="stylesheet" href="../../components.css"><title>AuthCard</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet"><style>html,body{margin:0}body{padding:24px;background:var(--bg-surface)}
+.pv-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pv-stack{display:grid;gap:16px;align-content:start}
+.pv-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.pv-label{margin:0 0 12px;font:500 11px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+[dir=rtl] .pv-label{letter-spacing:0;font-family:var(--font-fa)}
+.pv-cols+.pv-label,.pv-frame+.pv-label{margin-block-start:28px}
+.pv-frame{border:1px solid var(--border-subtle);border-radius:var(--radius-lg);overflow:hidden;margin-block-end:24px}
+.pv-states{display:grid;grid-template-columns:repeat(6,max-content);gap:12px 20px;align-items:center;justify-items:start}
+.pv-states--4{grid-template-columns:repeat(4,minmax(0,1fr));justify-items:stretch}
+.pv-states>span{font:500 11px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}</style></head>
+<body class="hl-root">
+<div class="pv-cols"><section dir="ltr" lang="en"><p class="pv-label">LTR · English</p><div class="hl-auth"><div class="hl-sidebar__brand" style="padding:0"><i class="hl-sidebar__mark"></i><span>Diako</span></div>
+<div class="hl-auth__head"><h1 class="hl-auth__title">Sign in to your panel</h1><p class="hl-auth__desc">Use your work email to continue.</p></div>
+<form class="hl-auth__form"><label class="hl-field"><span class="hl-field__label">Email</span><span class="hl-input hl-input--lg"><svg class="hl-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input dir="ltr" placeholder="name@company.com"></span></label>
+<label class="hl-field"><span class="hl-field__label">Password</span><span class="hl-input hl-input--lg"><svg class="hl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 017 0v3"/></svg><input dir="ltr" type="password" value="password"><button type="button" class="hl-btn hl-btn--ghost hl-btn--icon hl-btn--sm" aria-label="Show password"><svg class="hl-icon hl-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.500"/></svg></button></span></label>
+<div class="hl-auth__row"><label class="hl-check"><input type="checkbox" checked><span class="hl-check__box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="hl-check__text">Remember me</span></label><a class="hl-link" href="#">Forgot password?</a></div>
+<button type="button" class="hl-btn hl-btn--lg hl-btn--block">Sign in</button></form>
+<div class="hl-divider">or</div><button class="hl-btn hl-btn--secondary hl-btn--lg hl-btn--block"><svg class="hl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6z"/></svg>Continue with SSO</button>
+<p class="hl-auth__foot">New here? <a class="hl-link" href="#">Request access</a></p></div></section><section dir="rtl" lang="fa"><p class="pv-label">RTL · فارسی</p><div class="hl-auth"><div class="hl-sidebar__brand" style="padding:0"><i class="hl-sidebar__mark"></i><span>Diako</span></div>
+<div class="hl-auth__head"><h1 class="hl-auth__title">ورود به پنل</h1><p class="hl-auth__desc">با ایمیل کاری خود وارد شوید.</p></div>
+<form class="hl-auth__form"><label class="hl-field"><span class="hl-field__label">ایمیل</span><span class="hl-input hl-input--lg"><svg class="hl-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input dir="ltr" placeholder="name@company.com"></span></label>
+<label class="hl-field"><span class="hl-field__label">رمز عبور</span><span class="hl-input hl-input--lg"><svg class="hl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 017 0v3"/></svg><input dir="ltr" type="password" value="password"><button type="button" class="hl-btn hl-btn--ghost hl-btn--icon hl-btn--sm" aria-label="نمایش رمز"><svg class="hl-icon hl-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.500"/></svg></button></span></label>
+<div class="hl-auth__row"><label class="hl-check"><input type="checkbox" checked><span class="hl-check__box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="hl-check__text">مرا به خاطر بسپار</span></label><a class="hl-link" href="#">فراموشی رمز</a></div>
+<button type="button" class="hl-btn hl-btn--lg hl-btn--block">ورود</button></form>
+<div class="hl-divider">یا</div><button class="hl-btn hl-btn--secondary hl-btn--lg hl-btn--block"><svg class="hl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6z"/></svg>ورود با SSO</button>
+<p class="hl-auth__foot">حساب ندارید؟ <a class="hl-link" href="#">درخواست دسترسی</a></p></div></section></div>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { Button, ErrorState } from "halokit";
+import { Button, ErrorState } from "diakokit";
 import { Link } from "react-router";
 
 export function NotFoundPage() {

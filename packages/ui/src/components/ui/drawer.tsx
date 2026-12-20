@@ -1,7 +1,7 @@
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
-import { useDirection } from "../../lib/halo-provider.tsx";
+import { useDirection } from "../../lib/diako-provider.tsx";
 import { OverlayHeader, backdropClass, footerClass, surfaceClass } from "./overlay.tsx";
 
 export interface DrawerProps {

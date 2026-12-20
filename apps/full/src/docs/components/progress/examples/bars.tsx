@@ -1,4 +1,4 @@
-import { Button, Progress } from "halokit";
+import { Button, Progress } from "diakokit";
 import { useState } from "react";
 
 export default function Bars() {

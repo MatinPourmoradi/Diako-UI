@@ -1,4 +1,4 @@
-import { Card, Skeleton } from "halokit";
+import { Card, Skeleton } from "diakokit";
 
 export default function LoadingCard() {
   // Lay skeletons out like the real content; the container says it is busy.

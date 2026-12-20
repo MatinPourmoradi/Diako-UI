@@ -1,4 +1,4 @@
-import { DonutChart } from "halokit";
+import { DonutChart } from "diakokit";
 
 export default function Folded() {
   return (

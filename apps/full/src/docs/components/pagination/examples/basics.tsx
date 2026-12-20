@@ -1,4 +1,4 @@
-import { Pagination } from "halokit";
+import { Pagination } from "diakokit";
 import { useState } from "react";
 
 export default function Basics() {
