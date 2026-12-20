@@ -113,16 +113,16 @@ const STATUSES: OrderStatus[] = [
   "refunded",
 ];
 
-/** 90 days of orders, newest first. */
-export const orders: Order[] = Array.from({ length: 420 }, (_, i) => {
+/** 180 days of orders, newest first: the 90-day view has a previous period to compare with. */
+export const orders: Order[] = Array.from({ length: 840 }, (_, i) => {
   const product = pick(products);
   const quantity = 1 + Math.floor(random() * 3);
-  const age = Math.floor(random() * 90);
+  const age = Math.floor(random() * 180);
   // Recent orders are still on their way.
   const status: OrderStatus =
     age < 2 ? pick(["pending", "paid"]) : age < 6 ? pick(["paid", "shipped"]) : pick(STATUSES);
   return {
-    id: `#${5800 - i}`,
+    id: `#${6200 - i}`,
     customer: pick(customers),
     product,
     quantity,

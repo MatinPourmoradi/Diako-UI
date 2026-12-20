@@ -29,7 +29,7 @@ export interface SidebarProps { /** Brand slot (logo + name). */ brand?: React.R
 export interface SidebarSectionProps { /** Overline label; hidden when collapsed. */ label?: string; children: React.ReactNode; }
 export interface NavItemProps { href?: string; icon?: React.ReactNode; label: string; /** Marks the current page (aria-current). */ active?: boolean; /** Count or status at inline-end. */ badge?: React.ReactNode;
   disabled?: boolean; /** Nested items; renders a collapsible group. */ children?: React.ReactNode; defaultOpen?: boolean; }
-export interface TopbarProps { /** inline-start slot: sidebar toggle, search or breadcrumb. */ start?: React.ReactNode; /** inline-end slot: context switcher, icon buttons, avatar. */ end?: React.ReactNode; sticky?: boolean; }
+export interface TopbarProps { /** inline-start slot: sidebar toggle, search or breadcrumb. */ start?: React.ReactNode; /** inline-end slot: context switcher, icon buttons, avatar. */ end?: React.ReactNode; sticky?: boolean; /** While sticky, content under the bar fades into the page colour. Default true. */ scrim?: boolean; }
 export interface ContextSwitcherProps { icon?: React.ReactNode; value: string; options: { value: string; label: string }[]; onChange: (value: string) => void; }
 export interface PageHeaderProps { title: string; description?: React.ReactNode; breadcrumb?: React.ReactNode; /** Buttons at inline-end; at most one primary. */ actions?: React.ReactNode; /** Drop the bottom hairline (when Tabs follow). */ plain?: boolean; }
 
@@ -114,7 +114,7 @@ type Item<T extends string = string> = { value: T; label: string; icon?: React.R
 export interface TopNavProps { brand?: React.ReactNode; items: { href: string; label: string; active?: boolean }[]; end?: React.ReactNode; align?: "center" | "start"; }
 export interface SideTabsProps { items: (Item & { href?: string; /** Router link element. */ render?: React.ReactElement })[]; value: string; /** In-page sections without URLs: items become buttons. */ onValueChange?: (value: string) => void; "aria-label": string; /** Default true, from 768px. */ sticky?: boolean; className?: string; }
 export interface GridProps extends React.HTMLAttributes<HTMLDivElement> { /** auto = equal cards that wrap (min 240px). */ columns?: 12 | "auto"; }
-export interface GridItemProps extends React.HTMLAttributes<HTMLDivElement> { span?: 3 | 4 | 6 | 8 | 9 | 12; }
+export interface GridItemProps extends React.HTMLAttributes<HTMLDivElement> { span?: 3 | 4 | 6 | 8 | 9 | 12; /** Columns below bp-md; 6 = two side by side (KPI rows 2 × 2). Default 12. */ mobileSpan?: 6 | 12; }
 export interface DividerProps { orientation?: "horizontal" | "vertical"; label?: React.ReactNode; }
 export interface SectionHeaderProps { title: string; description?: React.ReactNode; actions?: React.ReactNode; }
 export interface FilterBarProps { filters: { id: string; field: string; value: string }[]; onRemove: (id: string) => void; /** Fields offered by the dashed chip menu. */ fields?: { id: string; label: string }[]; /** fieldId from fields, or none: open your own picker. */ onAdd?: (fieldId?: string) => void; /** Shown at two or more filters. */ onClear?: () => void; /** Sort and view controls. */ end?: React.ReactNode; label?: string; addLabel?: string; clearLabel?: string; className?: string; }

@@ -120,23 +120,28 @@ export function AppShell({
         <div
           className={cn(
             "flex min-w-0 flex-1 flex-col",
-            inset && "overflow-hidden rounded-overlay bg-surface",
+            inset && "overflow-hidden rounded-overlay bg-surface [--topbar-scrim:var(--color-surface)]",
           )}
         >
           <div
             className={cn(
-              "flex min-h-0 flex-1 flex-col gap-(--gap-bento) overflow-y-auto p-(--gap-bento)",
+              "relative flex min-h-0 flex-1 flex-col gap-(--gap-bento) overflow-y-auto p-(--gap-bento)",
               !inset && (end ? "lg:pe-0" : "lg:ps-0"),
             )}
           >
-            {topbar}
-            <main
-              id={mainId}
-              tabIndex={-1}
-              className="mx-auto grid w-full max-w-(--content-max) flex-1 content-start gap-(--gap-bento) outline-none"
-            >
-              {children}
-            </main>
+            {/* The topbar shares the content's max width, so their edges line up at any width (a collapsed
+                sidebar leaves the column wider than content-max). This wrapper spans the whole scroll height,
+                so the topbar stays sticky inside it. */}
+            <div className="mx-auto flex w-full max-w-(--content-max) flex-1 flex-col gap-(--gap-bento)">
+              {topbar}
+              <main
+                id={mainId}
+                tabIndex={-1}
+                className="grid w-full flex-1 content-start gap-(--gap-bento) outline-none"
+              >
+                {children}
+              </main>
+            </div>
           </div>
           {bottomNav && <div className="shrink-0 sm:hidden">{bottomNav}</div>}
         </div>

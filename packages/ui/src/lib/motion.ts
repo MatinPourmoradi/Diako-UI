@@ -160,11 +160,14 @@ export function useCountUp(ref: RefObject<HTMLElement | null>, value: number, op
       const { gsap } = await import("gsap");
       if (cancelled) return;
       tweening.current = true;
+      // First view: a quick expo burst. A later change rolls slower and evenly, so the digits can be read
+      // ticking over (MOTION.md: duration-slower × 1.5, ease-standard).
+      const change = shown.current !== null;
       const state = { n: shown.current ?? 0 };
       const tween = gsap.to(state, {
         n: value,
-        duration: duration ?? motionTokens().duration.slower / 1000,
-        ease: GSAP_EASE.expo,
+        duration: duration ?? (motionTokens().duration.slower * (change ? 1.5 : 1)) / 1000,
+        ease: change ? GSAP_EASE.standard : GSAP_EASE.expo,
         onUpdate: () => write(state.n),
         onComplete: () => {
           tweening.current = false;
@@ -175,6 +178,8 @@ export function useCountUp(ref: RefObject<HTMLElement | null>, value: number, op
       stop = () => {
         tween.kill();
         tweening.current = false;
+        // Interrupted by a new value: the next count starts from the number on screen, not the old target.
+        shown.current = state.n;
       };
     };
 
