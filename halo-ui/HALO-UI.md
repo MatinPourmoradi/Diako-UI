@@ -410,15 +410,26 @@ const button = cva(
   },
 );
 
-export function Button({ ref, render, variant, size, block, loading = false, className, ...props }: ButtonProps) {
-  const state = { disabled: Boolean(props.disabled), loading };
+export function Button({ ref, render, variant, size, block, loading = false, disabled = false, type, onClick, className, ...props }: ButtonProps) {
+  const isNativeButton = render === undefined;
+  const inactive = loading || disabled;
+  // A disabled native button leaves the tab order; a loading one keeps focus and is only aria-disabled.
+  const nativeDisabled = isNativeButton && disabled;
   return useRender({
     defaultTagName: "button",
     render,
     ref,
-    state,
+    state: { disabled, loading },
     props: mergeProps<"button">(
-      { className: cn(button({ variant, size, block }), className), "data-loading": loading || undefined, "aria-busy": loading || undefined },
+      {
+        className: cn(button({ variant, size, block }), className),
+        type: isNativeButton ? (type ?? "button") : type, // never submits a form by accident
+        disabled: nativeDisabled || undefined,
+        "aria-disabled": (inactive && !nativeDisabled) || undefined,
+        "aria-busy": loading || undefined,
+        "data-loading": loading || undefined,
+        onClick: (event) => (inactive ? event.preventDefault() : onClick?.(event)),
+      },
       props,
     ),
   });
@@ -1698,7 +1709,7 @@ Reference markup: `components/Topbar/preview.html`
 
 ### PageHeader
 
-Title, one-line description and page actions, closed by a hairline.
+Title, one-line description and page actions, on a quiet tile.
 
 **When to use.** First child of `.hl-shell__content` on every page.
 
