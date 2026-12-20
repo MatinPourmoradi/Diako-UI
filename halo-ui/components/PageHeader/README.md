@@ -1,6 +1,6 @@
 # PageHeader
 
-Title, one-line description and page actions, closed by a hairline.
+Title, one-line description and page actions, on a quiet tile.
 
 **When to use.** First child of `.hl-shell__content` on every page.
 

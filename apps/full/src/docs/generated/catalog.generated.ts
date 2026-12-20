@@ -499,7 +499,7 @@ export const catalog: CatalogEntry[] = [
     "name": "PageHeader",
     "slug": "page-header",
     "group": "Layout",
-    "summary": "Title, one-line description and page actions, closed by a hairline.",
+    "summary": "Title, one-line description and page actions, on a quiet tile.",
     "sections": {
       "When to use": "First child of `.hl-shell__content` on every page.",
       "Anatomy": "`.hl-page-header` > `.hl-page-header__text` (`__title`, `__desc`) + `.hl-page-header__actions`",
