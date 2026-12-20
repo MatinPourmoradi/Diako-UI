@@ -4,7 +4,7 @@
 
 - `GridItem` gains `mobileSpan` (6 | 12): a KPI row reads 2 × 2 on phones.
 - `Topbar` gains `scrim` (default true): while sticky, content scrolling under the bar fades into the page colour (solid at the top edge, clear at the bar's bottom).
-- MOTION.md: a figure whose value changes counts from the old value over `duration-slower` × 1.5 with `ease-standard`, so the digits read as ticking; the first-view count keeps `ease-expo`. LineChart lines glide to new data the same way (resampled to the new length; the value range eases too).
+- MOTION.md: a figure whose value changes counts from the old value over `duration-slower` × 1.5 with `ease-standard`, so the digits read as ticking; the first-view count keeps `ease-expo`.
 - AppShell: the topbar shares the content column's max width, so their edges line up at any width.
 
 ## v3.2.1 — two leftovers fixed
