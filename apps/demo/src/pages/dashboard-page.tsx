@@ -137,15 +137,13 @@ export function DashboardPage() {
         </GridItem>
         <GridItem span={4}>
           <Card title="Sales by category">
-            <div className="grid flex-1 place-items-center">
-              <DonutChart
-                aria-label="Revenue by category"
-                parts={byCategory}
-                total={format.money(revenue)}
-                totalLabel="Revenue"
-                formatValue={(v) => format.money(v)}
-              />
-            </div>
+            <DonutChart
+              aria-label="Revenue by category"
+              parts={byCategory}
+              total={format.money(revenue)}
+              totalLabel="Revenue"
+              formatValue={(v) => format.money(v)}
+            />
           </Card>
         </GridItem>
 

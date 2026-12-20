@@ -123,7 +123,7 @@ export function InsightsPage() {
         <BentoItem colSpan={4}>
           <Tile tone="ink">
             <TileHead icon={<Users />} title="Returning customers" />
-            <Figure value={returning} size="xl" animate />
+            <Figure value={returning} size="xl" animate className="mt-auto" />
             <TileLabel>ordered three times or more</TileLabel>
           </Tile>
         </BentoItem>

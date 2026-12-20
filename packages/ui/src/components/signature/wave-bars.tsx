@@ -46,7 +46,7 @@ export function WaveBars({
       dir="ltr"
       data-reveal="pending"
       data-reveal-style="grow"
-      className={cn("flex h-18 items-center justify-between gap-1.25", className)}
+      className={cn("flex min-h-18 flex-1 items-center justify-between gap-1.25", className)}
     >
       {data.map((value, index) => (
         <i
@@ -55,7 +55,7 @@ export function WaveBars({
           data-on={isHighlighted(index, highlight) || undefined}
           style={{ blockSize: `${Math.max(0.08, Math.min(1, value / scale)) * 100}%` }}
           className={cn(
-            "max-w-1.5 flex-1 rounded-full bg-(--mark-off,var(--chart-bar-muted))",
+            "max-w-2 flex-1 rounded-full bg-(--mark-off,var(--chart-bar-muted))",
             "transition-colors duration-(--duration-fast) hover:bg-(--mark-on,var(--chart-1))",
             "data-on:bg-(--mark-on,var(--chart-1))",
           )}

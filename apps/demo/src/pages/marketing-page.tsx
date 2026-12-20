@@ -19,6 +19,7 @@ import {
 } from "halokit";
 import { Mail, MessageCircle, Plus, Smartphone } from "lucide-react";
 import { useRef, useState } from "react";
+import { useFormat } from "../lib/format.ts";
 
 const SNIPPET = `<script src="https://cdn.northwind.shop/buy-button.js" defer></script>
 <northwind-buy product="P-203" theme="auto"></northwind-buy>`;
@@ -30,7 +31,11 @@ interface Campaign {
   sent: number;
 }
 
+/** People on the mailing list. */
+const AUDIENCE = 4_200;
+
 export function MarketingPage() {
+  const format = useFormat();
   const toast = useToast();
   const newRef = useRef<HTMLButtonElement>(null);
   const [hint, setHint] = useState(() => localStorage.getItem("demo-campaign-hint") === null);
@@ -83,17 +88,25 @@ export function MarketingPage() {
       <Grid>
         <GridItem span={8}>
           <Card title="Campaigns" description="How far each one has gone out">
-            <div className="grid gap-5">
-              {campaigns.map((c) => (
-                <Progress
-                  key={c.id}
-                  label={`${c.name} · ${c.channel.toUpperCase()}`}
-                  value={c.sent}
-                  showValue
-                  tone={c.sent === 100 ? "success" : "brand"}
-                />
-              ))}
-            </div>
+            {/* Equal rows split the card's height, so the list fills it at any size. */}
+            <ul className="m-0 grid flex-1 list-none auto-rows-fr divide-y divide-subtle p-0">
+              {campaigns.map((c) => {
+                const reached = Math.round((AUDIENCE * c.sent) / 100);
+                return (
+                  <li key={c.id} className="flex flex-col justify-center gap-2 py-3">
+                    <Progress
+                      label={`${c.name} · ${c.channel.toUpperCase()}`}
+                      value={c.sent}
+                      showValue
+                      tone={c.sent === 100 ? "success" : "brand"}
+                    />
+                    <p className="text-body-sm text-muted">
+                      {format.count(reached)} reached · {format.count(Math.round(reached * 0.38))} opened
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
           </Card>
         </GridItem>
         <GridItem span={4}>

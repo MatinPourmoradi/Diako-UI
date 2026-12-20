@@ -2962,7 +2962,9 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "gauge"
     ],
     "files": [
-      "components/ui/gauge.tsx"
+      "components/ui/gauge.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2976,7 +2978,9 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "gauge"
     ],
     "files": [
-      "components/ui/gauge.tsx"
+      "components/ui/gauge.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2990,7 +2994,9 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "gauge"
     ],
     "files": [
-      "components/ui/gauge.tsx"
+      "components/ui/gauge.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -3004,7 +3010,9 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "progress-ring"
     ],
     "files": [
-      "components/ui/progress-ring.tsx"
+      "components/ui/progress-ring.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -3018,7 +3026,9 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "progress-ring"
     ],
     "files": [
-      "components/ui/progress-ring.tsx"
+      "components/ui/progress-ring.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -3386,6 +3396,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/tooltip.tsx",
       "components/ui/unread-dot.tsx",
       "components/ui/progress-ring.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx",
       "components/ui/status-icons.tsx"
     ],
     "dependencies": [
@@ -3408,6 +3420,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/tooltip.tsx",
       "components/ui/unread-dot.tsx",
       "components/ui/progress-ring.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx",
       "components/ui/status-icons.tsx"
     ],
     "dependencies": [
@@ -3430,6 +3444,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/tooltip.tsx",
       "components/ui/unread-dot.tsx",
       "components/ui/progress-ring.tsx",
+      "components/ui/chart-kit.tsx",
+      "components/ui/table.tsx",
       "components/ui/status-icons.tsx"
     ],
     "dependencies": [

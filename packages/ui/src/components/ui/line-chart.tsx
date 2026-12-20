@@ -12,7 +12,7 @@ import {
   MAX_SERIES,
   niceTicks,
   SERIES,
-  useWidth,
+  useSize,
 } from "./chart-kit.tsx";
 
 export interface LineChartSeries {
@@ -32,7 +32,7 @@ export interface LineChartProps {
   /** Monotone curves that never overshoot the data. Turn off for data with real spikes. Default true. */
   smooth?: boolean;
   formatValue?: (value: number) => string;
-  /** Plot height in px. Default 240. */
+  /** Least plot height in px; in a taller card the chart grows to fill it. Default 240. */
   height?: number;
   /** One-line trend summary. */
   "aria-label": string;
@@ -55,7 +55,7 @@ export function LineChart({
   series: allSeries,
   smooth = true,
   formatValue,
-  height = 240,
+  height: minHeight = 240,
   "aria-label": ariaLabel,
   tableLabel = "View as table",
   chartLabel = "View as chart",
@@ -64,7 +64,8 @@ export function LineChart({
   const locale = useLocale();
   const series = allSeries.slice(0, MAX_SERIES);
   const plotRef = useRef<HTMLDivElement>(null);
-  const width = useWidth(plotRef);
+  const [width, boxHeight] = useSize(plotRef);
+  const height = Math.max(minHeight, boxHeight);
   const seen = useSeen(plotRef);
   const [hidden, setHidden] = useState<string[]>([]);
   const [hover, setHover] = useState<number | null>(null);
@@ -127,7 +128,7 @@ export function LineChart({
     <>
       <svg
         width={width}
-        height={height}
+        height={minHeight}
         className="block touch-pan-y overflow-visible"
         onPointerMove={(event) => onMove(event.clientX)}
         onPointerDown={(event) => onMove(event.clientX)}
@@ -207,7 +208,7 @@ export function LineChart({
       plotRef={plotRef}
       label={ariaLabel}
       plot={plot}
-      height={height}
+      height={minHeight}
       legend={
         series.length > 1 ? (
           <ChartLegend

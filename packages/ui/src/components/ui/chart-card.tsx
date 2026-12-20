@@ -5,7 +5,7 @@ import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
 import { useLocale } from "../../lib/halo-provider.tsx";
 import { useSeen } from "../../lib/motion.ts";
-import { ChartFrame, ChartTooltip, curve, labelStep, niceTicks, useWidth } from "./chart-kit.tsx";
+import { ChartFrame, ChartTooltip, curve, labelStep, niceTicks, useSize } from "./chart-kit.tsx";
 import { EmptyState } from "./empty-state.tsx";
 import { SegmentedControl } from "./segmented-control.tsx";
 import { Skeleton } from "./skeleton.tsx";
@@ -63,7 +63,7 @@ export interface ChartCardProps {
   formatValue?: (value: number) => string;
   /** Axis and tooltip text for an x value. Dates default to a short month and day in the locale. */
   formatX?: (x: ChartCardX) => string;
-  /** Plot height in px. Default 220. */
+  /** Least plot height in px; grows to fill a taller container. Default 220. */
   height?: number;
   /** One-line trend summary. */
   "aria-label": string;
@@ -110,7 +110,7 @@ export function ChartCard({
   emptyDescription,
   formatValue,
   formatX,
-  height = 220,
+  height: minHeight = 220,
   "aria-label": ariaLabel,
   tableLabel = "View as table",
   chartLabel = "View as chart",
@@ -118,7 +118,8 @@ export function ChartCard({
 }: ChartCardProps) {
   const locale = useLocale();
   const plotRef = useRef<HTMLDivElement>(null);
-  const width = useWidth(plotRef, 640);
+  const [width, boxHeight] = useSize(plotRef, 640);
+  const height = Math.max(minHeight, boxHeight);
   const seen = useSeen(plotRef);
   const [innerFocus, setInnerFocus] = useState(focusedSeriesId);
   const [hover, setHover] = useState<number | null>(null);
@@ -428,7 +429,7 @@ export function ChartCard({
       label={ariaLabel}
       plot={
         loading ? (
-          <Skeleton shape="block" height={height} />
+          <Skeleton shape="block" height={minHeight} />
         ) : n === 0 ? (
           <div className="grid h-full place-items-center">
             <EmptyState title={emptyTitle} description={emptyDescription} />
@@ -438,7 +439,7 @@ export function ChartCard({
         )
       }
       below={!loading && below}
-      height={height}
+      height={minHeight}
       legend={rangeSwitch || undefined}
       table={{
         columns: ["", ...[focused, ...others].flatMap((s) => (s ? [s.label] : []))],
