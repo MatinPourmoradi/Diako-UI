@@ -1,0 +1,36 @@
+import { HaloProvider, ToastRegion } from "halokit";
+import { BrowserRouter, Route, Routes } from "react-router";
+import { PreferenceContext, usePreferenceState } from "./hooks/use-preferences.ts";
+import { PanelLayout } from "./layout/panel-layout.tsx";
+import { pages } from "./nav.tsx";
+import { NotFoundPage } from "./pages/not-found-page.tsx";
+import { SignInPage } from "./pages/sign-in-page.tsx";
+
+export function App() {
+  const state = usePreferenceState();
+  const [preferences] = state;
+
+  return (
+    <PreferenceContext value={state}>
+      <HaloProvider theme={preferences.theme} locale={preferences.locale}>
+        <ToastRegion>
+          <BrowserRouter>
+            <Routes>
+              <Route path="sign-in" element={<SignInPage />} />
+              <Route element={<PanelLayout />}>
+                {pages.map(({ path, page: Page }) =>
+                  path === "" ? (
+                    <Route key="home" index element={<Page />} />
+                  ) : (
+                    <Route key={path} path={`${path}/*`} element={<Page />} />
+                  ),
+                )}
+                <Route path="*" element={<NotFoundPage />} />
+              </Route>
+            </Routes>
+          </BrowserRouter>
+        </ToastRegion>
+      </HaloProvider>
+    </PreferenceContext>
+  );
+}
