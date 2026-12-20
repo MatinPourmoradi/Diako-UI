@@ -1,4 +1,4 @@
-import { Button, Card, EmptyState } from "halokit";
+import { Button, Card, EmptyState } from "diakokit";
 import { Inbox, SearchX } from "lucide-react";
 
 export default function States() {

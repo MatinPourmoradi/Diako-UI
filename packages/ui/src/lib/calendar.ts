@@ -3,7 +3,7 @@
  * comes from Intl.DateTimeFormat. Days are UTC epoch-day integers (0 = 1970-01-01), so time zones and DST
  * never shift a date. Values in and out are ISO "YYYY-MM-DD" strings (always Gregorian).
  */
-import type { Locale } from "./halo-provider.tsx";
+import type { Locale } from "./diako-provider.tsx";
 
 export type CalendarSystem = "gregory" | "persian";
 
@@ -105,7 +105,7 @@ export function fromParts({ year, month, day }: DateParts, system: CalendarSyste
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** The Intl tag for a Halo locale shown in a given calendar (fa → Persian digits). */
+/** The Intl tag for a Diako locale shown in a given calendar (fa → Persian digits). */
 export function calendarTag(locale: Locale, system: CalendarSystem): string {
   return `${locale === "fa" ? "fa-IR" : "en-US"}-u-ca-${system}`;
 }

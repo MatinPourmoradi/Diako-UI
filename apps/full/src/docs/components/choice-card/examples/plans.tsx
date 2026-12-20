@@ -1,4 +1,4 @@
-import { Badge, ChoiceCard, ChoiceCardGroup } from "halokit";
+import { Badge, ChoiceCard, ChoiceCardGroup } from "diakokit";
 import { useState } from "react";
 
 const plans = [

@@ -1,6 +1,6 @@
-import { CodeBlock } from "halokit";
+import { CodeBlock } from "diakokit";
 
-const code = `import { Button } from "halokit";
+const code = `import { Button } from "diakokit";
 
 // Retries three times before giving up.
 export async function save(id: string) {

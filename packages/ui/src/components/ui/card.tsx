@@ -81,7 +81,7 @@ export function Card({
             )}
             {children}
             {footer && (
-              <div className="flex items-center justify-between gap-3 border-t border-subtle pt-4">
+              <div className="mt-auto flex items-center justify-between gap-3 border-t border-subtle pt-4">
                 {footer}
               </div>
             )}

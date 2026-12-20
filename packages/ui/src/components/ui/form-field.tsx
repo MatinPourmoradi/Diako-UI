@@ -8,7 +8,7 @@ interface FormFieldContextValue {
 
 const FormFieldContext = createContext<FormFieldContextValue>({ required: false });
 
-/** Lets Halo controls inside a FormField pick up its required state (for aria-required). */
+/** Lets Diako controls inside a FormField pick up its required state (for aria-required). */
 export const useFormField = () => useContext(FormFieldContext);
 
 export interface FormFieldProps extends Omit<ComponentProps<"div">, "children"> {

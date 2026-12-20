@@ -1,4 +1,4 @@
-import { Combobox, FormField } from "halokit";
+import { Combobox, FormField } from "diakokit";
 import { useEffect, useState } from "react";
 
 const HOSTS = [

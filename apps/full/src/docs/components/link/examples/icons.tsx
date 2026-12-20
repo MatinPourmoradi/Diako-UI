@@ -1,4 +1,4 @@
-import { Link } from "halokit";
+import { Link } from "diakokit";
 import { ArrowRight } from "lucide-react";
 
 export default function Icons() {

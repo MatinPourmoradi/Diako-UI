@@ -1,4 +1,4 @@
-import { SegmentedControl } from "halokit";
+import { SegmentedControl } from "diakokit";
 import { useState } from "react";
 
 const RANGES = [

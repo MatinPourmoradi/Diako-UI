@@ -1,4 +1,4 @@
-import { Button, DataTable, EmptyState, SegmentedControl, type DataTableColumn } from "halokit";
+import { Button, DataTable, EmptyState, SegmentedControl, type DataTableColumn } from "diakokit";
 import { useState } from "react";
 
 interface Invoice {

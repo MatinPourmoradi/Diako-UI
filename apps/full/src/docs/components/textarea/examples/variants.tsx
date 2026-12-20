@@ -1,4 +1,4 @@
-import { Textarea } from "halokit";
+import { Textarea } from "diakokit";
 
 export default function Variants() {
   return (

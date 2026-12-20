@@ -1,4 +1,12 @@
-import { AppShell, AppShellMenuButton, NavItem, Sidebar, SidebarSection, SidebarUser, Topbar } from "halokit";
+import {
+  AppShell,
+  AppShellMenuButton,
+  NavItem,
+  Sidebar,
+  SidebarSection,
+  SidebarUser,
+  Topbar,
+} from "diakokit";
 import { LayoutDashboard, LogOut } from "lucide-react";
 import { useState } from "react";
 import { Link, Outlet, useLocation } from "react-router";

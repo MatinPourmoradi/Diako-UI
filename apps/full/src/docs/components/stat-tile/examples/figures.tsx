@@ -1,4 +1,4 @@
-import { Badge, StatTile } from "halokit";
+import { Badge, StatTile } from "diakokit";
 import { Clock, CreditCard, Gauge } from "lucide-react";
 
 export default function Figures() {

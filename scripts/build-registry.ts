@@ -4,15 +4,16 @@
  *  - apps/full/src/docs/generated/install.generated.ts: per-page install data for the docs.
  *
  * Items: `core` (lib/ + styles, installed once), one item per component file, and `all` (everything plus the
- * index.ts barrel). Files keep their packages/ui layout under src/halokit/, so relative imports keep working.
+ * index.ts barrel). Files keep their packages/ui layout under src/diakokit/, so relative imports keep working.
  */
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, posix, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-/** Where the docs site serves /r/. Change it when the docs move; HALOKIT_REGISTRY_URL overrides it for local tests. */
-export const REGISTRY_URL = process.env.HALOKIT_REGISTRY_URL ?? "https://matinpourmoradi.github.io/halokit/r";
-const TARGET_ROOT = "src/halokit";
+/** Where the docs site serves /r/. Change it when the docs move; DIAKOKIT_REGISTRY_URL overrides it for local tests. */
+export const REGISTRY_URL =
+  process.env.DIAKOKIT_REGISTRY_URL ?? "https://matinpourmoradi.github.io/diakokit/r";
+const TARGET_ROOT = "src/diakokit";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const src = resolve(root, "packages/ui/src");
@@ -104,7 +105,7 @@ mkdirSync(outRegistry, { recursive: true });
 const write = (name: string, data: unknown) =>
   writeFileSync(resolve(outRegistry, `${name}.json`), `${JSON.stringify(data, null, 2)}\n`);
 
-write("core", item("core", "halokit core", coreFiles, coreDependencies, []));
+write("core", item("core", "diakokit core", coreFiles, coreDependencies, []));
 for (const [file, graph] of direct) {
   const needs = graph.files.filter((f) => !isCore(f)).map(itemName);
   write(itemName(file), item(itemName(file), itemName(file), [file], graph.dependencies, ["core", ...needs]));
@@ -113,7 +114,7 @@ write(
   "all",
   item(
     "all",
-    "halokit (everything)",
+    "diakokit (everything)",
     [resolve(src, "index.ts"), ...componentFiles],
     [...direct.values()].flatMap((g) => [...g.dependencies]),
     ["core"],

@@ -88,7 +88,7 @@ export function Table({
         tabIndex={0}
         style={maxHeight ? { maxHeight } : undefined}
         className={cn(
-          "min-w-0 overflow-x-auto rounded-item outline-none focus-visible:shadow-focus",
+          "relative min-w-0 overflow-x-auto rounded-item outline-none focus-visible:shadow-focus",
           maxHeight && "overflow-y-auto",
           className,
         )}

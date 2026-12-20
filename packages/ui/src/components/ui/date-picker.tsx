@@ -9,7 +9,7 @@ import {
   type CalendarSystem,
 } from "../../lib/calendar.ts";
 import { cn } from "../../lib/cn.ts";
-import { useLocale } from "../../lib/halo-provider.tsx";
+import { useLocale } from "../../lib/diako-provider.tsx";
 import { Button } from "./button.tsx";
 import { Calendar } from "./calendar.tsx";
 import { fieldBox, fieldControl, type FieldBoxVariants } from "./field-box.ts";

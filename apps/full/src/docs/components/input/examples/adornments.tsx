@@ -1,4 +1,4 @@
-import { Input, NumberInput } from "halokit";
+import { Input, NumberInput } from "diakokit";
 import { Search, User } from "lucide-react";
 
 export default function Adornments() {

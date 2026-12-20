@@ -1,4 +1,4 @@
-import { Alert, AuthCard, Button, Checkbox, Divider, FormField, Input, Link, PasswordInput } from "halokit";
+import { Alert, AuthCard, Button, Checkbox, Divider, FormField, Input, Link, PasswordInput } from "diakokit";
 import { KeyRound, Mail } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
@@ -23,7 +23,7 @@ export default function SignIn() {
         brand={
           <>
             <span className="size-6 shrink-0 rounded-full border-6 border-current" />
-            <span>Halo</span>
+            <span>Diako</span>
           </>
         }
         title="Sign in to your panel"

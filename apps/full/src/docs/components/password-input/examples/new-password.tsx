@@ -1,4 +1,4 @@
-import { FormField, PasswordInput, type PasswordStrength } from "halokit";
+import { FormField, PasswordInput, type PasswordStrength } from "diakokit";
 import { useState } from "react";
 
 /** A simple demo score; in a product, use a real estimator (e.g. zxcvbn) or your server's rules. */

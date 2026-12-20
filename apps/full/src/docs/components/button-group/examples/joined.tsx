@@ -1,4 +1,4 @@
-import { Button, ButtonGroup } from "halokit";
+import { Button, ButtonGroup } from "diakokit";
 
 export default function Joined() {
   return (

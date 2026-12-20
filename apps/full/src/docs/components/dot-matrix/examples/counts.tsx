@@ -1,4 +1,4 @@
-import { DotMatrix, Tile, TileLabel } from "halokit";
+import { DotMatrix, Tile, TileLabel } from "diakokit";
 
 export default function Counts() {
   return (

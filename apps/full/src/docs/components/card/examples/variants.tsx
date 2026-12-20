@@ -1,4 +1,4 @@
-import { Button, Card, IconButton } from "halokit";
+import { Button, Card, IconButton } from "diakokit";
 import { MoreHorizontal } from "lucide-react";
 
 export default function Variants() {
@@ -15,7 +15,7 @@ export default function Variants() {
           </>
         }
       >
-        <p className="text-body text-secondary">Halo Labs · EU (Frankfurt) · English</p>
+        <p className="text-body text-secondary">Diako Labs · EU (Frankfurt) · English</p>
       </Card>
       <Card variant="elevated" title="Elevated" description="Floats with shadow-md." />
       <Card variant="sunken" padding="compact" title="Sunken, compact" description="A well inside a page." />

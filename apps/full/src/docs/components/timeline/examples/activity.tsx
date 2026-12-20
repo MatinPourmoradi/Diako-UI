@@ -1,4 +1,4 @@
-import { Button, Timeline, TimelineItem } from "halokit";
+import { Button, Timeline, TimelineItem } from "diakokit";
 import { useState } from "react";
 
 const icon = (d: string) => (

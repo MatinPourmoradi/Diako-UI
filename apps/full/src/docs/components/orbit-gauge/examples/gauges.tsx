@@ -1,4 +1,4 @@
-import { Button, OrbitGauge, formatPercent, useLocale } from "halokit";
+import { Button, OrbitGauge, formatPercent, useLocale } from "diakokit";
 import { useState } from "react";
 
 export default function Gauges() {

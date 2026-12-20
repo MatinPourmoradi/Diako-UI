@@ -1,4 +1,4 @@
-import { Accordion, AccordionItem, Switch } from "halokit";
+import { Accordion, AccordionItem, Switch } from "diakokit";
 
 export default function Cards() {
   return (

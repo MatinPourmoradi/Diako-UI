@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-/** One component of the spec, generated from halo-ui/ (see scripts/build-docs-data.ts). */
+/** One component of the spec, generated from diako-ui/ (see scripts/build-docs-data.ts). */
 export interface CatalogEntry {
   name: string;
   slug: string;
@@ -11,7 +11,7 @@ export interface CatalogEntry {
   /** Exported React names (components and hooks) that make up this component. */
   api: string[];
   related: { name: string; slug: string; rule: string }[];
-  /** Not in the halo-ui spec; documented in src/docs/extensions.ts. */
+  /** Not in the diako-ui spec; documented in src/docs/extensions.ts. */
   extension?: boolean;
 }
 

@@ -1,4 +1,4 @@
-import { Button, ConfirmDialog, useToast } from "halokit";
+import { Button, ConfirmDialog, useToast } from "diakokit";
 import { useState } from "react";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));

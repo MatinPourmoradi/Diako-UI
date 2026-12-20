@@ -1,4 +1,4 @@
-import { FormField, TagInput } from "halokit";
+import { FormField, TagInput } from "diakokit";
 import { useState } from "react";
 
 const labels = ["Bug", "Feature", "Design", "Docs", "Billing", "Security", "Performance", "Mobile"].map(

@@ -1,4 +1,4 @@
-import { Button } from "halokit";
+import { Button } from "diakokit";
 
 export default function Disabled() {
   return (

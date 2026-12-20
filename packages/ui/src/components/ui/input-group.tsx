@@ -18,7 +18,7 @@ interface InputGroupContextValue {
 const InputGroupContext = createContext<InputGroupContextValue | null>(null);
 
 /**
- * Lets a Halo field inside an InputGroup add the group's addon text to its accessible description.
+ * Lets a Diako field inside an InputGroup add the group's addon text to its accessible description.
  * Returns the merged aria-describedby (own ids first), or undefined when there is nothing to describe.
  */
 export function useInputGroupDescribedBy(own?: string): string | undefined {
@@ -72,7 +72,7 @@ export function InputGroup({ children, className }: InputGroupProps) {
 }
 
 export interface InputGroupAddonProps {
-  /** Fixed text or an icon ("https://", "GB", "@halo.app"). */
+  /** Fixed text or an icon ("https://", "GB", "@diako.app"). */
   children: ReactNode;
   className?: string;
 }

@@ -1,6 +1,6 @@
 import { useId, useState, type ReactElement, type DragEvent, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
-import { useLocale } from "../../lib/halo-provider.tsx";
+import { useLocale } from "../../lib/diako-provider.tsx";
 import { buttonVariants } from "./button.tsx";
 import { FilePreview, FileThumb, useObjectUrl } from "./file-preview.tsx";
 import { formatFileSize } from "./file-size.ts";

@@ -1,4 +1,4 @@
-import { FileItem, FileUpload } from "halokit";
+import { FileItem, FileUpload } from "diakokit";
 import { useState } from "react";
 
 export default function ButtonVariant() {

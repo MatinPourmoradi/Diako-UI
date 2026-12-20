@@ -1,4 +1,4 @@
-import { Anchor, type AnchorItem } from "halokit";
+import { Anchor, type AnchorItem } from "diakokit";
 import { useState } from "react";
 
 const SECTIONS: AnchorItem[] = [
