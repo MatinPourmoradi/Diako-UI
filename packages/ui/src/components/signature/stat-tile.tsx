@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "../../lib/cn.ts";
 import { Select, type SelectOption } from "../ui/select.tsx";
 import { Figure, type FigureProps } from "./figure.tsx";
 import { Tile, TileHead, TileLabel, type TileProps } from "./tile.tsx";
@@ -48,7 +49,12 @@ export function StatTile({ icon, label, figure, period, footer, ...props }: Stat
       )}
       <TileLabel>{label}</TileLabel>
       <div className="flex-1" />
-      <Figure key={period?.value} {...figure} size={figure.size ?? "lg"} className="animate-fade-in" />
+      <Figure
+        key={period?.value}
+        {...figure}
+        size={figure.size ?? "lg"}
+        className={cn("animate-fade-in", figure.className)}
+      />
       {footer && <div className="flex items-end justify-between gap-3">{footer}</div>}
     </Tile>
   );

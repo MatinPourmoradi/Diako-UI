@@ -13,7 +13,13 @@ function readSections(content: HTMLElement): AnchorItem[] {
 /** On a new page: jump to the section named in the URL hash, otherwise start at the top. */
 function useInitialScroll() {
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
+    const hash = window.location.hash.slice(1);
+    let id = hash;
+    try {
+      id = decodeURIComponent(hash);
+    } catch {
+      // A malformed hash (a stray %) is used as it is.
+    }
     const target = id ? document.getElementById(id) : null;
     if (target) target.scrollIntoView({ block: "start" });
     else window.scrollTo({ top: 0 });

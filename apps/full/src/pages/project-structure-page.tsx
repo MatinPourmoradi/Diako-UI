@@ -15,11 +15,11 @@ const TREE = `template-panel/
 │   └── DESIGN.md · IMPLEMENTATION.md · MOTION.md
 │
 ├── packages/
+│   ├── create-diakokit/         npm create diakokit — starts a new panel; its template is built from apps/starter
 │   └── ui/                      diakokit — the component library every panel uses
 │       └── src/
 │           ├── components/      Components, by family (added as they are built)
-│           │   ├── ui/          Buttons, forms, overlays, feedback, data display
-│           │   ├── charts/      Sparkline, BarChart, LineChart …
+│           │   ├── ui/          Buttons, forms, overlays, feedback, data display, charts
 │           │   ├── signature/   Tile, BentoGrid, OrbitGauge … (the Diako look)
 │           │   └── layout/      AppShell, Sidebar, Topbar, PageHeader …
 │           ├── lib/
@@ -45,12 +45,14 @@ const TREE = `template-panel/
 │   │           ├── components/<slug>/doc.ts   Hand-written: examples, keyboard, responsive
 │   │           └── generated/                  GENERATED — catalog, props and install data
 │   │   └── public/r/            GENERATED (not committed) — the copy-in registry, served with the docs
-│   └── starter/                 (planned) Raw panel shell to start a new project from
+│   ├── demo/                    A finished admin panel (orders, insights, team …) built with diakokit
+│   └── starter/                 A bare panel shell (sign-in, 404, theme and language) to start a project from
 │
 └── scripts/
     ├── build-tokens.ts          diako-ui/tokens.json → packages/ui/src/styles + tokens.generated.ts
     ├── build-docs-data.ts       diako-ui/ → apps/full/src/docs/generated
-    └── build-registry.ts        packages/ui imports → public/r/*.json + install data`;
+    ├── build-registry.ts        packages/ui imports → public/r/*.json + install data
+    └── create-panel.ts          apps/starter → apps/<name>`;
 
 const COMMANDS = [
   ["npm run dev", "Generate tokens and docs data, then start the docs site."],
@@ -62,7 +64,7 @@ const COMMANDS = [
   ["npm run typecheck", "Type-check scripts, the library and the apps."],
   ["npm run lint", "ESLint, including the ban on physical-direction classes (margin-left and friends)."],
   ["npm run format", "Format every file with Prettier."],
-  ["npm run create-panel <name>", "(planned) Create a new panel from the starter."],
+  ["npm run create-panel -- <name>", "Create a new panel in apps/ from the starter."],
 ] as const;
 
 const WHERE = [
@@ -70,7 +72,7 @@ const WHERE = [
   ["Its docs page", "apps/full/src/docs/components/<slug>/doc.ts (+ examples/*.tsx)"],
   ["A new panel theme", 'packages/ui/src/themes/<panel>.css, scoped to [data-panel="<panel>"]'],
   ["A token value", "diako-ui/tokens.json, then npm run generate — never the generated CSS"],
-  ["A new panel (app)", "apps/<name>/ — copy apps/starter (or use create-panel when it exists)"],
+  ["A new panel (app)", "apps/<name>/, made by npm run create-panel -- <name>"],
 ] as const;
 
 const RULES = [
@@ -173,8 +175,18 @@ export function ProjectStructurePage() {
       <DocSection
         id="install"
         title="Using diakokit in a project"
-        description="Two setups. Either way the code is yours: nothing is fetched at runtime and nothing needs a private registry."
+        description="Install it from npm, copy the source in, or work inside this repo."
       >
+        <h3 className="text-h4 text-primary">From npm</h3>
+        <p className="text-body text-secondary">
+          Start a new panel, or add the package to a project that already uses React 19 and Tailwind CSS v4.
+        </p>
+        <CodeBlock
+          language="bash"
+          label="Install"
+          code={`npm create diakokit@latest acme-admin   # a new panel
+npm install diakokit                    # an existing project`}
+        />
         <h3 className="text-h4 text-primary">Inside this monorepo</h3>
         <p className="text-body text-secondary">
           Apps under <code className={inlineCodeClass}>apps/</code> depend on the workspace package and import

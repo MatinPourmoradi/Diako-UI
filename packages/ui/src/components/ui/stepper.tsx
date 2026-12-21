@@ -21,6 +21,8 @@ export interface StepperProps {
   orientation?: "horizontal" | "vertical";
   /** Done steps become buttons back to that step. */
   onStepClick?: (id: string) => void;
+  /** Read out after a step's title. Defaults "completed" / "has an error". */
+  statusLabels?: { done?: string; error?: string };
   "aria-label"?: string;
   className?: string;
 }
@@ -53,13 +55,6 @@ const ErrorIcon = () => (
   </svg>
 );
 
-const STATUS_TEXT: Record<StepStatus, string> = {
-  upcoming: "",
-  current: "",
-  done: "completed",
-  error: "has an error",
-};
-
 /**
  * Progress through a fixed sequence of 3–6 steps, as an ordered list. Done steps show a check and fill the
  * connector after them (scaled from inline-start); with onStepClick they are buttons back. Numerals follow the
@@ -70,9 +65,15 @@ export function Stepper({
   current,
   orientation = "horizontal",
   onStepClick,
+  statusLabels,
   "aria-label": ariaLabel = "Progress",
   className,
 }: StepperProps) {
+  const statusText: Partial<Record<StepStatus, string>> = {
+    done: "completed",
+    error: "has an error",
+    ...statusLabels,
+  };
   const locale = useLocale();
   const currentIndex = steps.findIndex((step) => step.id === current);
   const vertical = orientation === "vertical";
@@ -144,7 +145,7 @@ export function Stepper({
             )}
           >
             {step.title}
-            {STATUS_TEXT[status] && <span className="sr-only"> ({STATUS_TEXT[status]})</span>}
+            {statusText[status] && <span className="sr-only"> ({statusText[status]})</span>}
           </span>
         );
 
@@ -183,7 +184,7 @@ export function Stepper({
                   {clickable ? (
                     <button
                       type="button"
-                      aria-label={`${step.title} (${STATUS_TEXT.done})`}
+                      aria-label={`${step.title} (${statusText.done})`}
                       onClick={() => onStepClick(step.id)}
                       className="cursor-pointer rounded-full outline-none focus-visible:shadow-focus"
                     >

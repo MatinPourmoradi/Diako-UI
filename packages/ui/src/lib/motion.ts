@@ -1,7 +1,4 @@
-/**
- * Motion tokens and hooks (MOTION.md). useSharedIndicator and useTypeOnce are added with the first component
- * that needs each one.
- */
+/** Motion tokens and hooks (MOTION.md). */
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 
 const DURATIONS = ["micro", "fast", "base", "slow", "slower"] as const;
@@ -48,12 +45,12 @@ export function prefersReducedMotion(): boolean {
 
 // ── Entrances ─────────────────────────────────────────────────────────────────
 
-/** MOTION.md rule 6: one shared observer for every entrance in the page. */
-/** Several steps, so a tall element (a bento grid on a phone) is checked again as more of it shows. */
-const REVEAL_OPTIONS: IntersectionObserverInit = {
-  threshold: [0, 0.02, 0.05, 0.1, 0.2],
-  rootMargin: "0px 0px -10% 0px",
-};
+/**
+ * MOTION.md rule 6: one shared observer for every entrance in the page. Several steps, so a tall element (a
+ * bento grid on a phone) is checked again as more of it shows. No bottom margin: an element that rests at the
+ * very end of a page could never leave it, and would stay hidden.
+ */
+const REVEAL_OPTIONS: IntersectionObserverInit = { threshold: [0, 0.02, 0.05, 0.1, 0.2] };
 const REVEAL_SHARE = 0.2;
 
 /**
@@ -68,7 +65,7 @@ const isSeen = (entry: IntersectionObserverEntry) =>
 const STAGGER_CAP = 11;
 
 let sharedObserver: IntersectionObserver | undefined;
-const onEnter = new WeakMap<Element, () => void>();
+const onEnter = new WeakMap<Element, Set<() => void>>();
 
 /** Calls `callback` once, the first time `element` scrolls into view. Returns a cleanup. */
 export function observeOnce(element: Element, callback: () => void): () => void {
@@ -80,13 +77,17 @@ export function observeOnce(element: Element, callback: () => void): () => void 
     for (const entry of entries) {
       if (!isSeen(entry)) continue;
       sharedObserver?.unobserve(entry.target);
-      onEnter.get(entry.target)?.();
+      onEnter.get(entry.target)?.forEach((run) => run());
       onEnter.delete(entry.target);
     }
   }, REVEAL_OPTIONS);
-  onEnter.set(element, callback);
+  // Several hooks can wait for the same element (a reveal and a count-up).
+  const waiting = onEnter.get(element) ?? new Set();
+  onEnter.set(element, waiting.add(callback));
   sharedObserver.observe(element);
   return () => {
+    waiting.delete(callback);
+    if (waiting.size > 0 || onEnter.get(element) !== waiting) return;
     sharedObserver?.unobserve(element);
     onEnter.delete(element);
   };
@@ -127,6 +128,13 @@ export function useSeen(ref: RefObject<Element | null>): boolean {
 
 // ── Count-up ──────────────────────────────────────────────────────────────────
 
+/** GSAP is an optional peer dependency: without it (or offline) the motion is skipped, never the content. */
+const loadGsap = () =>
+  import("gsap").then(
+    (module) => module.gsap,
+    () => undefined,
+  );
+
 interface CountUpOptions {
   /** Seconds; defaults to duration-slower. */
   duration?: number;
@@ -139,7 +147,8 @@ interface CountUpOptions {
 /**
  * Counts the number in `ref` up from 0 the first time it is seen, and from the old value on later changes
  * (GSAP, imported lazily). The hook owns the element's text: render it empty. It writes textContent, so
- * React does not re-render per frame. Under reduced motion, or when disabled, the final value shows at once.
+ * React does not re-render per frame. Under reduced motion, when disabled, or when GSAP is not installed, the
+ * final value shows at once.
  */
 export function useCountUp(ref: RefObject<HTMLElement | null>, value: number, options: CountUpOptions = {}) {
   const { duration, format = String, enabled = true } = options;
@@ -171,8 +180,13 @@ export function useCountUp(ref: RefObject<HTMLElement | null>, value: number, op
     let cancelled = false;
     let stop: (() => void) | undefined;
     const run = async () => {
-      const { gsap } = await import("gsap");
+      const gsap = await loadGsap();
       if (cancelled) return;
+      if (!gsap) {
+        shown.current = value;
+        write(value);
+        return;
+      }
       tweening.current = true;
       // First view: a quick expo burst. A later change rolls slower and evenly, so the digits can be read
       // ticking over (MOTION.md: duration-slower × 1.5, ease-standard).
@@ -242,8 +256,8 @@ export function useMagnetic(
       return;
     let cancelled = false;
     let cleanup = () => {};
-    void import("gsap").then(({ gsap }) => {
-      if (cancelled) return;
+    void loadGsap().then((gsap) => {
+      if (cancelled || !gsap) return;
       const offset = { x: 0, y: 0 };
       const apply = () => {
         element.style.translate = `${offset.x}px ${offset.y}px`;
@@ -288,7 +302,9 @@ export function useMagnetic(
  * Moves one indicator element onto the active item of a list (FloatingRail disc, Sidebar pill), so the
  * selection glides instead of jumping. Items carry `data-indicator-key`; the active one is found by key.
  * Only `translate` should transition on the indicator; its size snaps. The first placement never glides.
- * Writes the indicator's style directly, so React does not re-render to animate it.
+ * Writes the indicator's style directly, so React does not re-render to animate it. The offset is measured
+ * from inline-start and multiplied by --hl-dir, so a direction switch needs no new measurement; a resize of
+ * the list measures again.
  */
 export function useSharedIndicator(
   containerRef: RefObject<HTMLElement | null>,
@@ -297,28 +313,38 @@ export function useSharedIndicator(
 ) {
   const placed = useRef(false);
   useLayoutEffect(() => {
+    const container = containerRef.current;
     const indicator = indicatorRef.current;
-    const active =
-      activeKey == null
-        ? null
-        : containerRef.current?.querySelector<HTMLElement>(`[data-indicator-key="${CSS.escape(activeKey)}"]`);
-    if (!indicator) return;
-    if (!active) {
-      indicator.style.opacity = "0";
-      return;
-    }
-    if (!placed.current) {
-      indicator.style.transitionDuration = "0s";
-      requestAnimationFrame(() => indicator.style.removeProperty("transition-duration"));
-      placed.current = true;
-    }
-    // offsetLeft / offsetTop are measured from the physical top-left in both directions, so anchor there.
-    indicator.style.left = "0";
-    indicator.style.top = "0";
-    indicator.style.translate = `${active.offsetLeft}px ${active.offsetTop}px`;
-    indicator.style.inlineSize = `${active.offsetWidth}px`;
-    indicator.style.blockSize = `${active.offsetHeight}px`;
-    indicator.style.opacity = "1";
+    if (!container || !indicator) return;
+    const place = () => {
+      const active =
+        activeKey == null
+          ? null
+          : container.querySelector<HTMLElement>(`[data-indicator-key="${CSS.escape(activeKey)}"]`);
+      if (!active) {
+        indicator.style.opacity = "0";
+        return;
+      }
+      if (!placed.current) {
+        indicator.style.transitionDuration = "0s";
+        requestAnimationFrame(() => indicator.style.removeProperty("transition-duration"));
+        placed.current = true;
+      }
+      const rtl = getComputedStyle(container).direction === "rtl";
+      const parentWidth = active.offsetParent?.clientWidth ?? container.clientWidth;
+      const start = rtl ? parentWidth - active.offsetLeft - active.offsetWidth : active.offsetLeft;
+      indicator.style.insetInlineStart = "0";
+      indicator.style.top = "0";
+      indicator.style.translate = `calc(${start}px * var(--hl-dir, 1)) ${active.offsetTop}px`;
+      indicator.style.inlineSize = `${active.offsetWidth}px`;
+      indicator.style.blockSize = `${active.offsetHeight}px`;
+      indicator.style.opacity = "1";
+    };
+    place();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(place);
+    observer.observe(container);
+    return () => observer.disconnect();
   }, [containerRef, indicatorRef, activeKey]);
 }
 

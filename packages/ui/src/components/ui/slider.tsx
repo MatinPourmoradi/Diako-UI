@@ -108,7 +108,8 @@ export function Slider({
           <span className="font-medium text-primary tabular-nums">{values.map(format).join(" – ")}</span>
         </div>
       )}
-      <div className="flex items-center gap-3">
+      {/* Marks hang below the track, out of flow: the margin keeps what follows clear of them. */}
+      <div className={cn("flex items-center gap-3", marks?.length && "mb-6")}>
         {startContent && (
           <span
             aria-hidden

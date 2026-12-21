@@ -27,6 +27,8 @@ export interface FilterBarProps {
   label?: string;
   addLabel?: string;
   clearLabel?: string;
+  /** Name of each chip's remove button. Default "Remove filter Status: Active". */
+  removeLabel?: (filter: AppliedFilter) => string;
   className?: string;
 }
 
@@ -62,6 +64,7 @@ export function FilterBar({
   label = "Filters",
   addLabel = "Add filter",
   clearLabel = "Clear all",
+  removeLabel = (filter) => `Remove filter ${filter.field}: ${filter.value}`,
   className,
 }: FilterBarProps) {
   const addButton = (
@@ -80,7 +83,7 @@ export function FilterBar({
         <Chip
           key={filter.id}
           onRemove={() => onRemove(filter.id)}
-          removeLabel={`Remove filter ${filter.field}: ${filter.value}`}
+          removeLabel={removeLabel(filter)}
         >{`${filter.field}: ${filter.value}`}</Chip>
       ))}
       {onAdd &&

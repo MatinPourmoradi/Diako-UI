@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import { useSyncExternalStore, type ComponentProps } from "react";
 import { cn } from "../../lib/cn.ts";
 
 export interface KbdProps extends Omit<ComponentProps<"kbd">, "children"> {
@@ -23,10 +23,13 @@ const SPOKEN: Record<string, string> = {
   "→": "Right arrow",
 };
 
-const isApplePlatform = () =>
-  typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
-
-const resolveKey = (key: string) => (key === "Mod" ? (isApplePlatform() ? "⌘" : "Ctrl") : key);
+/** The server renders Ctrl; on an Apple device the ⌘ replaces it right after hydration, without a mismatch. */
+const useApplePlatform = () =>
+  useSyncExternalStore(
+    () => () => {},
+    () => /Mac|iPhone|iPad|iPod/.test(navigator.userAgent),
+    () => false,
+  );
 
 const keyClass =
   "inline-grid h-5 min-w-5 place-items-center rounded-check bg-kbd-fill px-1.5 font-mono text-kbd text-on-kbd " +
@@ -34,7 +37,10 @@ const keyClass =
 
 /** A key cap for shortcut hints. Always LTR, even inside Persian text. */
 export function Kbd({ keys, className, "aria-label": ariaLabel, ...props }: KbdProps) {
-  const resolved = (Array.isArray(keys) ? keys : [keys]).map(resolveKey);
+  const apple = useApplePlatform();
+  const resolved = (Array.isArray(keys) ? keys : [keys]).map((key) =>
+    key === "Mod" ? (apple ? "⌘" : "Ctrl") : key,
+  );
   const spoken = ariaLabel ?? resolved.map((key) => SPOKEN[key] ?? key).join(" ");
   const isolate = "[unicode-bidi:isolate]";
 

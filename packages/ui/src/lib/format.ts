@@ -30,7 +30,12 @@ export function formatPercent(value: number, locale: Locale, options: Intl.Numbe
   return formatNumber(value / 100, locale, { style: "percent", maximumFractionDigits: 1, ...options });
 }
 
-/** Accepts a Date or an ISO string; Diako stores ISO dates and formats at the edge. */
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Accepts a Date or an ISO string; Diako stores ISO dates and formats at the edge. A date without a time
+ * ("2026-12-21") is a calendar day, the same one in every time zone.
+ */
 export function formatDate(
   date: Date | string,
   locale: Locale,
@@ -38,5 +43,7 @@ export function formatDate(
 ): string {
   const tag = DATE_LOCALE[locale];
   const value = typeof date === "string" ? new Date(date) : date;
-  return cached(dateFormats, tag, options, () => new Intl.DateTimeFormat(tag, options)).format(value);
+  // JavaScript reads a date-only string as midnight UTC, so it must be written in UTC as well.
+  const zoned = typeof date === "string" && DATE_ONLY.test(date) ? { ...options, timeZone: "UTC" } : options;
+  return cached(dateFormats, tag, zoned, () => new Intl.DateTimeFormat(tag, zoned)).format(value);
 }

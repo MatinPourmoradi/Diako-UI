@@ -32,7 +32,7 @@ export interface DropdownMenuProps {
 }
 
 const ITEM = cn(
-  "group/item flex h-(--menu-item-height) cursor-default items-center gap-3 rounded-item px-3 text-body-sm outline-none select-none",
+  "group/item flex min-h-(--menu-item-height) cursor-default items-center gap-3 rounded-item px-3 text-body-sm outline-none select-none",
   "data-highlighted:bg-menu-item-hover data-disabled:pointer-events-none data-disabled:text-disabled",
   "[&_svg]:size-(--icon-sm) [&_svg]:shrink-0 [&_svg]:stroke-[1.5]",
 );

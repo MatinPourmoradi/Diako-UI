@@ -17,6 +17,8 @@ export interface Milestone {
 export interface MilestoneTrackProps {
   /** 2–6 milestones; more than six: use Timeline. */
   items: Milestone[];
+  /** Read out after the date of a current or next milestone. Defaults "current" / "next". */
+  stateLabels?: { current?: string; next?: string };
   "aria-label"?: string;
   className?: string;
 }
@@ -42,11 +44,13 @@ const DOT = { past: "bg-strong", current: "bg-brand", next: "bg-strong" } as con
  */
 export function MilestoneTrack({
   items,
+  stateLabels,
   "aria-label": ariaLabel = "Milestones",
   className,
 }: MilestoneTrackProps) {
   const ref = useRef<HTMLOListElement>(null);
   useReveal(ref);
+  const spoken = { past: undefined, current: "current", next: "next", ...stateLabels };
   const scale = items.some((item) => item.position > 1) ? 100 : 1;
   return (
     <ol
@@ -87,7 +91,7 @@ export function MilestoneTrack({
           <span aria-hidden className={cn("-mt-1 size-2 rounded-full ring-3 ring-(--tile-bg)", DOT[state])} />
           <time dateTime={dateTime} className="sr-only">
             {date}
-            {state === "current" ? " (current)" : state === "next" ? " (next)" : ""}
+            {spoken[state] && ` (${spoken[state]})`}
           </time>
         </li>
       ))}
