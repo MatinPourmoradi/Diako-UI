@@ -4,11 +4,12 @@ import { cn } from "../../lib/cn.ts";
 
 interface FormFieldContextValue {
   required: boolean;
+  disabled: boolean;
 }
 
-const FormFieldContext = createContext<FormFieldContextValue>({ required: false });
+const FormFieldContext = createContext<FormFieldContextValue>({ required: false, disabled: false });
 
-/** Lets Diako controls inside a FormField pick up its required state (for aria-required). */
+/** Lets Diako controls inside a FormField pick up its required state (for aria-required) and disabled. */
 export const useFormField = () => useContext(FormFieldContext);
 
 export interface FormFieldProps extends Omit<ComponentProps<"div">, "children"> {
@@ -57,7 +58,7 @@ export function FormField({
   ...props
 }: FormFieldProps) {
   return (
-    <FormFieldContext value={{ required }}>
+    <FormFieldContext value={{ required, disabled: Boolean(disabled) }}>
       <Field.Root
         {...props}
         invalid={Boolean(error)}

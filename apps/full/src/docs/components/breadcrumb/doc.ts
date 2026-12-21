@@ -1,4 +1,8 @@
 import type { ComponentDoc } from "../../types.ts";
+import MaxItems from "./examples/max-items.tsx";
+import maxItemsCode from "./examples/max-items.tsx?raw";
+import Icons from "./examples/icons.tsx";
+import iconsCode from "./examples/icons.tsx?raw";
 import Basics from "./examples/basics.tsx";
 import basicsCode from "./examples/basics.tsx?raw";
 import Router from "./examples/router.tsx";
@@ -19,6 +23,18 @@ const doc: ComponentDoc = {
         "`renderLink` returns your router's link element; Breadcrumb merges in the label, href and styling.",
       Component: Router,
       code: routerCode,
+    },
+    {
+      title: "With icons",
+      description: "An icon before a label, usually a home icon on the first item.",
+      Component: Icons,
+      code: iconsCode,
+    },
+    {
+      title: "Collapsing",
+      description: "Past maxItems the middle hides behind …; press it to show everything.",
+      Component: MaxItems,
+      code: maxItemsCode,
     },
   ],
   keyboard: [

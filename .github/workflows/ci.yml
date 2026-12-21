@@ -34,6 +34,8 @@ jobs:
       - run: npm run lint
       - run: npx prettier --check .
       - run: npm run build -w diakokit-docs
+      - run: npm run build -w diakokit-starter
+      - run: npm run build -w demo
       # Builds dist/ and checks the package with publint and Are The Types Wrong.
       - run: npm run build:package
       # Fails when a tracked import grows past its budget in packages/ui/.size-limit.json.

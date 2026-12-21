@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
+import { formatNumber } from "../../lib/format.ts";
+import { useLocale } from "../../lib/diako-provider.tsx";
 import { Badge } from "../ui/badge.tsx";
 
 export interface SectionHeaderProps {
@@ -15,6 +17,7 @@ export interface SectionHeaderProps {
 
 /** The title row of a page section or card group: heading, one-line description, actions. */
 export function SectionHeader({ title, description, count, actions, className }: SectionHeaderProps) {
+  const locale = useLocale();
   return (
     <div className={cn("flex flex-wrap items-center justify-between gap-4", className)}>
       <div className="flex min-w-0 flex-col gap-1">
@@ -22,7 +25,7 @@ export function SectionHeader({ title, description, count, actions, className }:
           <h2 className="text-h3 text-primary rtl:text-fa-h3">{title}</h2>
           {count !== undefined && (
             <Badge size="sm" tone="neutral">
-              {count}
+              {formatNumber(count, locale)}
             </Badge>
           )}
         </div>

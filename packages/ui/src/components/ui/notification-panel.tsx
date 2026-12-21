@@ -13,9 +13,11 @@ export interface NotificationItemProps {
   /** Already formatted, e.g. formatRelative or "2 min ago", in the locale's digits. */
   time: string;
   read: boolean;
-  /** A link to the details; otherwise it is a button when onClick is set. */
+  /** A link to the details; otherwise it is a button when onClick is set, and plain text without either. */
   href?: string;
   onClick?: () => void;
+  /** Read out for an unread item. Default "Unread". */
+  unreadLabel?: string;
   /** Two lines at most; details live on the linked page. */
   children: ReactNode;
 }
@@ -34,11 +36,13 @@ export function NotificationItem({
   read,
   href,
   onClick,
+  unreadLabel = "Unread",
   children,
 }: NotificationItemProps) {
   const className = cn(
     "grid w-full grid-cols-[auto_minmax(0,1fr)_auto] gap-3 px-4 py-3 text-start text-body-sm outline-none",
-    "hover:bg-hover focus-visible:bg-hover focus-visible:shadow-[inset_0_0_0_2px_var(--brand)]",
+    (href || onClick) &&
+      "hover:bg-hover focus-visible:bg-hover focus-visible:shadow-[inset_0_0_0_2px_var(--brand)]",
     read ? "text-secondary" : "text-primary",
   );
   const body = (
@@ -54,7 +58,7 @@ export function NotificationItem({
         <span className="mt-0.5 block text-caption text-muted">{time}</span>
       </span>
       <span aria-hidden className={cn("mt-1.5 size-2 rounded-full bg-brand", read && "invisible")} />
-      {!read && <span className="sr-only">Unread</span>}
+      {!read && <span className="sr-only">{unreadLabel}</span>}
     </>
   );
 
@@ -64,10 +68,12 @@ export function NotificationItem({
         <a href={href} onClick={onClick} className={className}>
           {body}
         </a>
-      ) : (
+      ) : onClick ? (
         <button type="button" onClick={onClick} className={className}>
           {body}
         </button>
+      ) : (
+        <div className={className}>{body}</div>
       )}
     </li>
   );
@@ -103,6 +109,8 @@ export interface NotificationPanelProps {
   footerLabel?: string;
   /** Default "You're all caught up". */
   emptyTitle?: string;
+  /** Read out for each unread item. Default "Unread". */
+  unreadLabel?: string;
 }
 
 /** The inbox that opens from the Topbar bell: tabs, unread items and a link to the full list. */
@@ -119,6 +127,7 @@ export function NotificationPanel({
   markAllLabel = "Mark all read",
   footerLabel = "View all notifications",
   emptyTitle = "You're all caught up",
+  unreadLabel,
 }: NotificationPanelProps) {
   const heading = trigger ? (
     <BasePopover.Title className="text-h4 text-primary">{title}</BasePopover.Title>
@@ -154,7 +163,12 @@ export function NotificationPanel({
       {items.length > 0 ? (
         <ul className="min-h-0 flex-1 overflow-y-auto">
           {items.map(({ id, content, ...item }) => (
-            <NotificationItem key={id} {...item} onClick={onItemClick && (() => onItemClick(id))}>
+            <NotificationItem
+              key={id}
+              unreadLabel={unreadLabel}
+              {...item}
+              onClick={onItemClick && (() => onItemClick(id))}
+            >
               {content}
             </NotificationItem>
           ))}

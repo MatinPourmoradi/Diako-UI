@@ -13,6 +13,11 @@ export interface AlertProps {
   /** Shows a close button; called once the alert has faded and collapsed. */
   onDismiss?: () => void;
   dismissLabel?: string;
+  /** soft (default): a tint · outline: a hairline in the tone on the surface · solid: filled, for the one
+   * message that must not be missed. */
+  variant?: "soft" | "outline" | "solid";
+  /** Replaces the tone's icon; false hides it. */
+  icon?: ReactNode | false;
   className?: string;
 }
 
@@ -26,6 +31,24 @@ const TONE: Record<StatusTone, { ground: string; icon: string }> = {
   danger: { ground: "bg-danger-subtle", icon: "text-danger-ink" },
 };
 
+const OUTLINE: Record<StatusTone, string> = {
+  neutral: "border-default",
+  brand: "border-brand",
+  info: "border-info",
+  success: "border-success",
+  warning: "border-warning",
+  danger: "border-danger",
+};
+
+const SOLID: Record<StatusTone, string> = {
+  neutral: "bg-inverse text-on-inverse",
+  brand: "bg-brand text-on-brand",
+  info: "bg-info text-on-info",
+  success: "bg-success text-on-success",
+  warning: "bg-warning text-on-warning",
+  danger: "bg-danger text-on-danger",
+};
+
 /**
  * An inline message that stays visible: a failed sync, a pending approval, a policy notice. Errors are
  * announced (role="alert"); everything else is a polite status. Each tone has its own icon.
@@ -37,25 +60,39 @@ export function Alert({
   actions,
   onDismiss,
   dismissLabel = "Dismiss",
+  variant = "soft",
+  icon,
   className,
 }: AlertProps) {
+  const solid = variant === "solid";
   const collapse = useDismissCollapse(onDismiss);
   const Icon = STATUS_ICON[tone];
   return (
     <DismissCollapse {...collapse}>
       <div
         role={tone === "danger" ? "alert" : "status"}
-        className={cn("flex items-start gap-3 rounded-popover p-4", TONE[tone].ground, className)}
+        className={cn(
+          "flex items-start gap-3 rounded-popover p-4",
+          variant === "soft" && TONE[tone].ground,
+          variant === "outline" && ["border bg-surface", OUTLINE[tone]],
+          solid && SOLID[tone],
+          className,
+        )}
       >
-        <span
-          aria-hidden
-          className={cn("grid size-8 shrink-0 place-items-center rounded-full bg-raised", TONE[tone].icon)}
-        >
-          <Icon className="size-(--icon-md)" />
-        </span>
+        {icon !== false && (
+          <span
+            aria-hidden
+            className={cn(
+              "grid size-8 shrink-0 place-items-center rounded-full [&_svg]:size-(--icon-md) [&_svg]:stroke-[1.5]",
+              solid ? "bg-current/15 text-current" : ["bg-raised", TONE[tone].icon],
+            )}
+          >
+            {icon ?? <Icon className="size-(--icon-md)" />}
+          </span>
+        )}
         <div className="flex min-w-0 flex-1 flex-col gap-1 pt-1">
-          <p className="text-label text-primary">{title}</p>
-          {children && <div className="text-body-sm text-secondary">{children}</div>}
+          <p className={cn("text-label", !solid && "text-primary")}>{title}</p>
+          {children && <div className={cn("text-body-sm", !solid && "text-secondary")}>{children}</div>}
           {actions && <div className="mt-2 flex flex-wrap gap-2">{actions}</div>}
         </div>
         {onDismiss && (
@@ -65,7 +102,7 @@ export function Alert({
             icon={<CloseIcon />}
             aria-label={dismissLabel}
             onClick={collapse.dismiss}
-            className="-me-1 -mt-1"
+            className={cn("-me-1 -mt-1", solid && "text-current hover:bg-current/15")}
           />
         )}
       </div>

@@ -128,7 +128,7 @@ export function LineChart({
     <>
       <svg
         width={width}
-        height={minHeight}
+        height={height}
         className="block touch-pan-y overflow-visible"
         onPointerMove={(event) => onMove(event.clientX)}
         onPointerDown={(event) => onMove(event.clientX)}

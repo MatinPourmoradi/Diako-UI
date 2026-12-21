@@ -1,4 +1,10 @@
 import type { ComponentDoc } from "../../types.ts";
+import InContext from "./examples/in-context.tsx";
+import inContextCode from "./examples/in-context.tsx?raw";
+import LiveCount from "./examples/live-count.tsx";
+import liveCountCode from "./examples/live-count.tsx?raw";
+import OnAvatar from "./examples/on-avatar.tsx";
+import onAvatarCode from "./examples/on-avatar.tsx?raw";
 import CountsAndDeltas from "./examples/counts-and-deltas.tsx";
 import countsAndDeltasCode from "./examples/counts-and-deltas.tsx?raw";
 import DotAndIcon from "./examples/dot-and-icon.tsx";
@@ -25,6 +31,24 @@ const doc: ComponentDoc = {
       description: "Click Add request: the count pops on every change. up and down are the KPI delta tones.",
       Component: CountsAndDeltas,
       code: countsAndDeltasCode,
+    },
+    {
+      title: "On an avatar or icon",
+      description: "Place a count Badge at the corner of what it counts, with a relative wrapper.",
+      Component: OnAvatar,
+      code: onAvatarCode,
+    },
+    {
+      title: "Live count",
+      description: "Counts and deltas pop when their value changes. Press the buttons.",
+      Component: LiveCount,
+      code: liveCountCode,
+    },
+    {
+      title: "In context",
+      description: "Status in a table row, a label next to a heading, and a tab count.",
+      Component: InContext,
+      code: inContextCode,
     },
   ],
   responsive: [

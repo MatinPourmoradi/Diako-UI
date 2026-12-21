@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Live from "./examples/live.tsx";
+import liveCode from "./examples/live.tsx?raw";
 import TabsExample from "./examples/tabs.tsx";
 import tabsCode from "./examples/tabs.tsx?raw";
 
@@ -10,6 +12,12 @@ const doc: ComponentDoc = {
         "The current tab gets the ink pill behind its icon; `dot` marks unread. Pass `renderLink` to use your router. Inside an AppShell, pass it as `bottomNav`.",
       Component: TabsExample,
       code: tabsCode,
+    },
+    {
+      title: "Switching tabs",
+      description: "Tap a tab: the active pill slides over. dot flags new activity.",
+      Component: Live,
+      code: liveCode,
     },
   ],
   keyboard: [

@@ -5,7 +5,9 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import globals from "globals";
 
 /** Physical-direction utilities break RTL; components use logical ones (ms-, pe-, start-, text-start). */
-const PHYSICAL_DIRECTION_CLASS = String.raw`(^|\s)-?(ml|mr|pl|pr|left|right|rounded-l|rounded-r|border-l|border-r)-|text-(left|right)\b`;
+const PHYSICAL_DIRECTION_CLASS = String.raw`(^|[\s:!])(-?(ml|mr|pl|pr|left|right)-[\w(\[]|(rounded-(l|r|tl|tr|bl|br)|border-(l|r)|text-(left|right))(-|\s|$))`;
+const PHYSICAL_DIRECTION_MESSAGE =
+  "Use logical utilities (ms-/me-/ps-/pe-/start-/end-/text-start) so RTL works.";
 
 export default tseslint.config(
   { ignores: ["**/dist", "diako-ui", "**/*.generated.ts", "packages/create-diakokit/template"] },
@@ -25,7 +27,11 @@ export default tseslint.config(
         "error",
         {
           selector: `Literal[value=/${PHYSICAL_DIRECTION_CLASS}/]`,
-          message: "Use logical utilities (ms-/me-/ps-/pe-/start-/end-/text-start) so RTL works.",
+          message: PHYSICAL_DIRECTION_MESSAGE,
+        },
+        {
+          selector: `TemplateElement[value.raw=/${PHYSICAL_DIRECTION_CLASS}/]`,
+          message: PHYSICAL_DIRECTION_MESSAGE,
         },
       ],
     },

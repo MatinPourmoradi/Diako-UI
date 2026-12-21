@@ -1,4 +1,16 @@
 import type { ComponentDoc } from "../../types.ts";
+import Custom from "./examples/custom.tsx";
+import customCode from "./examples/custom.tsx?raw";
+import Confirm from "./examples/confirm.tsx";
+import confirmCode from "./examples/confirm.tsx?raw";
+import Async from "./examples/async.tsx";
+import asyncCode from "./examples/async.tsx?raw";
+import IconOnly from "./examples/icon-only.tsx";
+import iconOnlyCode from "./examples/icon-only.tsx?raw";
+import Magnetic from "./examples/magnetic.tsx";
+import magneticCode from "./examples/magnetic.tsx?raw";
+import Radius from "./examples/radius.tsx";
+import radiusCode from "./examples/radius.tsx?raw";
 import AsLink from "./examples/as-link.tsx";
 import asLinkCode from "./examples/as-link.tsx?raw";
 import Block from "./examples/block.tsx";
@@ -51,6 +63,47 @@ const doc: ComponentDoc = {
       code: asLinkCode,
     },
     { title: "Full width", Component: Block, code: blockCode },
+    {
+      title: "Radius",
+      description:
+        "default follows the panel's control radius; full, md, sm and none override it for one button.",
+      Component: Radius,
+      code: radiusCode,
+    },
+    {
+      title: "Magnetic",
+      description:
+        "Move the pointer around the first button: it leans toward the pointer. Use it on one hero action at most.",
+      Component: Magnetic,
+      code: magneticCode,
+    },
+    {
+      title: "Icon only",
+      description:
+        "For a button with only an icon use IconButton: it requires a name and shows it as a tooltip.",
+      Component: IconOnly,
+      code: iconOnlyCode,
+    },
+    {
+      title: "Async action",
+      description:
+        "A real save: loading while the request runs, then a toast. The second fails half the time to show the error path.",
+      Component: Async,
+      code: asyncCode,
+    },
+    {
+      title: "Destructive with confirmation",
+      description: "danger for actions that destroy data, always behind a ConfirmDialog.",
+      Component: Confirm,
+      code: confirmCode,
+    },
+    {
+      title: "Custom styles",
+      description:
+        "className is merged last, so tokens you pass win. Here a gradient pill and a dashed add button.",
+      Component: Custom,
+      code: customCode,
+    },
   ],
   keyboard: [
     { keys: "Tab", action: "Moves focus to the button and shows the focus ring." },

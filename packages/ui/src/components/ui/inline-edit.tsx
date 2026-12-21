@@ -84,8 +84,11 @@ export function InlineEdit({
   const errorId = useId();
 
   useEffect(() => {
-    if (editing) inputRef.current?.select();
-    else if (returnFocus.current) {
+    if (editing) {
+      // select() alone does not move focus in every browser (Safari).
+      inputRef.current?.focus();
+      inputRef.current?.select();
+    } else if (returnFocus.current) {
       returnFocus.current = false;
       readRef.current?.focus();
     }

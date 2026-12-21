@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Centered from "./examples/centered.tsx";
+import centeredCode from "./examples/centered.tsx?raw";
 import Portal from "./examples/portal.tsx";
 import portalCode from "./examples/portal.tsx?raw";
 
@@ -10,6 +12,12 @@ const doc: ComponentDoc = {
         "The current link is the selection pill. Narrow the window below 1024px: the links move into a Drawer behind the menu button. Pass `renderLink` to use your router.",
       Component: Portal,
       code: portalCode,
+    },
+    {
+      title: "Centered links",
+      description: "align center puts the links in the middle, with the brand and actions at the edges.",
+      Component: Centered,
+      code: centeredCode,
     },
   ],
   keyboard: [

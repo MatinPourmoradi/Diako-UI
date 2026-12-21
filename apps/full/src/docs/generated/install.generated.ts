@@ -436,6 +436,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/checkbox.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/form-field.tsx"
     ],
     "dependencies": [
@@ -451,6 +452,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/checkbox.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/form-field.tsx"
     ],
     "dependencies": [
@@ -861,6 +863,22 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "FilePreviewLabels": {
+    "items": [
+      "file-preview"
+    ],
+    "files": [
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "FilePreviewProps": {
     "items": [
       "file-preview"
@@ -1187,7 +1205,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
-      "components/ui/kbd.tsx"
+      "components/ui/kbd.tsx",
+      "components/ui/status-icons.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -1206,7 +1225,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
-      "components/ui/kbd.tsx"
+      "components/ui/kbd.tsx",
+      "components/ui/status-icons.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -1434,7 +1454,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
-      "components/ui/kbd.tsx"
+      "components/ui/kbd.tsx",
+      "components/ui/status-icons.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -1454,7 +1475,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
-      "components/ui/kbd.tsx"
+      "components/ui/kbd.tsx",
+      "components/ui/status-icons.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -1474,7 +1496,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
-      "components/ui/kbd.tsx"
+      "components/ui/kbd.tsx",
+      "components/ui/status-icons.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -1520,6 +1543,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/radio.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/checkbox.tsx",
       "components/ui/form-field.tsx"
     ],
@@ -1536,6 +1560,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/radio.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/checkbox.tsx",
       "components/ui/form-field.tsx"
     ],
@@ -1552,6 +1577,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/radio.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/checkbox.tsx",
       "components/ui/form-field.tsx"
     ],
@@ -1568,6 +1594,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/radio.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/checkbox.tsx",
       "components/ui/form-field.tsx"
     ],
@@ -2404,6 +2431,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     "files": [
       "components/ui/data-table.tsx",
       "components/ui/checkbox.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/form-field.tsx",
       "components/ui/empty-state.tsx",
       "components/ui/pagination.tsx",
@@ -2424,6 +2452,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     "files": [
       "components/ui/data-table.tsx",
       "components/ui/checkbox.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/form-field.tsx",
       "components/ui/empty-state.tsx",
       "components/ui/pagination.tsx",
@@ -2444,6 +2473,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     "files": [
       "components/ui/data-table.tsx",
       "components/ui/checkbox.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/form-field.tsx",
       "components/ui/empty-state.tsx",
       "components/ui/pagination.tsx",
@@ -2464,6 +2494,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     "files": [
       "components/ui/data-table.tsx",
       "components/ui/checkbox.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/form-field.tsx",
       "components/ui/empty-state.tsx",
       "components/ui/pagination.tsx",
@@ -2582,6 +2613,32 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ]
   },
   "KanbanColumn": {
+    "items": [
+      "kanban-board"
+    ],
+    "files": [
+      "components/ui/kanban-board.tsx",
+      "components/ui/badge.tsx",
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "KanbanMessages": {
     "items": [
       "kanban-board"
     ],
@@ -3251,6 +3308,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/table.tsx",
       "components/ui/empty-state.tsx",
       "components/ui/segmented-control.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/skeleton.tsx",
       "components/ui/stat-card.tsx",
       "components/signature/figure.tsx",
@@ -3274,6 +3332,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/table.tsx",
       "components/ui/empty-state.tsx",
       "components/ui/segmented-control.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/skeleton.tsx",
       "components/ui/stat-card.tsx",
       "components/signature/figure.tsx",
@@ -3297,6 +3356,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/table.tsx",
       "components/ui/empty-state.tsx",
       "components/ui/segmented-control.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/skeleton.tsx",
       "components/ui/stat-card.tsx",
       "components/signature/figure.tsx",
@@ -3320,6 +3380,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/table.tsx",
       "components/ui/empty-state.tsx",
       "components/ui/segmented-control.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/skeleton.tsx",
       "components/ui/stat-card.tsx",
       "components/signature/figure.tsx",
@@ -3343,6 +3404,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/table.tsx",
       "components/ui/empty-state.tsx",
       "components/ui/segmented-control.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/skeleton.tsx",
       "components/ui/stat-card.tsx",
       "components/signature/figure.tsx",
@@ -3471,7 +3533,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
-      "components/ui/kbd.tsx"
+      "components/ui/kbd.tsx",
+      "components/ui/status-icons.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -3496,7 +3559,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/field-box.ts",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
-      "components/ui/kbd.tsx"
+      "components/ui/kbd.tsx",
+      "components/ui/status-icons.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -3743,6 +3807,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     "files": [
       "components/ui/switch.tsx",
       "components/ui/checkbox.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/form-field.tsx"
     ],
     "dependencies": [
@@ -3759,6 +3824,7 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     "files": [
       "components/ui/switch.tsx",
       "components/ui/checkbox.tsx",
+      "components/ui/choice-style.ts",
       "components/ui/form-field.tsx"
     ],
     "dependencies": [
@@ -4949,11 +5015,11 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
       "components/ui/kbd.tsx",
+      "components/ui/status-icons.tsx",
       "components/ui/overlay.tsx",
       "components/ui/icon-button.tsx",
       "components/ui/tooltip.tsx",
-      "components/ui/unread-dot.tsx",
-      "components/ui/status-icons.tsx"
+      "components/ui/unread-dot.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -4976,11 +5042,11 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
       "components/ui/kbd.tsx",
+      "components/ui/status-icons.tsx",
       "components/ui/overlay.tsx",
       "components/ui/icon-button.tsx",
       "components/ui/tooltip.tsx",
-      "components/ui/unread-dot.tsx",
-      "components/ui/status-icons.tsx"
+      "components/ui/unread-dot.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -5227,7 +5293,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
       "components/ui/tabs.tsx",
-      "components/ui/badge.tsx"
+      "components/ui/badge.tsx",
+      "components/ui/choice-style.ts"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -5249,7 +5316,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
       "components/ui/tabs.tsx",
-      "components/ui/badge.tsx"
+      "components/ui/badge.tsx",
+      "components/ui/choice-style.ts"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -5271,7 +5339,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
       "components/ui/tabs.tsx",
-      "components/ui/badge.tsx"
+      "components/ui/badge.tsx",
+      "components/ui/choice-style.ts"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -5293,7 +5362,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
       "components/ui/tabs.tsx",
-      "components/ui/badge.tsx"
+      "components/ui/badge.tsx",
+      "components/ui/choice-style.ts"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -5315,7 +5385,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
       "components/ui/tabs.tsx",
-      "components/ui/badge.tsx"
+      "components/ui/badge.tsx",
+      "components/ui/choice-style.ts"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -6193,7 +6264,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "segmented-control"
     ],
     "files": [
-      "components/ui/segmented-control.tsx"
+      "components/ui/segmented-control.tsx",
+      "components/ui/choice-style.ts"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -6207,7 +6279,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "segmented-control"
     ],
     "files": [
-      "components/ui/segmented-control.tsx"
+      "components/ui/segmented-control.tsx",
+      "components/ui/choice-style.ts"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -6222,7 +6295,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/tabs.tsx",
-      "components/ui/badge.tsx"
+      "components/ui/badge.tsx",
+      "components/ui/choice-style.ts"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -6238,7 +6312,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/tabs.tsx",
-      "components/ui/badge.tsx"
+      "components/ui/badge.tsx",
+      "components/ui/choice-style.ts"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -6254,7 +6329,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/tabs.tsx",
-      "components/ui/badge.tsx"
+      "components/ui/badge.tsx",
+      "components/ui/choice-style.ts"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -6270,7 +6346,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/tabs.tsx",
-      "components/ui/badge.tsx"
+      "components/ui/badge.tsx",
+      "components/ui/choice-style.ts"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -6286,7 +6363,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/tabs.tsx",
-      "components/ui/badge.tsx"
+      "components/ui/badge.tsx",
+      "components/ui/choice-style.ts"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -6302,7 +6380,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/tabs.tsx",
-      "components/ui/badge.tsx"
+      "components/ui/badge.tsx",
+      "components/ui/choice-style.ts"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -6318,7 +6397,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/tabs.tsx",
-      "components/ui/badge.tsx"
+      "components/ui/badge.tsx",
+      "components/ui/choice-style.ts"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -6334,7 +6414,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/tabs.tsx",
-      "components/ui/badge.tsx"
+      "components/ui/badge.tsx",
+      "components/ui/choice-style.ts"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -6382,6 +6463,7 @@ export const coreFiles: string[] = [
   "lib/format.ts",
   "lib/merge-refs.ts",
   "lib/motion.ts",
+  "lib/shortcut.ts",
   "lib/tokens.generated.ts",
   "styles/globals.css",
   "styles/tokens.css"

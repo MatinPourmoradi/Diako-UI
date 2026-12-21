@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import {
   extension,
@@ -10,6 +10,7 @@ import {
   type FileKind,
   type ZipNode,
 } from "../../lib/file-preview.ts";
+import { formatNumber } from "../../lib/format.ts";
 import { useLocale } from "../../lib/diako-provider.tsx";
 import { formatFileSize } from "./file-size.ts";
 import { Spinner } from "./spinner.tsx";
@@ -164,10 +165,32 @@ function useAsync<T>(load: () => Promise<T>, deps: unknown[]): T | undefined | n
   return stale ? undefined : state.value;
 }
 
-function TextPreview({ file, code }: { file: File; code: boolean }) {
+/** The notes under and in place of a preview. */
+export interface FilePreviewLabels {
+  /** Text or code that cannot be decoded. */
+  unreadable: string;
+  /** Under a text file that was cut. */
+  truncated: string;
+  /** A CSV with no rows. */
+  noRows: string;
+  /** Under a CSV that was cut; the number is in the locale's digits. */
+  truncatedRows: (rows: string) => string;
+  /** A ZIP that cannot be read. */
+  unreadableZip: string;
+}
+
+const LABELS: FilePreviewLabels = {
+  unreadable: "This file can't be read as text.",
+  truncated: "Showing the beginning of the file.",
+  noRows: "This file has no rows to show.",
+  truncatedRows: (rows) => `Showing the first ${rows} rows.`,
+  unreadableZip: "This archive can't be read.",
+};
+
+function TextPreview({ file, code, labels }: { file: File; code: boolean; labels: FilePreviewLabels }) {
   const result = useAsync(() => readTextHead(file), [file]);
   if (result === undefined) return <Loading />;
-  if (result === null) return <Note>This file can't be read as text.</Note>;
+  if (result === null) return <Note>{labels.unreadable}</Note>;
   return (
     <div className="grid gap-2">
       <pre
@@ -179,15 +202,16 @@ function TextPreview({ file, code }: { file: File; code: boolean }) {
       >
         {result.lines.join("\n")}
       </pre>
-      {result.truncated && <Note>Showing the beginning of the file.</Note>}
+      {result.truncated && <Note>{labels.truncated}</Note>}
     </div>
   );
 }
 
-function CsvPreview({ file }: { file: File }) {
+function CsvPreview({ file, labels }: { file: File; labels: FilePreviewLabels }) {
+  const locale = useLocale();
   const result = useAsync(() => readCsvHead(file), [file]);
   if (result === undefined) return <Loading />;
-  if (result === null || result.rows.length === 0) return <Note>This file has no rows to show.</Note>;
+  if (result === null || result.rows.length === 0) return <Note>{labels.noRows}</Note>;
   const [head = [], ...body] = result.rows;
   return (
     <div className="grid gap-2">
@@ -223,7 +247,7 @@ function CsvPreview({ file }: { file: File }) {
           </tbody>
         </table>
       </div>
-      {result.truncated && <Note>Showing the first {result.rows.length - 1} rows.</Note>}
+      {result.truncated && <Note>{labels.truncatedRows(formatNumber(result.rows.length - 1, locale))}</Note>}
     </div>
   );
 }
@@ -265,13 +289,15 @@ function ZipTreeList({ nodes, depth }: { nodes: ZipNode[]; depth: number }) {
 function ZipPreview({
   file,
   countLabel,
+  labels,
 }: {
   file: File;
   countLabel: (files: number, folders: number) => string;
+  labels: FilePreviewLabels;
 }) {
   const entries = useAsync(() => readZipEntries(file), [file]);
   if (entries === undefined) return <Loading />;
-  if (entries === null) return <Note>This archive can't be read.</Note>;
+  if (entries === null) return <Note>{labels.unreadableZip}</Note>;
   const files = entries.filter((e) => !e.folder).length;
   const folders = new Set(
     entries.flatMap((e) =>
@@ -297,6 +323,8 @@ export interface FilePreviewProps {
   zipCountLabel?: (files: number, folders: number) => string;
   /** Shown for kinds that can't be previewed in the browser (XLSX, DOCX…). */
   unsupportedLabel?: string;
+  /** Replaces the other notes, e.g. for another language. */
+  labels?: Partial<FilePreviewLabels>;
   className?: string;
 }
 
@@ -309,13 +337,19 @@ export function FilePreview({
   file,
   zipCountLabel = (files, folders) => `${files} files in ${folders} folders`,
   unsupportedLabel = "No preview for this file type. Download it to open it.",
+  labels: ownLabels,
   className,
 }: FilePreviewProps) {
+  const labels = { ...LABELS, ...ownLabels };
   const locale = useLocale();
   const kind = fileKind(file.name, file.type);
-  const url = useObjectUrl(
-    kind === "image" || kind === "video" || kind === "audio" || kind === "pdf" ? file : null,
-  );
+  // A PDF is shown in a frame of this site, so its type is forced: an HTML file renamed to .pdf, or sent with
+  // both, must never run there as a page.
+  const source = useMemo(() => {
+    if (kind === "pdf") return new Blob([file], { type: "application/pdf" });
+    return kind === "image" || kind === "video" || kind === "audio" ? file : null;
+  }, [file, kind]);
+  const url = useObjectUrl(source);
 
   let body: ReactNode;
   if (kind === "image") {
@@ -343,11 +377,11 @@ export function FilePreview({
       <Loading />
     );
   } else if (kind === "csv") {
-    body = <CsvPreview file={file} />;
+    body = <CsvPreview file={file} labels={labels} />;
   } else if (kind === "text" || kind === "code") {
-    body = <TextPreview file={file} code={kind === "code"} />;
+    body = <TextPreview file={file} code={kind === "code"} labels={labels} />;
   } else if (kind === "zip") {
-    body = <ZipPreview file={file} countLabel={zipCountLabel} />;
+    body = <ZipPreview file={file} countLabel={zipCountLabel} labels={labels} />;
   } else {
     body = (
       <div className="grid justify-items-center gap-3 py-6 text-center">

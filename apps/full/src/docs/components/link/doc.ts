@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import External from "./examples/external.tsx";
+import externalCode from "./examples/external.tsx?raw";
 import Icons from "./examples/icons.tsx";
 import iconsCode from "./examples/icons.tsx?raw";
 import Router from "./examples/router.tsx";
@@ -26,6 +28,12 @@ const doc: ComponentDoc = {
         "render puts Link on your router's link. aria-disabled greys it out and blocks the pointer.",
       Component: Router,
       code: routerCode,
+    },
+    {
+      title: "External links",
+      description: "external opens a new tab, adds the arrow and tells screen readers it leaves the site.",
+      Component: External,
+      code: externalCode,
     },
   ],
   keyboard: [

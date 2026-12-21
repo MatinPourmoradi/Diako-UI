@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Clickable from "./examples/clickable.tsx";
+import clickableCode from "./examples/clickable.tsx?raw";
 import Checkout from "./examples/checkout.tsx";
 import checkoutCode from "./examples/checkout.tsx?raw";
 import Vertical from "./examples/vertical.tsx";
@@ -19,6 +21,12 @@ const doc: ComponentDoc = {
         'orientation="vertical" sits beside a form; the current step shows its description. Set status on a step to mark an error.',
       Component: Vertical,
       code: verticalCode,
+    },
+    {
+      title: "Going back",
+      description: "onStepClick turns done steps into buttons; Next and Back move the current step.",
+      Component: Clickable,
+      code: clickableCode,
     },
   ],
   keyboard: [{ keys: "Tab", action: "Moves to done steps that can be revisited." }],

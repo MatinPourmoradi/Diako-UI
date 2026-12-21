@@ -63,7 +63,10 @@ export function PromoTile({
   return (
     <Tile
       tone={tone}
-      onTransitionEnd={(event) => leaving && event.target === event.currentTarget && onDismiss?.()}
+      // Scale and opacity both end here; one of them reports the dismissal.
+      onTransitionEnd={(event) =>
+        leaving && event.target === event.currentTarget && event.propertyName === "opacity" && onDismiss?.()
+      }
       className={cn(
         "overflow-hidden transition-[scale,opacity] duration-(--duration-base) ease-exit",
         leaving && "pointer-events-none scale-96 opacity-0",
