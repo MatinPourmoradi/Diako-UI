@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import LiveStrength from "./examples/live-strength.tsx";
+import liveStrengthCode from "./examples/live-strength.tsx?raw";
 import NewPassword from "./examples/new-password.tsx";
 import newPasswordCode from "./examples/new-password.tsx?raw";
 import SignIn from "./examples/sign-in.tsx";
@@ -12,6 +14,12 @@ const doc: ComponentDoc = {
       description: "Type to see the meter. The level is always a word, announced politely.",
       Component: NewPassword,
       code: newPasswordCode,
+    },
+    {
+      title: "Live strength meter",
+      description: "Type a password: the meter fills from weak to strong as length and variety grow.",
+      Component: LiveStrength,
+      code: liveStrengthCode,
     },
   ],
   keyboard: [

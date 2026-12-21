@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Actions from "./examples/actions.tsx";
+import actionsCode from "./examples/actions.tsx?raw";
 import Rails from "./examples/rails.tsx";
 import railsCode from "./examples/rails.tsx?raw";
 
@@ -10,6 +12,13 @@ const doc: ComponentDoc = {
         "Separators and a spacer split the rail; the selected disc is one element that glides (duration-slow, ease-expo).",
       Component: Rails,
       code: railsCode,
+    },
+    {
+      title: "Actions only",
+      description:
+        "Without value the rail is a row of actions: nothing stays selected. Each click here shows a toast.",
+      Component: Actions,
+      code: actionsCode,
     },
   ],
   keyboard: [

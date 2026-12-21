@@ -12,6 +12,19 @@ export interface TooltipProps {
   delay?: number;
   /** ms the tooltip stays after the pointer leaves. Default 0. */
   closeDelay?: number;
+  /** Where along the side it lines up with the trigger. Default center. */
+  align?: "start" | "center" | "end";
+  /** Gap to the trigger in px. Default 8. */
+  offset?: number;
+  /** A small arrow pointing at the trigger. */
+  arrow?: boolean;
+  /** Default is the ink tooltip; tones for status hints. */
+  tone?: "default" | "brand" | "success" | "warning" | "danger" | "info";
+  /** Never opens (e.g. while the trigger explains itself). */
+  disabled?: boolean;
+  /** Controlled open state. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   /** The trigger: one focusable element (a Button, an IconButton…). */
   children: ReactElement;
 }
@@ -34,15 +47,36 @@ const popupMotion = cn(
  * A small ink label that names a control on hover (after 400ms) or focus (at once); Escape closes it
  * (Base UI Tooltip). Never put interactive content inside, and never hide essential information in it.
  */
+const TONE = {
+  default: "bg-tooltip text-on-tooltip",
+  brand: "bg-brand text-on-brand",
+  success: "bg-success text-on-success",
+  warning: "bg-warning text-on-warning",
+  danger: "bg-danger text-on-danger",
+  info: "bg-info text-on-info",
+} as const;
+
 export function Tooltip({
   content,
   shortcut,
   side = "top",
   delay = 400,
   closeDelay = 0,
+  align = "center",
+  offset = 8,
+  arrow = false,
+  tone = "default",
+  disabled = false,
+  open: openProp,
+  onOpenChange: onOpenChangeProp,
   children,
 }: TooltipProps) {
-  const [open, setOpen] = useState(false);
+  const [openState, setOpenState] = useState(false);
+  const open = openProp ?? openState;
+  const setOpen = (next: boolean) => {
+    setOpenState(next);
+    onOpenChangeProp?.(next);
+  };
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -58,16 +92,25 @@ export function Tooltip({
   };
 
   return (
-    <BaseTooltip.Root open={open} onOpenChange={onOpenChange}>
+    <BaseTooltip.Root open={open && !disabled} onOpenChange={onOpenChange} disabled={disabled}>
       <BaseTooltip.Trigger delay={0} closeDelay={closeDelay} render={children} />
       <BaseTooltip.Portal>
-        <BaseTooltip.Positioner side={SIDE[side]} sideOffset={8} className="z-(--z-tooltip)">
+        <BaseTooltip.Positioner
+          side={SIDE[side]}
+          align={align}
+          sideOffset={offset}
+          className="z-(--z-tooltip)"
+        >
           <BaseTooltip.Popup
             className={cn(
-              "flex max-w-64 items-center gap-2 rounded-tooltip bg-tooltip px-2.5 py-1.5 text-label-sm text-on-tooltip",
+              "flex max-w-64 items-center gap-2 rounded-tooltip px-2.5 py-1.5 text-label-sm",
+              TONE[tone],
               popupMotion,
             )}
           >
+            {arrow && (
+              <BaseTooltip.Arrow className="size-2 rotate-45 bg-inherit data-[side=bottom]:-top-1 data-[side=inline-end]:-start-1 data-[side=inline-start]:-end-1 data-[side=left]:-right-1 data-[side=right]:-left-1 data-[side=top]:-bottom-1" />
+            )}
             {content}
             {shortcut && (
               <kbd dir="ltr" className="font-mono text-kbd opacity-72 [unicode-bidi:isolate]">

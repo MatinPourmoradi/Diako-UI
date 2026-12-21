@@ -1,11 +1,12 @@
 import { Input as BaseInput } from "@base-ui/react/input";
-import { useRef, type ComponentProps, type MouseEvent, type ReactNode } from "react";
+import { useRef, useState, type ComponentProps, type MouseEvent, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { mergeRefs } from "../../lib/merge-refs.ts";
 import { fieldBox, fieldControl, type FieldBoxVariants } from "./field-box.ts";
 import { useFormField } from "./form-field.tsx";
 import { useInputGroupDescribedBy } from "./input-group.tsx";
 import { Kbd } from "./kbd.tsx";
+import { CloseIcon } from "./status-icons.tsx";
 
 export interface InputProps extends Omit<ComponentProps<"input">, "size"> {
   /** outline in forms; soft (borderless) only for search and toolbars. */
@@ -20,6 +21,14 @@ export interface InputProps extends Omit<ComponentProps<"input">, "size"> {
   /** Interactive control at inline-end (e.g. the PasswordInput toggle). Unlike the icons, it is not hidden from assistive tech. */
   action?: ReactNode;
   invalid?: boolean;
+  /** Shows × at inline-end while the field has text. Uncontrolled fields clear themselves; controlled ones
+   * clear in onClear. */
+  clearable?: boolean;
+  onClear?: () => void;
+  /** The clear button's name. Default "Clear". */
+  clearLabel?: string;
+  /** Corner shape. Default follows radius-field (a pill). */
+  radius?: "default" | "full" | "md" | "sm" | "none";
   /** Classes for the native input; `className` styles the box. */
   inputClassName?: string;
 }
@@ -42,6 +51,14 @@ function LockIcon() {
 
 const slot = "inline-flex shrink-0 text-muted";
 
+const RADIUS = {
+  default: "",
+  full: "rounded-full",
+  md: "rounded-md",
+  sm: "rounded-sm",
+  none: "rounded-none",
+} as const;
+
 /**
  * Single-line text field in the pill shape. Wrap it in FormField for a label and messages, or give it an
  * aria-label (search). For emails, URLs, codes and phone numbers pass dir="ltr", even in a Persian form.
@@ -56,6 +73,10 @@ export function Input({
   affix,
   kbd,
   invalid = false,
+  clearable = false,
+  onClear,
+  clearLabel = "Clear",
+  radius = "default",
   readOnly,
   required,
   className,
@@ -65,6 +86,19 @@ export function Input({
   const field = useFormField();
   const describedBy = useInputGroupDescribedBy(props["aria-describedby"]);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Uncontrolled fields: track whether there is text, so the clear button can show.
+  const [typed, setTyped] = useState(() => String(props.defaultValue ?? "") !== "");
+  const filled = props.value !== undefined ? String(props.value) !== "" : typed;
+  const showClear = clearable && filled && !readOnly && !props.disabled;
+
+  const clear = () => {
+    if (props.value === undefined && inputRef.current) {
+      inputRef.current.value = "";
+      setTyped(false);
+    }
+    onClear?.();
+    inputRef.current?.focus();
+  };
 
   // Clicking the box's padding or icons focuses the input, like a native field.
   const focusInput = (event: MouseEvent<HTMLSpanElement>) => {
@@ -75,7 +109,10 @@ export function Input({
   };
 
   return (
-    <span className={cn(fieldBox({ variant, size }), "cursor-text", className)} onMouseDown={focusInput}>
+    <span
+      className={cn(fieldBox({ variant, size }), RADIUS[radius], "cursor-text", className)}
+      onMouseDown={focusInput}
+    >
       {leadingIcon && (
         <span aria-hidden className={slot}>
           {leadingIcon}
@@ -89,8 +126,22 @@ export function Input({
         aria-required={required || field.required || undefined}
         aria-describedby={describedBy}
         {...(invalid && { "aria-invalid": true })}
+        onChange={(event) => {
+          setTyped(event.currentTarget.value !== "");
+          props.onChange?.(event);
+        }}
         className={cn(fieldControl, "h-full", inputClassName)}
       />
+      {showClear && (
+        <button
+          type="button"
+          aria-label={clearLabel}
+          onClick={clear}
+          className="-me-1 grid size-6 shrink-0 cursor-pointer place-items-center rounded-full text-muted outline-none transition-[background-color,color] duration-(--duration-fast) hover:bg-hover hover:text-primary focus-visible:shadow-focus"
+        >
+          <CloseIcon className="size-3.5" />
+        </button>
+      )}
       {affix && <span className="shrink-0 text-body-sm whitespace-nowrap text-muted">{affix}</span>}
       {kbd && <Kbd keys={kbd} aria-hidden />}
       {trailingIcon && (

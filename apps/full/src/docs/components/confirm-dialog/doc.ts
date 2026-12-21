@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Async from "./examples/async.tsx";
+import asyncCode from "./examples/async.tsx?raw";
 import Tones from "./examples/tones.tsx";
 import tonesCode from "./examples/tones.tsx?raw";
 
@@ -10,6 +12,13 @@ const doc: ComponentDoc = {
         "Delete returns a promise: the confirm button loads and the dialog can't be dismissed until it settles. Discard uses the warning tone. Deleting the workspace needs its name typed first.",
       Component: Tones,
       code: tonesCode,
+    },
+    {
+      title: "Async confirm",
+      description:
+        "Return a promise from onConfirm: the button loads until it settles, then the dialog closes.",
+      Component: Async,
+      code: asyncCode,
     },
   ],
   keyboard: [

@@ -1,4 +1,8 @@
 import type { ComponentDoc } from "../../types.ts";
+import Controlled from "./examples/controlled.tsx";
+import controlledCode from "./examples/controlled.tsx?raw";
+import Placement from "./examples/placement.tsx";
+import placementCode from "./examples/placement.tsx?raw";
 import Info from "./examples/info.tsx";
 import infoCode from "./examples/info.tsx?raw";
 import QuickEdit from "./examples/quick-edit.tsx";
@@ -19,6 +23,18 @@ const doc: ComponentDoc = {
         "Start and end are logical sides, so they follow the reading direction. The popover grows from its trigger and flips to stay on screen.",
       Component: Info,
       code: infoCode,
+    },
+    {
+      title: "Placement",
+      description: "Four sides and three alignments, logical in RTL.",
+      Component: Placement,
+      code: placementCode,
+    },
+    {
+      title: "Controlled",
+      description: "open and onOpenChange: here the popover closes itself once the filter is applied.",
+      Component: Controlled,
+      code: controlledCode,
     },
   ],
   keyboard: [

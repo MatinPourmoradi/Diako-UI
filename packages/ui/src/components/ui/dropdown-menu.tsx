@@ -10,6 +10,8 @@ export type DropdownMenuItem =
       icon?: ReactNode;
       /** Shown at inline-end, e.g. "⌘E". */
       shortcut?: string;
+      /** A muted second line under the label. */
+      description?: string;
       /** Destructive: danger ink; put it last, after a separator. */
       danger?: boolean;
       disabled?: boolean;
@@ -42,11 +44,13 @@ const ICON =
 function ItemBody({
   icon,
   label,
+  description,
   shortcut,
   danger,
 }: {
   icon?: ReactNode;
   label: string;
+  description?: string;
   shortcut?: string;
   danger?: boolean;
 }) {
@@ -57,7 +61,16 @@ function ItemBody({
           {icon}
         </span>
       )}
-      <span className="min-w-0 flex-1 truncate">{label}</span>
+      {description ? (
+        <span className="flex min-w-0 flex-1 flex-col py-1">
+          <span className="truncate">{label}</span>
+          <span className="truncate text-caption text-muted group-data-disabled/item:text-disabled">
+            {description}
+          </span>
+        </span>
+      ) : (
+        <span className="min-w-0 flex-1 truncate">{label}</span>
+      )}
       {shortcut && (
         <span aria-hidden className="ps-4 font-mono text-caption text-muted" dir="ltr">
           {shortcut}
@@ -96,7 +109,7 @@ function groups(items: DropdownMenuItem[]) {
 function Entry({ item }: { item: DropdownMenuItem }) {
   if (item.type === "separator") return <Menu.Separator className="-mx-(--pad-menu) my-1.5 h-px bg-subtle" />;
   if (item.type === "label") return null;
-  const { label, icon, shortcut, danger, disabled, checked, onSelect } = item;
+  const { label, icon, description, shortcut, danger, disabled, checked, onSelect } = item;
   const tone = danger && "text-danger-ink data-highlighted:bg-danger-subtle";
   if (checked !== undefined) {
     return (
@@ -111,13 +124,13 @@ function Entry({ item }: { item: DropdownMenuItem }) {
             <CheckMark />
           </Menu.CheckboxItemIndicator>
         </span>
-        <ItemBody label={label} shortcut={shortcut} danger={danger} />
+        <ItemBody label={label} description={description} shortcut={shortcut} danger={danger} />
       </Menu.CheckboxItem>
     );
   }
   return (
     <Menu.Item onClick={() => onSelect?.()} disabled={disabled} className={cn(ITEM, tone)}>
-      <ItemBody icon={icon} label={label} shortcut={shortcut} danger={danger} />
+      <ItemBody icon={icon} label={label} description={description} shortcut={shortcut} danger={danger} />
     </Menu.Item>
   );
 }
