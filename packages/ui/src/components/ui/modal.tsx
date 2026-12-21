@@ -20,7 +20,22 @@ export interface ModalProps {
   children?: ReactNode;
   /** The close button's name. Default "Close". */
   closeLabel?: string;
+  /** Where the dialog sits: center (default), top, or bottom (thumb reach on phones). */
+  placement?: "center" | "top" | "bottom";
+  /** The layer behind: opaque (default), blur, or transparent. */
+  backdrop?: "opaque" | "blur" | "transparent";
+  /** false: a click outside does not close it (Escape and Close still do), for forms with unsaved input. */
+  dismissable?: boolean;
+  /** Hide the × in the header; then the footer must offer a way out. */
+  hideClose?: boolean;
 }
+
+const PLACEMENT = { center: "my-auto", top: "mb-auto", bottom: "mt-auto" } as const;
+const BACKDROP = {
+  opaque: "",
+  blur: "bg-overlay/40 backdrop-blur-sm",
+  transparent: "bg-transparent",
+} as const;
 
 const FOCUSABLE =
   'input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
@@ -48,6 +63,10 @@ export function Modal({
   footer,
   children,
   closeLabel = "Close",
+  placement = "center",
+  backdrop = "opaque",
+  dismissable = true,
+  hideClose = false,
 }: ModalProps) {
   // A full-screen dialog has no page around it to scroll.
   const inside = scrollBehavior === "inside" || size === "full";
@@ -60,9 +79,13 @@ export function Modal({
     footerRef.current?.querySelector<HTMLElement>(FOCUSABLE) ??
     popupRef.current;
   return (
-    <Dialog.Root open={open} onOpenChange={(next) => onOpenChange(next)}>
+    <Dialog.Root
+      open={open}
+      onOpenChange={(next) => onOpenChange(next)}
+      disablePointerDismissal={!dismissable}
+    >
       <Dialog.Portal>
-        <Dialog.Backdrop className={backdropClass} />
+        <Dialog.Backdrop className={cn(backdropClass, BACKDROP[backdrop])} />
         {/* Auto margins centre the dialog while it fits and fall back to 0 once it overflows, so its top
             is never cut off when the viewport scrolls. */}
         <Dialog.Viewport
@@ -77,7 +100,8 @@ export function Modal({
             className={cn(
               surfaceClass,
               WIDTH[size],
-              "my-auto w-full shrink-0",
+              PLACEMENT[placement],
+              "w-full shrink-0",
               inside && "max-h-full",
               "origin-center transition-[opacity,scale] duration-(--duration-slow) ease-enter",
               "data-starting-style:scale-96 data-starting-style:opacity-0",
@@ -89,6 +113,7 @@ export function Modal({
               title={title}
               description={description}
               closeLabel={closeLabel}
+              hideClose={hideClose}
               className="px-6 pt-6"
             />
             <div

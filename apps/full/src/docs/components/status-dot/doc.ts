@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import InList from "./examples/in-list.tsx";
+import inListCode from "./examples/in-list.tsx?raw";
 import Live from "./examples/live.tsx";
 import liveCode from "./examples/live.tsx?raw";
 import Tones from "./examples/tones.tsx";
@@ -12,6 +14,12 @@ const doc: ComponentDoc = {
       description: "pulse marks a live state and stops the moment it ends. Static under reduced motion.",
       Component: Live,
       code: liveCode,
+    },
+    {
+      title: "In a service list",
+      description: "Pulse only on the state that needs attention.",
+      Component: InList,
+      code: inListCode,
     },
   ],
   responsive: ["The word may truncate in narrow table cells (truncate); the dot never shrinks."],

@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Rejections from "./examples/rejections.tsx";
+import rejectionsCode from "./examples/rejections.tsx?raw";
 import ButtonVariant from "./examples/button.tsx";
 import buttonCode from "./examples/button.tsx?raw";
 import Import from "./examples/import.tsx";
@@ -14,6 +16,12 @@ const doc: ComponentDoc = {
       code: importCode,
     },
     { title: "Button only", Component: ButtonVariant, code: buttonCode },
+    {
+      title: "Type and size limits",
+      description: "Images up to 1 MB. Drop a PDF or a large photo to see the rejection toast.",
+      Component: Rejections,
+      code: rejectionsCode,
+    },
   ],
   keyboard: [
     { keys: "Tab", action: "Focuses the hidden file input; the dropzone shows the focus ring." },

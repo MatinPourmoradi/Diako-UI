@@ -5,6 +5,10 @@ import { cn } from "../../lib/cn.ts";
 export interface AccordionItemProps {
   value: string;
   title: ReactNode;
+  /** A muted second line under the title. */
+  subtitle?: ReactNode;
+  /** Icon or avatar at inline-start of the header. */
+  icon?: ReactNode;
   disabled?: boolean;
   children: ReactNode;
   className?: string;
@@ -68,7 +72,15 @@ export function Accordion({
 }
 
 /** One heading and its panel. */
-export function AccordionItem({ value, title, disabled = false, children, className }: AccordionItemProps) {
+export function AccordionItem({
+  value,
+  title,
+  subtitle,
+  icon,
+  disabled = false,
+  children,
+  className,
+}: AccordionItemProps) {
   const { card, level } = use(AccordionContext);
   const Heading = `h${level}` as "h3";
   return (
@@ -91,7 +103,20 @@ export function AccordionItem({ value, title, disabled = false, children, classN
             "data-disabled:cursor-not-allowed data-disabled:opacity-(--opacity-disabled) data-disabled:hover:text-primary",
           )}
         >
-          <span className="min-w-0">{title}</span>
+          <span className="flex min-w-0 items-center gap-3">
+            {icon && (
+              <span
+                aria-hidden
+                className="inline-flex shrink-0 text-secondary [&_svg]:size-(--icon-md) [&_svg]:stroke-[1.5]"
+              >
+                {icon}
+              </span>
+            )}
+            <span className="flex min-w-0 flex-col">
+              {title}
+              {subtitle && <span className="text-body-sm font-normal text-muted">{subtitle}</span>}
+            </span>
+          </span>
           <svg
             aria-hidden
             viewBox="0 0 24 24"

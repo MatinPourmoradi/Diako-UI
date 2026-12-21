@@ -1,4 +1,12 @@
 import type { ComponentDoc } from "../../types.ts";
+import Committed from "./examples/committed.tsx";
+import committedCode from "./examples/committed.tsx?raw";
+import StartEnd from "./examples/start-end.tsx";
+import startEndCode from "./examples/start-end.tsx?raw";
+import Marks from "./examples/marks.tsx";
+import marksCode from "./examples/marks.tsx?raw";
+import SizesTones from "./examples/sizes-tones.tsx";
+import sizesTonesCode from "./examples/sizes-tones.tsx?raw";
 import Range from "./examples/range.tsx";
 import rangeCode from "./examples/range.tsx?raw";
 import Single from "./examples/single.tsx";
@@ -17,6 +25,30 @@ const doc: ComponentDoc = {
       description: "Pass a [start, end] pair for two thumbs. Use onValueCommitted to save once on release.",
       Component: Range,
       code: rangeCode,
+    },
+    {
+      title: "Sizes and tones",
+      description: "Track and thumb in three sizes; the fill takes the tone.",
+      Component: SizesTones,
+      code: sizesTonesCode,
+    },
+    {
+      title: "Steps with marks",
+      description: "step snaps the thumb; marks label the stops under the track.",
+      Component: Marks,
+      code: marksCode,
+    },
+    {
+      title: "Start and end content",
+      description: "Icons at both ends say what the extremes mean.",
+      Component: StartEnd,
+      code: startEndCode,
+    },
+    {
+      title: "Save on release",
+      description: "onValueChange runs while dragging; onValueCommitted once on release: save there.",
+      Component: Committed,
+      code: committedCode,
     },
   ],
   keyboard: [

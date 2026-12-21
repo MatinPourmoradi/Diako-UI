@@ -299,6 +299,12 @@ export const api: Record<string, ApiEntry> = {
         "description": "Fill the row."
       },
       {
+        "name": "radius",
+        "type": "\"default\" | \"full\" | \"md\" | \"sm\" | \"none\"",
+        "optional": true,
+        "description": "Corner shape; default follows radius-control."
+      },
+      {
         "name": "render",
         "type": "RenderProp<{ disabled: boolean; loading: boolean }>",
         "optional": true,
@@ -346,7 +352,7 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "options",
-        "type": "{ value: T; label: React.ReactNode }[]",
+        "type": "{ value: T; label: React.ReactNode; icon?: React.ReactNode; disabled?: boolean }[]",
         "optional": false,
         "description": ""
       },
@@ -369,6 +375,30 @@ export const api: Record<string, ApiEntry> = {
         "description": "Drop the sunken track."
       },
       {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "optional": true,
+        "description": "sm 32 (default) · md 40 · lg 48."
+      },
+      {
+        "name": "fullWidth",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "tone",
+        "type": "\"default\" | \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "aria-label",
         "type": "string",
         "optional": false,
@@ -383,20 +413,44 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "variant",
-        "type": "\"underline\" | \"pill\"",
+        "type": "\"underline\" | \"pill\" | \"solid\" | \"bordered\"",
+        "optional": true,
+        "description": "underline · pill · solid (sunken track) · bordered (outlined track)."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
         "optional": true,
         "description": ""
       },
       {
+        "name": "fullWidth",
+        "type": "boolean",
+        "optional": true,
+        "description": "Tabs share the row equally."
+      },
+      {
+        "name": "tone",
+        "type": "\"default\" | \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+        "optional": true,
+        "description": "Active pill colour."
+      },
+      {
         "name": "value",
         "type": "string",
-        "optional": false,
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "optional": true,
         "description": ""
       },
       {
         "name": "onValueChange",
         "type": "(value: string) => void",
-        "optional": false,
+        "optional": true,
         "description": ""
       },
       {
@@ -417,6 +471,12 @@ export const api: Record<string, ApiEntry> = {
         "type": "string",
         "optional": false,
         "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Icon before the label."
       },
       {
         "name": "badge",
@@ -445,7 +505,7 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "items",
-        "type": "{ label: string; href?: string }[]",
+        "type": "{ label: string; href?: string; icon?: React.ReactNode }[]",
         "optional": false,
         "description": ""
       },
@@ -503,15 +563,39 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "variant",
-        "type": "\"outline\" | \"soft\"",
+        "type": "\"outline\" | \"soft\" | \"underline\"",
         "optional": true,
-        "description": ""
+        "description": "underline: a bottom line only."
       },
       {
         "name": "size",
         "type": "Size",
         "optional": true,
         "description": ""
+      },
+      {
+        "name": "clearable",
+        "type": "boolean",
+        "optional": true,
+        "description": "× while the field has text."
+      },
+      {
+        "name": "onClear",
+        "type": "() => void",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "clearLabel",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "radius",
+        "type": "\"default\" | \"full\" | \"md\" | \"sm\" | \"none\"",
+        "optional": true,
+        "description": "Corner shape; default radius-field."
       },
       {
         "name": "leadingIcon",
@@ -573,8 +657,44 @@ export const api: Record<string, ApiEntry> = {
     "members": [
       {
         "name": "options",
-        "type": "{ value: T; label: string; disabled?: boolean }[]",
+        "type": "{ value: T; label: string; disabled?: boolean; icon?: React.ReactNode; description?: string; /** Listed under this heading. */ group?: string }[]",
         "optional": false,
+        "description": ""
+      },
+      {
+        "name": "leadingIcon",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "radius",
+        "type": "\"default\" | \"full\" | \"md\" | \"sm\" | \"none\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "optional": true,
+        "description": "Pick several, with values / defaultValues / onValuesChange."
+      },
+      {
+        "name": "values",
+        "type": "T[]",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "defaultValues",
+        "type": "T[]",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onValuesChange",
+        "type": "(values: T[]) => void",
+        "optional": true,
         "description": ""
       },
       {
@@ -597,7 +717,7 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "variant",
-        "type": "\"outline\" | \"soft\"",
+        "type": "\"outline\" | \"soft\" | \"underline\"",
         "optional": true,
         "description": ""
       },
@@ -651,6 +771,24 @@ export const api: Record<string, ApiEntry> = {
         "type": "boolean",
         "optional": true,
         "description": ""
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "optional": true,
+        "description": "Box 16 · 20 · 24 px."
+      },
+      {
+        "name": "tone",
+        "type": "\"default\" | \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+        "optional": true,
+        "description": "Fill when checked."
+      },
+      {
+        "name": "lineThrough",
+        "type": "boolean",
+        "optional": true,
+        "description": "Strike the label while checked."
       }
     ]
   },
@@ -694,6 +832,18 @@ export const api: Record<string, ApiEntry> = {
         "type": "React.ReactNode",
         "optional": false,
         "description": ""
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "optional": true,
+        "description": "Disc 16 · 20 · 24 px for the whole group."
+      },
+      {
+        "name": "tone",
+        "type": "\"default\" | \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+        "optional": true,
+        "description": ""
       }
     ]
   },
@@ -731,13 +881,77 @@ export const api: Record<string, ApiEntry> = {
   "SwitchProps": {
     "kind": "interface",
     "name": "SwitchProps",
-    "extends": [
-      "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"type\">"
-    ],
+    "extends": [],
     "members": [
+      {
+        "name": "checked",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(checked: boolean) => void",
+        "optional": true,
+        "description": ""
+      },
       {
         "name": "label",
         "type": "React.ReactNode",
+        "optional": true,
+        "description": "States the setting, never \"On / Off\"."
+      },
+      {
+        "name": "description",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "layout",
+        "type": "\"inline\" | \"row\"",
+        "optional": true,
+        "description": "row: switch at inline-end, for settings lists."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "optional": true,
+        "description": "Track 32×20 · 40×24 · 48×28 px."
+      },
+      {
+        "name": "tone",
+        "type": "\"default\" | \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "thumbIcon",
+        "type": "React.ReactNode | ((checked: boolean) => React.ReactNode)",
+        "optional": true,
+        "description": "Icon in the thumb; a function gets the checked state."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
         "optional": true,
         "description": ""
       }
@@ -934,18 +1148,72 @@ export const api: Record<string, ApiEntry> = {
         "name": "selected",
         "type": "boolean",
         "optional": true,
-        "description": ""
+        "description": "A toggle chip (filters); pressed takes the selection colour."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "optional": true,
+        "description": "sm 22 · md 32 · lg 40 px. Default md."
+      },
+      {
+        "name": "tone",
+        "type": "\"neutral\" | \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+        "optional": true,
+        "description": "Default neutral."
+      },
+      {
+        "name": "variant",
+        "type": "\"outline\" | \"solid\" | \"soft\" | \"dot\"",
+        "optional": true,
+        "description": "outline (default) · solid · soft (tint) · dot (outline with a dot in the tone)."
+      },
+      {
+        "name": "radius",
+        "type": "\"full\" | \"md\" | \"sm\" | \"none\"",
+        "optional": true,
+        "description": "Corner shape. Default full."
       },
       {
         "name": "icon",
         "type": "React.ReactNode",
         "optional": true,
-        "description": ""
+        "description": "Leading icon."
+      },
+      {
+        "name": "avatar",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "An Avatar at inline-start, sized to the chip."
+      },
+      {
+        "name": "endIcon",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Trailing icon; hidden when onRemove is set."
       },
       {
         "name": "onRemove",
         "type": "() => void",
         "optional": true,
+        "description": ""
+      },
+      {
+        "name": "removeLabel",
+        "type": "string",
+        "optional": true,
+        "description": "Name of the remove button. Default \"Remove {label}\"."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "string",
+        "optional": false,
         "description": ""
       }
     ]
@@ -969,15 +1237,33 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "size",
-        "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
+        "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
         "optional": true,
         "description": ""
       },
       {
         "name": "tone",
-        "type": "\"brand\" | \"neutral\" | \"inverse\"",
+        "type": "\"brand\" | \"neutral\" | \"inverse\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
         "optional": true,
         "description": ""
+      },
+      {
+        "name": "radius",
+        "type": "\"default\" | \"full\" | \"lg\" | \"md\" | \"sm\"",
+        "optional": true,
+        "description": "Corner shape; default radius-avatar."
+      },
+      {
+        "name": "bordered",
+        "type": "boolean",
+        "optional": true,
+        "description": "Ring in the tone."
+      },
+      {
+        "name": "fallback",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Replaces the initials when there is no photo."
       },
       {
         "name": "status",
@@ -1705,6 +1991,18 @@ export const api: Record<string, ApiEntry> = {
         "type": "() => void",
         "optional": true,
         "description": ""
+      },
+      {
+        "name": "variant",
+        "type": "\"soft\" | \"outline\" | \"solid\"",
+        "optional": true,
+        "description": "soft (tint, default) · outline · solid."
+      },
+      {
+        "name": "icon",
+        "type": "React.ReactNode | false",
+        "optional": true,
+        "description": "Replaces the tone icon; false hides it."
       }
     ]
   },
@@ -1800,6 +2098,60 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "optional": true,
+        "description": "Gap in px. Default 8."
+      },
+      {
+        "name": "delay",
+        "type": "number",
+        "optional": true,
+        "description": "ms from pointer arrival; default 400."
+      },
+      {
+        "name": "closeDelay",
+        "type": "number",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "arrow",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "tone",
+        "type": "\"default\" | \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "optional": true,
+        "description": ""
+      },
+      {
         "name": "children",
         "type": "React.ReactElement",
         "optional": false,
@@ -1853,6 +2205,30 @@ export const api: Record<string, ApiEntry> = {
         "type": "React.ReactNode",
         "optional": true,
         "description": ""
+      },
+      {
+        "name": "placement",
+        "type": "\"center\" | \"top\" | \"bottom\"",
+        "optional": true,
+        "description": "center · top · bottom."
+      },
+      {
+        "name": "backdrop",
+        "type": "\"opaque\" | \"blur\" | \"transparent\"",
+        "optional": true,
+        "description": "opaque · blur · transparent."
+      },
+      {
+        "name": "dismissable",
+        "type": "boolean",
+        "optional": true,
+        "description": "false: outside clicks do not close it."
+      },
+      {
+        "name": "hideClose",
+        "type": "boolean",
+        "optional": true,
+        "description": ""
       }
     ]
   },
@@ -1881,9 +2257,27 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "side",
-        "type": "\"start\" | \"end\"",
+        "type": "\"start\" | \"end\" | \"top\" | \"bottom\"",
         "optional": true,
-        "description": "\"end\" (default) or \"start\" (mobile sidebar). Logical, so it mirrors in RTL."
+        "description": "end (default) · start · top · bottom. Logical, so it mirrors in RTL."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\" | \"full\"",
+        "optional": true,
+        "description": "Width of a start/end drawer."
+      },
+      {
+        "name": "backdrop",
+        "type": "\"opaque\" | \"blur\" | \"transparent\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "dismissable",
+        "type": "boolean",
+        "optional": true,
+        "description": "false: outside clicks do not close it."
       },
       {
         "name": "footer",
@@ -1918,7 +2312,7 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "items",
-        "type": "({ type?: \"item\"; label: string; icon?: React.ReactNode; shortcut?: string; danger?: boolean; disabled?: boolean; checked?: boolean; onSelect?: () => void } | { type: \"separator\" } | { type: \"label\"; label: string })[]",
+        "type": "({ type?: \"item\"; label: string; icon?: React.ReactNode; shortcut?: string; /** Muted second line. */ description?: string; danger?: boolean; disabled?: boolean; checked?: boolean; onSelect?: () => void } | { type: \"separator\" } | { type: \"label\"; label: string })[]",
         "optional": false,
         "description": ""
       }
@@ -2866,7 +3260,31 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "tone",
-        "type": "\"brand\" | \"ink\"",
+        "type": "\"brand\" | \"ink\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "optional": true,
+        "description": "Track and thumb size."
+      },
+      {
+        "name": "marks",
+        "type": "{ value: number; label: string }[]",
+        "optional": true,
+        "description": "Labelled ticks under the track."
+      },
+      {
+        "name": "startContent",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "endContent",
+        "type": "React.ReactNode",
         "optional": true,
         "description": ""
       },
@@ -3573,9 +3991,27 @@ export const api: Record<string, ApiEntry> = {
       },
       {
         "name": "tone",
-        "type": "\"amber\" | \"ink\"",
+        "type": "\"amber\" | \"ink\" | \"brand\" | \"danger\" | \"success\"",
         "optional": true,
         "description": ""
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "optional": true,
+        "description": "Default 5."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "optional": true,
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "A filled shape instead of the star."
       },
       {
         "name": "label",
@@ -6506,6 +6942,18 @@ export const api: Record<string, ApiEntry> = {
         "description": ""
       },
       {
+        "name": "subtitle",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Muted second line."
+      },
+      {
+        "name": "icon",
+        "type": "React.ReactNode",
+        "optional": true,
+        "description": "Icon or avatar at inline-start."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "optional": true,
@@ -6993,6 +7441,12 @@ export const api: Record<string, ApiEntry> = {
         "type": "string",
         "optional": true,
         "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "optional": true,
+        "description": "Icon before the label, e.g. a home icon on the first item."
       }
     ]
   },
@@ -7711,6 +8165,24 @@ export const api: Record<string, ApiEntry> = {
         "type": "boolean",
         "optional": true,
         "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "optional": true,
+        "description": "Icon or avatar at inline-start of the row (and of the trigger when chosen)."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "optional": true,
+        "description": "A second, muted line in the list."
+      },
+      {
+        "name": "group",
+        "type": "string",
+        "optional": true,
+        "description": "Options with the same group are listed under that heading."
       }
     ]
   },
