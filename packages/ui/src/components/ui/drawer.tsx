@@ -18,7 +18,26 @@ export interface DrawerProps {
   children?: ReactNode;
   /** The close button's name. Default "Close". */
   closeLabel?: string;
+  /** Width of a start or end drawer: sm 320 · md (drawer-width, default) · lg 640 · full. */
+  size?: "sm" | "md" | "lg" | "full";
+  /** The layer behind: opaque (default), blur, or transparent. */
+  backdrop?: "opaque" | "blur" | "transparent";
+  /** false: a click outside does not close it (Escape, swipe and Close still do). */
+  dismissable?: boolean;
 }
+
+const WIDTH = {
+  sm: "sm:[--drawer-width:20rem]",
+  md: "",
+  lg: "sm:[--drawer-width:40rem]",
+  full: "sm:[--drawer-width:100%] sm:max-w-none!",
+} as const;
+
+const BACKDROP = {
+  opaque: "",
+  blur: "bg-overlay/40 backdrop-blur-sm",
+  transparent: "bg-transparent",
+} as const;
 
 /**
  * Off-screen: its own size plus the gap, toward its edge. --hl-dir flips the inline sides in RTL.
@@ -64,6 +83,9 @@ export function Drawer({
   footer,
   children,
   closeLabel = "Close",
+  size = "md",
+  backdrop = "opaque",
+  dismissable = true,
 }: DrawerProps) {
   const dir = useDirection();
   // Follow `side` only while open: callers often reset it on close, which would move the exit animation.
@@ -80,9 +102,14 @@ export function Drawer({
   const { viewport, popup, motion } = SIDE[shown];
 
   return (
-    <BaseDrawer.Root open={open} onOpenChange={(next) => onOpenChange(next)} swipeDirection={swipe}>
+    <BaseDrawer.Root
+      open={open}
+      onOpenChange={(next) => onOpenChange(next)}
+      swipeDirection={swipe}
+      disablePointerDismissal={!dismissable}
+    >
       <BaseDrawer.Portal>
-        <BaseDrawer.Backdrop className={backdropClass} />
+        <BaseDrawer.Backdrop className={cn(backdropClass, BACKDROP[backdrop])} />
         <BaseDrawer.Viewport
           className={cn("pointer-events-none fixed inset-0 z-(--z-modal) flex sm:p-(--gap-bento)", viewport)}
         >
@@ -91,6 +118,7 @@ export function Drawer({
               surfaceClass,
               "pointer-events-auto",
               popup,
+              inline && WIDTH[size],
               "transition-[translate] duration-(--duration-slow) ease-enter",
               "data-ending-style:duration-(--duration-base) data-ending-style:ease-exit data-swiping:transition-none",
               motion,

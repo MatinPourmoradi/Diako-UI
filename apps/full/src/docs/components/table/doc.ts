@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Density from "./examples/density.tsx";
+import densityCode from "./examples/density.tsx?raw";
 import Members from "./examples/members.tsx";
 import membersCode from "./examples/members.tsx?raw";
 import States from "./examples/states.tsx";
@@ -28,6 +30,12 @@ const doc: ComponentDoc = {
         "For layouts DataTable doesn't cover, compose Table, TableHead, TableBody, TableRow, TableHeaderCell and TableCell. density changes row height; maxHeight scrolls inside with the header pinned.",
       Component: Parts,
       code: partsCode,
+    },
+    {
+      title: "Density",
+      description: "compact, default and relaxed row heights. Pick the one that fits how much people scan.",
+      Component: Density,
+      code: densityCode,
     },
   ],
   keyboard: [

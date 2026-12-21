@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import LoadingDeltas from "./examples/loading-deltas.tsx";
+import loadingDeltasCode from "./examples/loading-deltas.tsx?raw";
 import Hero from "./examples/hero.tsx";
 import heroCode from "./examples/hero.tsx?raw";
 import Kpis from "./examples/kpis.tsx";
@@ -17,6 +19,12 @@ const doc: ComponentDoc = {
       description: "72px, centred: the one headline figure.",
       Component: Hero,
       code: heroCode,
+    },
+    {
+      title: "Deltas and loading",
+      description: "Up, down and flat deltas; loading keeps the card's size with skeletons. Toggle it.",
+      Component: LoadingDeltas,
+      code: loadingDeltasCode,
     },
   ],
   responsive: [

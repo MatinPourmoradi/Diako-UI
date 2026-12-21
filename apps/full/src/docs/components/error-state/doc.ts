@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Forbidden from "./examples/forbidden.tsx";
+import forbiddenCode from "./examples/forbidden.tsx?raw";
 import NotFound from "./examples/not-found.tsx";
 import notFoundCode from "./examples/not-found.tsx?raw";
 import Server from "./examples/server.tsx";
@@ -26,6 +28,12 @@ const doc: ComponentDoc = {
       description: "No code: a no-signal glyph, and a retry for when the connection is back.",
       Component: Offline,
       code: offlineCode,
+    },
+    {
+      title: "403 with a way out",
+      description: "Say why and offer the next step: request access or go back.",
+      Component: Forbidden,
+      code: forbiddenCode,
     },
   ],
   responsive: ["The code scales down on small screens; actions wrap and stay centred."],

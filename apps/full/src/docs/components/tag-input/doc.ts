@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Max from "./examples/max.tsx";
+import maxCode from "./examples/max.tsx?raw";
 import FreeText from "./examples/free-text.tsx";
 import freeTextCode from "./examples/free-text.tsx?raw";
 import FromOptions from "./examples/from-options.tsx";
@@ -18,6 +20,13 @@ const doc: ComponentDoc = {
       description: "Base UI Combobox in multiple mode. Options past max are disabled.",
       Component: FromOptions,
       code: fromOptionsCode,
+    },
+    {
+      title: "A limit",
+      description:
+        "max stops new tags at the limit; the hint counts down. Backspace in the empty field removes the last tag.",
+      Component: Max,
+      code: maxCode,
     },
   ],
   keyboard: [

@@ -1,4 +1,8 @@
 import type { ComponentDoc } from "../../types.ts";
+import Validation from "./examples/validation.tsx";
+import validationCode from "./examples/validation.tsx?raw";
+import Currency from "./examples/currency.tsx";
+import currencyCode from "./examples/currency.tsx?raw";
 import Basics from "./examples/basics.tsx";
 import basicsCode from "./examples/basics.tsx?raw";
 import FormatsAndSizes from "./examples/formats-and-sizes.tsx";
@@ -13,6 +17,18 @@ const doc: ComponentDoc = {
       code: basicsCode,
     },
     { title: "Formats and sizes", Component: FormatsAndSizes, code: formatsAndSizesCode },
+    {
+      title: "Currency and percent",
+      description: "format takes any Intl.NumberFormat options; the value stays a plain number.",
+      Component: Currency,
+      code: currencyCode,
+    },
+    {
+      title: "Validation",
+      description: "Past the limits the field is marked invalid and the error explains why.",
+      Component: Validation,
+      code: validationCode,
+    },
   ],
   keyboard: [
     { keys: "↑ / ↓", action: "Steps the value by step." },

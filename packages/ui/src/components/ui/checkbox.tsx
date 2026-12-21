@@ -1,6 +1,7 @@
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
+import { CHECK_SIZE, CHOICE_TEXT, CHOICE_TONE, type ChoiceSize, type ChoiceTone } from "./choice-style.ts";
 import { useFormField } from "./form-field.tsx";
 
 export interface CheckboxProps {
@@ -18,6 +19,12 @@ export interface CheckboxProps {
   value?: string;
   /** Required when there is no visible label (e.g. a table row checkbox). */
   "aria-label"?: string;
+  /** Box 16, 20 (default) or 24 px; the label text follows. */
+  size?: ChoiceSize;
+  /** Fill colour when checked. Default follows the selection colour (ink). */
+  tone?: ChoiceTone;
+  /** Strike the label through while checked (task lists). */
+  lineThrough?: boolean;
   className?: string;
 }
 
@@ -41,7 +48,7 @@ const tickClass =
 
 function Marks() {
   return (
-    <BaseCheckbox.Indicator keepMounted className="inline-grid size-3.5 place-items-center">
+    <BaseCheckbox.Indicator keepMounted className="inline-grid size-[70%] place-items-center">
       <svg
         aria-hidden
         viewBox="0 0 24 24"
@@ -50,7 +57,7 @@ function Marks() {
         strokeWidth={2.25}
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="col-start-1 row-start-1 size-3.5 group-data-indeterminate/check:hidden"
+        className="col-start-1 row-start-1 size-full group-data-indeterminate/check:hidden"
       >
         <path pathLength={1} d="M5 12.5 10 17.5 19 7" className={tickClass} />
       </svg>
@@ -61,7 +68,7 @@ function Marks() {
         stroke="currentColor"
         strokeWidth={2.25}
         strokeLinecap="round"
-        className="col-start-1 row-start-1 hidden size-3.5 group-data-indeterminate/check:block"
+        className="col-start-1 row-start-1 hidden size-full group-data-indeterminate/check:block"
       >
         <path d="M6 12h12" />
       </svg>
@@ -92,7 +99,7 @@ export function ChoiceLabel({
     >
       {control}
       <span className="flex flex-col">
-        {label}
+        <span data-choice-label>{label}</span>
         {description && <span className="text-caption text-muted">{description}</span>}
       </span>
     </label>
@@ -105,6 +112,9 @@ export function Checkbox({
   description,
   invalid = false,
   required,
+  size = "md",
+  tone = "default",
+  lineThrough = false,
   className,
   ...props
 }: CheckboxProps) {
@@ -113,14 +123,19 @@ export function Checkbox({
     <ChoiceLabel
       label={label}
       description={description}
-      className={className}
+      className={cn(
+        CHOICE_TEXT[size],
+        lineThrough &&
+          "has-data-checked:[&_[data-choice-label]]:text-muted has-data-checked:[&_[data-choice-label]]:line-through",
+        className,
+      )}
       control={
         <BaseCheckbox.Root
           {...props}
           required={required}
           aria-required={required || field.required || undefined}
           {...(invalid && { "aria-invalid": true })}
-          className={cn(checkBoxClass, label ? "mt-px" : className)}
+          className={cn(checkBoxClass, CHECK_SIZE[size], CHOICE_TONE[tone], label ? "mt-px" : className)}
         >
           <Marks />
         </BaseCheckbox.Root>

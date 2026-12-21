@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import NumberEdit from "./examples/number.tsx";
+import numberEditCode from "./examples/number.tsx?raw";
 import Basic from "./examples/basic.tsx";
 import basicCode from "./examples/basic.tsx?raw";
 import Async from "./examples/async.tsx";
@@ -19,6 +21,12 @@ const doc: ComponentDoc = {
         "validate blocks a save with a message. When onSave returns a promise the save button shows a spinner; a rejection keeps the field open with its message.",
       Component: Async,
       code: asyncCode,
+    },
+    {
+      title: "Numbers with validation",
+      description: 'type="number" and validate: the message shows and Save waits until it passes.',
+      Component: NumberEdit,
+      code: numberEditCode,
     },
   ],
   keyboard: [

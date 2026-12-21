@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Form from "./examples/form.tsx";
+import formCode from "./examples/form.tsx?raw";
 import Detents from "./examples/detents.tsx";
 import detentsCode from "./examples/detents.tsx?raw";
 import RowActions from "./examples/row-actions.tsx";
@@ -19,6 +21,12 @@ const doc: ComponentDoc = {
         'detents={["half", "full"]} opens at half the screen; drag up for full height. Without detents it fits its content.',
       Component: Detents,
       code: detentsCode,
+    },
+    {
+      title: "A short form",
+      description: "On phones a sheet is easier to reach than a centred dialog.",
+      Component: Form,
+      code: formCode,
     },
   ],
   keyboard: [

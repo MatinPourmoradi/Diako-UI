@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Selectable from "./examples/selectable.tsx";
+import selectableCode from "./examples/selectable.tsx?raw";
 import Members from "./examples/members.tsx";
 import membersCode from "./examples/members.tsx?raw";
 import Links from "./examples/links.tsx";
@@ -19,6 +21,12 @@ const doc: ComponentDoc = {
         'variant="card" boxes the rows. A row with href is one link ending in a chevron (mirrored in RTL); onClick makes it one button. Never nest a second control inside.',
       Component: Links,
       code: linksCode,
+    },
+    {
+      title: "Selectable rows",
+      description: "onClick makes each row a button; selected marks the current one.",
+      Component: Selectable,
+      code: selectableCode,
     },
   ],
   keyboard: [{ keys: "Tab", action: "Moves between link and button rows; static rows are skipped." }],

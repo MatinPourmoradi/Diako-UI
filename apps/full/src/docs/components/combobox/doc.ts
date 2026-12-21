@@ -1,4 +1,8 @@
 import type { ComponentDoc } from "../../types.ts";
+import States from "./examples/states.tsx";
+import statesCode from "./examples/states.tsx?raw";
+import Controlled from "./examples/controlled.tsx";
+import controlledCode from "./examples/controlled.tsx?raw";
 import AsyncAndCreate from "./examples/async-and-create.tsx";
 import asyncAndCreateCode from "./examples/async-and-create.tsx?raw";
 import People from "./examples/people.tsx";
@@ -18,6 +22,17 @@ const doc: ComponentDoc = {
         "With onSearch the list shows the options as given; a Spinner replaces the clear button while loading. creatable adds a Create row when nothing matches exactly.",
       Component: AsyncAndCreate,
       code: asyncAndCreateCode,
+    },
+    {
+      title: "Controlled and clearable",
+      description: "Type to filter; × clears. The chosen value drives the text below.",
+      Component: Controlled,
+      code: controlledCode,
+    },
+    {
+      title: "Sizes, invalid and disabled",
+      Component: States,
+      code: statesCode,
     },
   ],
   keyboard: [

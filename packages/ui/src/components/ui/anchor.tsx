@@ -87,7 +87,9 @@ function useCurrentSection(
   useEffect(() => {
     const targetIds = idsKey.split("\n");
     if (targetIds.includes(hashId())) pinned.current = hashId();
-    const box = container ?? scrollParent(selfRef.current);
+    // Search from a target, not from the nav: a long nav in its own scrolling rail would find the rail.
+    const firstTarget = targetIds.map((id) => document.getElementById(id)).find(Boolean) ?? null;
+    const box = container ?? scrollParent(firstTarget ?? selfRef.current);
     const scroller: HTMLElement | Window = box ?? window;
     let frame = 0;
     const schedule = () => {
@@ -129,6 +131,22 @@ function useCurrentSection(
   return [current, pin] as const;
 }
 
+/**
+ * Keeps the current link visible when the list sits in its own scrolling box (a sticky rail taller than
+ * the screen). Only that box moves, never the page: a box that also holds the target is left alone.
+ */
+function revealInRail(link: HTMLElement, currentId: string) {
+  const rail = scrollParent(link);
+  if (!rail || rail.contains(document.getElementById(currentId))) return;
+  const linkBox = link.getBoundingClientRect();
+  const railBox = rail.getBoundingClientRect();
+  const margin = link.offsetHeight * 2;
+  let delta = 0;
+  if (linkBox.top - margin < railBox.top) delta = linkBox.top - margin - railBox.top;
+  else if (linkBox.bottom + margin > railBox.bottom) delta = linkBox.bottom + margin - railBox.bottom;
+  if (delta) rail.scrollBy({ top: delta, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+}
+
 /** Moves the single indicator onto the current link; only `translate` animates, the height snaps. */
 function useIndicator(current: string | undefined) {
   const listRef = useRef<HTMLUListElement>(null);
@@ -149,6 +167,7 @@ function useIndicator(current: string | undefined) {
     indicator.style.translate = `0 ${link.offsetTop}px`;
     indicator.style.blockSize = `${link.offsetHeight}px`;
     indicator.style.opacity = "1";
+    revealInRail(link, current);
   }, [current]);
 
   return { listRef, indicatorRef };

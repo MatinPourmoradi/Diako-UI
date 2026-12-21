@@ -11,7 +11,13 @@ export interface RatingProps {
   /** Omit together with readOnly to only display the score. */
   onValueChange?: (value: number) => void;
   readOnly?: boolean;
-  tone?: "amber" | "ink";
+  tone?: "amber" | "ink" | "brand" | "danger" | "success";
+  /** Number of stars. Default 5. */
+  max?: number;
+  /** Star size: sm 16 · md 20 (default) · lg 28 px. */
+  size?: "sm" | "md" | "lg";
+  /** Another filled shape instead of the star, e.g. a heart. */
+  icon?: ReactNode;
   /** Text beside the stars ("4.3 · 128 reviews"). Always show the number with read-only stars. */
   label?: ReactNode;
   /** Name of the radio group (input) or the image (read-only). Defaults: "Rating" / "n of 5". */
@@ -22,15 +28,30 @@ export interface RatingProps {
   className?: string;
 }
 
-const STARS = [1, 2, 3, 4, 5] as const;
-
 const StarIcon = () => (
-  <svg aria-hidden viewBox="0 0 24 24" className="size-5 fill-current">
+  <svg aria-hidden viewBox="0 0 24 24" className="size-full fill-current">
     <path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9 6.75 19.6l1-5.8L3.5 9.7l5.9-.9z" />
   </svg>
 );
 
-const ON = { amber: "text-warning", ink: "text-primary" } as const;
+const ON = {
+  amber: "text-warning",
+  ink: "text-primary",
+  brand: "text-brand",
+  danger: "text-danger",
+  success: "text-success",
+} as const;
+
+const SIZE = { sm: "size-4", md: "size-5", lg: "size-7" } as const;
+
+/** Wraps a custom icon so it fills like the star: give it fill="currentColor" or a filled shape. */
+function Shape({ icon, size }: { icon?: ReactNode; size: keyof typeof SIZE }) {
+  return (
+    <span aria-hidden className={cn("grid [&_svg]:size-full [&_svg]:fill-current", SIZE[size])}>
+      {icon ?? <StarIcon />}
+    </span>
+  );
+}
 
 /**
  * Five stars for showing or collecting a score. Input is a radio group (Base UI RadioGroup: arrows move and
@@ -46,8 +67,12 @@ export function Rating({
   "aria-label": ariaLabel,
   starLabel = (n) => `${n} star${n === 1 ? "" : "s"}`,
   disabled = false,
+  max = 5,
+  size = "md",
+  icon,
   className,
 }: RatingProps) {
+  const STARS = Array.from({ length: max }, (_, index) => index + 1);
   const locale = useLocale();
   const [hover, setHover] = useState(0);
   const root = cn("inline-flex items-center gap-0.5 text-(--border-default)", className);
@@ -58,12 +83,12 @@ export function Rating({
     return (
       <span
         role="img"
-        aria-label={ariaLabel ?? `${formatNumber(value, locale, { maximumFractionDigits: 1 })} of 5`}
+        aria-label={ariaLabel ?? `${formatNumber(value, locale, { maximumFractionDigits: 1 })} of ${max}`}
         className={root}
       >
         {STARS.map((n) => (
           <span key={n} className={cn("grid p-0.5", n <= filled && ON[tone])}>
-            <StarIcon />
+            <Shape icon={icon} size={size} />
           </span>
         ))}
         {valueText}
@@ -95,7 +120,7 @@ export function Rating({
               n <= shown && ON[tone],
             )}
           >
-            <StarIcon />
+            <Shape icon={icon} size={size} />
           </Radio.Root>
         ))}
       </RadioGroup>
