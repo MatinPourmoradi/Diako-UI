@@ -53,7 +53,15 @@ const RADIUS = {
 
 /** Options in their groups, in first-seen order; ungrouped options come under an empty heading. */
 function groupOptions<T extends string>(options: SelectOption<T>[]) {
-  return [...Map.groupBy(options, (option) => option.group ?? "")];
+  // Not Map.groupBy: Safari has it only since 17.4.
+  const groups = new Map<string, SelectOption<T>[]>();
+  for (const option of options) {
+    const label = option.group ?? "";
+    const group = groups.get(label);
+    if (group) group.push(option);
+    else groups.set(label, [option]);
+  }
+  return [...groups];
 }
 
 const ChevronIcon = () => (

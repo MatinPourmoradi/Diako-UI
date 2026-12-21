@@ -863,6 +863,22 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "tailwind-merge"
     ]
   },
+  "FilePreviewLabels": {
+    "items": [
+      "file-preview"
+    ],
+    "files": [
+      "components/ui/file-preview.tsx",
+      "components/ui/file-size.ts",
+      "components/ui/spinner.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
   "FilePreviewProps": {
     "items": [
       "file-preview"
@@ -2597,6 +2613,32 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ]
   },
   "KanbanColumn": {
+    "items": [
+      "kanban-board"
+    ],
+    "files": [
+      "components/ui/kanban-board.tsx",
+      "components/ui/badge.tsx",
+      "components/ui/dropdown-menu.tsx",
+      "components/ui/select.tsx",
+      "components/ui/field-box.ts",
+      "components/ui/form-field.tsx",
+      "components/ui/input-group.tsx",
+      "components/ui/icon-button.tsx",
+      "components/ui/button.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/tooltip.tsx",
+      "components/ui/unread-dot.tsx"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "gsap",
+      "tailwind-merge"
+    ]
+  },
+  "KanbanMessages": {
     "items": [
       "kanban-board"
     ],
@@ -6421,6 +6463,7 @@ export const coreFiles: string[] = [
   "lib/format.ts",
   "lib/merge-refs.ts",
   "lib/motion.ts",
+  "lib/shortcut.ts",
   "lib/tokens.generated.ts",
   "styles/globals.css",
   "styles/tokens.css"

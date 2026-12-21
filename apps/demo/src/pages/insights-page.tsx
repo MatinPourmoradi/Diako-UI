@@ -87,7 +87,7 @@ export function InsightsPage() {
             Plan the winter sale
           </CtaButton>
         }
-        prompt={{ placeholder: "Ask about your sales…", shortcut: ["Ctrl", "K"] }}
+        prompt={{ placeholder: "Ask about your sales…", shortcut: ["/"] }}
         typeOnce
       />
 

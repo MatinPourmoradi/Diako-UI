@@ -504,6 +504,10 @@
 }
 
 /* Every horizontal offset multiplies by --hl-dir. */
+[dir="ltr"] {
+  --hl-dir: 1;
+}
+
 [dir="rtl"] {
   --hl-dir: -1;
 }

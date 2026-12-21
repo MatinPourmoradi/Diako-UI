@@ -42,6 +42,8 @@ export interface ComboboxProps<T extends string = string> {
   /** Needed when there is no FormField label. */
   "aria-label"?: string;
   clearLabel?: string;
+  /** Read out while loading. Default "Loading…". */
+  loadingLabel?: string;
   className?: string;
 }
 
@@ -112,6 +114,7 @@ export function Combobox<T extends string = string>({
   name,
   "aria-label": ariaLabel,
   clearLabel = "Clear",
+  loadingLabel = "Loading…",
   className,
 }: ComboboxProps<T>) {
   const field = useFormField();
@@ -186,7 +189,7 @@ export function Combobox<T extends string = string>({
       <BaseCombobox.Portal>
         <BaseCombobox.Positioner sideOffset={4} align="start" className="z-(--z-dropdown) outline-none">
           <BaseCombobox.Popup className={cn(listPopupClass, "empty:hidden")}>
-            <BaseCombobox.Status className="sr-only">{loading ? "Loading…" : null}</BaseCombobox.Status>
+            <BaseCombobox.Status className="sr-only">{loading ? loadingLabel : null}</BaseCombobox.Status>
             {!loading && (
               <BaseCombobox.Empty className="px-3 py-4 text-center text-body-sm text-muted empty:hidden">
                 {emptyText}

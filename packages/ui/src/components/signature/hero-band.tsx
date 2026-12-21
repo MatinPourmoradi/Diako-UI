@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { useTypeOnce } from "../../lib/motion.ts";
+import { matchesShortcut } from "../../lib/shortcut.ts";
 import { Divider } from "../ui/divider.tsx";
 import { Kbd } from "../ui/kbd.tsx";
 import { DateDisc } from "./date-disc.tsx";
@@ -19,13 +20,6 @@ export interface HeroBandProps {
   /** Type the greeting once per session. Default true. */
   typeOnce?: boolean;
   className?: string;
-}
-
-/** ["Mod", "K"] matches ⌘K on Apple devices and Ctrl+K elsewhere. */
-function matchesShortcut(event: KeyboardEvent, shortcut: string[]) {
-  const key = shortcut.at(-1)?.toLowerCase();
-  const needsMod = shortcut.includes("Mod");
-  return event.key.toLowerCase() === key && (!needsMod || event.metaKey || event.ctrlKey);
 }
 
 function Greeting({ text, typeOnce }: { text: string; typeOnce: boolean }) {

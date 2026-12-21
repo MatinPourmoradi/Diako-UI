@@ -1,3 +1,4 @@
+import { Input as BaseInput } from "@base-ui/react/input";
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { useRef, useState, type ReactNode } from "react";
 import {
@@ -11,7 +12,7 @@ import {
 import { cn } from "../../lib/cn.ts";
 import { useLocale } from "../../lib/diako-provider.tsx";
 import { Button } from "./button.tsx";
-import { Calendar } from "./calendar.tsx";
+import { Calendar, type CalendarProps } from "./calendar.tsx";
 import { fieldBox, fieldControl, type FieldBoxVariants } from "./field-box.ts";
 import { useFormField } from "./form-field.tsx";
 import { useInputGroupDescribedBy } from "./input-group.tsx";
@@ -35,6 +36,7 @@ export interface DatePickerProps {
   invalid?: boolean;
   disabled?: boolean;
   required?: boolean;
+  /** Submits the value with the form, always as an ISO date (not the text shown). */
   name?: string;
   id?: string;
   /** Needed when there is no FormField label. */
@@ -43,6 +45,8 @@ export interface DatePickerProps {
   todayLabel?: string;
   applyLabel?: string;
   cancelLabel?: string;
+  /** Names of the calendar's previous and next buttons, e.g. { previousLabel: "ماه قبل" }. */
+  calendarLabels?: Pick<CalendarProps, "previousLabel" | "nextLabel" | "previousYearLabel" | "nextYearLabel">;
   className?: string;
 }
 
@@ -83,7 +87,7 @@ export function DatePicker({
   placeholder,
   size = "md",
   invalid = false,
-  disabled = false,
+  disabled: ownDisabled = false,
   required,
   name,
   id,
@@ -92,10 +96,12 @@ export function DatePicker({
   todayLabel = "Today",
   applyLabel = "Apply",
   cancelLabel = "Cancel",
+  calendarLabels,
   className,
 }: DatePickerProps) {
   const locale = useLocale();
   const field = useFormField();
+  const disabled = ownDisabled || field.disabled;
   const describedBy = useInputGroupDescribedBy();
   const system: CalendarSystem = calendar ?? (locale === "fa" ? "persian" : "gregory");
   const day = value ? isoToDay(value) : null;
@@ -145,9 +151,10 @@ export function DatePicker({
   return (
     <BasePopover.Root open={open} onOpenChange={onOpenChange}>
       <span ref={boxRef} className={cn(fieldBox({ size }), "pe-1", className)}>
-        <input
+        {name && <input type="hidden" name={name} value={value ?? ""} disabled={disabled} />}
+        {/* Base UI's Input, so a FormField around it names and describes it. */}
+        <BaseInput
           id={id}
-          name={name}
           value={text ?? shown}
           onChange={(event) => setText(event.target.value)}
           onBlur={commitText}
@@ -197,6 +204,7 @@ export function DatePicker({
             className={calendarPopupClass}
           >
             <Calendar
+              {...calendarLabels}
               value={showFooter ? draft : value}
               onValueChange={(next) => {
                 const iso = next as string;

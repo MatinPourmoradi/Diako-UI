@@ -2,6 +2,7 @@ import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Dialog } from "@base-ui/react/dialog";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
+import { matchesShortcut } from "../../lib/shortcut.ts";
 import { fieldBox } from "./field-box.ts";
 import { Kbd } from "./kbd.tsx";
 import { backdropClass, surfaceClass } from "./overlay.tsx";
@@ -90,6 +91,12 @@ export function CommandPalette({
   hints = { navigate: "Navigate", select: "Open", close: "Close" },
 }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
+  // Every opening starts with an empty search, however the last one ended (Escape, the hotkey or a choice).
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setQuery("");
+  }
   const highlighted = useRef<CommandItem | undefined>(undefined);
   // Enter can reach both our key handler and Base UI's item press: run each opening's choice once.
   const ran = useRef(false);
@@ -104,10 +111,9 @@ export function CommandPalette({
   useEffect(() => {
     if (!hotkey) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey) && !event.altKey) {
-        event.preventDefault();
-        toggle.current(!isOpen.current);
-      }
+      if (!matchesShortcut(event, ["Mod", "K"])) return;
+      event.preventDefault();
+      toggle.current(!isOpen.current);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -129,14 +135,7 @@ export function CommandPalette({
   };
 
   return (
-    <Dialog.Root
-      open={open}
-      onOpenChange={(next) => {
-        onOpenChange(next);
-        if (!next) setQuery("");
-        else ran.current = false;
-      }}
-    >
+    <Dialog.Root open={open} onOpenChange={(next) => onOpenChange(next)}>
       <Dialog.Portal>
         <Dialog.Backdrop className={backdropClass} />
         <Dialog.Viewport className="fixed inset-0 z-(--z-modal) flex justify-center px-4 pt-[12vh] pb-4">

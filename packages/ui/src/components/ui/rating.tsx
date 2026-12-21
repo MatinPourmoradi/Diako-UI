@@ -96,7 +96,7 @@ export function Rating({
     );
   }
 
-  const shown = hover || value;
+  const shown = (!disabled && hover) || value;
   return (
     <span className={root}>
       <RadioGroup

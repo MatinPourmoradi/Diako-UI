@@ -80,9 +80,9 @@ export function Breadcrumb({
   className,
 }: BreadcrumbProps) {
   const [expanded, setExpanded] = useState(false);
-  const collapse = !expanded && items.length > maxItems;
   const tailCount = Math.max(1, maxItems - 2);
   const hidden = items.length - 1 - tailCount;
+  const collapse = !expanded && items.length > maxItems && hidden > 0;
   const shown: (BreadcrumbItem | "gap")[] = collapse
     ? [...items.slice(0, 1), "gap", ...items.slice(-tailCount)]
     : items;

@@ -88,7 +88,8 @@ export function Table({
         tabIndex={0}
         style={maxHeight ? { maxHeight } : undefined}
         className={cn(
-          "relative min-w-0 overflow-x-auto rounded-item outline-none focus-visible:shadow-focus",
+          // isolate: the pinned header's layer stays inside the table, under a sticky Topbar.
+          "relative isolate min-w-0 overflow-x-auto rounded-item outline-none focus-visible:shadow-focus",
           maxHeight && "overflow-y-auto",
           className,
         )}

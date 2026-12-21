@@ -52,7 +52,8 @@ export function Figure({
   const isNumber = typeof value === "number";
   const text = isNumber ? formatNumber(value, locale, format) : value;
   // A numeric value is written by useCountUp (whole numbers while counting, the exact value at rest).
-  useCountUp(digitsRef, isNumber ? value : 0, {
+  // NaN, not 0, for a string: a later change to the number 0 must count as a new value.
+  useCountUp(digitsRef, isNumber ? value : NaN, {
     enabled: isNumber && animate,
     format: (n) => formatNumber(n === value ? n : Math.round(n), locale, format),
   });

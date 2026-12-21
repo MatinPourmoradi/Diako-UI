@@ -9,6 +9,8 @@ import {
   type ReactNode,
 } from "react";
 import { cn } from "../../lib/cn.ts";
+import { formatNumber } from "../../lib/format.ts";
+import { useLocale } from "../../lib/diako-provider.tsx";
 import { motionTokens, prefersReducedMotion } from "../../lib/motion.ts";
 import { Badge, type BadgeProps } from "./badge.tsx";
 import { DropdownMenu } from "./dropdown-menu.tsx";
@@ -19,6 +21,30 @@ export interface KanbanColumn<Card> {
   title: string;
   cards: Card[];
 }
+
+/** What the board announces to screen readers. `card` is getCardLabel; numbers arrive in the locale's digits. */
+export interface KanbanMessages {
+  /** Default "Done, position 2 of 5". */
+  position: (column: string, position: string, size: string) => string;
+  /** The instructions follow it. */
+  lifted: (card: string, position: string) => string;
+  pickedUp: (card: string) => string;
+  moved: (card: string, position: string) => string;
+  returned: (card: string) => string;
+  cancelled: (card: string) => string;
+  /** The kind of element each card is. Default "Draggable card". */
+  cardRole: string;
+}
+
+const MESSAGES: KanbanMessages = {
+  position: (column, position, size) => `${column}, position ${position} of ${size}`,
+  lifted: (card, position) => `Lifted ${card}. ${position}.`,
+  pickedUp: (card) => `Picked up ${card}.`,
+  moved: (card, position) => `${card} moved to ${position}.`,
+  returned: (card) => `${card} dropped back in place.`,
+  cancelled: (card) => `Move cancelled. ${card} is back in place.`,
+  cardRole: "Draggable card",
+};
 
 export interface KanbanBoardProps<Card extends { id: string }> {
   /** 3–6 stages. More needs another view (a Table with a status column). */
@@ -38,6 +64,8 @@ export interface KanbanBoardProps<Card extends { id: string }> {
   addLabel?: (columnTitle: string) => string;
   /** Keyboard help read with every card. */
   instructions?: string;
+  /** Replaces the announcements, e.g. for another language. */
+  messages?: Partial<KanbanMessages>;
   className?: string;
 }
 
@@ -123,8 +151,11 @@ export function KanbanBoard<Card extends { id: string }>({
   moveLabel = "Move to…",
   addLabel = (title) => `Add card to ${title}`,
   instructions = "Press Space to lift. Arrow keys move it, Space drops it, Escape cancels.",
+  messages,
   className,
 }: KanbanBoardProps<Card>) {
+  const locale = useLocale();
+  const say = { ...MESSAGES, ...messages };
   const [move, setMove] = useState<Move | null>(null);
   const [ghost, setGhost] = useState<Ghost | null>(null);
   const [message, setMessage] = useState("");
@@ -196,7 +227,7 @@ export function KanbanBoard<Card extends { id: string }>({
   };
   const position = (to: string, index: number, id: string) => {
     const size = columns.find((c) => c.id === to)?.cards.filter((card) => card.id !== id).length ?? 0;
-    return `${titleOf(to)}, position ${index + 1} of ${size + 1}`;
+    return say.position(titleOf(to), formatNumber(index + 1, locale), formatNumber(size + 1, locale));
   };
 
   const commit = (next: Move) => {
@@ -205,11 +236,11 @@ export function KanbanBoard<Card extends { id: string }>({
     setGhost(null);
     if (!origin) return;
     if (origin.column.id === next.to && origin.index === next.index) {
-      setMessage(`${labelOf(next.id)} dropped back in place.`);
+      setMessage(say.returned(labelOf(next.id)));
       return;
     }
     onMove(next.id, next.to, next.index);
-    setMessage(`${labelOf(next.id)} moved to ${position(next.to, next.index, next.id)}.`);
+    setMessage(say.moved(labelOf(next.id), position(next.to, next.index, next.id)));
   };
 
   // ── Pointer dragging ──────────────────────────────────────────────────────
@@ -248,7 +279,14 @@ export function KanbanBoard<Card extends { id: string }>({
   };
 
   const onPointerDown = (event: ReactPointerEvent<HTMLLIElement>, id: string) => {
-    if (event.button !== 0 || move?.mode === "keyboard") return;
+    if (event.button !== 0) return;
+    // Reaching for the mouse puts a card lifted with the keyboard back; the next press can drag.
+    if (move?.mode === "keyboard") {
+      focusId.current = null;
+      setMove(null);
+      setMessage(say.cancelled(labelOf(move.id)));
+      return;
+    }
     if ((event.target as Element).closest(INTERACTIVE)) return;
     const element = event.currentTarget;
     const startX = event.clientX;
@@ -277,7 +315,7 @@ export function KanbanBoard<Card extends { id: string }>({
         width: rect.width,
         height: rect.height,
       });
-      setMessage(`Picked up ${getCardLabel(found.card)}.`);
+      setMessage(say.pickedUp(getCardLabel(found.card)));
       document.body.style.userSelect = "none";
     };
     const onMovePointer = (e: PointerEvent) => {
@@ -314,7 +352,7 @@ export function KanbanBoard<Card extends { id: string }>({
       if (started) {
         setMove(null);
         setGhost(null);
-        setMessage("Move cancelled.");
+        setMessage(say.cancelled(labelOf(id)));
       }
       stop();
     };
@@ -351,9 +389,8 @@ export function KanbanBoard<Card extends { id: string }>({
       if (!found) return;
       focusId.current = id;
       setMove({ id, to: found.column.id, index: found.index, mode: "keyboard" });
-      setMessage(
-        `Lifted ${getCardLabel(found.card)}. ${position(found.column.id, found.index, id)}. ${instructions}`,
-      );
+      const at = position(found.column.id, found.index, id);
+      setMessage(`${say.lifted(getCardLabel(found.card), at)} ${instructions}`);
       return;
     }
 
@@ -368,7 +405,7 @@ export function KanbanBoard<Card extends { id: string }>({
       event.preventDefault();
       focusId.current = id;
       setMove(null);
-      setMessage(`Move cancelled. ${labelOf(id)} is back in place.`);
+      setMessage(say.cancelled(labelOf(id)));
       return;
     }
     const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
@@ -395,7 +432,7 @@ export function KanbanBoard<Card extends { id: string }>({
     focusId.current = id;
     snapshot();
     onMove(id, to, size);
-    setMessage(`${labelOf(id)} moved to ${titleOf(to)}.`);
+    setMessage(say.moved(labelOf(id), titleOf(to)));
   };
 
   const dragged = move && ghost ? locate(columns, move.id)?.card : undefined;
@@ -426,7 +463,7 @@ export function KanbanBoard<Card extends { id: string }>({
           <header className="flex items-center gap-2 px-1 pt-1 pb-2 text-[13px] font-semibold text-primary">
             <h3 className="m-0 min-w-0 truncate text-[13px] font-semibold">{column.title}</h3>
             <Badge tone="neutral" size="sm">
-              {columns.find((c) => c.id === column.id)?.cards.length ?? 0}
+              {formatNumber(columns.find((c) => c.id === column.id)?.cards.length ?? 0, locale)}
             </Badge>
             {onAdd && (
               <IconButton
@@ -461,7 +498,7 @@ export function KanbanBoard<Card extends { id: string }>({
                   key={card.id}
                   data-kanban-card={card.id}
                   tabIndex={0}
-                  aria-roledescription="Draggable card"
+                  aria-roledescription={say.cardRole}
                   aria-describedby={helpId}
                   onPointerDown={(event) => onPointerDown(event, card.id)}
                   onKeyDown={(event) => onKeyDown(event, card.id)}
