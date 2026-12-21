@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Preview from "./examples/preview.tsx";
+import previewCode from "./examples/preview.tsx?raw";
 import Series from "./examples/series.tsx";
 import seriesCode from "./examples/series.tsx?raw";
 
@@ -10,6 +12,12 @@ const doc: ComponentDoc = {
         "Options are colour tokens with a colour name each. Mark light colours (accent) with light so the check turns dark.",
       Component: Series,
       code: seriesCode,
+    },
+    {
+      title: "Live preview",
+      description: "The chosen token colours a sample right away.",
+      Component: Preview,
+      code: previewCode,
     },
   ],
   keyboard: [

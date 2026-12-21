@@ -1,4 +1,5 @@
 import { Select as BaseSelect } from "@base-ui/react/select";
+import type { ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { fieldBox, type FieldBoxVariants } from "./field-box.ts";
 import { useFormField } from "./form-field.tsx";
@@ -8,6 +9,12 @@ export interface SelectOption<T extends string = string> {
   value: T;
   label: string;
   disabled?: boolean;
+  /** Icon or avatar at inline-start of the row (and of the trigger when chosen). */
+  icon?: ReactNode;
+  /** A second, muted line in the list. */
+  description?: string;
+  /** Options with the same group are listed under that heading. */
+  group?: string;
 }
 
 export interface SelectProps<T extends string = string> {
@@ -24,7 +31,29 @@ export interface SelectProps<T extends string = string> {
   name?: string;
   /** Needed when there is no FormField label. */
   "aria-label"?: string;
+  /** Icon at inline-start of the trigger. */
+  leadingIcon?: ReactNode;
+  /** Corner shape. Default follows radius-field (a pill). */
+  radius?: "default" | "full" | "md" | "sm" | "none";
+  /** Pick several: use values / defaultValues / onValuesChange instead of the single-value props. */
+  multiple?: boolean;
+  values?: T[];
+  defaultValues?: T[];
+  onValuesChange?: (values: T[]) => void;
   className?: string;
+}
+
+const RADIUS = {
+  default: "",
+  full: "rounded-full",
+  md: "rounded-md",
+  sm: "rounded-sm",
+  none: "rounded-none",
+} as const;
+
+/** Options in their groups, in first-seen order; ungrouped options come under an empty heading. */
+function groupOptions<T extends string>(options: SelectOption<T>[]) {
+  return [...Map.groupBy(options, (option) => option.group ?? "")];
 }
 
 const ChevronIcon = () => (
@@ -73,6 +102,29 @@ export const listItemClass =
   "flex min-h-(--menu-item-height) cursor-default items-center justify-between gap-3 rounded-item px-3 outline-none select-none " +
   "data-highlighted:bg-menu-item-hover data-selected:font-semibold data-disabled:cursor-not-allowed data-disabled:text-disabled";
 
+function OptionRow<T extends string>({ option }: { option: SelectOption<T> }) {
+  return (
+    <BaseSelect.Item value={option.value} disabled={option.disabled} className={listItemClass}>
+      <span className="flex min-w-0 items-center gap-2.5 py-1.5">
+        {option.icon && (
+          <span aria-hidden className="inline-flex shrink-0 [&_svg]:size-(--icon-md) [&_svg]:stroke-[1.5]">
+            {option.icon}
+          </span>
+        )}
+        <span className="flex min-w-0 flex-col">
+          <BaseSelect.ItemText className="truncate">{option.label}</BaseSelect.ItemText>
+          {option.description && (
+            <span className="truncate text-caption font-normal text-muted">{option.description}</span>
+          )}
+        </span>
+      </span>
+      <BaseSelect.ItemIndicator className="inline-flex size-(--icon-sm) shrink-0">
+        <CheckIcon />
+      </BaseSelect.ItemIndicator>
+    </BaseSelect.Item>
+  );
+}
+
 /** A pill trigger that opens a list of options (Base UI Select): type-ahead, arrow keys, Escape returns focus. */
 export function Select<T extends string = string>({
   options,
@@ -84,21 +136,23 @@ export function Select<T extends string = string>({
   size,
   invalid = false,
   required,
+  leadingIcon,
+  radius = "default",
+  multiple = false,
+  values,
+  defaultValues,
+  onValuesChange,
   className,
   "aria-label": ariaLabel,
   ...props
 }: SelectProps<T>) {
   const field = useFormField();
   const describedBy = useInputGroupDescribedBy();
-  return (
-    <BaseSelect.Root<T>
-      {...props}
-      items={options}
-      value={value}
-      defaultValue={defaultValue}
-      onValueChange={(next) => next !== null && onValueChange?.(next)}
-      required={required}
-    >
+  const labelOf = (item: T) => options.find((option) => option.value === item);
+  const groups = groupOptions(options);
+
+  const parts = (
+    <>
       <BaseSelect.Trigger
         aria-label={ariaLabel}
         aria-describedby={describedBy}
@@ -106,15 +160,41 @@ export function Select<T extends string = string>({
         {...(invalid && { "aria-invalid": true })}
         className={cn(
           fieldBox({ variant, size }),
+          RADIUS[radius],
           "group/select cursor-pointer justify-between text-start outline-none",
           "data-popup-open:border-field-line-focus data-popup-open:shadow-focus",
           className,
         )}
       >
+        {leadingIcon && (
+          <span aria-hidden className="inline-flex shrink-0 text-muted">
+            {leadingIcon}
+          </span>
+        )}
         <BaseSelect.Value
           placeholder={placeholder}
-          className="min-w-0 flex-1 truncate data-placeholder:text-field-placeholder"
-        />
+          className="flex min-w-0 flex-1 items-center gap-2 truncate data-placeholder:text-field-placeholder"
+        >
+          {(current: T | T[] | null) => {
+            if (Array.isArray(current)) {
+              return current.length
+                ? current.map((item) => labelOf(item)?.label ?? item).join(", ")
+                : placeholder;
+            }
+            if (current === null) return placeholder;
+            const option = labelOf(current);
+            return (
+              <>
+                {option?.icon && (
+                  <span aria-hidden className="inline-flex shrink-0">
+                    {option.icon}
+                  </span>
+                )}
+                <span className="truncate">{option?.label ?? current}</span>
+              </>
+            );
+          }}
+        </BaseSelect.Value>
         <BaseSelect.Icon className="inline-flex shrink-0 text-muted transition-[rotate] duration-(--duration-base) ease-standard group-data-popup-open/select:rotate-180">
           <ChevronIcon />
         </BaseSelect.Icon>
@@ -128,23 +208,49 @@ export function Select<T extends string = string>({
         >
           <BaseSelect.Popup className={listPopupClass}>
             <BaseSelect.List>
-              {options.map((option) => (
-                <BaseSelect.Item
-                  key={option.value}
-                  value={option.value}
-                  disabled={option.disabled}
-                  className={listItemClass}
-                >
-                  <BaseSelect.ItemText>{option.label}</BaseSelect.ItemText>
-                  <BaseSelect.ItemIndicator className="inline-flex size-(--icon-sm) shrink-0">
-                    <CheckIcon />
-                  </BaseSelect.ItemIndicator>
-                </BaseSelect.Item>
-              ))}
+              {groups.map(([group, items]) =>
+                group ? (
+                  <BaseSelect.Group key={group}>
+                    <BaseSelect.GroupLabel className="px-3 pt-2 pb-1 text-caption font-medium text-muted">
+                      {group}
+                    </BaseSelect.GroupLabel>
+                    {items.map((option) => (
+                      <OptionRow key={option.value} option={option} />
+                    ))}
+                  </BaseSelect.Group>
+                ) : (
+                  items.map((option) => <OptionRow key={option.value} option={option} />)
+                ),
+              )}
             </BaseSelect.List>
           </BaseSelect.Popup>
         </BaseSelect.Positioner>
       </BaseSelect.Portal>
+    </>
+  );
+
+  return multiple ? (
+    <BaseSelect.Root<T, true>
+      {...props}
+      multiple
+      items={options}
+      value={values}
+      defaultValue={defaultValues}
+      onValueChange={(next) => onValuesChange?.(next)}
+      required={required}
+    >
+      {parts}
+    </BaseSelect.Root>
+  ) : (
+    <BaseSelect.Root<T>
+      {...props}
+      items={options}
+      value={value}
+      defaultValue={defaultValue}
+      onValueChange={(next) => next !== null && onValueChange?.(next)}
+      required={required}
+    >
+      {parts}
     </BaseSelect.Root>
   );
 }

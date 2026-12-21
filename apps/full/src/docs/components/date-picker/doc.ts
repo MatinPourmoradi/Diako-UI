@@ -1,4 +1,10 @@
 import type { ComponentDoc } from "../../types.ts";
+import States from "./examples/states.tsx";
+import statesCode from "./examples/states.tsx?raw";
+import Footer from "./examples/footer.tsx";
+import footerCode from "./examples/footer.tsx?raw";
+import Limits from "./examples/limits.tsx";
+import limitsCode from "./examples/limits.tsx?raw";
 import Basics from "./examples/basics.tsx";
 import basicsCode from "./examples/basics.tsx?raw";
 import Jalali from "./examples/jalali.tsx";
@@ -19,6 +25,24 @@ const doc: ComponentDoc = {
         "Saturday-first, Persian digits, flowing right to left. The calendar math comes from Intl, with no date library.",
       Component: Jalali,
       code: jalaliCode,
+    },
+    {
+      title: "Limits and disabled days",
+      description:
+        "min and max bound the calendar; disabledDates blocks single days (here weekends). Typed dates outside are rejected.",
+      Component: Limits,
+      code: limitsCode,
+    },
+    {
+      title: "Confirm with a footer",
+      description: "showFooter adds Today, Cancel and Apply: a day click only marks the draft until Apply.",
+      Component: Footer,
+      code: footerCode,
+    },
+    {
+      title: "Sizes, invalid and disabled",
+      Component: States,
+      code: statesCode,
     },
   ],
   keyboard: [

@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import MarkRead from "./examples/mark-read.tsx";
+import markReadCode from "./examples/mark-read.tsx?raw";
 import Inbox from "./examples/inbox.tsx";
 import inboxCode from "./examples/inbox.tsx?raw";
 import Inline from "./examples/inline.tsx";
@@ -19,6 +21,12 @@ const doc: ComponentDoc = {
         "Without a trigger it renders in place, for a Drawer or a page on mobile. An empty list shows “You're all caught up”.",
       Component: Inline,
       code: inlineCode,
+    },
+    {
+      title: "Marking as read",
+      description: "Unread items carry a dot; Mark all read clears them and the bell's dot goes away.",
+      Component: MarkRead,
+      code: markReadCode,
     },
   ],
   keyboard: [

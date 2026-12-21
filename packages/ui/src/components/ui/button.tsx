@@ -1,8 +1,9 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
-import type { MouseEvent, ReactNode } from "react";
+import { useState, type MouseEvent, type ReactNode, type RefCallback } from "react";
 import { cn } from "../../lib/cn.ts";
+import { useMagnetic } from "../../lib/motion.ts";
 import { Spinner } from "./spinner.tsx";
 
 export const buttonVariants = cva(
@@ -58,7 +59,19 @@ export interface ButtonProps extends useRender.ComponentProps<"button", ButtonSt
   loading?: boolean;
   /** Fill the row. */
   block?: boolean;
+  /** Corner shape. Default follows the panel's control radius (`radius-control`). */
+  radius?: "default" | "full" | "md" | "sm" | "none";
+  /** A small pull toward the pointer on hover (GSAP); off under reduced motion. */
+  magnetic?: boolean;
 }
+
+const RADIUS = {
+  default: "",
+  full: "rounded-full",
+  md: "rounded-md",
+  sm: "rounded-sm",
+  none: "rounded-none",
+} as const;
 
 /** Decorative icon slot; the button's text is its accessible name. */
 function IconSlot({ children, className }: { children: ReactNode; className?: string }) {
@@ -86,6 +99,8 @@ export function Button({
   variant,
   size,
   block,
+  radius = "default",
+  magnetic = false,
   loading = false,
   leadingIcon,
   trailingIcon,
@@ -97,6 +112,9 @@ export function Button({
   ...props
 }: ButtonProps) {
   const isNativeButton = render === undefined;
+  // The element arrives through a callback ref, so the magnetic hook can attach once it exists.
+  const [element, setElement] = useState<HTMLElement | null>(null);
+  useMagnetic(element, { enabled: magnetic });
   const inactive = loading || disabled;
   // A disabled native button leaves the tab order; a loading one keeps focus and is only aria-disabled.
   const nativeDisabled = isNativeButton && disabled;
@@ -115,11 +133,11 @@ export function Button({
   return useRender({
     defaultTagName: "button",
     render,
-    ref,
+    ref: ref ? [ref, setElement as RefCallback<HTMLElement>] : (setElement as RefCallback<HTMLElement>),
     state: { disabled, loading },
     props: mergeProps(
       {
-        className: cn(buttonVariants({ variant, size, block }), className),
+        className: cn(buttonVariants({ variant, size, block }), RADIUS[radius], className),
         type: isNativeButton ? (type ?? "button") : type,
         disabled: nativeDisabled || undefined,
         "aria-disabled": (inactive && !nativeDisabled) || undefined,

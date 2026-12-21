@@ -1,10 +1,25 @@
 import { useRender } from "@base-ui/react/use-render";
-import { Fragment, useState, type ReactElement } from "react";
+import { Fragment, useState, type ReactElement, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 
 export interface BreadcrumbItem {
   label: string;
   href?: string;
+  /** Icon before the label, e.g. a home icon on the first item. */
+  icon?: ReactNode;
+}
+
+function CrumbText({ item }: { item: BreadcrumbItem }) {
+  return item.icon ? (
+    <span className="inline-flex items-center gap-1.5 [&_svg]:size-(--icon-sm) [&_svg]:stroke-[1.5]">
+      <span aria-hidden className="inline-flex">
+        {item.icon}
+      </span>
+      {item.label}
+    </span>
+  ) : (
+    item.label
+  );
 }
 
 export interface BreadcrumbProps {
@@ -51,7 +66,7 @@ function CrumbLink({
   return useRender({
     defaultTagName: "a",
     render: renderLink?.(item),
-    props: { href: item.href, className: LINK, children: item.label },
+    props: { href: item.href, className: LINK, children: <CrumbText item={item} /> },
   });
 }
 
@@ -91,12 +106,14 @@ export function Breadcrumb({
                   </button>
                 ) : last ? (
                   <span aria-current="page" className="font-medium text-primary">
-                    {item.label}
+                    <CrumbText item={item} />
                   </span>
                 ) : item.href ? (
                   <CrumbLink item={item} renderLink={renderLink} />
                 ) : (
-                  <span className="text-secondary">{item.label}</span>
+                  <span className="text-secondary">
+                    <CrumbText item={item} />
+                  </span>
                 )}
               </li>
               {!last && (

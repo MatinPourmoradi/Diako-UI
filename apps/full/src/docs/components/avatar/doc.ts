@@ -1,4 +1,16 @@
 import type { ComponentDoc } from "../../types.ts";
+import WithText from "./examples/with-text.tsx";
+import withTextCode from "./examples/with-text.tsx?raw";
+import GroupMax from "./examples/group-max.tsx";
+import groupMaxCode from "./examples/group-max.tsx?raw";
+import Fallbacks from "./examples/fallbacks.tsx";
+import fallbacksCode from "./examples/fallbacks.tsx?raw";
+import Bordered from "./examples/bordered.tsx";
+import borderedCode from "./examples/bordered.tsx?raw";
+import Radius from "./examples/radius.tsx";
+import radiusCode from "./examples/radius.tsx?raw";
+import Tones from "./examples/tones.tsx";
+import tonesCode from "./examples/tones.tsx?raw";
 import Group from "./examples/group.tsx";
 import groupCode from "./examples/group.tsx?raw";
 import Initials from "./examples/initials.tsx";
@@ -27,6 +39,44 @@ const doc: ComponentDoc = {
       description: "Avatars overlap toward inline-start and rise on hover; past max the rest become +N.",
       Component: Group,
       code: groupCode,
+    },
+    {
+      title: "Tones",
+      description: "Brand by default; soft status tones for teams, roles or bots.",
+      Component: Tones,
+      code: tonesCode,
+    },
+    {
+      title: "Radius",
+      description: "A circle for people; rounded squares suit companies and workspaces.",
+      Component: Radius,
+      code: radiusCode,
+    },
+    {
+      title: "Bordered",
+      description: "A ring in the tone marks the current user or the active person.",
+      Component: Bordered,
+      code: borderedCode,
+    },
+    {
+      title: "Fallbacks",
+      description:
+        "While a photo loads, or when it fails, the initials show. Pass fallback for an icon instead. The broken link below falls back.",
+      Component: Fallbacks,
+      code: fallbacksCode,
+    },
+    {
+      title: "Group with a limit",
+      description:
+        "Past max the rest collapse into +N. Hover a face: it rises above its neighbours. Add people to watch the count.",
+      Component: GroupMax,
+      code: groupMaxCode,
+    },
+    {
+      title: "With a name",
+      description: "For a person in a list or table, use UserCell: avatar, name and a second line.",
+      Component: WithText,
+      code: withTextCode,
     },
   ],
   responsive: [

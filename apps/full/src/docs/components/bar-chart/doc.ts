@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Live from "./examples/live.tsx";
+import liveCode from "./examples/live.tsx?raw";
 import Single from "./examples/single.tsx";
 import singleCode from "./examples/single.tsx?raw";
 import Grouped from "./examples/grouped.tsx";
@@ -27,6 +29,13 @@ const doc: ComponentDoc = {
       description: "For long category names: labels at the start, bars grow from it.",
       Component: Horizontal,
       code: horizontalCode,
+    },
+    {
+      title: "Live data",
+      description:
+        "Shuffle the numbers and the bars animate to their new height; switch grouped and stacked.",
+      Component: Live,
+      code: liveCode,
     },
   ],
   keyboard: [{ keys: "Tab", action: "Reaches the “View as table” button; the table carries every value." }],

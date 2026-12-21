@@ -1,4 +1,14 @@
 import type { ComponentDoc } from "../../types.ts";
+import Disabled from "./examples/disabled.tsx";
+import disabledCode from "./examples/disabled.tsx?raw";
+import Controlled from "./examples/controlled.tsx";
+import controlledCode from "./examples/controlled.tsx?raw";
+import ThumbIcon from "./examples/thumb-icon.tsx";
+import thumbIconCode from "./examples/thumb-icon.tsx?raw";
+import Tones from "./examples/tones.tsx";
+import tonesCode from "./examples/tones.tsx?raw";
+import Sizes from "./examples/sizes.tsx";
+import sizesCode from "./examples/sizes.tsx?raw";
 import Basics from "./examples/basics.tsx";
 import basicsCode from "./examples/basics.tsx?raw";
 import SettingsRows from "./examples/settings-rows.tsx";
@@ -14,6 +24,36 @@ const doc: ComponentDoc = {
       code: basicsCode,
     },
     { title: "Settings rows", Component: SettingsRows, code: settingsRowsCode },
+    {
+      title: "Sizes",
+      description: "Track 32 × 20, 40 × 24 (default) and 48 × 28 px.",
+      Component: Sizes,
+      code: sizesCode,
+    },
+    {
+      title: "Tones",
+      description: "The track colour when on.",
+      Component: Tones,
+      code: tonesCode,
+    },
+    {
+      title: "Thumb icon",
+      description:
+        "An icon rides in the thumb. Pass a function to change it with the state: flip the theme switch.",
+      Component: ThumbIcon,
+      code: thumbIconCode,
+    },
+    {
+      title: "Controlled",
+      description: "The setting applies at once; here it shows a toast.",
+      Component: Controlled,
+      code: controlledCode,
+    },
+    {
+      title: "Disabled",
+      Component: Disabled,
+      code: disabledCode,
+    },
   ],
   keyboard: [
     { keys: "Tab", action: "Moves focus to the switch." },

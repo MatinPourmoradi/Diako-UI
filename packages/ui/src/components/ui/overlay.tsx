@@ -21,11 +21,20 @@ interface OverlayHeaderProps {
   title: string;
   description?: ReactNode;
   closeLabel: string;
+  /** Leave out the close button. */
+  hideClose?: boolean;
   className?: string;
 }
 
 /** Title and optional description at inline-start, the close button at inline-end. */
-export function OverlayHeader({ parts, title, description, closeLabel, className }: OverlayHeaderProps) {
+export function OverlayHeader({
+  parts,
+  title,
+  description,
+  closeLabel,
+  hideClose = false,
+  className,
+}: OverlayHeaderProps) {
   const { Title, Description, Close } = parts;
   return (
     <div className={cn("flex items-start justify-between gap-4", className)}>
@@ -35,10 +44,12 @@ export function OverlayHeader({ parts, title, description, closeLabel, className
           <Description className="text-body-sm text-secondary">{description}</Description>
         )}
       </div>
-      <Close
-        render={<IconButton variant="ghost" size="sm" icon={<CloseIcon />} aria-label={closeLabel} />}
-        className="-me-1.5 -mt-1 shrink-0"
-      />
+      {!hideClose && (
+        <Close
+          render={<IconButton variant="ghost" size="sm" icon={<CloseIcon />} aria-label={closeLabel} />}
+          className="-me-1.5 -mt-1 shrink-0"
+        />
+      )}
     </div>
   );
 }

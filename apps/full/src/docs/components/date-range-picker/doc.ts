@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Summary from "./examples/summary.tsx";
+import summaryCode from "./examples/summary.tsx?raw";
 import Jalali from "./examples/jalali.tsx";
 import jalaliCode from "./examples/jalali.tsx?raw";
 import Report from "./examples/report.tsx";
@@ -14,6 +16,12 @@ const doc: ComponentDoc = {
       code: reportCode,
     },
     { title: "Jalali", Component: Jalali, code: jalaliCode },
+    {
+      title: "Controlled, with a summary",
+      description: "The range lives in your state: here it prices a stay by the number of nights.",
+      Component: Summary,
+      code: summaryCode,
+    },
   ],
   keyboard: [
     { keys: "↑ / ↓", action: "Moves between presets." },

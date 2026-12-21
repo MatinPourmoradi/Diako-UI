@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import States from "./examples/states.tsx";
+import statesCode from "./examples/states.tsx?raw";
 import FourCells from "./examples/four-cells.tsx";
 import fourCellsCode from "./examples/four-cells.tsx?raw";
 import Verify from "./examples/verify.tsx";
@@ -14,6 +16,12 @@ const doc: ComponentDoc = {
       code: verifyCode,
     },
     { title: "Four cells, letters, disabled", Component: FourCells, code: fourCellsCode },
+    {
+      title: "Checking, error and success",
+      description: "Type 123456 for success, anything else for an error: the cells shake and clear.",
+      Component: States,
+      code: statesCode,
+    },
   ],
   keyboard: [
     { keys: "Type", action: "Fills the cell and moves to the next." },

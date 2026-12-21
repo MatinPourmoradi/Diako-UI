@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Controlled from "./examples/controlled.tsx";
+import controlledCode from "./examples/controlled.tsx?raw";
 import Plans from "./examples/plans.tsx";
 import plansCode from "./examples/plans.tsx?raw";
 
@@ -10,6 +12,12 @@ const doc: ComponentDoc = {
         "The whole card is the label of a native input. ChoiceCardGroup is the fieldset with its legend; grid puts cards side by side from 640px.",
       Component: Plans,
       code: plansCode,
+    },
+    {
+      title: "Controlled, with a total",
+      description: "Checkbox cards add up: the total follows the picked add-ons. One card is disabled.",
+      Component: Controlled,
+      code: controlledCode,
     },
   ],
   keyboard: [
