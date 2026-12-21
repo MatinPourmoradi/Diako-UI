@@ -1,5 +1,6 @@
+import { Field } from "@base-ui/react/field";
 import { Popover as BasePopover } from "@base-ui/react/popover";
-import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { formatDay, isoToDay, type CalendarSystem } from "../../lib/calendar.ts";
 import { cn } from "../../lib/cn.ts";
 import { useLocale } from "../../lib/diako-provider.tsx";
@@ -24,10 +25,12 @@ export interface DateRangePreset {
 
 export interface DateRangePickerProps extends Omit<
   DatePickerProps,
-  "value" | "onValueChange" | "openLabel" | "todayLabel"
+  "value" | "onValueChange" | "openLabel" | "todayLabel" | "name"
 > {
   value?: DateRangeValue;
   onValueChange: (value: DateRangeValue) => void;
+  /** Submits both ISO dates with the form under this one name, start first (`formData.getAll(name)`). */
+  name?: string;
   /** Quick ranges at inline-start ("Last 7 days"…); picking one applies it at once. */
   presets?: DateRangePreset[];
   /** Two months side by side on screens ≥ 640px (default); one on phones. */
@@ -68,8 +71,9 @@ export function DateRangePicker({
   months = 2,
   size = "md",
   invalid = false,
-  disabled = false,
+  disabled: ownDisabled = false,
   required,
+  name,
   id,
   "aria-label": ariaLabel,
   startLabel,
@@ -77,11 +81,15 @@ export function DateRangePicker({
   presetsLabel = "Presets",
   applyLabel = "Apply",
   cancelLabel = "Cancel",
+  calendarLabels,
   className,
 }: DateRangePickerProps) {
   const locale = useLocale();
   const field = useFormField();
-  const describedBy = useInputGroupDescribedBy();
+  const disabled = ownDisabled || field.disabled;
+  // A label replaces the button's text as its name, so the chosen dates are read as its description.
+  const valueId = useId();
+  const describedBy = useInputGroupDescribedBy(valueId);
   const wide = useWide();
   const system: CalendarSystem = calendar ?? (locale === "fa" ? "persian" : "gregory");
   const [open, setOpen] = useState(false);
@@ -129,8 +137,14 @@ export function DateRangePicker({
         setOpen(next);
       }}
     >
-      <BasePopover.Trigger
-        ref={triggerRef}
+      {name &&
+        value &&
+        [value.from, value.to].map((iso, index) => (
+          <input key={index} type="hidden" name={name} value={iso} disabled={disabled} />
+        ))}
+      {/* Field.Control, so a FormField around it names and describes the button. */}
+      <Field.Control
+        render={<BasePopover.Trigger ref={triggerRef} />}
         id={id}
         disabled={disabled}
         aria-label={ariaLabel}
@@ -143,13 +157,16 @@ export function DateRangePicker({
           className,
         )}
       >
-        <span className={cn("min-w-0 flex-1 truncate tabular-nums", !label && "text-field-placeholder")}>
+        <span
+          id={valueId}
+          className={cn("min-w-0 flex-1 truncate tabular-nums", !label && "text-field-placeholder")}
+        >
           {label ?? placeholder}
         </span>
         <span className="inline-flex shrink-0 text-muted">
           <CalendarIcon />
         </span>
-      </BasePopover.Trigger>
+      </Field.Control>
       <BasePopover.Portal>
         <BasePopover.Positioner
           side="bottom"
@@ -197,6 +214,7 @@ export function DateRangePicker({
             )}
             <div className="p-4">
               <Calendar
+                {...calendarLabels}
                 mode="range"
                 value={draft}
                 onValueChange={(next) => {

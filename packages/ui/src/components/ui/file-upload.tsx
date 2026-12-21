@@ -2,7 +2,7 @@ import { useId, useState, type ReactElement, type DragEvent, type ReactNode } fr
 import { cn } from "../../lib/cn.ts";
 import { useLocale } from "../../lib/diako-provider.tsx";
 import { buttonVariants } from "./button.tsx";
-import { FilePreview, FileThumb, useObjectUrl } from "./file-preview.tsx";
+import { FilePreview, FileThumb, useObjectUrl, type FilePreviewProps } from "./file-preview.tsx";
 import { formatFileSize } from "./file-size.ts";
 import { IconButton } from "./icon-button.tsx";
 import { Modal } from "./modal.tsx";
@@ -213,6 +213,10 @@ export interface FileItemProps {
   previewLabel?: string;
   removeLabel?: string;
   retryLabel?: string;
+  /** Name of the progress bar. Default "Uploading <name>". */
+  uploadingLabel?: string;
+  /** Labels for the FilePreview that the Preview button opens. */
+  previewProps?: Omit<FilePreviewProps, "file">;
   className?: string;
 }
 
@@ -260,6 +264,8 @@ export function FileItem({
   previewLabel,
   removeLabel,
   retryLabel,
+  uploadingLabel,
+  previewProps,
   className,
 }: FileItemProps) {
   const locale = useLocale();
@@ -308,7 +314,7 @@ export function FileItem({
           {name}
         </span>
         {state === "uploading" ? (
-          <Progress value={progress} aria-label={`Uploading ${name}`} />
+          <Progress value={progress} aria-label={uploadingLabel ?? `Uploading ${name}`} />
         ) : state === "error" ? (
           <span className="text-caption text-danger-ink">{error ?? "Upload failed"}</span>
         ) : (
@@ -344,7 +350,7 @@ export function FileItem({
       )}
       {file && (
         <Modal open={open} onOpenChange={setOpen} title={name} size="xl">
-          {open && <FilePreview file={file} />}
+          {open && <FilePreview {...previewProps} file={file} />}
         </Modal>
       )}
     </div>

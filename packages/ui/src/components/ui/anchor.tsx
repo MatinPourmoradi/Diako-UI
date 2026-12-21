@@ -52,16 +52,19 @@ function findCurrent(ids: string[], container: HTMLElement | null, offset: numbe
   return current;
 }
 
-const hashId = () => decodeURIComponent(window.location.hash.slice(1));
+function hashId() {
+  const hash = window.location.hash.slice(1);
+  try {
+    return decodeURIComponent(hash);
+  } catch {
+    // A malformed escape ("#50%") is still a hash; it just is not encoded.
+    return hash;
+  }
+}
 
 /** Inputs that mean the reader is scrolling by hand. */
 const USER_SCROLL_EVENTS = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
 
-/**
- * Tracks the current section while the window or `container` scrolls (one update per frame).
- * A jump (a click, or a deep link in the URL hash) pins its section as current until the reader scrolls
- * by hand; otherwise a short section near the bottom would hand "current" to the last one.
- */
 /** The nearest ancestor that scrolls vertically, e.g. AppShell's content column; null means the window. */
 function scrollParent(element: HTMLElement | null): HTMLElement | null {
   for (let node = element?.parentElement; node; node = node.parentElement) {
@@ -72,15 +75,19 @@ function scrollParent(element: HTMLElement | null): HTMLElement | null {
   return null;
 }
 
+/**
+ * Tracks the current section while the window or `container` scrolls (one update per frame).
+ * A jump (a click, or a deep link in the URL hash) pins its section as current until the reader scrolls
+ * by hand; otherwise a short section near the bottom would hand "current" to the last one.
+ */
 function useCurrentSection(
   ids: string[],
   container: HTMLElement | null,
   offset: number,
   selfRef: RefObject<HTMLElement | null>,
 ) {
-  const [current, setCurrent] = useState<string | undefined>(() =>
-    ids.includes(hashId()) ? hashId() : ids[0],
-  );
+  // The hash is read after mount: the server does not know it, and both must render the same first item.
+  const [current, setCurrent] = useState<string | undefined>(ids[0]);
   const pinned = useRef<string | null>(null);
   const idsKey = ids.join("\n");
 
@@ -91,13 +98,13 @@ function useCurrentSection(
     const firstTarget = targetIds.map((id) => document.getElementById(id)).find(Boolean) ?? null;
     const box = container ?? scrollParent(firstTarget ?? selfRef.current);
     const scroller: HTMLElement | Window = box ?? window;
-    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setCurrent(pinned.current ?? findCurrent(targetIds, box, offset));
+    };
+    let frame = requestAnimationFrame(update);
     const schedule = () => {
-      if (frame || pinned.current) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        setCurrent(findCurrent(targetIds, box, offset));
-      });
+      if (!frame && !pinned.current) frame = requestAnimationFrame(update);
     };
     const unpin = () => {
       pinned.current = null;
@@ -108,7 +115,6 @@ function useCurrentSection(
       pinned.current = hashId();
       setCurrent(hashId());
     };
-    schedule();
     scroller.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     window.addEventListener("hashchange", followHash);
@@ -191,6 +197,8 @@ export function Anchor({
   const { listRef, indicatorRef } = useIndicator(current);
 
   const navigate = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    // Ctrl, ⌘ and Shift clicks open the section in a new tab or window, like any link.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const target = document.getElementById(id);
     if (!target) return;
     event.preventDefault();

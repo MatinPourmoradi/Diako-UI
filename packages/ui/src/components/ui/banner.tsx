@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { DismissCollapse, useDismissCollapse } from "./dismiss-collapse.tsx";
 import { IconButton } from "./icon-button.tsx";
@@ -39,6 +39,9 @@ function wasDismissed(key: string | undefined) {
   }
 }
 
+/** Dismissals are only read, never watched: another tab closing its banner does not close this one. */
+const neverChanges = () => () => {};
+
 /** A product-wide strip above the shell: maintenance, trial ending, degraded service. One at a time. */
 export function Banner({
   tone = "ink",
@@ -51,7 +54,13 @@ export function Banner({
   children,
   className,
 }: BannerProps) {
-  const [hidden, setHidden] = useState(() => wasDismissed(dismissKey));
+  // The server cannot see localStorage, so the first render matches its HTML and this hides right after.
+  const dismissedBefore = useSyncExternalStore(
+    neverChanges,
+    () => wasDismissed(dismissKey),
+    () => false,
+  );
+  const [hidden, setHidden] = useState(false);
   const collapse = useDismissCollapse(() => {
     if (dismissKey) {
       try {
@@ -63,7 +72,7 @@ export function Banner({
     setHidden(true);
     onDismiss?.();
   });
-  if (hidden) return null;
+  if (hidden || dismissedBefore) return null;
 
   const dismissible = Boolean(onDismiss || dismissKey);
   return (

@@ -1,4 +1,5 @@
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
+import { Input as BaseInput } from "@base-ui/react/input";
 import {
   useId,
   useRef,
@@ -94,7 +95,7 @@ function FreeTags({
   validate,
   max = Infinity,
   invalid = false,
-  disabled = false,
+  disabled: ownDisabled = false,
   name,
   "aria-label": ariaLabel,
   countLabel = defaultCount,
@@ -102,6 +103,7 @@ function FreeTags({
   className,
 }: TagInputProps) {
   const field = useFormField();
+  const disabled = ownDisabled || field.disabled;
   const countId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState("");
@@ -175,11 +177,15 @@ function FreeTags({
           </span>
         );
       })}
-      <input
+      {/* Base UI's Input, so a FormField around it names and describes it. */}
+      <BaseInput
         ref={inputRef}
         value={draft}
         onChange={(event) => {
-          setDraft(event.target.value);
+          const text = event.target.value;
+          // Phone keyboards report no key for a comma, so it is caught in the text too.
+          if (SEPARATORS.test(text)) add(text.split(SEPARATORS));
+          else setDraft(text);
           setArmed(false);
         }}
         onKeyDown={onKeyDown}
@@ -210,7 +216,7 @@ function OptionTags({
   placeholder,
   max = Infinity,
   invalid = false,
-  disabled = false,
+  disabled: ownDisabled = false,
   name,
   "aria-label": ariaLabel,
   countLabel = defaultCount,
@@ -219,9 +225,13 @@ function OptionTags({
   className,
 }: TagInputProps & { options: TagInputOption[] }) {
   const field = useFormField();
+  const disabled = ownDisabled || field.disabled;
   const countId = useId();
   const [query, setQuery] = useState("");
-  const selected = options.filter((option) => value.includes(option.value));
+  // In the order they were picked; a value that is not (or no longer) an option keeps its chip.
+  const selected = value.map(
+    (tag) => options.find((option) => option.value === tag) ?? { value: tag, label: tag },
+  );
   const full = selected.length >= max;
 
   return (

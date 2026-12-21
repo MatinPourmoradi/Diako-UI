@@ -2,7 +2,7 @@ import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { useRef, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
-import { formatNumber } from "../../lib/format.ts";
+import { formatDate, formatNumber } from "../../lib/format.ts";
 import { useLocale } from "../../lib/diako-provider.tsx";
 import { useSeen } from "../../lib/motion.ts";
 import { ChartFrame, ChartTooltip, curve, labelStep, niceTicks, useSize } from "./chart-kit.tsx";
@@ -54,6 +54,8 @@ export interface ChartCardProps {
   /** Fires with the chosen [first, last] point indexes, or null for the whole period. */
   onSelectionChange?: (selection: [number, number] | null) => void;
   scrubberLabel?: string;
+  /** Names of the two scrubber thumbs. Default: scrubberLabel with "(start)" and "(end)". */
+  scrubberThumbLabels?: [string, string];
   /** Names the legend's group of focus buttons. Default "Series". */
   legendLabel?: string;
   loading?: boolean;
@@ -104,6 +106,7 @@ export function ChartCard({
   scrubber = true,
   onSelectionChange,
   scrubberLabel = "Selected span",
+  scrubberThumbLabels = [`${scrubberLabel} (start)`, `${scrubberLabel} (end)`],
   legendLabel = "Series",
   loading = false,
   emptyTitle = "No data for this period",
@@ -123,20 +126,22 @@ export function ChartCard({
   const seen = useSeen(plotRef);
   const [innerFocus, setInnerFocus] = useState(focusedSeriesId);
   const [hover, setHover] = useState<number | null>(null);
-  const [selection, setSelection] = useState<[number, number] | null>(null);
+  const [chosen, setChosen] = useState<[number, number] | null>(null);
 
   const fmt = formatValue ?? ((v: number) => formatNumber(v, locale));
   const axisFmt = formatValue ?? ((v: number) => formatNumber(v, locale, { notation: "compact" }));
   const fmtX =
     formatX ??
     ((x: ChartCardX) =>
-      x instanceof Date ? x.toLocaleDateString(locale, { month: "short", day: "numeric" }) : String(x));
+      x instanceof Date ? formatDate(x, locale, { month: "short", day: "numeric" }) : String(x));
 
   const focusId = onFocusedSeriesChange ? focusedSeriesId : innerFocus;
   const focused = series.find((s) => s.id === focusId) ?? series[0];
   const others = variant === "bars" ? [] : series.filter((s) => s !== focused);
   const points = focused?.data ?? [];
   const n = points.length;
+  // Shorter data can leave the chosen span outside the plot; it then counts as the whole period.
+  const selection = chosen && chosen[1] < n ? chosen : null;
 
   const values = [...points, ...others.flatMap((s) => s.data)].map((p) => p.y);
   const ticks = niceTicks(Math.min(0, ...values), Math.max(0, ...values));
@@ -376,7 +381,7 @@ export function ChartCard({
             onValueChange={(next) => {
               const [a = 0, b = n - 1] = next as number[];
               const span: [number, number] | null = a === 0 && b === n - 1 ? null : [a, b];
-              setSelection(span);
+              setChosen(span);
               onSelectionChange?.(span);
             }}
             style={{ marginInlineStart: AXIS + band / 2, marginInlineEnd: band / 2 }}
@@ -388,7 +393,7 @@ export function ChartCard({
                   <BaseSlider.Thumb
                     key={index}
                     index={index}
-                    getAriaLabel={() => `${scrubberLabel} (${index === 0 ? "start" : "end"})`}
+                    getAriaLabel={() => scrubberThumbLabels[index] ?? scrubberLabel}
                     getAriaValueText={(_formatted, value) => {
                       const p = points[value];
                       return p ? fmtX(p.x) : String(value);
@@ -419,7 +424,14 @@ export function ChartCard({
       aria-label={rangesLabel}
       options={ranges.map((r) => ({ value: r, label: r }))}
       value={range}
-      onChange={onRangeChange}
+      onChange={(next) => {
+        // The span was picked in the old period's points; the new period starts whole.
+        if (chosen) {
+          setChosen(null);
+          onSelectionChange?.(null);
+        }
+        onRangeChange(next);
+      }}
     />
   );
 

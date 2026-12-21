@@ -117,7 +117,7 @@ export function TopNav({
         )}
       >
         {items.map((item) => (
-          <TopNavLink key={item.href} item={item} renderLink={renderLink} />
+          <TopNavLink key={`${item.href} ${item.label}`} item={item} renderLink={renderLink} />
         ))}
       </nav>
       {end && <div className="ms-auto flex shrink-0 items-center gap-2 lg:ms-0">{end}</div>}
@@ -125,7 +125,7 @@ export function TopNav({
         <nav aria-label={ariaLabel} className="flex flex-col gap-1">
           {items.map((item) => (
             <TopNavLink
-              key={item.href}
+              key={`${item.href} ${item.label}`}
               item={item}
               renderLink={renderLink}
               stacked

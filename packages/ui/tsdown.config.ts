@@ -18,7 +18,7 @@ for (const file of new Set(modules)) {
 }
 
 /** Modules safe to import from a React Server Component; every other output file gets "use client". */
-const SERVER_SAFE = /(^|\/)(index|cn|format|merge-refs|tokens|runtime)\.js$/;
+const SERVER_SAFE = /(^|\/)(index|cn|format|merge-refs|shortcut|tokens|runtime)\.js$/;
 
 export default defineConfig({
   entry,

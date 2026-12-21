@@ -1,6 +1,8 @@
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
 import { Children, createContext, useContext, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
+import { formatNumber } from "../../lib/format.ts";
+import { useLocale } from "../../lib/diako-provider.tsx";
 
 type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
 
@@ -146,9 +148,10 @@ export function Avatar({
 }
 
 function OverflowAvatar({ hidden, label }: { hidden: number; label: string }) {
+  const locale = useLocale();
   return (
     <span role="img" aria-label={label} className={useAvatarClass(undefined, "inverse")}>
-      <span aria-hidden>+{hidden}</span>
+      <span aria-hidden>+{formatNumber(hidden, locale)}</span>
     </span>
   );
 }

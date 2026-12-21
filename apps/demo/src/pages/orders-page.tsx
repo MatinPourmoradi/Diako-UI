@@ -40,7 +40,7 @@ import {
   SearchX,
   Truck,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { OrderStatusBadge } from "../components/order-status.tsx";
 import { STATUS_LABEL, TODAY, orders as allOrders, type Order, type OrderStatus } from "../data/shop.ts";
@@ -48,7 +48,9 @@ import { useFormat } from "../lib/format.ts";
 
 type TabValue = "all" | OrderStatus;
 const TABS: TabValue[] = ["all", "pending", "paid", "shipped", "delivered", "refunded"];
-const iso = (d: Date) => d.toISOString().slice(0, 10);
+/** The local calendar day; toISOString would give the UTC day, which can be the one before. */
+const iso = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const DAY = 86_400_000;
 
 export function OrdersPage() {
@@ -63,14 +65,29 @@ export function OrdersPage() {
   const [selected, setSelected] = useState<string[]>([]);
   const [page, setPage] = useState(1);
   const [refunding, setRefunding] = useState<Order | null>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  // "/" jumps to the search field, unless the user is typing somewhere or a dialog is open.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target as HTMLElement;
+      if (target.closest("input, textarea, select, [contenteditable], [role=dialog]")) return;
+      event.preventDefault();
+      searchRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   // The open order lives in the URL (?order=6200): it can be shared, and Back closes it.
   const openId = params.get("order");
   const open = orders.find((o) => o.id === `#${openId}`) ?? null;
   const show = (o: Order | null) => setParams(o ? { order: o.id.slice(1) } : {}, { replace: !o });
 
+  const day = (date: string) => format.date(new Date(`${date}T00:00`));
   const filters: AppliedFilter[] = [
-    ...(range ? [{ id: "date", field: "Placed", value: `${range.from} → ${range.to}` }] : []),
+    ...(range ? [{ id: "date", field: "Placed", value: `${day(range.from)} – ${day(range.to)}` }] : []),
     ...(highValue ? [{ id: "value", field: "Total", value: "over $200" }] : []),
   ];
 
@@ -87,9 +104,15 @@ export function OrdersPage() {
   const setStatus = (ids: string[], status: OrderStatus) =>
     setOrders((list) => list.map((o) => (ids.includes(o.id) ? { ...o, status } : o)));
 
-  const markShipped = (ids: string[]) => {
-    setStatus(ids, "shipped");
+  const markShipped = (chosen: string[]) => {
+    // As in the row menu, only a paid order can ship; the rest of a mixed selection stays as it is.
+    const ids = orders.filter((o) => o.status === "paid" && chosen.includes(o.id)).map((o) => o.id);
     setSelected([]);
+    if (ids.length === 0) {
+      toast.show({ title: "Only paid orders can be shipped" });
+      return;
+    }
+    setStatus(ids, "shipped");
     toast.show({
       title:
         ids.length === 1 ? `Order ${ids[0]} marked as shipped` : `${ids.length} orders marked as shipped`,
@@ -223,6 +246,7 @@ export function OrdersPage() {
           count={{ value: format.count(rows.length), label: rows.length === 1 ? "order" : "orders" }}
           search={
             <Input
+              ref={searchRef}
               type="search"
               aria-label="Search orders"
               placeholder="Order number or customer"
@@ -269,10 +293,22 @@ export function OrdersPage() {
           }
         />
         <div className="flex flex-wrap items-center gap-2">
-          <Chip selected={highValue} onClick={() => setHighValue((v) => !v)}>
+          <Chip
+            selected={highValue}
+            onClick={() => {
+              setHighValue((v) => !v);
+              setPage(1);
+            }}
+          >
             Over $200
           </Chip>
-          <Chip selected={tab === "pending"} onClick={() => setTab(tab === "pending" ? "all" : "pending")}>
+          <Chip
+            selected={tab === "pending"}
+            onClick={() => {
+              setTab(tab === "pending" ? "all" : "pending");
+              setPage(1);
+            }}
+          >
             Needs action
           </Chip>
           <span className="ms-auto text-caption text-muted max-sm:hidden">

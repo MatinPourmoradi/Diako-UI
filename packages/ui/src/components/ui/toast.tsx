@@ -41,19 +41,25 @@ export interface ToastRegionProps {
   position?: ToastPosition;
   /** Visible toasts; default 3. */
   limit?: number;
+  /** Name of each toast's close button. Default "Dismiss". */
+  dismissLabel?: string;
   /** The app; the region renders its toasts in a portal. */
   children: ReactNode;
 }
 
 const DEFAULT_DURATION = 5000;
 
-function toBaseOptions({ title, description, status, action, duration }: Partial<ToastProps>) {
+/** Only the keys that were passed: an update merges them, and an explicit undefined would erase the rest. */
+function toBaseOptions(toast: Partial<ToastProps>) {
+  const { action } = toast;
   return {
-    title,
-    description,
-    type: status,
-    timeout: duration,
-    actionProps: action && { children: action.label, onClick: action.onClick },
+    ...("title" in toast && { title: toast.title }),
+    ...("description" in toast && { description: toast.description }),
+    ...("status" in toast && { type: toast.status }),
+    ...("duration" in toast && { timeout: toast.duration }),
+    ...("action" in toast && {
+      actionProps: action && { children: action.label, onClick: action.onClick },
+    }),
   };
 }
 
@@ -71,7 +77,8 @@ export function useToast(): ToastApi {
           title: typeof success === "function" ? success(value) : success,
           type: "success",
         }),
-        error: (reason) => ({ title: typeof error === "function" ? error(reason) : error, type: "danger" }),
+        // Base UI gives a rejected promise its own type, "error".
+        error: (reason) => ({ title: typeof error === "function" ? error(reason) : error }),
       }),
   };
 }
@@ -97,7 +104,7 @@ function placement(position: ToastPosition) {
 
 function StatusMark({ type }: { type: string | undefined }) {
   if (type === "loading") return <Spinner aria-hidden className="shrink-0" />;
-  if (type !== "success" && type !== "danger") return null;
+  if (type !== "success" && type !== "danger" && type !== "error") return null;
   return (
     <span
       aria-hidden
@@ -120,7 +127,7 @@ function StatusMark({ type }: { type: string | undefined }) {
   );
 }
 
-function ToastList({ enter }: { enter: string }) {
+function ToastList({ enter, dismissLabel }: { enter: string; dismissLabel: string }) {
   const { toasts, close } = BaseToast.useToastManager();
   return toasts.map((toast) => (
     <BaseToast.Root
@@ -146,7 +153,7 @@ function ToastList({ enter }: { enter: string }) {
         className="h-(--control-sm) shrink-0 cursor-pointer rounded-full bg-current/15 px-3 text-label-sm transition-colors duration-(--duration-fast) hover:bg-current/25 focus-visible:shadow-focus focus-visible:outline-none"
       />
       <BaseToast.Close
-        aria-label="Dismiss"
+        aria-label={dismissLabel}
         className="grid size-(--control-sm) shrink-0 cursor-pointer place-items-center rounded-full opacity-72 transition-[opacity,background-color] duration-(--duration-fast) hover:bg-current/15 hover:opacity-100 focus-visible:shadow-focus focus-visible:outline-none"
       >
         <CloseIcon className="size-(--icon-sm)" />
@@ -160,7 +167,12 @@ function ToastList({ enter }: { enter: string }) {
  * default), the newest nearest the edge. They leave on their own after 5s, paused while hovered or focused,
  * and stack at most three.
  */
-export function ToastRegion({ position = "bottom-end", limit = 3, children }: ToastRegionProps) {
+export function ToastRegion({
+  position = "bottom-end",
+  limit = 3,
+  dismissLabel = "Dismiss",
+  children,
+}: ToastRegionProps) {
   const { edge, align } = placement(position);
   return (
     <BaseToast.Provider timeout={DEFAULT_DURATION} limit={limit}>
@@ -173,7 +185,7 @@ export function ToastRegion({ position = "bottom-end", limit = 3, children }: To
             align,
           )}
         >
-          <ToastList enter={edge.enter} />
+          <ToastList enter={edge.enter} dismissLabel={dismissLabel} />
         </BaseToast.Viewport>
       </BaseToast.Portal>
     </BaseToast.Provider>

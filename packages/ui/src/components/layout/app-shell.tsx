@@ -178,6 +178,7 @@ export interface AppShellMenuButtonProps extends Omit<IconButtonProps, "icon" | 
 export function AppShellMenuButton({
   "aria-label": ariaLabel = "Open menu",
   icon = <MenuIcon />,
+  onClick,
   className,
   ...props
 }: AppShellMenuButtonProps) {
@@ -189,7 +190,10 @@ export function AppShellMenuButton({
       icon={icon}
       aria-label={ariaLabel}
       aria-expanded={navOpen}
-      onClick={() => setNavOpen(true)}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) setNavOpen(true);
+      }}
       className={cn("lg:hidden", className)}
     />
   );

@@ -5,7 +5,9 @@ TypeScript, Tailwind CSS v4 and Base UI, with English (LTR) and Persian (RTL) fr
 
 - `diako-ui/` — the design spec (source of truth)
 - `packages/ui` — `diakokit`, the component library
+- `packages/create-diakokit` — `npm create diakokit`, which starts a new panel
 - `apps/full` — the docs site: a handoff page for every component
+- `apps/demo` — a finished admin panel built with diakokit
 - `apps/starter` — a bare panel (shell, sign-in, 404, theme and language toggles) to start new panels from
 - `scripts/` — generate tokens and docs data from the spec
 
@@ -13,7 +15,7 @@ The docs site's **Project structure** page explains every folder in detail.
 
 ## Getting started
 
-Requires Node.js 22 or newer.
+Requires Node.js 22.18 or newer (the scripts run as TypeScript directly).
 
 ```bash
 npm install
