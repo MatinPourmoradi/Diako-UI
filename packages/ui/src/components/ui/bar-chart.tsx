@@ -109,7 +109,7 @@ export function BarChart({
   const scale = (v: number) => (v / top) * (horizontal ? plotW : plotH);
   const step = labelStep(categories.length, horizontal ? Infinity : plotW);
 
-  const bars = categories.flatMap((category, i) => {
+  const bars = categories.flatMap((_, i) => {
     const start = (horizontal ? 0 : labelRoom) + i * band + (band - groupW) / 2;
     let offset = 0;
     return series.map((s, k) => {
@@ -139,7 +139,7 @@ export function BarChart({
           : `M${cross} ${plotH - lead - length}h${along}v${Math.max(0, length - gap)}h${-along}Z`;
       return (
         <path
-          key={`${category}-${s.id}`}
+          key={`${i}-${s.id}`}
           d={d}
           className={cn(color, "transition-[fill] duration-(--duration-fast)")}
         />
@@ -169,7 +169,7 @@ export function BarChart({
     <>
       <svg
         width={width}
-        height={minHeight}
+        height={height}
         className="block overflow-visible"
         onPointerLeave={() => setHover(null)}
       >
@@ -215,7 +215,7 @@ export function BarChart({
         {categories.map((category, i) =>
           i % step === 0 || horizontal ? (
             <text
-              key={category}
+              key={i}
               x={horizontal ? labelRoom : labelRoom + i * band + band / 2}
               y={horizontal ? i * band + band / 2 + 4 : height - 4}
               textAnchor={horizontal ? "end" : "middle"}
@@ -226,9 +226,9 @@ export function BarChart({
           ) : null,
         )}
         {/* Hit areas: a whole category band, bigger than the bars. */}
-        {categories.map((category, i) => (
+        {categories.map((_, i) => (
           <rect
-            key={category}
+            key={i}
             x={horizontal ? 0 : labelRoom + i * band}
             y={horizontal ? i * band : 0}
             width={horizontal ? width : band}

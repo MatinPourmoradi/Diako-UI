@@ -109,7 +109,7 @@ export function Tooltip({
             )}
           >
             {arrow && (
-              <BaseTooltip.Arrow className="size-2 rotate-45 bg-inherit data-[side=bottom]:-top-1 data-[side=inline-end]:-start-1 data-[side=inline-start]:-end-1 data-[side=left]:-right-1 data-[side=right]:-left-1 data-[side=top]:-bottom-1" />
+              <BaseTooltip.Arrow className="size-2 rotate-45 bg-inherit data-[side=bottom]:-top-1 data-[side=inline-end]:-start-1 data-[side=inline-start]:-end-1 data-[side=top]:-bottom-1" />
             )}
             {content}
             {shortcut && (

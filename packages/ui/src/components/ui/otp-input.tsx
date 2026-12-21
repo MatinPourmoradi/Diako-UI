@@ -75,7 +75,13 @@ export function OTPInput({
             {separator && index === half && (
               <OTPField.Separator className="h-0.5 w-2 shrink-0 self-center rounded-full bg-(--border-strong)" />
             )}
-            <OTPField.Input aria-label={cellLabel(index + 1)} className={cell} />
+            {/* Base UI drops aria-label on the first cell; on the rendered input it stays, and a FormField label
+                still wins over it. */}
+            {index === 0 ? (
+              <OTPField.Input render={<input aria-label={cellLabel(1)} />} className={cell} />
+            ) : (
+              <OTPField.Input aria-label={cellLabel(index + 1)} className={cell} />
+            )}
           </Fragment>
         ))}
       </OTPField.Root>

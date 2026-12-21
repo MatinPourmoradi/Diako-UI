@@ -81,6 +81,7 @@ export function ToggleButton({ value, className, ...props }: ToggleButtonProps) 
   return (
     <Toggle
       value={value}
+      disabled={props.disabled}
       render={
         <Button
           {...props}

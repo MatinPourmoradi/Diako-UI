@@ -39,6 +39,8 @@ export function curve(points: [number, number][], smooth: boolean): string {
   if (points.length === 0) return "";
   const [first] = points;
   if (!first) return "";
+  // A lone point (between two gaps) has no line to belong to: draw a small dot.
+  if (points.length === 1) return `M${first[0] - 1} ${first[1]}a1 1 0 1 0 2 0a1 1 0 1 0 -2 0`;
   if (!smooth || points.length < 3) return points.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join("");
   const n = points.length;
   const dx: number[] = [];
@@ -142,8 +144,8 @@ export function ChartTooltip({
       style={{ left: x, top: y, transform: `translate(${flip ? "calc(-100% - 12px)" : "12px"}, -50%)` }}
     >
       <span className="font-medium text-primary">{title}</span>
-      {rows.map((row) => (
-        <span key={row.label} className="flex items-center gap-2 text-secondary">
+      {rows.map((row, index) => (
+        <span key={index} className="flex items-center gap-2 text-secondary">
           <span className={cn("h-0.5 w-3 shrink-0 rounded-full", row.swatch, row.dashed && "opacity-60")} />
           <span className="min-w-0 flex-1 truncate">{row.label}</span>
           <span className="font-medium text-primary tabular-nums">{row.value}</span>
@@ -256,15 +258,15 @@ export function ChartFrame({
             <TableHead>
               <TableRow>
                 {table.columns.map((column, index) => (
-                  <TableHeaderCell key={column} align={index === 0 ? "start" : "end"}>
+                  <TableHeaderCell key={index} align={index === 0 ? "start" : "end"}>
                     {column}
                   </TableHeaderCell>
                 ))}
               </TableRow>
             </TableHead>
             <TableBody>
-              {table.rows.map((row) => (
-                <TableRow key={row.label}>
+              {table.rows.map((row, at) => (
+                <TableRow key={at}>
                   <TableCell>{row.label}</TableCell>
                   {row.values.map((value, index) => (
                     <TableCell key={index} align="end">

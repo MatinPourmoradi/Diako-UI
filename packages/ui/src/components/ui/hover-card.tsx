@@ -61,8 +61,9 @@ export function HoverCardStats({ stats, className }: { stats: HoverCardStat[]; c
     <dl className={cn("flex flex-wrap gap-x-5 gap-y-1 text-body-sm text-muted", className)}>
       {stats.map((stat) => (
         <div key={stat.label} className="flex gap-1">
+          {/* The number is drawn first; in the markup a term always comes before its description. */}
+          <dt className="order-last">{stat.label}</dt>
           <dd className="font-semibold text-primary">{stat.value}</dd>
-          <dt>{stat.label}</dt>
         </div>
       ))}
     </dl>

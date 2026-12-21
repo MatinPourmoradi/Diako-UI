@@ -41,6 +41,7 @@ export {
   FilePreview,
   FileThumb,
   useObjectUrl,
+  type FilePreviewLabels,
   type FilePreviewProps,
   type FileThumbProps,
 } from "./components/ui/file-preview.tsx";
@@ -144,6 +145,7 @@ export {
   type KanbanBoardProps,
   type KanbanCardProps,
   type KanbanColumn,
+  type KanbanMessages,
 } from "./components/ui/kanban-board.tsx";
 export { SideTabs, type SideTabsItem, type SideTabsProps } from "./components/ui/side-tabs.tsx";
 export { Stepper, type StepperProps, type StepperStep, type StepStatus } from "./components/ui/stepper.tsx";
