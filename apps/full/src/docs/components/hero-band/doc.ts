@@ -1,4 +1,8 @@
 import type { ComponentDoc } from "../../types.ts";
+import Persian from "./examples/persian.tsx";
+import persianCode from "./examples/persian.tsx?raw";
+import Typing from "./examples/typing.tsx";
+import typingCode from "./examples/typing.tsx?raw";
 import Home from "./examples/home.tsx";
 import homeCode from "./examples/home.tsx?raw";
 
@@ -10,6 +14,20 @@ const doc: ComponentDoc = {
         "Date, the one forward action, round actions, and the greeting with a command prompt. The prompt's focus is where a CommandPalette opens.",
       Component: Home,
       code: homeCode,
+    },
+    {
+      title: "Typing greeting",
+      description:
+        "The greeting types once per session. Press the button to clear that memory and watch it type again.",
+      Component: Typing,
+      code: typingCode,
+    },
+    {
+      title: "Persian calendar, no typing",
+      description:
+        'calendar="persian" shows the Jalali date in the disc. typeOnce={false} shows the greeting at once. Switch the stage to RTL.',
+      Component: Persian,
+      code: persianCode,
     },
   ],
   keyboard: [

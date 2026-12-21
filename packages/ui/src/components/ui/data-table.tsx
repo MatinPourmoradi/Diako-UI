@@ -4,7 +4,7 @@ import { formatNumber } from "../../lib/format.ts";
 import { useLocale } from "../../lib/diako-provider.tsx";
 import { Checkbox } from "./checkbox.tsx";
 import { EmptyState } from "./empty-state.tsx";
-import { Pagination } from "./pagination.tsx";
+import { Pagination, type PaginationProps } from "./pagination.tsx";
 import { Skeleton } from "./skeleton.tsx";
 import {
   Table,
@@ -73,6 +73,11 @@ export interface DataTableProps<T> {
   totalRows?: number;
   /** "Showing 1–10 of 42". */
   rangeLabel?: (from: string, to: string, total: string) => string;
+  /** Labels of the Pagination under the table. */
+  paginationLabels?: Pick<
+    PaginationProps,
+    "aria-label" | "previousLabel" | "nextLabel" | "pageLabel" | "ofLabel"
+  >;
   className?: string;
 }
 
@@ -108,6 +113,7 @@ export function DataTable<T>({
   onPageChange,
   totalRows,
   rangeLabel = (from, to, total) => `Showing ${from}–${to} of ${total}`,
+  paginationLabels,
   className,
 }: DataTableProps<T>) {
   const locale = useLocale();
@@ -267,7 +273,9 @@ export function DataTable<T>({
           <p aria-live="polite" className="m-0 text-body-sm text-muted">
             {rangeLabel(fmt(from), fmt(to), fmt(total))}
           </p>
-          {pageCount > 1 && <Pagination page={page} pageCount={pageCount} onPageChange={goTo} />}
+          {pageCount > 1 && (
+            <Pagination {...paginationLabels} page={page} pageCount={pageCount} onPageChange={goTo} />
+          )}
         </div>
       )}
     </div>

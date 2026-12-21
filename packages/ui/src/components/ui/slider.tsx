@@ -1,5 +1,5 @@
 import { Slider as BaseSlider } from "@base-ui/react/slider";
-import { useId, type ReactNode } from "react";
+import { useId, type CSSProperties, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
 import { useLocale } from "../../lib/diako-provider.tsx";
@@ -13,7 +13,15 @@ export interface SliderProps {
   min?: number;
   max?: number;
   step?: number;
-  tone?: "brand" | "ink";
+  tone?: "brand" | "ink" | "success" | "warning" | "danger" | "info";
+  /** Track and thumb: sm · md (default) · lg. */
+  size?: "sm" | "md" | "lg";
+  /** Labelled ticks under the track, e.g. [{ value: 0, label: "0%" }, …]. */
+  marks?: { value: number; label: string }[];
+  /** Icon or text before the track (e.g. a quiet speaker). */
+  startContent?: ReactNode;
+  /** Icon or text after the track (e.g. a loud speaker). */
+  endContent?: ReactNode;
   /** Text for a value, used in the bubble, the label row and aria-valuetext ("62%", "70 min"). Digits follow the locale by default. */
   formatValue?: (v: number) => string;
   /** Visible label above the track; the current value is shown at inline-end of the same row. */
@@ -29,7 +37,20 @@ export interface SliderProps {
   className?: string;
 }
 
-const FILL = { brand: "bg-progress-fill", ink: "bg-selected" } as const;
+const FILL = {
+  brand: "bg-progress-fill",
+  ink: "bg-selected",
+  success: "bg-success",
+  warning: "bg-warning",
+  danger: "bg-danger",
+  info: "bg-info",
+} as const;
+
+const SIZE = {
+  sm: { track: "h-1", thumb: "size-3.5", control: "h-4" },
+  md: { track: "h-(--progress-height)", thumb: "size-5", control: "h-5" },
+  lg: { track: "h-3", thumb: "size-7", control: "h-7" },
+} as const;
 
 /**
  * A draggable thumb on a track for an approximate value or a range (Base UI Slider). Arrow keys step and
@@ -44,6 +65,10 @@ export function Slider({
   max = 100,
   step = 1,
   tone = "brand",
+  size = "md",
+  marks,
+  startContent,
+  endContent,
   formatValue,
   label,
   showScale = false,
@@ -83,36 +108,72 @@ export function Slider({
           <span className="font-medium text-primary tabular-nums">{values.map(format).join(" – ")}</span>
         </div>
       )}
-      <BaseSlider.Control className="flex h-5 w-full cursor-pointer touch-none items-center select-none">
-        <BaseSlider.Track className="relative h-(--progress-height) w-full rounded-full bg-progress-track">
-          <BaseSlider.Indicator className={cn("rounded-full", FILL[tone])} />
-          {values.map((v, index) => (
-            <BaseSlider.Thumb
-              key={index}
-              index={index}
-              getAriaLabel={() => thumbLabel(index)}
-              getAriaValueText={(_formatted, current) => format(current)}
-              className={cn(
-                "group/thumb size-5 cursor-grab rounded-full bg-slider-thumb shadow-thumb outline-none",
-                "transition-[scale] duration-(--duration-fast) ease-spring hover:scale-(--scale-hover)",
-                "has-focus-visible:shadow-focus data-dragging:cursor-grabbing",
-              )}
-            >
-              <span
-                aria-hidden
+      {/* Marks hang below the track, out of flow: the margin keeps what follows clear of them. */}
+      <div className={cn("flex items-center gap-3", marks?.length && "mb-6")}>
+        {startContent && (
+          <span
+            aria-hidden
+            className="inline-flex shrink-0 text-muted [&_svg]:size-(--icon-md) [&_svg]:stroke-[1.5]"
+          >
+            {startContent}
+          </span>
+        )}
+        <BaseSlider.Control
+          className={cn("flex w-full cursor-pointer touch-none items-center select-none", SIZE[size].control)}
+        >
+          <BaseSlider.Track
+            className={cn("relative w-full rounded-full bg-progress-track", SIZE[size].track)}
+          >
+            <BaseSlider.Indicator className={cn("rounded-full", FILL[tone])} />
+            {values.map((v, index) => (
+              <BaseSlider.Thumb
+                key={index}
+                index={index}
+                getAriaLabel={() => thumbLabel(index)}
+                getAriaValueText={(_formatted, current) => format(current)}
                 className={cn(
-                  "pointer-events-none absolute bottom-7 start-1/2 translate-x-[calc(-50%*var(--hl-dir))] rounded-tooltip bg-tooltip px-2 py-1",
-                  "text-label-sm whitespace-nowrap text-on-tooltip tabular-nums opacity-0",
-                  "transition-opacity duration-(--duration-fast)",
-                  "group-data-dragging/thumb:opacity-100 group-has-focus-visible/thumb:opacity-100",
+                  "group/thumb cursor-grab rounded-full",
+                  SIZE[size].thumb,
+                  "bg-slider-thumb shadow-thumb outline-none",
+                  "transition-[scale] duration-(--duration-fast) ease-spring hover:scale-(--scale-hover)",
+                  "has-focus-visible:shadow-focus data-dragging:cursor-grabbing",
                 )}
               >
-                {format(v)}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "pointer-events-none absolute bottom-7 start-1/2 translate-x-[calc(-50%*var(--hl-dir))] rounded-tooltip bg-tooltip px-2 py-1",
+                    "text-label-sm whitespace-nowrap text-on-tooltip tabular-nums opacity-0",
+                    "transition-opacity duration-(--duration-fast)",
+                    "group-data-dragging/thumb:opacity-100 group-has-focus-visible/thumb:opacity-100",
+                  )}
+                >
+                  {format(v)}
+                </span>
+              </BaseSlider.Thumb>
+            ))}
+            {marks?.map((mark) => (
+              <span
+                key={mark.value}
+                aria-hidden
+                className="absolute top-[calc(100%+0.75rem)] start-(--mark) translate-x-[calc(-50%*var(--hl-dir))] text-caption whitespace-nowrap text-muted tabular-nums"
+                style={{ "--mark": `${((mark.value - min) / (max - min)) * 100}%` } as CSSProperties}
+              >
+                {mark.label}
               </span>
-            </BaseSlider.Thumb>
-          ))}
-        </BaseSlider.Track>
-      </BaseSlider.Control>
+            ))}
+          </BaseSlider.Track>
+        </BaseSlider.Control>
+        {endContent && (
+          <span
+            aria-hidden
+            className="inline-flex shrink-0 text-muted [&_svg]:size-(--icon-md) [&_svg]:stroke-[1.5]"
+          >
+            {endContent}
+          </span>
+        )}
+      </div>
+
       {showScale && (
         <div aria-hidden className="flex justify-between text-caption text-muted tabular-nums">
           <span>{format(min)}</span>

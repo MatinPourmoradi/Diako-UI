@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Align from "./examples/align.tsx";
+import alignCode from "./examples/align.tsx?raw";
 import InteractiveAndSplit from "./examples/interactive-and-split.tsx";
 import interactiveAndSplitCode from "./examples/interactive-and-split.tsx?raw";
 import Tones from "./examples/tones.tsx";
@@ -18,6 +20,12 @@ const doc: ComponentDoc = {
       description: "An interactive tile is a single link or button. SplitTile stacks two tiles in one shape.",
       Component: InteractiveAndSplit,
       code: interactiveAndSplitCode,
+    },
+    {
+      title: "Alignment",
+      description: 'align="center" centres the content of a tile, for a single figure or an empty state.',
+      Component: Align,
+      code: alignCode,
     },
   ],
   keyboard: [{ keys: "Tab / Enter", action: "An interactive tile is one focusable link or button." }],

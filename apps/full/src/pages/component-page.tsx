@@ -1,5 +1,5 @@
 import { DocPage } from "../components/doc-page.tsx";
-import { SegmentedControl } from "diakokit";
+import { SegmentedControl, SlideToggle } from "diakokit";
 import { use, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router";
 import { CodeBlock } from "../components/code-block.tsx";
@@ -32,19 +32,47 @@ function SpecText({ text }: { text: string | undefined }) {
   ) : null;
 }
 
+const VIEWS = [
+  { value: "preview", label: "Preview" },
+  { value: "code", label: "Code" },
+] as const;
+
+/** Like HeroUI: the live example first, its code one switch away. */
 function Example({ example }: { example: DocExample }) {
   const { Component } = example;
+  const [view, setView] = useState<(typeof VIEWS)[number]["value"]>("preview");
+  const toggle = (
+    <SlideToggle aria-label={`${example.title}: view`} options={VIEWS} value={view} onValueChange={setView} />
+  );
   return (
     <div className="flex flex-col gap-3">
-      <div>
-        <h3 className="text-h4 text-primary">{example.title}</h3>
-        {example.description && <p className="text-body-sm text-muted">{example.description}</p>}
-      </div>
-      <Preview>
-        <Component />
-      </Preview>
-      <CodeBlock code={example.code} />
+      {example.description && (
+        <p className="text-body text-secondary">
+          <InlineMarkdown text={example.description} />
+        </p>
+      )}
+      {view === "preview" ? (
+        <Preview start={toggle}>
+          <Component />
+        </Preview>
+      ) : (
+        <div className="flex min-w-0 flex-col overflow-hidden rounded-card border border-subtle">
+          <div className="flex items-center border-b border-subtle bg-tile-quiet p-2">{toggle}</div>
+          <div className="*:rounded-none">
+            <CodeBlock code={example.code} />
+          </div>
+        </div>
+      )}
     </div>
+  );
+}
+
+/** Every example is its own section, so "On this page" lists them all. */
+function ExampleSection({ example, id }: { example: DocExample; id?: string }) {
+  return (
+    <DocSection id={id} title={example.title}>
+      <Example example={example} />
+    </DocSection>
   );
 }
 
@@ -187,21 +215,15 @@ function ImplementedSections({ entry, doc }: { entry: CatalogEntry; doc: Compone
   const [first, ...rest] = doc.examples;
   return (
     <>
-      {first && (
-        <DocSection id="preview" title="Preview">
-          <Example example={first} />
-        </DocSection>
-      )}
       <Installation api={entry.api} />
-      <DocSection id="anatomy" title="Anatomy">
+      {first && <ExampleSection id="usage" example={first} />}
+      {rest.map((example) => (
+        <ExampleSection key={example.title} example={example} />
+      ))}
+      <DocSection id="anatomy" title="Anatomy and states">
         <SpecText text={entry.sections["Anatomy"]} />
-      </DocSection>
-      <DocSection id="variants" title="Variants and states">
         <SpecText text={entry.sections["Variants and sizes"]} />
         <SpecText text={entry.sections["States"]} />
-        {rest.map((example) => (
-          <Example key={example.title} example={example} />
-        ))}
       </DocSection>
     </>
   );

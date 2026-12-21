@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Small from "./examples/small.tsx";
+import smallCode from "./examples/small.tsx?raw";
 import Sessions from "./examples/sessions.tsx";
 import sessionsCode from "./examples/sessions.tsx?raw";
 import Folded from "./examples/folded.tsx";
@@ -19,6 +21,12 @@ const doc: ComponentDoc = {
         "Past maxParts the smallest parts fold into a muted “Other”. The small size suits stat cards. For many parts, use RankList instead.",
       Component: Folded,
       code: foldedCode,
+    },
+    {
+      title: "Small size",
+      description: "The small size fits beside text in a card or a table row.",
+      Component: Small,
+      code: smallCode,
     },
   ],
   responsive: ["The list moves under the ring when there is no room beside it."],

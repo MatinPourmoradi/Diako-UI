@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Options from "./examples/options.tsx";
+import optionsCode from "./examples/options.tsx?raw";
 import Snippet from "./examples/snippet.tsx";
 import snippetCode from "./examples/snippet.tsx?raw";
 import Logs from "./examples/logs.tsx";
@@ -27,6 +29,13 @@ const doc: ComponentDoc = {
       description: "Code is the chip for identifiers inside prose. It stays LTR in a Persian sentence.",
       Component: Inline,
       code: inlineCode,
+    },
+    {
+      title: "Wrap, height and plain text",
+      description:
+        'wrap breaks long lines; maxLines caps the height before scrolling; language="text" turns highlighting off.',
+      Component: Options,
+      code: optionsCode,
     },
   ],
   keyboard: [

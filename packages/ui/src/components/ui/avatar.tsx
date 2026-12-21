@@ -1,6 +1,8 @@
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
 import { Children, createContext, useContext, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
+import { formatNumber } from "../../lib/format.ts";
+import { useLocale } from "../../lib/diako-provider.tsx";
 
 type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
 
@@ -11,7 +13,13 @@ export interface AvatarProps extends Omit<ComponentProps<"span">, "children"> {
   /** xs 24 · sm 32 · md 40 · lg 56 · xl 80 (ProfileHeader). */
   size?: AvatarSize;
   /** `inverse` is for the "+3" overflow avatar. */
-  tone?: "brand" | "neutral" | "inverse";
+  tone?: "brand" | "neutral" | "inverse" | "success" | "warning" | "danger" | "info";
+  /** Corner shape. Default follows radius-avatar (a circle). */
+  radius?: "default" | "full" | "lg" | "md" | "sm";
+  /** A ring in the tone around the avatar, e.g. for the current user. */
+  bordered?: boolean;
+  /** Shown instead of the initials when there is no photo, e.g. a user icon. */
+  fallback?: ReactNode;
   /** Presence dot at inline-end. Announce presence in text nearby too. */
   status?: "online" | "away" | "offline";
 }
@@ -37,6 +45,28 @@ const TONE = {
   brand: "bg-avatar text-on-avatar",
   neutral: "bg-sunken text-secondary",
   inverse: "bg-selected text-on-selected",
+  success: "bg-success-subtle text-success-ink",
+  warning: "bg-warning-subtle text-warning-ink",
+  danger: "bg-danger-subtle text-danger-ink",
+  info: "bg-info-subtle text-info-ink",
+} as const;
+
+const RING = {
+  brand: "ring-brand",
+  neutral: "ring-strong",
+  inverse: "ring-selected",
+  success: "ring-success",
+  warning: "ring-warning",
+  danger: "ring-danger",
+  info: "ring-info",
+} as const;
+
+const RADIUS = {
+  default: "",
+  full: "rounded-full",
+  lg: "rounded-lg",
+  md: "rounded-md",
+  sm: "rounded-sm",
 } as const;
 
 const STATUS = { online: "bg-success", away: "bg-warning", offline: "bg-strong" } as const;
@@ -70,12 +100,38 @@ function useAvatarClass(size: AvatarSize | undefined, tone: keyof typeof TONE) {
 }
 
 /** A person's photo, or their initials while it loads or when there is none. */
-export function Avatar({ name, src, size, tone = "brand", status, className, ...props }: AvatarProps) {
+export function Avatar({
+  name,
+  src,
+  size,
+  tone = "brand",
+  radius = "default",
+  bordered = false,
+  fallback,
+  status,
+  className,
+  ...props
+}: AvatarProps) {
   const avatarClass = useAvatarClass(size, tone);
   return (
-    <BaseAvatar.Root role="img" aria-label={name} {...props} className={cn(avatarClass, className)}>
+    <BaseAvatar.Root
+      role="img"
+      aria-label={name}
+      {...props}
+      className={cn(
+        avatarClass,
+        RADIUS[radius],
+        bordered && ["ring-2 ring-offset-2 ring-offset-(--avatar-halo,var(--bg-surface))", RING[tone]],
+        className,
+      )}
+    >
       {src && <BaseAvatar.Image src={src} alt="" className="size-full rounded-[inherit] object-cover" />}
-      <BaseAvatar.Fallback aria-hidden>{initials(name)}</BaseAvatar.Fallback>
+      <BaseAvatar.Fallback
+        aria-hidden
+        className="grid size-full place-items-center [&_svg]:size-[55%] [&_svg]:stroke-[1.5]"
+      >
+        {fallback ?? initials(name)}
+      </BaseAvatar.Fallback>
       {status && (
         <span
           aria-hidden
@@ -92,9 +148,10 @@ export function Avatar({ name, src, size, tone = "brand", status, className, ...
 }
 
 function OverflowAvatar({ hidden, label }: { hidden: number; label: string }) {
+  const locale = useLocale();
   return (
     <span role="img" aria-label={label} className={useAvatarClass(undefined, "inverse")}>
-      <span aria-hidden>+{hidden}</span>
+      <span aria-hidden>+{formatNumber(hidden, locale)}</span>
     </span>
   );
 }

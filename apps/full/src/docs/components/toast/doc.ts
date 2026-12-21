@@ -1,4 +1,8 @@
 import type { ComponentDoc } from "../../types.ts";
+import Stack from "./examples/stack.tsx";
+import stackCode from "./examples/stack.tsx?raw";
+import DescriptionDuration from "./examples/description-duration.tsx";
+import descriptionDurationCode from "./examples/description-duration.tsx?raw";
 import Positions from "./examples/positions.tsx";
 import positionsCode from "./examples/positions.tsx?raw";
 import Toasts from "./examples/toasts.tsx";
@@ -19,6 +23,19 @@ const doc: ComponentDoc = {
         "Six positions on ToastRegion: top or bottom, at start, centre or end. Start and end are logical, so they swap sides in RTL; toasts enter from that edge.",
       Component: Positions,
       code: positionsCode,
+    },
+    {
+      title: "Description and duration",
+      description: "A second line for detail; duration in ms (0 keeps it until closed).",
+      Component: DescriptionDuration,
+      code: descriptionDurationCode,
+    },
+    {
+      title: "Stacking",
+      description:
+        "Fire several: they stack, the newest on top, and the oldest leave as the limit is reached.",
+      Component: Stack,
+      code: stackCode,
     },
   ],
   keyboard: [

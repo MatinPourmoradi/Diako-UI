@@ -93,8 +93,9 @@ export function TreeView({
     return true;
   });
   const [focusId, setFocusId] = useState<string>();
+  // The one tab stop must be a row that is on screen: a selected node can sit in a closed branch.
   const activeId =
-    focusId && visible.some((v) => v.node.id === focusId) ? focusId : (selectedId ?? visible[0]?.node.id);
+    [focusId, selectedId].find((id) => visible.some((v) => v.node.id === id)) ?? visible[0]?.node.id;
   const rootRef = useRef<HTMLUListElement>(null);
 
   const setExpanded = (id: string, open: boolean) => {

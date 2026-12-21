@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import LtrValues from "./examples/ltr-values.tsx";
+import ltrValuesCode from "./examples/ltr-values.tsx?raw";
 import Session from "./examples/session.tsx";
 import sessionCode from "./examples/session.tsx?raw";
 import Stack from "./examples/stack.tsx";
@@ -18,6 +20,12 @@ const doc: ComponentDoc = {
       description: 'layout="stack" puts each label above its value, for narrow Drawers.',
       Component: Stack,
       code: stackCode,
+    },
+    {
+      title: "Machine values",
+      description: "ltr keeps IDs, emails and IPs LTR in an RTL panel; switch the stage to RTL.",
+      Component: LtrValues,
+      code: ltrValuesCode,
     },
   ],
   responsive: ['The columns layout stacks under 640px, like layout="stack".'],

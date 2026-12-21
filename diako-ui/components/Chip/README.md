@@ -1,16 +1,16 @@
 # Chip
 
-A 32px selectable or removable pill for filters and multi-value input.
+A selectable or removable pill (22, 32 or 40px) for filters and multi-value input.
 
 **When to use.** Filter bars above tables, selected values in a multi-select, quick presets.
 
 **Anatomy.** `button.hl-chip[aria-pressed]` (+ icon, `.hl-chip__remove`)
 
-**Variants and sizes.** Toggle chip (pressed = ink) · removable chip (× at inline-end) · with leading icon.
+**Variants and sizes.** Sizes `sm` 22 · `md` 32 (default) · `lg` 40. Variants `outline` (default) · `solid` · `soft` · `dot`. Tones `neutral` · `brand` · `success` · `warning` · `danger` · `info`. Radius `full` (default) · `md` · `sm` · `none`. Toggle chip (pressed = ink) · removable chip (× at inline-end) · leading icon, avatar, or trailing icon.
 
-**States.** rest (`border-default`), hover (`bg-hover`), pressed (`bg-inverse`), focus, disabled.
+**States.** rest (`border-default`), hover (`bg-hover`, toggle chips only), pressed (`bg-inverse`), focus, disabled.
 
-**Tokens.** `bg-raised`, `border-default`, `bg-inverse`, `text-inverse`, `control-sm`, `radius-full`
+**Tokens.** `bg-raised`, `border-default`, `bg-inverse`, `text-inverse`, `badge-height`, `control-sm`, `control-md`, `radius-full`, tone fills (`bg-{tone}`, `{tone}-subtle`, `{tone}-ink`)
 
 **Direction (LTR / RTL).** The remove button is at inline-end.
 

@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import Controlled from "./examples/controlled.tsx";
+import controlledCode from "./examples/controlled.tsx?raw";
 import Folders from "./examples/folders.tsx";
 import foldersCode from "./examples/folders.tsx?raw";
 import Permissions from "./examples/permissions.tsx";
@@ -19,6 +21,12 @@ const doc: ComponentDoc = {
         'checkable adds a checkbox per row. Checking a branch checks everything under it; a partly checked branch shows a dash (aria-checked="mixed").',
       Component: Permissions,
       code: permissionsCode,
+    },
+    {
+      title: "Expand all and selection",
+      description: "expandedIds and selectedId from your state; the buttons open and close every branch.",
+      Component: Controlled,
+      code: controlledCode,
     },
   ],
   keyboard: [

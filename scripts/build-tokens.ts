@@ -213,7 +213,8 @@ function generate(spec: Spec) {
       scaleDecls,
       "Spacing, sizes, borders, layers, motion. Sizes are rem so they follow the user's font size.",
     ),
-    block('[dir="rtl"]', [["hl-dir", "-1"]], "Every horizontal offset multiplies by --hl-dir."),
+    block('[dir="ltr"]', [["hl-dir", "1"]], "Every horizontal offset multiplies by --hl-dir."),
+    block('[dir="rtl"]', [["hl-dir", "-1"]]),
     block(
       ":root, [data-theme], [data-panel]",
       [

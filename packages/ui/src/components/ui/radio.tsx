@@ -2,6 +2,7 @@ import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import { useId, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
+import { CHECK_SIZE, CHOICE_TEXT, CHOICE_TONE, type ChoiceSize, type ChoiceTone } from "./choice-style.ts";
 import { ChoiceLabel } from "./checkbox.tsx";
 
 export interface RadioGroupProps {
@@ -12,6 +13,10 @@ export interface RadioGroupProps {
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   orientation?: "vertical" | "horizontal";
+  /** Disc 16, 20 (default) or 24 px for every radio in the group; the label text follows. */
+  size?: ChoiceSize;
+  /** Fill colour of the chosen disc. Default follows the selection colour (ink). */
+  tone?: ChoiceTone;
   disabled?: boolean;
   required?: boolean;
   className?: string;
@@ -39,6 +44,8 @@ const discClass = cn(
 export function RadioGroup({
   legend,
   orientation = "vertical",
+  size = "md",
+  tone = "default",
   onValueChange,
   className,
   children,
@@ -55,7 +62,13 @@ export function RadioGroup({
         aria-labelledby={legendId}
         aria-orientation={orientation}
         onValueChange={(value) => onValueChange?.(String(value))}
-        className={cn("flex gap-3", orientation === "vertical" ? "flex-col" : "flex-row flex-wrap gap-x-6")}
+        className={cn(
+          "flex gap-3",
+          CHECK_SIZE[size],
+          CHOICE_TONE[tone],
+          CHOICE_TEXT[size],
+          orientation === "vertical" ? "flex-col" : "flex-row flex-wrap gap-x-6",
+        )}
       >
         {children}
       </BaseRadioGroup>
@@ -73,7 +86,7 @@ export function Radio({ value, label, description, disabled }: RadioProps) {
           {/* The dot scales in with a small overshoot. */}
           <span
             aria-hidden
-            className="size-2 scale-0 rounded-full bg-current transition-[scale] duration-(--duration-base) ease-spring group-data-checked/radio:scale-100"
+            className="size-[40%] scale-0 rounded-full bg-current transition-[scale] duration-(--duration-base) ease-spring group-data-checked/radio:scale-100"
           />
         </BaseRadio.Root>
       }

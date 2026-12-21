@@ -39,6 +39,9 @@ export interface CalendarProps {
   autoFocus?: boolean;
   previousLabel?: string;
   nextLabel?: string;
+  /** The same two buttons while the month list is open. Defaults "Previous year" / "Next year". */
+  previousYearLabel?: string;
+  nextYearLabel?: string;
   /** Spoken after the date on range ends. Defaults "start date" / "end date". */
   startLabel?: string;
   endLabel?: string;
@@ -108,6 +111,8 @@ export function Calendar({
   autoFocus = false,
   previousLabel = "Previous month",
   nextLabel = "Next month",
+  previousYearLabel = "Previous year",
+  nextYearLabel = "Next year",
   startLabel = "start date",
   endLabel = "end date",
   className,
@@ -303,7 +308,7 @@ export function Calendar({
           <div className="flex items-center justify-between gap-2">
             <button
               type="button"
-              aria-label={previousLabel.replace("month", "year")}
+              aria-label={previousYearLabel}
               onClick={() => setView(addMonths(view, -12, system))}
               className={navButton}
             >
@@ -314,7 +319,7 @@ export function Calendar({
             </span>
             <button
               type="button"
-              aria-label={nextLabel.replace("month", "year")}
+              aria-label={nextYearLabel}
               onClick={() => setView(addMonths(view, 12, system))}
               className={navButton}
             >

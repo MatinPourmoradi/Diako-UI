@@ -52,16 +52,19 @@ function findCurrent(ids: string[], container: HTMLElement | null, offset: numbe
   return current;
 }
 
-const hashId = () => decodeURIComponent(window.location.hash.slice(1));
+function hashId() {
+  const hash = window.location.hash.slice(1);
+  try {
+    return decodeURIComponent(hash);
+  } catch {
+    // A malformed escape ("#50%") is still a hash; it just is not encoded.
+    return hash;
+  }
+}
 
 /** Inputs that mean the reader is scrolling by hand. */
 const USER_SCROLL_EVENTS = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
 
-/**
- * Tracks the current section while the window or `container` scrolls (one update per frame).
- * A jump (a click, or a deep link in the URL hash) pins its section as current until the reader scrolls
- * by hand; otherwise a short section near the bottom would hand "current" to the last one.
- */
 /** The nearest ancestor that scrolls vertically, e.g. AppShell's content column; null means the window. */
 function scrollParent(element: HTMLElement | null): HTMLElement | null {
   for (let node = element?.parentElement; node; node = node.parentElement) {
@@ -72,30 +75,36 @@ function scrollParent(element: HTMLElement | null): HTMLElement | null {
   return null;
 }
 
+/**
+ * Tracks the current section while the window or `container` scrolls (one update per frame).
+ * A jump (a click, or a deep link in the URL hash) pins its section as current until the reader scrolls
+ * by hand; otherwise a short section near the bottom would hand "current" to the last one.
+ */
 function useCurrentSection(
   ids: string[],
   container: HTMLElement | null,
   offset: number,
   selfRef: RefObject<HTMLElement | null>,
 ) {
-  const [current, setCurrent] = useState<string | undefined>(() =>
-    ids.includes(hashId()) ? hashId() : ids[0],
-  );
+  // The hash is read after mount: the server does not know it, and both must render the same first item.
+  const [current, setCurrent] = useState<string | undefined>(ids[0]);
   const pinned = useRef<string | null>(null);
   const idsKey = ids.join("\n");
 
   useEffect(() => {
     const targetIds = idsKey.split("\n");
     if (targetIds.includes(hashId())) pinned.current = hashId();
-    const box = container ?? scrollParent(selfRef.current);
+    // Search from a target, not from the nav: a long nav in its own scrolling rail would find the rail.
+    const firstTarget = targetIds.map((id) => document.getElementById(id)).find(Boolean) ?? null;
+    const box = container ?? scrollParent(firstTarget ?? selfRef.current);
     const scroller: HTMLElement | Window = box ?? window;
-    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setCurrent(pinned.current ?? findCurrent(targetIds, box, offset));
+    };
+    let frame = requestAnimationFrame(update);
     const schedule = () => {
-      if (frame || pinned.current) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        setCurrent(findCurrent(targetIds, box, offset));
-      });
+      if (!frame && !pinned.current) frame = requestAnimationFrame(update);
     };
     const unpin = () => {
       pinned.current = null;
@@ -106,7 +115,6 @@ function useCurrentSection(
       pinned.current = hashId();
       setCurrent(hashId());
     };
-    schedule();
     scroller.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     window.addEventListener("hashchange", followHash);
@@ -129,6 +137,22 @@ function useCurrentSection(
   return [current, pin] as const;
 }
 
+/**
+ * Keeps the current link visible when the list sits in its own scrolling box (a sticky rail taller than
+ * the screen). Only that box moves, never the page: a box that also holds the target is left alone.
+ */
+function revealInRail(link: HTMLElement, currentId: string) {
+  const rail = scrollParent(link);
+  if (!rail || rail.contains(document.getElementById(currentId))) return;
+  const linkBox = link.getBoundingClientRect();
+  const railBox = rail.getBoundingClientRect();
+  const margin = link.offsetHeight * 2;
+  let delta = 0;
+  if (linkBox.top - margin < railBox.top) delta = linkBox.top - margin - railBox.top;
+  else if (linkBox.bottom + margin > railBox.bottom) delta = linkBox.bottom + margin - railBox.bottom;
+  if (delta) rail.scrollBy({ top: delta, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+}
+
 /** Moves the single indicator onto the current link; only `translate` animates, the height snaps. */
 function useIndicator(current: string | undefined) {
   const listRef = useRef<HTMLUListElement>(null);
@@ -149,6 +173,7 @@ function useIndicator(current: string | undefined) {
     indicator.style.translate = `0 ${link.offsetTop}px`;
     indicator.style.blockSize = `${link.offsetHeight}px`;
     indicator.style.opacity = "1";
+    revealInRail(link, current);
   }, [current]);
 
   return { listRef, indicatorRef };
@@ -172,6 +197,8 @@ export function Anchor({
   const { listRef, indicatorRef } = useIndicator(current);
 
   const navigate = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    // Ctrl, ⌘ and Shift clicks open the section in a new tab or window, like any link.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const target = document.getElementById(id);
     if (!target) return;
     event.preventDefault();

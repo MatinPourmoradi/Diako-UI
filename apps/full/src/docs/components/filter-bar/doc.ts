@@ -1,4 +1,6 @@
 import type { ComponentDoc } from "../../types.ts";
+import AddRemove from "./examples/add-remove.tsx";
+import addRemoveCode from "./examples/add-remove.tsx?raw";
 import Orders from "./examples/orders.tsx";
 import ordersCode from "./examples/orders.tsx?raw";
 
@@ -10,6 +12,12 @@ const doc: ComponentDoc = {
         "Applied filters read “Field: value”, each with a remove button that names it. The dashed chip opens a menu of fields (or calls onAdd for your own picker). “Clear all” appears from two filters; sort and view controls sit at inline-end.",
       Component: Orders,
       code: ordersCode,
+    },
+    {
+      title: "Adding and clearing",
+      description: "The dashed chip offers fields; each adds a filter. Clear all appears from two filters.",
+      Component: AddRemove,
+      code: addRemoveCode,
     },
   ],
   keyboard: [

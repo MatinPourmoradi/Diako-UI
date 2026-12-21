@@ -1,4 +1,5 @@
-import { SlideToggle } from "diakokit";
+import { IconButton, SlideToggle } from "diakokit";
+import { RotateCcw } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 type PreviewTheme = "page" | "light" | "dark";
@@ -20,17 +21,28 @@ const DIRS = [
  * Live stage for an example. Its own theme and direction switches re-scope the tokens on the stage only,
  * so one page can show light and dark, LTR and RTL side by side.
  */
-export function Preview({ children }: { children: ReactNode }) {
+export function Preview({ children, start }: { children: ReactNode; start?: ReactNode }) {
   const [theme, setTheme] = useState<PreviewTheme>("page");
   const [dir, setDir] = useState<PreviewDir>("page");
+  // Bumping the key remounts the example, so entrance animations (reveal, count-up, typing) play again.
+  const [run, setRun] = useState(0);
 
   return (
     <div className="flex min-w-0 flex-col overflow-hidden rounded-card border border-subtle">
       <div className="flex flex-wrap items-center justify-end gap-2 border-b border-subtle bg-tile-quiet p-2">
+        {start && <div className="me-auto">{start}</div>}
         <SlideToggle aria-label="Preview theme" options={THEMES} value={theme} onValueChange={setTheme} />
         <SlideToggle aria-label="Preview direction" options={DIRS} value={dir} onValueChange={setDir} />
+        <IconButton
+          size="sm"
+          variant="ghost"
+          icon={<RotateCcw className="rtl:-scale-x-100" />}
+          aria-label="Replay example"
+          onClick={() => setRun((value) => value + 1)}
+        />
       </div>
       <div
+        key={run}
         data-theme={theme === "page" ? undefined : theme}
         dir={dir === "page" ? undefined : dir}
         lang={dir === "rtl" ? "fa" : dir === "ltr" ? "en" : undefined}

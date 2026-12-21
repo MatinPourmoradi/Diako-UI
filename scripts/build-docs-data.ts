@@ -8,6 +8,9 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
+import type { ApiEntry } from "../apps/full/src/docs/types.ts";
+
+type Api = Record<string, ApiEntry>;
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SPEC_DIR = resolve(ROOT, "diako-ui");
@@ -98,28 +101,43 @@ function jsDocBefore(source: ts.SourceFile, node: ts.Node): string {
 
 const LIBRARY_COMPONENTS = resolve(ROOT, "packages/ui/src/components");
 
-/** Interfaces from the spec first; exported interfaces of library-only components (e.g. Anchor) fill the gaps. */
+/**
+ * Interfaces from the spec first; exported interfaces of library-only components (e.g. Anchor) fill the gaps.
+ * Fails when a library prop is missing from the spec, so the props tables cannot fall behind the code.
+ */
 function buildProps() {
-  const api: Record<string, unknown> = {};
+  const api: Api = {};
+  const missing: string[] = [];
   readApi(ts.createSourceFile("index.d.ts", read("index.d.ts"), ts.ScriptTarget.Latest, true), api);
   const libraryFiles = readdirSync(LIBRARY_COMPONENTS, { recursive: true, encoding: "utf8" }).filter((file) =>
     file.endsWith(".tsx"),
   );
   for (const file of libraryFiles) {
     const text = readFileSync(resolve(LIBRARY_COMPONENTS, file), "utf8");
-    readApi(ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true), api, { onlyMissing: true });
+    const library: Api = {};
+    readApi(ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true), library);
+    for (const [name, entry] of Object.entries(library)) {
+      if (entry.kind !== "interface") continue;
+      const spec = api[name];
+      if (spec?.kind !== "interface") {
+        api[name] = entry;
+        continue;
+      }
+      const known = new Set(spec.members.map((member) => member.name));
+      missing.push(...entry.members.filter((m) => !known.has(m.name)).map((m) => `${name}.${m.name}`));
+    }
   }
+  if (missing.length) throw new Error(`Props missing in diako-ui/index.d.ts: ${missing.join(", ")}`);
   return api;
 }
 
-function readApi(source: ts.SourceFile, api: Record<string, unknown>, { onlyMissing = false } = {}) {
+function readApi(source: ts.SourceFile, api: Api) {
   const isExported = (node: ts.Node) =>
     source.isDeclarationFile ||
     (ts.canHaveModifiers(node) && ts.getModifiers(node)?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword));
 
   source.forEachChild((node) => {
-    if (onlyMissing && (!isExported(node) || !ts.isInterfaceDeclaration(node) || node.name.text in api))
-      return;
+    if (!isExported(node)) return;
     if (ts.isInterfaceDeclaration(node)) {
       api[node.name.text] = {
         kind: "interface",
