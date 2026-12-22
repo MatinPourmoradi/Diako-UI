@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 /** Where the docs site serves /r/. Change it when the docs move; DIAKOKIT_REGISTRY_URL overrides it for local tests. */
 export const REGISTRY_URL =
-  process.env.DIAKOKIT_REGISTRY_URL ?? "https://matinpourmoradi.github.io/diakokit/r";
+  process.env.DIAKOKIT_REGISTRY_URL ?? "https://matinpourmoradi.github.io/Diako-UI/r";
 const TARGET_ROOT = "src/diakokit";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
