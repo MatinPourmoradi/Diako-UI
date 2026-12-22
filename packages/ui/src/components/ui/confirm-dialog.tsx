@@ -1,10 +1,12 @@
 import { AlertDialog } from "@base-ui/react/alert-dialog";
+import { Dialog } from "@base-ui/react/dialog";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { Button } from "./button.tsx";
 import { Input } from "./input.tsx";
 import { backdropClass, surfaceClass } from "./overlay.tsx";
 import { DangerIcon, InfoIcon, WarningIcon } from "./status-icons.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface ConfirmDialogProps {
   open: boolean;
@@ -32,6 +34,11 @@ const TONE = {
   brand: { disc: "bg-brand-subtle text-brand-ink", Icon: InfoIcon, button: "brand" },
 } as const;
 
+/** AlertDialog without the page lock: the same parts, still closed only by a choice or Escape. */
+function RegionRoot(props: { open: boolean; onOpenChange: (open: boolean) => void; children: ReactNode }) {
+  return <Dialog.Root modal={false} disablePointerDismissal {...props} />;
+}
+
 /**
  * Confirms a destructive or high-risk action (Base UI AlertDialog). Focus starts on Cancel; cancel comes first
  * and confirm last in reading order. While onConfirm runs the dialog cannot be dismissed.
@@ -49,6 +56,9 @@ export function ConfirmDialog({
   confirmText,
   confirmTextLabel,
 }: ConfirmDialogProps) {
+  const container = useOverlayContainer();
+  // An alert dialog always locks the page; inside a container only the container is covered.
+  const Root = container ? RegionRoot : AlertDialog.Root;
   const [busy, setBusy] = useState(false);
   const [typed, setTyped] = useState("");
   const cancelRef = useRef<HTMLButtonElement>(null);
@@ -75,10 +85,11 @@ export function ConfirmDialog({
   };
 
   return (
-    <AlertDialog.Root open={open} onOpenChange={change}>
-      <AlertDialog.Portal>
+    <Root open={open} onOpenChange={change}>
+      <AlertDialog.Portal container={container}>
         <AlertDialog.Backdrop className={backdropClass} />
         <AlertDialog.Popup
+          role="alertdialog"
           initialFocus={cancelRef}
           className={cn(
             surfaceClass,
@@ -126,6 +137,6 @@ export function ConfirmDialog({
           </div>
         </AlertDialog.Popup>
       </AlertDialog.Portal>
-    </AlertDialog.Root>
+    </Root>
   );
 }

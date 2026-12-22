@@ -347,6 +347,10 @@
       "diakokit-source": "./src/components/ui/otp-input.tsx",
       "default": "./dist/otp-input.js"
     },
+    "./overlay-container": {
+      "diakokit-source": "./src/lib/overlay-container.tsx",
+      "default": "./dist/overlay-container.js"
+    },
     "./page-header": {
       "diakokit-source": "./src/components/layout/page-header.tsx",
       "default": "./dist/page-header.js"
@@ -616,6 +620,7 @@
       "./onboarding-checklist": "./dist/onboarding-checklist.js",
       "./orbit-gauge": "./dist/orbit-gauge.js",
       "./otp-input": "./dist/otp-input.js",
+      "./overlay-container": "./dist/overlay-container.js",
       "./page-header": "./dist/page-header.js",
       "./pagination": "./dist/pagination.js",
       "./password-input": "./dist/password-input.js",

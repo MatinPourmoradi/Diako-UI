@@ -2,6 +2,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { useRef, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { OverlayHeader, backdropClass, footerClass, surfaceClass } from "./overlay.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface ModalProps {
   open: boolean;
@@ -68,6 +69,7 @@ export function Modal({
   dismissable = true,
   hideClose = false,
 }: ModalProps) {
+  const container = useOverlayContainer();
   // A full-screen dialog has no page around it to scroll.
   const inside = scrollBehavior === "inside" || size === "full";
   const popupRef = useRef<HTMLDivElement>(null);
@@ -80,11 +82,12 @@ export function Modal({
     popupRef.current;
   return (
     <Dialog.Root
+      modal={!container}
       open={open}
       onOpenChange={(next) => onOpenChange(next)}
       disablePointerDismissal={!dismissable}
     >
-      <Dialog.Portal>
+      <Dialog.Portal container={container}>
         <Dialog.Backdrop className={cn(backdropClass, BACKDROP[backdrop])} />
         {/* Auto margins centre the dialog while it fits and fall back to 0 once it overflows, so its top
             is never cut off when the viewport scrolls. */}

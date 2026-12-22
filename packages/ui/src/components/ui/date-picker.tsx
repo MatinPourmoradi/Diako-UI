@@ -17,6 +17,7 @@ import { fieldBox, fieldControl, type FieldBoxVariants } from "./field-box.ts";
 import { useFormField } from "./form-field.tsx";
 import { useInputGroupDescribedBy } from "./input-group.tsx";
 import { popupMotion } from "./select.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface DatePickerProps {
   /** ISO date; undefined or "" while empty. */
@@ -99,6 +100,7 @@ export function DatePicker({
   calendarLabels,
   className,
 }: DatePickerProps) {
+  const container = useOverlayContainer();
   const locale = useLocale();
   const field = useFormField();
   const disabled = ownDisabled || field.disabled;
@@ -185,7 +187,7 @@ export function DatePicker({
           <CalendarIcon />
         </BasePopover.Trigger>
       </span>
-      <BasePopover.Portal>
+      <BasePopover.Portal container={container}>
         <BasePopover.Positioner
           anchor={boxRef}
           side="bottom"

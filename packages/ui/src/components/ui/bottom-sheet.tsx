@@ -3,6 +3,7 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { Button } from "./button.tsx";
 import { backdropClass } from "./overlay.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface BottomSheetProps {
   open: boolean;
@@ -30,16 +31,18 @@ export function BottomSheet({
   children,
   cancelLabel = "Cancel",
 }: BottomSheetProps) {
+  const container = useOverlayContainer();
   const snapPoints = detents?.map((detent) => SNAP[detent]);
 
   return (
     <BaseDrawer.Root
+      modal={!container}
       open={open}
       onOpenChange={(next) => onOpenChange(next)}
       swipeDirection="down"
       snapPoints={snapPoints}
     >
-      <BaseDrawer.Portal>
+      <BaseDrawer.Portal container={container}>
         <BaseDrawer.Backdrop className={backdropClass} />
         <BaseDrawer.Viewport className="pointer-events-none fixed inset-0 z-(--z-modal) flex flex-col items-center justify-end">
           <BaseDrawer.Popup

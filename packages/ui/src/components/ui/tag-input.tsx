@@ -14,6 +14,7 @@ import { highlightMatch } from "./combobox.tsx";
 import { useFormField } from "./form-field.tsx";
 import { CheckIcon, listItemClass, listPopupClass } from "./select.tsx";
 import { CloseIcon } from "./status-icons.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface TagInputOption {
   value: string;
@@ -224,6 +225,7 @@ function OptionTags({
   emptyText = "No results",
   className,
 }: TagInputProps & { options: TagInputOption[] }) {
+  const container = useOverlayContainer();
   const field = useFormField();
   const disabled = ownDisabled || field.disabled;
   const countId = useId();
@@ -272,7 +274,7 @@ function OptionTags({
         />
         <Count id={countId} count={selected.length} label={countLabel} />
       </BaseCombobox.Chips>
-      <BaseCombobox.Portal>
+      <BaseCombobox.Portal container={container}>
         <BaseCombobox.Positioner sideOffset={4} align="start" className="z-(--z-dropdown) outline-none">
           <BaseCombobox.Popup className={listPopupClass}>
             <BaseCombobox.Empty className="px-3 py-4 text-center text-body-sm text-muted empty:hidden">

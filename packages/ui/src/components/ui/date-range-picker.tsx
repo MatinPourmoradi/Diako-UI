@@ -11,6 +11,7 @@ import { fieldBox } from "./field-box.ts";
 import { useFormField } from "./form-field.tsx";
 import { useInputGroupDescribedBy } from "./input-group.tsx";
 import { listItemClass } from "./select.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface DateRangeValue {
   from: string;
@@ -84,6 +85,7 @@ export function DateRangePicker({
   calendarLabels,
   className,
 }: DateRangePickerProps) {
+  const container = useOverlayContainer();
   const locale = useLocale();
   const field = useFormField();
   const disabled = ownDisabled || field.disabled;
@@ -167,7 +169,7 @@ export function DateRangePicker({
           <CalendarIcon />
         </span>
       </Field.Control>
-      <BasePopover.Portal>
+      <BasePopover.Portal container={container}>
         <BasePopover.Positioner
           side="bottom"
           align="start"

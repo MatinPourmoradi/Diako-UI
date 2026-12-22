@@ -2,6 +2,7 @@ import { Popover as BasePopover } from "@base-ui/react/popover";
 import type { ReactElement, ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { popupMotion } from "./select.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface PopoverProps {
   /** The element that opens it on click: a Button, an IconButton… */
@@ -40,10 +41,11 @@ export function Popover({
   children,
   className,
 }: PopoverProps) {
+  const container = useOverlayContainer();
   return (
     <BasePopover.Root open={open} onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}>
       <BasePopover.Trigger render={trigger} />
-      <BasePopover.Portal>
+      <BasePopover.Portal container={container}>
         <BasePopover.Positioner
           side={SIDE[side]}
           align={align}
