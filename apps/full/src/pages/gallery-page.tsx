@@ -1,6 +1,14 @@
 import { Button, DropdownMenu, Input, prefersReducedMotion, Tile } from "diakokit";
 import { ChevronUp, Search } from "lucide-react";
-import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  startTransition,
+  useDeferredValue,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { Link, useSearchParams } from "react-router";
 import { BrandMark } from "../components/brand.tsx";
 import { ALL_ITEMS, FAMILIES } from "../gallery/families.ts";
@@ -98,7 +106,8 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
     const look = () => {
       const from = Math.floor((window.scrollY - top) / pitch);
       const to = Math.ceil((window.scrollY + window.innerHeight - top) / pitch);
-      setView((now) => (now[0] === from && now[1] === to ? now : [from, to]));
+      // New tiles are built between frames, so the scroll never waits for them.
+      startTransition(() => setView((now) => (now[0] === from && now[1] === to ? now : [from, to])));
     };
     look();
     window.addEventListener("scroll", look, { passive: true });
@@ -192,15 +201,21 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
     if (spot) window.scrollTo({ top: top + (spot.y + spot.h / 2) * pitch - window.innerHeight / 2 });
   };
 
-  const box = ({ x, y, w, h }: Spot) => ({
-    x: x * (cell + GAP),
-    y: y * pitch,
-    w: w * cell + (w - 1) * GAP,
-    h: h * pitch - GAP,
-  });
   const near = ({ y, h }: Spot) => y + h >= view[0] - SPARE && y <= view[1] + SPARE;
   /** Where a tile was before the search left it out, so it fades in place. */
   const home = useMemo(() => arrange("", columns).spots, [columns]);
+  /** Pixel boxes keep their identity between renders, so pointing at one tile leaves the others alone. */
+  const boxes = useMemo(() => {
+    const all = new Map<string, Spot>();
+    for (const [id, { x, y, w, h }] of [...home, ...layout.spots])
+      all.set(id, {
+        x: x * (cell + GAP),
+        y: y * pitch,
+        w: w * cell + (w - 1) * GAP,
+        h: h * pitch - GAP,
+      });
+    return all;
+  }, [home, layout, cell, pitch]);
   const family = FAMILIES.findLast(
     ({ name }) => (layout.spots.get(signId(name))?.y ?? Number.POSITIVE_INFINITY) <= view[0] + 1,
   );
@@ -222,15 +237,16 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
     first = false,
   ) => {
     const spot = layout.spots.get(id) ?? home.get(id);
-    if (!spot) return null;
+    const box = boxes.get(id);
+    if (!spot || !box) return null;
     const hidden = !layout.spots.has(id);
     return (
       <div
         key={id}
         data-hidden={hidden || undefined}
-        data-quiet={active !== undefined || undefined}
+        data-quiet={(active !== undefined && near(spot)) || undefined}
         inert={hidden}
-        style={{ left: 0, top: 0, ...boxStyle(box(spot)) }}
+        style={{ left: 0, top: 0, ...boxStyle(box) }}
         className="wall-tile bento-tile absolute"
       >
         <Tile tone={tone} className="size-full justify-between p-6">
@@ -275,16 +291,19 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
                 sign(signId(name), tone, name, line),
                 ...items.map((item) => {
                   const spot = layout.spots.get(item.slug) ?? home.get(item.slug);
+                  const box = boxes.get(item.slug);
                   return (
-                    spot && (
+                    spot &&
+                    box && (
                       <GalleryTile
                         key={item.slug}
                         item={item}
-                        box={box(spot)}
+                        box={box}
                         live={layout.spots.has(item.slug) && near(spot)}
                         hidden={!layout.spots.has(item.slug)}
                         active={active === item.slug && !open}
-                        quiet={active !== undefined && active !== item.slug}
+                        // Only what can be seen dims: a hundred fading tiles would cost every frame.
+                        quiet={active !== undefined && active !== item.slug && near(spot)}
                         onPoint={point}
                         onOpen={openStage}
                       />

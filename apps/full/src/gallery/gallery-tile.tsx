@@ -86,7 +86,7 @@ export const GalleryTile = memo(function GalleryTile({
           onOpen(slug, tileRef.current);
         }}
       />
-      <GhostCursor ref={cursorRef} />
+      {live && <GhostCursor ref={cursorRef} />}
     </div>
   );
 });

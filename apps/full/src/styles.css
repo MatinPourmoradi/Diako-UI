@@ -97,11 +97,11 @@
 .bento-cursor {
   opacity: 0;
   transition: opacity var(--duration-base) var(--ease-standard);
-  filter: drop-shadow(0 2px 4px rgb(11 11 13 / 0.3));
 }
 
 .bento-cursor[data-on] {
   opacity: 1;
+  filter: drop-shadow(0 2px 4px rgb(11 11 13 / 0.3));
 }
 
 .bento-cursor > svg {
@@ -162,6 +162,11 @@
     height 700ms var(--ease-expo),
     opacity var(--duration-slow) var(--ease-standard),
     scale var(--duration-slower) var(--ease-expo);
+}
+
+/* The wall is long: tiles only dim, since shrinking them would redraw their contents on every frame. */
+.wall-tile[data-quiet] {
+  scale: none;
 }
 
 .wall-tile[data-hidden] {
