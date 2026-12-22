@@ -76,19 +76,6 @@ function ExampleSection({ example, id }: { example: DocExample; id?: string }) {
   );
 }
 
-function StatusBadge({ implemented }: { implemented: boolean }) {
-  return (
-    <span
-      className={
-        "inline-flex h-(--badge-height) items-center rounded-badge px-2.5 text-label-sm " +
-        (implemented ? "bg-accent text-on-accent" : "bg-badge-neutral text-on-badge-neutral")
-      }
-    >
-      {implemented ? "Implemented" : "Spec only"}
-    </span>
-  );
-}
-
 function List({ items }: { items: ReactNode[] }) {
   return (
     <ul className="flex list-disc flex-col gap-1 ps-5 text-body text-secondary">
@@ -170,14 +157,6 @@ function Installation({ api }: { api: string[] }) {
       ) : (
         <CopyInstall command={command} files={files} dependencies={dependencies} />
       )}
-      <p className="text-body text-secondary">
-        Inside this monorepo nothing is copied: import it from{" "}
-        <code className={inlineCodeClass}>diakokit</code>. See{" "}
-        <Link to="/#install" className="text-link underline">
-          Project structure
-        </Link>{" "}
-        for both setups.
-      </p>
     </DocSection>
   );
 }
@@ -251,14 +230,11 @@ function ComponentDocView({ entry }: { entry: CatalogEntry }) {
           title={entry.name}
           description={<InlineMarkdown text={entry.summary} />}
           end={
-            <div className="flex flex-wrap gap-2">
-              {entry.extension && (
-                <span className="inline-flex h-(--badge-height) items-center rounded-badge bg-brand-subtle px-2.5 text-label-sm text-brand-ink">
-                  Diako extension
-                </span>
-              )}
-              <StatusBadge implemented={Boolean(doc)} />
-            </div>
+            entry.extension && (
+              <span className="inline-flex h-(--badge-height) items-center rounded-badge bg-brand-subtle px-2.5 text-label-sm text-brand-ink">
+                Diako extension
+              </span>
+            )
           }
         />
       }

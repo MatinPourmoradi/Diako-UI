@@ -2,6 +2,9 @@ import { Anchor, type AnchorItem } from "diakokit";
 import { ChevronDown } from "lucide-react";
 import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
 
+/** A section counts as current once it nears the floating header (px). */
+const ANCHOR_OFFSET = 140;
+
 /** Reads the page's DocSections, in document order, as Anchor items. */
 function readSections(content: HTMLElement): AnchorItem[] {
   return [...content.querySelectorAll<HTMLElement>("[data-doc-section]")].map((section) => ({
@@ -47,7 +50,7 @@ function CompactAnchor({ items }: { items: AnchorItem[] }) {
       </button>
       {open && (
         <div id={panelId} className="px-(--pad-tile) pb-(--pad-tile)">
-          <Anchor items={items} title="Sections" onNavigate={() => setOpen(false)} />
+          <Anchor items={items} title="Sections" offset={ANCHOR_OFFSET} onNavigate={() => setOpen(false)} />
         </div>
       )}
     </div>
@@ -75,8 +78,8 @@ export function DocPage({ header, children }: { header: ReactNode; children: Rea
           {children}
         </div>
         {showAnchor && (
-          <aside className="hidden rounded-tile bg-tile-quiet p-(--pad-tile) xl:sticky xl:top-(--gap-bento) xl:block xl:max-h-[calc(100dvh-2*var(--gap-bento))] xl:overflow-y-auto">
-            <Anchor items={sections} />
+          <aside className="hidden rounded-tile bg-tile-quiet p-(--pad-tile) xl:sticky xl:top-(--site-sticky-top) xl:block xl:max-h-[calc(100dvh-var(--site-sticky-top)-var(--gap-bento))] xl:overflow-y-auto">
+            <Anchor items={sections} offset={ANCHOR_OFFSET} />
           </aside>
         )}
       </div>

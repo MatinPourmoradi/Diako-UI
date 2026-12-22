@@ -1,4 +1,6 @@
-import { SlideToggle } from "diakokit";
+import { IconButton, Popover, SegmentedControl, useResolvedTheme } from "diakokit";
+import { Moon, SlidersHorizontal, Sun } from "lucide-react";
+import type { ReactNode } from "react";
 import type { Panel, Preferences } from "../hooks/use-preferences.ts";
 
 const THEMES = [
@@ -8,8 +10,8 @@ const THEMES = [
 ] as const;
 
 const LOCALES = [
-  { value: "en", label: "EN · LTR" },
-  { value: "fa", label: "FA · RTL" },
+  { value: "en", label: "English" },
+  { value: "fa", label: "Persian" },
 ] as const;
 
 const PANELS: readonly { value: Panel; label: string }[] = [
@@ -22,28 +24,70 @@ interface PreferenceControlsProps {
   onChange: (patch: Partial<Preferences>) => void;
 }
 
-/** Site-wide switches: theme, language/direction and panel theme. */
+function Setting({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <span aria-hidden className="text-label-sm text-secondary">
+        {label}
+      </span>
+      {children}
+    </div>
+  );
+}
+
+/** Site-wide switches: one-click light/dark, and a popover with theme, language and brand theme. */
 export function PreferenceControls({ preferences, onChange }: PreferenceControlsProps) {
+  const dark = useResolvedTheme() === "dark";
   return (
     <>
-      <SlideToggle
-        aria-label="Theme"
-        options={THEMES}
-        value={preferences.theme}
-        onValueChange={(theme) => onChange({ theme })}
+      <IconButton
+        variant="ghost"
+        icon={dark ? <Sun /> : <Moon />}
+        aria-label={dark ? "Use light theme" : "Use dark theme"}
+        onClick={() => onChange({ theme: dark ? "light" : "dark" })}
       />
-      <SlideToggle
-        aria-label="Language and direction"
-        options={LOCALES}
-        value={preferences.locale}
-        onValueChange={(locale) => onChange({ locale })}
-      />
-      <SlideToggle
-        aria-label="Panel theme"
-        options={PANELS}
-        value={preferences.panel}
-        onValueChange={(panel) => onChange({ panel })}
-      />
+      <Popover
+        align="end"
+        title="Appearance"
+        trigger={
+          <IconButton
+            variant="ghost"
+            icon={<SlidersHorizontal />}
+            aria-label="Appearance"
+            className="max-sm:hidden"
+          />
+        }
+      >
+        <div className="flex flex-col gap-4 pt-2">
+          <Setting label="Theme">
+            <SegmentedControl
+              fullWidth
+              aria-label="Theme"
+              options={[...THEMES]}
+              value={preferences.theme}
+              onChange={(theme) => onChange({ theme })}
+            />
+          </Setting>
+          <Setting label="Brand theme">
+            <SegmentedControl
+              fullWidth
+              aria-label="Brand theme"
+              options={[...PANELS]}
+              value={preferences.panel}
+              onChange={(panel) => onChange({ panel })}
+            />
+          </Setting>
+          <Setting label="Example language">
+            <SegmentedControl
+              fullWidth
+              aria-label="Example language"
+              options={[...LOCALES]}
+              value={preferences.locale}
+              onChange={(locale) => onChange({ locale })}
+            />
+          </Setting>
+        </div>
+      </Popover>
     </>
   );
 }

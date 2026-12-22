@@ -1,3 +1,69 @@
 @import "diakokit/globals.css";
 @import "diakokit/themes/customer.css";
 @import "./styles/code.css";
+
+:root {
+  /* Where sticky rails rest: under the floating site header. */
+  --site-sticky-top: calc(var(--topnav-height) + 2 * var(--gap-bento));
+  scroll-padding-top: var(--site-sticky-top);
+
+  /* Sample brand colours of the home page's theme studio. */
+  --studio-violet: #6a1ff2;
+  --studio-blue: #1f5fe0;
+  --studio-teal: #0f766e;
+  --studio-orange: #c2410c;
+  --studio-rose: #c8175d;
+}
+
+/* Theme switches cross-fade the page (lib/transition.ts). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-slow);
+}
+
+/* The hero's slow glow behind the headline, in the brand and accent colours. */
+.home-glow::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -40% -10% auto;
+  block-size: 120%;
+  background:
+    radial-gradient(45% 60% at 25% 45%, color-mix(in oklab, var(--accent) 38%, transparent), transparent),
+    radial-gradient(45% 60% at 75% 40%, color-mix(in oklab, var(--brand) 26%, transparent), transparent);
+  animation: home-glow 16s ease-in-out infinite alternate;
+}
+
+@keyframes home-glow {
+  to {
+    translate: 6% 8%;
+    scale: 1.12;
+  }
+}
+
+/* Floating tiles in the hero: a slow drift that stops while someone uses the tile. */
+.home-drift {
+  animation: home-drift 7s ease-in-out infinite alternate;
+}
+
+.home-drift:hover,
+.home-drift:focus-within {
+  animation-play-state: paused;
+}
+
+@keyframes home-drift {
+  from {
+    translate: 0 -6px;
+  }
+
+  to {
+    translate: 0 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-glow::before,
+  .home-drift {
+    animation: none;
+  }
+}

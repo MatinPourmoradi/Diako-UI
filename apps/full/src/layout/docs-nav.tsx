@@ -1,29 +1,19 @@
-import { Input, Kbd, SegmentedControl } from "diakokit";
+import { Input, Kbd } from "diakokit";
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { NavLink, useLocation } from "react-router";
-import { catalogGroups, isImplemented } from "../docs/catalog.ts";
+import { catalogGroups } from "../docs/catalog.ts";
+import { spacedName } from "../lib/names.ts";
 
 const GUIDES = [
-  { to: "/", label: "Project structure" },
+  { to: "/docs/structure", label: "Project structure" },
   { to: "/tokens", label: "Tokens" },
 ] as const;
-
-type Filter = "all" | "built";
-
-const FILTERS = [
-  { value: "all", label: "All" },
-  { value: "built", label: "Built" },
-] as const;
-
-/** "PageHeader" → "Page Header"; runs of capitals stay together ("KPICard" → "KPI Card"). */
-const spaced = (name: string) =>
-  name.replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2").replace(/([a-z\d])([A-Z])/g, "$1 $2");
 
 /** Every component once, A–Z, with a readable label and a key that ignores spaces and case. */
 const ENTRIES = catalogGroups
   .flatMap(([, entries]) => entries)
-  .map((entry) => ({ ...entry, label: spaced(entry.name), key: entry.name.toLowerCase() }))
+  .map((entry) => ({ ...entry, label: spacedName(entry.name), key: entry.name.toLowerCase() }))
   .sort((a, b) => a.label.localeCompare(b.label, "en"));
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -66,11 +56,10 @@ const isTyping = (target: EventTarget | null) =>
 
 /**
  * Docs navigation: guides, then every component A–Z under letter headings. Search filters by name or group;
- * "/" focuses it from anywhere and Escape clears it. Built components carry a dot.
+ * "/" focuses it from anywhere and Escape clears it.
  */
 export function DocsNav({ onNavigate }: { onNavigate: () => void }) {
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<Filter>("all");
   const searchRef = useRef<HTMLInputElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
@@ -79,10 +68,9 @@ export function DocsNav({ onNavigate }: { onNavigate: () => void }) {
   const letters = useMemo(() => {
     const matches = ENTRIES.filter(
       (entry) =>
-        (filter === "all" || isImplemented(entry.slug)) &&
-        (!needle ||
-          entry.key.includes(needle.replace(/\s+/g, "")) ||
-          entry.group.toLowerCase().includes(needle)),
+        !needle ||
+        entry.key.includes(needle.replace(/\s+/g, "")) ||
+        entry.group.toLowerCase().includes(needle),
     );
     const byLetter = new Map<string, typeof matches>();
     for (const entry of matches) {
@@ -90,9 +78,7 @@ export function DocsNav({ onNavigate }: { onNavigate: () => void }) {
       byLetter.set(letter, [...(byLetter.get(letter) ?? []), entry]);
     }
     return [...byLetter];
-  }, [needle, filter]);
-
-  const builtCount = useMemo(() => ENTRIES.filter((entry) => isImplemented(entry.slug)).length, []);
+  }, [needle]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -131,12 +117,6 @@ export function DocsNav({ onNavigate }: { onNavigate: () => void }) {
             }
           }}
         />
-        <div className="flex items-center justify-between gap-2 px-1">
-          <SegmentedControl aria-label="Show" options={FILTERS} value={filter} onChange={setFilter} />
-          <span className="text-caption text-muted">
-            {builtCount} / {ENTRIES.length} built
-          </span>
-        </div>
       </div>
 
       {!needle && (
@@ -159,9 +139,6 @@ export function DocsNav({ onNavigate }: { onNavigate: () => void }) {
                 <span className="truncate">
                   <Highlight text={entry.label} query={needle} />
                 </span>
-                {isImplemented(entry.slug) && (
-                  <span className="size-1.5 shrink-0 rounded-full bg-accent" role="img" aria-label="built" />
-                )}
               </NavLink>
             </li>
           ))}

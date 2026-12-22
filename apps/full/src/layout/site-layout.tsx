@@ -1,0 +1,19 @@
+import { Suspense, type ReactNode } from "react";
+import { Outlet } from "react-router";
+import { SiteHeader } from "./site-header.tsx";
+
+export function PageFallback() {
+  return <div className="h-[60vh] animate-pulse rounded-tile bg-tile-quiet" aria-busy="true" />;
+}
+
+/** Frame of every page: the floating header above the page's own layout. */
+export function SiteLayout({ controls }: { controls: ReactNode }) {
+  return (
+    <div className="mx-auto flex max-w-(--content-max) flex-col gap-(--gap-bento) p-(--gap-bento)">
+      <SiteHeader controls={controls} />
+      <Suspense fallback={<PageFallback />}>
+        <Outlet />
+      </Suspense>
+    </div>
+  );
+}
