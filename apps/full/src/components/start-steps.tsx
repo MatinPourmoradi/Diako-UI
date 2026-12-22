@@ -49,10 +49,7 @@ const STEPS: Record<Path, { title: string; text: string; code: string; language:
 export function Start() {
   const [path, setPath] = useState<Path>("new");
   return (
-    <section id="start" aria-labelledby="start-title" className="flex flex-col items-center gap-8 py-20">
-      <h2 id="start-title" className="text-center text-display-md text-balance text-primary">
-        Running in a few minutes
-      </h2>
+    <section aria-label="Steps" className="flex flex-col items-start gap-(--gap-bento)">
       <SegmentedControl
         size="md"
         aria-label="How you want to start"
@@ -60,16 +57,16 @@ export function Start() {
         value={path}
         onChange={setPath}
       />
-      <ol key={path} className="grid w-full grid-cols-1 gap-(--gap-bento) lg:grid-cols-3">
+      <ol key={path} className="grid w-full grid-cols-1 gap-(--gap-bento) 2xl:grid-cols-3">
         {STEPS[path].map(({ title, text, code, language }, index) => (
           <li
             key={title}
             className="flex min-w-0 animate-rise-in flex-col gap-3 rounded-tile bg-tile p-(--pad-tile)"
             style={{ animationDelay: `calc(${index} * var(--stagger-step))` }}
           >
-            <h3 className="text-h3 text-primary">
+            <h2 className="text-h3 text-primary">
               <span className="text-muted">{index + 1}</span> {title}
-            </h3>
+            </h2>
             <p className="flex-1 text-body text-secondary">{text}</p>
             <CodeBlock code={code} language={language} aria-label={title} />
           </li>

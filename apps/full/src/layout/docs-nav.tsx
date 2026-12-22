@@ -6,6 +6,7 @@ import { catalogGroups } from "../docs/catalog.ts";
 import { spacedName } from "../lib/names.ts";
 
 const GUIDES = [
+  { to: "/docs/start", label: "Installation" },
   { to: "/docs/structure", label: "Project structure" },
   { to: "/tokens", label: "Tokens" },
 ] as const;

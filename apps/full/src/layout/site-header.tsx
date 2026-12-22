@@ -1,48 +1,25 @@
-import { CommandPalette, IconButton, TopNav, type CommandItem } from "diakokit";
-import { Blocks, BookOpen, House, Palette, Search } from "lucide-react";
+import { IconButton, TopNav } from "diakokit";
+import { Search } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { Link, NavLink, useLocation, useNavigate } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 import { BrandMark, GitHubIcon } from "../components/brand.tsx";
-import { catalogGroups } from "../docs/catalog.ts";
-import { spacedName } from "../lib/names.ts";
 import { REPO_URL } from "../site.ts";
+import { SiteSearch } from "./site-search.tsx";
 
 const LINKS = [
-  { href: "/", label: "Home", icon: <House /> },
-  { href: "/components/button", label: "Components", icon: <Blocks /> },
-  { href: "/tokens", label: "Tokens", icon: <Palette /> },
-  { href: "/docs/structure", label: "Docs", icon: <BookOpen /> },
+  { href: "/", label: "Home" },
+  { href: "/docs/start", label: "Getting started" },
+  { href: "/components/button", label: "Components" },
+  { href: "/tokens", label: "Tokens" },
 ];
 
 /** Site-wide header, floating above the page: links, ⌘K search over every component, preferences and GitHub. */
 export function SiteHeader({ controls }: { controls: ReactNode }) {
   const { pathname } = useLocation();
-  const navigate = useNavigate();
   const [searching, setSearching] = useState(false);
 
   const isActive = (href: string) =>
     href.startsWith("/components/") ? pathname.startsWith("/components/") : pathname === href;
-
-  const groups = [
-    {
-      label: "Pages",
-      items: LINKS.map(({ href, label, icon }): CommandItem => ({
-        id: href,
-        label,
-        icon,
-        onSelect: () => void navigate(href),
-      })),
-    },
-    ...catalogGroups.map(([label, entries]) => ({
-      label,
-      items: entries.map((entry): CommandItem => ({
-        id: entry.slug,
-        label: spacedName(entry.name),
-        keywords: [entry.name, label],
-        onSelect: () => void navigate(`/components/${entry.slug}`),
-      })),
-    })),
-  ];
 
   return (
     <div className="sticky top-(--gap-bento) z-(--z-sticky)">
@@ -77,12 +54,7 @@ export function SiteHeader({ controls }: { controls: ReactNode }) {
           </>
         }
       />
-      <CommandPalette
-        open={searching}
-        onOpenChange={setSearching}
-        groups={groups}
-        placeholder="Search components and pages"
-      />
+      <SiteSearch open={searching} onOpenChange={setSearching} />
     </div>
   );
 }

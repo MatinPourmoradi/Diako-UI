@@ -1,15 +1,16 @@
 import { DiakoProvider, ToastRegion } from "diakokit";
-import { lazy } from "react";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { PreferenceControls } from "./components/preference-controls.tsx";
 import { usePreferences } from "./hooks/use-preferences.ts";
 import { DocsLayout } from "./layout/docs-layout.tsx";
 import { SiteLayout } from "./layout/site-layout.tsx";
-import { withPageTransition } from "./lib/transition.ts";
+import { withWave } from "./lib/transition.ts";
 import { NotFoundPage } from "./pages/not-found-page.tsx";
 
 // Each page loads on first visit (DocsLayout's Suspense shows the fallback meanwhile).
 const HomePage = lazy(() => import("./pages/home-page.tsx").then((m) => ({ default: m.HomePage })));
+const StartPage = lazy(() => import("./pages/start-page.tsx").then((m) => ({ default: m.StartPage })));
 const ComponentPage = lazy(() =>
   import("./pages/component-page.tsx").then((m) => ({ default: m.ComponentPage })),
 );
@@ -28,19 +29,27 @@ export function App() {
         <BrowserRouter>
           <Routes>
             <Route
+              index
+              element={
+                <Suspense fallback={null}>
+                  <HomePage onPreference={update} />
+                </Suspense>
+              }
+            />
+            <Route
               element={
                 <SiteLayout
                   controls={
                     <PreferenceControls
                       preferences={preferences}
-                      onChange={(patch) => withPageTransition(() => update(patch))}
+                      onChange={(patch) => withWave(() => update(patch))}
                     />
                   }
                 />
               }
             >
-              <Route index element={<HomePage />} />
               <Route element={<DocsLayout />}>
+                <Route path="docs/start" element={<StartPage />} />
                 <Route path="docs/structure" element={<ProjectStructurePage />} />
                 <Route path="tokens" element={<TokensPage />} />
                 <Route path="components/:slug" element={<ComponentPage />} />
