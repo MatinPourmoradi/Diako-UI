@@ -147,3 +147,80 @@
     scale: 1;
   }
 }
+
+/* ── Components: the wall ────────────────────────────────────────────────── */
+
+.wall {
+  transition: height var(--duration-slower) var(--ease-expo);
+}
+
+/* A search moves every tile to its new place at once. */
+.wall-tile {
+  transition:
+    translate 700ms var(--ease-expo),
+    width 700ms var(--ease-expo),
+    height 700ms var(--ease-expo),
+    opacity var(--duration-slow) var(--ease-standard),
+    scale var(--duration-slower) var(--ease-expo);
+}
+
+.wall-tile[data-hidden] {
+  opacity: 0;
+  scale: 0.8;
+  visibility: hidden;
+  transition-property: opacity, scale, visibility;
+}
+
+.wall-content {
+  animation: wall-content-in var(--duration-slow) var(--ease-standard);
+}
+
+.wall-name {
+  color: color-mix(in oklab, currentColor 62%, transparent);
+  transition: color var(--duration-base) var(--ease-standard);
+}
+
+.wall-name > svg {
+  opacity: 0;
+  translate: -4px 4px;
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    translate var(--duration-slow) var(--ease-spring);
+}
+
+.wall-tile[data-active] .wall-name,
+.wall-tile:has(> a:focus-visible) .wall-name {
+  color: currentColor;
+}
+
+.wall-tile[data-active] .wall-name > svg,
+.wall-tile:has(> a:focus-visible) .wall-name > svg {
+  opacity: 1;
+  translate: 0;
+}
+
+.map-mark {
+  transition:
+    translate 700ms var(--ease-expo),
+    background-color var(--duration-base) var(--ease-standard);
+}
+
+@keyframes wall-content-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall,
+  .wall-tile,
+  .wall-name,
+  .wall-name > svg,
+  .map-mark {
+    transition: none;
+  }
+
+  .wall-content {
+    animation: none;
+  }
+}

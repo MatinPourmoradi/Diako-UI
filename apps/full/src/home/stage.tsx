@@ -75,7 +75,7 @@ export function Stage({ title, onClose, onStep, aside, children }: StageProps) {
   );
 }
 
-export function ComponentAside({ spec }: { spec: TileSpec }) {
+export function ComponentAside({ spec }: { spec: Pick<TileSpec, "slug" | "name"> }) {
   const entry = findEntry(spec.slug);
   const module = installByExport[spec.name]?.items[0] ?? spec.slug;
   return (

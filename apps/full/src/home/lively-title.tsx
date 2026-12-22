@@ -4,8 +4,14 @@ import { useEffect, useRef } from "react";
 const REACH = 190;
 const LIFT = 26;
 
+interface LivelyTitleProps {
+  text: string;
+  className: string;
+  as?: "h1" | "h2";
+}
+
 /** A headline whose letters make way for the pointer. Writes styles directly, so nothing re-renders. */
-export function LivelyTitle({ text, className }: { text: string; className: string }) {
+export function LivelyTitle({ text, className, as: Heading = "h1" }: LivelyTitleProps) {
   const ref = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -41,7 +47,7 @@ export function LivelyTitle({ text, className }: { text: string; className: stri
   }, [text]);
 
   return (
-    <h1 ref={ref} aria-label={text} dir="ltr" className={`relative ${className}`}>
+    <Heading ref={ref} aria-label={text} dir="ltr" className={`relative ${className}`}>
       {text.split(" ").map((word, index) => (
         <span key={index} aria-hidden>
           {index > 0 && " "}
@@ -58,6 +64,6 @@ export function LivelyTitle({ text, className }: { text: string; className: stri
           </span>
         </span>
       ))}
-    </h1>
+    </Heading>
   );
 }

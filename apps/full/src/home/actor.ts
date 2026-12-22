@@ -80,8 +80,11 @@ export class Actor {
 
   async click(target: Target, index = 0) {
     await this.to(target, index);
-    await this.#press();
     const element = this.find(target, index);
+    // Menus and selects open on mousedown, everything else on click: send all of it, in a mouse's order.
+    this.#mouse(element, "pointerdown", "mousedown");
+    await this.#press();
+    this.#mouse(element, "pointerup", "mouseup");
     if (element instanceof HTMLElement) element.click();
     await this.wait(420);
   }
@@ -135,7 +138,7 @@ export class Actor {
   /** Types into an input, one key at a time. */
   async type(target: Target, text: string, pace = 110) {
     const input = this.find(target);
-    if (!(input instanceof HTMLInputElement)) return;
+    if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement)) return;
     for (const key of text) {
       this.#set(input, input.value + key);
       await this.wait(pace);
@@ -172,10 +175,27 @@ export class Actor {
     await this.wait(300);
   }
 
-  #set(input: HTMLInputElement, value: string) {
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, value);
+  #set(input: HTMLInputElement | HTMLTextAreaElement, value: string) {
+    const kind = input instanceof HTMLInputElement ? HTMLInputElement : HTMLTextAreaElement;
+    Object.getOwnPropertyDescriptor(kind.prototype, "value")?.set?.call(input, value);
     input.dispatchEvent(new Event("input", { bubbles: true }));
     if (input.type === "range") input.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  #mouse(element: Element, pointerType: string, mouseType: string) {
+    const down = mouseType === "mousedown";
+    element.dispatchEvent(pointer(pointerType, this.#at, { button: 0, buttons: down ? 1 : 0 }));
+    element.dispatchEvent(
+      new MouseEvent(mouseType, {
+        bubbles: true,
+        cancelable: true,
+        button: 0,
+        buttons: down ? 1 : 0,
+        detail: 1,
+        clientX: this.#at.x,
+        clientY: this.#at.y,
+      }),
+    );
   }
 
   async #press() {
@@ -186,9 +206,24 @@ export class Actor {
 
   #enter(element: Element) {
     if (this.#over === element) return;
+    const from = this.#over ?? this.#root;
+    const place = { bubbles: true, clientX: this.#at.x, clientY: this.#at.y };
     this.#over?.dispatchEvent(pointer("pointerout", this.#at, { relatedTarget: element }));
-    element.dispatchEvent(pointer("pointerover", this.#at, { relatedTarget: this.#over ?? this.#root }));
+    this.#over?.dispatchEvent(new MouseEvent("mouseout", { ...place, relatedTarget: element }));
+    element.dispatchEvent(pointer("pointerover", this.#at, { relatedTarget: from }));
+    element.dispatchEvent(new MouseEvent("mouseover", { ...place, relatedTarget: from }));
+    element.dispatchEvent(new MouseEvent("mousemove", place));
+    this.#cross(this.#over, element);
     this.#over = element;
+  }
+
+  /** Enter and leave do not bubble; components that listen for them natively get one per element crossed. */
+  #cross(from: Element | null, to: Element | null) {
+    const at = { clientX: this.#at.x, clientY: this.#at.y };
+    for (let el = from; el && el !== this.#root && !el.contains(to); el = el.parentElement)
+      el.dispatchEvent(new MouseEvent("mouseleave", { ...at, relatedTarget: to }));
+    for (let el = to; el && el !== this.#root && !el.contains(from); el = el.parentElement)
+      el.dispatchEvent(new MouseEvent("mouseenter", { ...at, relatedTarget: from }));
   }
 
   #leave() {
@@ -196,6 +231,7 @@ export class Actor {
     delete this.#cursor.dataset.pressed;
     if (this.#dragging) window.dispatchEvent(pointer("pointercancel", this.#at));
     this.#over?.dispatchEvent(pointer("pointerout", this.#at, { relatedTarget: document.body }));
+    this.#cross(this.#over, null);
   }
 
   async #glide(goal: () => Point, onStep?: () => void, slower = 1) {

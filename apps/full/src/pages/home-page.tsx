@@ -1,5 +1,8 @@
-import { CodeBlock, prefersReducedMotion, Tile, useResolvedTheme } from "diakokit";
+import { Button, CodeBlock, Kbd, prefersReducedMotion, Tile, useResolvedTheme } from "diakokit";
+import { Search } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { Link } from "react-router";
+import { BrandMark } from "../components/brand.tsx";
 import { catalogGroups } from "../docs/catalog.ts";
 import { BentoTile } from "../home/bento-tile.tsx";
 import { brandCss, brandTokens, DEFAULT_BRAND } from "../home/brand-theme.ts";
@@ -11,7 +14,7 @@ import { ComponentAside, Stage } from "../home/stage.tsx";
 import { INTRO, TILES } from "../home/tiles.tsx";
 import type { Preferences } from "../hooks/use-preferences.ts";
 import { SiteSearch } from "../layout/site-search.tsx";
-import { withPageTransition, withWave } from "../lib/transition.ts";
+import { withPageTransition } from "../lib/transition.ts";
 
 const COMPONENT_COUNT = catalogGroups.reduce((sum, [, entries]) => sum + entries.length, 0);
 const centre = (place: Placement) => ({ x: place.x + place.w / 2, y: place.y + place.h / 2 });
@@ -269,11 +272,33 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
         </div>
       </main>
       {!open && (
-        <Dock
-          onHome={() => camera.flyTo("intro")}
-          onSearch={() => setSearching(true)}
-          onTheme={(next) => withWave(() => onPreference({ theme: next }))}
-        />
+        <Dock onTheme={(next) => onPreference({ theme: next })}>
+          <button
+            type="button"
+            aria-label="Back to the start"
+            onClick={() => camera.flyTo("intro")}
+            className="rounded-full p-1 outline-none focus-visible:shadow-focus"
+          >
+            <BrandMark />
+          </button>
+          <button
+            type="button"
+            onClick={() => setSearching(true)}
+            className="flex h-(--control-md) items-center gap-3 rounded-full bg-sunken px-4 text-label text-secondary outline-none hover:text-primary focus-visible:shadow-focus sm:min-w-56"
+          >
+            <Search aria-hidden className="size-(--icon-md) stroke-[1.5]" />
+            <span className="flex-1 text-start max-sm:sr-only">Find a component</span>
+            <span className="max-sm:hidden">
+              <Kbd keys={["Mod", "K"]} />
+            </span>
+          </button>
+          <Button variant="ghost" className="max-sm:px-3" render={<Link to="/components" />}>
+            See all {COMPONENT_COUNT}
+          </Button>
+          <Button variant="ghost" className="max-sm:hidden" render={<Link to="/docs/start" />}>
+            Get started
+          </Button>
+        </Dock>
       )}
       {opened && (
         <Stage

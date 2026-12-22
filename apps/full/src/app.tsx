@@ -10,6 +10,7 @@ import { NotFoundPage } from "./pages/not-found-page.tsx";
 
 // Each page loads on first visit (DocsLayout's Suspense shows the fallback meanwhile).
 const HomePage = lazy(() => import("./pages/home-page.tsx").then((m) => ({ default: m.HomePage })));
+const GalleryPage = lazy(() => import("./pages/gallery-page.tsx").then((m) => ({ default: m.GalleryPage })));
 const StartPage = lazy(() => import("./pages/start-page.tsx").then((m) => ({ default: m.StartPage })));
 const ComponentPage = lazy(() =>
   import("./pages/component-page.tsx").then((m) => ({ default: m.ComponentPage })),
@@ -33,6 +34,14 @@ export function App() {
               element={
                 <Suspense fallback={null}>
                   <HomePage onPreference={update} />
+                </Suspense>
+              }
+            />
+            <Route
+              path="components"
+              element={
+                <Suspense fallback={null}>
+                  <GalleryPage onPreference={update} />
                 </Suspense>
               }
             />

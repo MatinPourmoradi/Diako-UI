@@ -283,7 +283,7 @@ export function Questions() {
           Yes. The code is open source under the MIT licence.
         </AccordionItem>
         <AccordionItem value="theme" title="Can I change the look?">
-          Every colour and corner is a design token. Try the colours beside the lime tile.
+          Every colour and corner is a design token, so one line repaints it all.
         </AccordionItem>
         <AccordionItem value="bundle" title="Will it make my app heavy?">
           Each component has its own entry point, so you only ship what you import.

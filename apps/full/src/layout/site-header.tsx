@@ -9,7 +9,7 @@ import { SiteSearch } from "./site-search.tsx";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/docs/start", label: "Getting started" },
-  { href: "/components/button", label: "Components" },
+  { href: "/components", label: "Components" },
   { href: "/tokens", label: "Tokens" },
 ];
 
@@ -19,7 +19,7 @@ export function SiteHeader({ controls }: { controls: ReactNode }) {
   const [searching, setSearching] = useState(false);
 
   const isActive = (href: string) =>
-    href.startsWith("/components/") ? pathname.startsWith("/components/") : pathname === href;
+    href === "/components" ? pathname.startsWith("/components") : pathname === href;
 
   return (
     <div className="sticky top-(--gap-bento) z-(--z-sticky)">
