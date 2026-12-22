@@ -36,7 +36,7 @@ export interface Piece {
 const press =
   (selector: string, ...indexes: number[]): Play =>
   async (actor) => {
-    await actor.wait(450);
+    await actor.wait(150);
     for (const index of indexes) {
       await actor.click(selector, index);
       await actor.wait(450);
@@ -47,7 +47,7 @@ const press =
 const steps =
   (...selectors: (string | [selector: string, index: number])[]): Play =>
   async (actor) => {
-    await actor.wait(400);
+    await actor.wait(150);
     for (const step of selectors) {
       const [selector, index] = typeof step === "string" ? [step, 0] : step;
       await actor.click(selector, index);

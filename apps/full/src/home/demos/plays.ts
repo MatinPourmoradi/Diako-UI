@@ -3,7 +3,7 @@ import type { Actor } from "../actor.ts";
 import { HOURS, MONTH, pad } from "./shared.ts";
 
 export async function playRevenue(actor: Actor) {
-  await actor.wait(900);
+  await actor.wait(150);
   await actor.trace("svg.touch-pan-y", { x: 0.1, y: 0.7 }, { x: 0.98, y: 0.25 }, 2200);
   await actor.wait(500);
   await actor.click("[role=radio]", 0);
@@ -12,7 +12,7 @@ export async function playRevenue(actor: Actor) {
 }
 
 export async function playGoals(actor: Actor) {
-  await actor.wait(1100);
+  await actor.wait(150);
   await actor.tour(
     [0, 1, 2].map((index) => actor.find("li", index)),
     700,
@@ -20,19 +20,19 @@ export async function playGoals(actor: Actor) {
 }
 
 export async function playOrbit(actor: Actor) {
-  await actor.wait(1200);
+  await actor.wait(150);
   await actor.click("button");
   await actor.wait(900);
 }
 
 export async function playSignIns(actor: Actor) {
-  await actor.wait(500);
+  await actor.wait(150);
   await actor.trace("[data-bars]", { x: 0.05, y: 0.5 }, { x: 0.95, y: 0.5 }, 2200);
   await actor.trace("[data-bars]", { x: 0.95, y: 0.5 }, { x: 0.43, y: 0.5 }, 1200);
 }
 
 export async function playChannels(actor: Actor) {
-  await actor.wait(900);
+  await actor.wait(150);
   await actor.tour(
     [0, 1, 2, 3].map((index) => actor.find("rect[fill=transparent]", index)),
     260,
@@ -42,7 +42,7 @@ export async function playChannels(actor: Actor) {
 }
 
 export async function playSources(actor: Actor) {
-  await actor.wait(900);
+  await actor.wait(150);
   await actor.tour(
     [0, 1, 2, 3].map((index) => actor.find("li", index)),
     520,
@@ -56,7 +56,7 @@ export async function playBusyHours(actor: Actor) {
 }
 
 export async function playCycle(actor: Actor) {
-  await actor.wait(1000);
+  await actor.wait(150);
   await actor.to("button");
   for (let step = 0; step < 6; step++) {
     const button = actor.find("button");

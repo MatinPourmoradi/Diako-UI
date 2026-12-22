@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { memo, useRef } from "react";
 import { Link } from "react-router";
 import { GhostCursor } from "../home/ghost-cursor.tsx";
-import { usePerformance } from "../home/use-performance.ts";
+import { Living } from "../home/living.tsx";
 import { spacedName } from "../lib/names.ts";
 import type { WallItem } from "./families.ts";
 import { boxStyle, type Spot } from "./pack.ts";
@@ -35,7 +35,7 @@ export const GalleryTile = memo(function GalleryTile({
 }: GalleryTileProps) {
   const { slug, name, tone, zoom, top, Demo, play } = item;
   const tileRef = useRef<HTMLDivElement>(null);
-  const { contentRef, cursorRef, run } = usePerformance(active && live && !hidden, play);
+  const cursorRef = useRef<HTMLDivElement>(null);
 
   return (
     <div
@@ -51,15 +51,17 @@ export const GalleryTile = memo(function GalleryTile({
     >
       <Tile tone={tone} className="size-full overflow-hidden p-0">
         {live && (
-          <div key={run} ref={contentRef} inert className="wall-content flex min-h-0 flex-1">
-            <OverlayContainer className="flex min-w-0 flex-1">
-              <div
-                style={{ zoom }}
-                className={`flex min-w-0 flex-1 flex-col gap-3 px-6 pt-6 pb-11 ${top ? "" : "justify-center"}`}
-              >
-                <Demo />
-              </div>
-            </OverlayContainer>
+          <div className="wall-content flex min-h-0 flex-1">
+            <Living active={active && !hidden} play={play} cursorRef={cursorRef}>
+              <OverlayContainer className="flex min-w-0 flex-1">
+                <div
+                  style={{ zoom }}
+                  className={`flex min-w-0 flex-1 flex-col gap-3 px-6 pt-6 pb-11 ${top ? "" : "justify-center"}`}
+                >
+                  <Demo />
+                </div>
+              </OverlayContainer>
+            </Living>
           </div>
         )}
         <span

@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import { spacedName } from "../lib/names.ts";
 import type { Camera } from "./camera.ts";
 import { GhostCursor } from "./ghost-cursor.tsx";
+import { Living } from "./living.tsx";
 import type { TileSpec } from "./tiles.tsx";
-import { usePerformance } from "./use-performance.ts";
 
 interface BentoTileProps {
   spec: TileSpec;
@@ -21,13 +21,12 @@ interface BentoTileProps {
 }
 
 /**
- * One tile of the plane. Pointing at it starts the component afresh, so its entrance plays, and an actor
- * then works it. The component itself is inert here: the tile is one button that opens it for real use.
+ * One tile of the plane. While it is pointed at, an actor works the component. The component itself is inert here: the tile is one button that opens it for real use.
  */
 export function BentoTile({ spec, camera, order, active, quiet, onPoint, onFocus, onOpen }: BentoTileProps) {
   const { slug, name, place, tone, zoom, Demo, play } = spec;
   const tileRef = useRef<HTMLDivElement>(null);
-  const { contentRef, cursorRef, run } = usePerformance(active, play);
+  const cursorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const tile = tileRef.current;
@@ -44,9 +43,9 @@ export function BentoTile({ spec, camera, order, active, quiet, onPoint, onFocus
       style={{ width: place.w, height: place.h, animationDelay: `${120 + order * 38}ms` }}
     >
       <Tile tone={tone} className="size-full overflow-hidden p-6">
-        <div key={run} ref={contentRef} inert style={{ zoom }} className="flex min-h-0 flex-1 flex-col gap-3">
+        <Living active={active} play={play} cursorRef={cursorRef} style={{ zoom }} className="flex-col gap-3">
           <Demo />
-        </div>
+        </Living>
       </Tile>
       <button
         type="button"

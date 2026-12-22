@@ -93,6 +93,22 @@
   translate: 0;
 }
 
+/* Two copies of a component trade places (living.tsx): the fresh one covers the used one before that goes. */
+.living[data-copy="next"] {
+  z-index: 1;
+  opacity: 0;
+}
+
+.living[data-copy="next"][data-swapping] {
+  opacity: 1;
+  transition: opacity 220ms var(--ease-standard);
+}
+
+.living[data-copy="front"][data-swapping] {
+  opacity: 0;
+  transition: opacity 180ms var(--ease-standard) 220ms;
+}
+
 /* The actor's cursor: placed by actor.ts through `translate`. */
 .bento-cursor {
   opacity: 0;
