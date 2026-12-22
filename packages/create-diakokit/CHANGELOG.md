@@ -1,5 +1,11 @@
 # create-diakokit
 
+## 0.4.1
+
+### Patch Changes
+
+- 66afbec: The homepage link in the package details points at the docs site's correct address.
+
 ## 0.4.0
 
 No changes in this release.
