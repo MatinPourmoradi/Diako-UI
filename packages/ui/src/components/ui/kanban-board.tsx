@@ -96,6 +96,16 @@ interface Ghost {
 
 const INTERACTIVE = "button, a, input, textarea, select, [role='menuitem']";
 const DRAG_THRESHOLD = 5;
+
+/** Where `position: fixed` counts from: the viewport corner, or a transformed ancestor's corner. */
+function fixedOrigin(near: Element): { left: number; top: number } {
+  const probe = document.createElement("i");
+  probe.style.cssText = "position:fixed;left:0;top:0";
+  near.append(probe);
+  const { left, top } = probe.getBoundingClientRect();
+  probe.remove();
+  return { left, top };
+}
 const TOUCH_HOLD_MS = 250;
 const EDGE = 48;
 
@@ -304,14 +314,15 @@ export function KanbanBoard<Card extends { id: string }>({
       const found = locate(columns, id);
       if (!found) return;
       const rect = element.getBoundingClientRect();
+      const origin = fixedOrigin(boardRef.current ?? element);
       started = true;
       current = { id, to: found.column.id, index: found.index, mode: "pointer" };
       setMove(current);
       setGhost({
         x,
         y,
-        offsetX: startX - rect.left,
-        offsetY: startY - rect.top,
+        offsetX: startX - rect.left + origin.left,
+        offsetY: startY - rect.top + origin.top,
         width: rect.width,
         height: rect.height,
       });
