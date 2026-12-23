@@ -34,6 +34,11 @@ const find = (name) =>
 const COMMON = new Set(
   "a an and are as at by component for from in is it of on or that the to ui with".split(" "),
 );
+/** 2 for the word itself (or its plural), 1 for a longer word that starts with it, such as "sign" in "signature". */
+function match(text, word) {
+  if (new RegExp(`\\b${word}(e?s)?\\b`, "i").test(text)) return 2;
+  return new RegExp(`\\b${word}`, "i").test(text) ? 1 : 0;
+}
 /** Best match first: a word in the name counts most, then in the summary, then in "When to use" and the props. */
 function search(query) {
   const words = query
@@ -42,15 +47,15 @@ function search(query) {
     .filter((word) => word.length > 1 && !COMMON.has(word))
     .map((word) => (word.length > 3 ? word.replace(/s$/, "") : word));
   const score = (c) => {
-    const names = [c.slug, ...c.exports].join(" ").toLowerCase();
+    const names = [c.name, ...c.exports].join(" ").replace(/([a-z])([A-Z])/g, "$1 $2");
     return words.reduce(
       (sum, word) =>
         sum +
-        (plain(c.name) === word ? 6 : 0) +
-        (names.includes(word) ? 6 : 0) +
-        (c.summary.toLowerCase().includes(word) ? 3 : 0) +
-        (c.when.toLowerCase().includes(word) ? 2 : 0) +
-        (c.doc.toLowerCase().includes(word) ? 1 : 0),
+        (plain(c.name) === word ? 12 : 0) +
+        match(names, word) * 3 +
+        match(c.summary, word) * 2 +
+        match(c.when, word) * 1.5 +
+        match(c.doc, word) * 0.5,
       0,
     );
   };

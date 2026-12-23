@@ -58,6 +58,8 @@ test("finds components by need", async () => {
   const first = async (query) => /^- (\w+)/m.exec((await call("list_components", { query })).text)?.[1];
   assert.equal(await first("date range"), "DateRangePicker");
   assert.equal(await first("button"), "Button");
+  assert.equal(await first("sign in"), "AuthCard");
+  assert.equal(await first("table"), "Table");
   assert.match((await call("list_components", { query: "zzzz" })).text, /Nothing matches/);
 });
 
