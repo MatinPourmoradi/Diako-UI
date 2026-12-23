@@ -12,6 +12,8 @@ const likeTheHost: Plugin = {
   configurePreviewServer(server) {
     const file = (path: string) => fileURLToPath(new URL(`dist/client/${path}`, import.meta.url));
     server.middlewares.use((request, response, next) => {
+      // The build asks this server for the pages it is still making; 404.html is the last file it writes.
+      if (!existsSync(file("404.html"))) return next();
       const { pathname, search } = new URL(request.url ?? "/", "http://localhost");
       const path = decodeURIComponent(pathname).slice(1);
       if (path && !path.endsWith("/") && existsSync(file(`${path}/index.html`))) {
