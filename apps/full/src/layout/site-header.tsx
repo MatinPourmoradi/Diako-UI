@@ -15,7 +15,7 @@ const LINKS = [
   { href: "/docs/start", label: "Getting started" },
   { href: "/components", label: "Components" },
   { href: "/tokens", label: "Tokens" },
-  { href: "/docs/ai", label: "AI" },
+  { href: "/docs/ai", label: "MCP Server" },
   { href: DEMO, label: "Demo" },
 ];
 

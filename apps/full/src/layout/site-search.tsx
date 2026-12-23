@@ -7,7 +7,7 @@ import { spacedName } from "../lib/names.ts";
 const PAGES = [
   { href: "/", label: "Home", icon: <House /> },
   { href: "/docs/start", label: "Getting started", icon: <BookOpen /> },
-  { href: "/docs/ai", label: "Use it with AI (MCP server)", icon: <Bot /> },
+  { href: "/docs/ai", label: "MCP Server", icon: <Bot /> },
   { href: "/tokens", label: "Tokens", icon: <Palette /> },
 ];
 

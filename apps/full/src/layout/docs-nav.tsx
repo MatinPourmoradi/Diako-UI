@@ -7,7 +7,7 @@ import { spacedName } from "../lib/names.ts";
 
 const GUIDES = [
   { to: "/docs/start", label: "Your first panel" },
-  { to: "/docs/ai", label: "Use it with AI" },
+  { to: "/docs/ai", label: "MCP Server" },
   { to: "/docs/structure", label: "Project structure" },
   { to: "/tokens", label: "Tokens" },
 ] as const;

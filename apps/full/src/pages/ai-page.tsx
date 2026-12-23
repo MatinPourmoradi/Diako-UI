@@ -12,11 +12,16 @@ function Hero() {
   return (
     <header className="grid grid-cols-1 gap-(--gap-bento) lg:grid-cols-3">
       <Tile tone="brand" className="justify-between gap-12 p-8 max-sm:p-6 lg:col-span-2">
-        <h1 className="max-w-[14ch] text-display-md text-balance">Your AI, fluent in Diako UI</h1>
-        <p className="max-w-[26rem] text-body-lg">
-          Connect the MCP server once. From then on your assistant looks up the real components, props and
-          rules while it writes, instead of guessing them.
-        </p>
+        <h1 className="text-display-md text-balance">MCP Server</h1>
+        <div className="flex max-w-[30rem] flex-col gap-3">
+          <p className="text-h3 text-balance">
+            A small program your AI assistant asks when it needs to know something about Diako UI.
+          </p>
+          <p className="text-body-lg">
+            Connect it once. From then on Claude, Cursor or Codex looks up the real components, props and
+            rules while it writes, instead of guessing them.
+          </p>
+        </div>
       </Tile>
       <Tile
         tone="accent"
