@@ -127,7 +127,7 @@ export function ProductEditor() {
         )}
 
         <form
-          className="grid gap-(--gap-bento) rounded-tile bg-surface p-(--pad-tile) sm:p-6"
+          className="grid gap-(--gap-bento) nests nests-tile rounded-tile bg-surface p-(--pad-tile) sm:p-6"
           onSubmit={(e) => {
             e.preventDefault();
             void save();

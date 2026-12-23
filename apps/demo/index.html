@@ -3,12 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Panel</title>
+    <title>Demo panel | Diako UI</title>
+    <meta name="robots" content="noindex" />
     <link rel="icon" href="data:," />
     <script>
+      // A static host has one file for the whole panel; its 404 page sends /orders here as ?/orders.
+      if (location.search.startsWith("?/"))
+        history.replaceState(
+          null,
+          "",
+          location.pathname + location.search.slice(2).replace("&", "?") + location.hash,
+        );
       // Apply saved preferences before first paint, so the page never flashes the wrong theme or direction.
       try {
         const prefs = JSON.parse(localStorage.getItem("panel-prefs") || "{}");
+        const asked = new URLSearchParams(location.search).get("theme");
+        if (asked === "light" || asked === "dark") prefs.theme = asked;
         const html = document.documentElement;
         const dark = matchMedia("(prefers-color-scheme: dark)").matches;
         html.dataset.theme =

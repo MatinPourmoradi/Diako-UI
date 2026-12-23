@@ -3,19 +3,25 @@ import { Search } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { BrandMark, GitHubIcon } from "../components/brand.tsx";
+import { useDemoPath } from "../lib/use-demo-path.ts";
 import { REPO_URL } from "../site.ts";
 import { SiteSearch } from "./site-search.tsx";
+
+/** The demo panel is an app of its own, so the browser has to load it. */
+const DEMO = "/demo/";
 
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/docs/start", label: "Getting started" },
   { href: "/components", label: "Components" },
   { href: "/tokens", label: "Tokens" },
+  { href: DEMO, label: "Demo" },
 ];
 
 /** Site-wide header, floating above the page: links, ⌘K search over every component, preferences and GitHub. */
 export function SiteHeader({ controls }: { controls: ReactNode }) {
   const { pathname } = useLocation();
+  const demo = useDemoPath();
   const [searching, setSearching] = useState(false);
 
   const isActive = (href: string) =>
@@ -36,7 +42,9 @@ export function SiteHeader({ controls }: { controls: ReactNode }) {
           </Link>
         }
         items={LINKS.map(({ href, label }) => ({ href, label, active: isActive(href) }))}
-        renderLink={(item) => <NavLink to={item.href} viewTransition />}
+        renderLink={(item) =>
+          item.href === DEMO ? <Link reloadDocument to={demo} /> : <NavLink to={item.href} viewTransition />
+        }
         end={
           <>
             <IconButton
