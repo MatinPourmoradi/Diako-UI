@@ -23,3 +23,9 @@ export const cells = (column: number, row: number, wide: number, high: number): 
   w: wide * PITCH - GAP,
   h: high * PITCH - GAP,
 });
+
+/** How many worlds a tile must move to be as near as it can be to a point. */
+export const worldsFrom = ({ x, y, w, h }: Placement, from: { x: number; y: number }) => ({
+  kx: Math.round((from.x - x - w / 2) / WORLD_W),
+  ky: Math.round((from.y - y - h / 2) / WORLD_H),
+});

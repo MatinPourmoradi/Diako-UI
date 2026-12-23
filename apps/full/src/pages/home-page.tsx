@@ -1,6 +1,6 @@
 import { Button, CodeBlock, Kbd, prefersReducedMotion, Tile, useResolvedTheme } from "diakokit";
 import { Search } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useDeferredValue, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Link } from "react-router";
 import { BrandMark } from "../components/brand.tsx";
 import { catalogGroups } from "../docs/catalog.ts";
@@ -15,11 +15,12 @@ import { INTRO, TILES } from "../home/tiles.tsx";
 import type { Preferences } from "../hooks/use-preferences.ts";
 import { SiteSearch } from "../layout/site-search.tsx";
 import { withPageTransition } from "../lib/transition.ts";
+import { useHydrated } from "../lib/use-hydrated.ts";
 
 const COMPONENT_COUNT = catalogGroups.reduce((sum, [, entries]) => sum + entries.length, 0);
 const centre = (place: Placement) => ({ x: place.x + place.w / 2, y: place.y + place.h / 2 });
-const distance = (place: Placement) =>
-  Math.hypot(centre(place).x - centre(INTRO).x, centre(place).y - centre(INTRO).y);
+const start = centre(INTRO);
+const distance = (place: Placement) => Math.hypot(centre(place).x - start.x, centre(place).y - start.y);
 /** Tiles arrive from the middle outwards. */
 const ORDER = new Map(
   [...TILES].sort((a, b) => distance(a.place) - distance(b.place)).map((tile, index) => [tile.slug, index]),
@@ -38,7 +39,7 @@ const THEME = "theme";
 
 /** The home page is one endless bento of components: point to watch, drag to explore, open to use. */
 export function HomePage({ onPreference }: { onPreference: (patch: Partial<Preferences>) => void }) {
-  const [camera] = useState(() => new Camera(centre(INTRO)));
+  const [camera] = useState(() => new Camera(start));
   const planeRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
   const pointTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -62,6 +63,11 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
   const [brand, setBrand] = useState(DEFAULT_BRAND);
   const theme = useResolvedTheme();
   const tokens = brandTokens(brand, theme === "dark");
+  // The server cannot know the visitor's theme: until React runs, the page keeps to what <html> says.
+  const hydrated = useHydrated();
+  /** The components follow the tiles, built between frames so the page answers at once. */
+  const furnished = useDeferredValue(hydrated, false);
+  const [arrivedWithHtml] = useState(!hydrated);
   const opened = TILES.find((tile) => tile.slug === open);
 
   useEffect(() => {
@@ -69,9 +75,13 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
     if (!plane) return;
     const touch = !window.matchMedia("(hover: hover)").matches;
     // Without a pointer to hover with, the tile in the middle plays.
-    const detach = camera.attach(plane, () => {
-      if (touch) setActive(camera.nearest());
-    });
+    const detach = camera.attach(
+      plane,
+      () => {
+        if (touch) setActive(camera.nearest());
+      },
+      arrivedWithHtml,
+    );
     const onResize = () => camera.resize();
     window.addEventListener("resize", onResize);
     return () => {
@@ -79,7 +89,7 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
       window.removeEventListener("resize", onResize);
       clearTimeout(pointTimer.current);
     };
-  }, [camera]);
+  }, [camera, arrivedWithHtml]);
 
   useEffect(() => {
     const view = viewRef.current;
@@ -112,7 +122,9 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
 
   useEffect(() => {
     if (prefersReducedMotion() || !window.matchMedia("(hover: hover)").matches) return;
-    const start = setTimeout(() => setHint("wave-bars"), 1900);
+    // A pointer that rested on a tile before the page ran has sent no event since.
+    const under = document.querySelector<HTMLElement>("[data-bento]:hover")?.dataset.bento;
+    const start = setTimeout(() => setHint(under ?? "wave-bars"), under ? POINT_MS : 1900);
     const stop = () => {
       clearTimeout(start);
       setHint(undefined);
@@ -215,9 +227,9 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
 
   return (
     <div
-      data-theme={theme}
-      data-panel="home"
-      style={tokens as CSSProperties}
+      data-theme={hydrated ? theme : undefined}
+      data-panel={hydrated ? "home" : undefined}
+      style={hydrated ? (tokens as CSSProperties) : undefined}
       className="fixed inset-0 overflow-hidden bg-canvas text-primary"
     >
       <main
@@ -239,8 +251,8 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
       >
         <div
           ref={planeRef}
-          className="absolute will-change-transform"
-          style={{ left: 0, top: 0, transformOrigin: "0 0" }}
+          className="home-plane absolute will-change-transform"
+          style={{ "--at-x": `${start.x}px`, "--at-y": `${start.y}px` } as CSSProperties}
         >
           <IntroTile camera={camera} quiet={active !== undefined} count={COMPONENT_COUNT} />
           <StudioTile
@@ -258,6 +270,7 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
               key={spec.slug}
               spec={spec}
               camera={camera}
+              furnished={furnished}
               order={ORDER.get(spec.slug) ?? 0}
               active={(active ?? hint) === spec.slug && !open && !searching}
               quiet={active !== undefined && active !== spec.slug}

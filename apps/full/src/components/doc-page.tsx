@@ -1,6 +1,6 @@
 import { Anchor, type AnchorItem } from "diakokit";
 import { ChevronDown } from "lucide-react";
-import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
+import { useCallback, useId, useState, type ReactNode } from "react";
 
 /** A section counts as current once it nears the floating header (px). */
 const ANCHOR_OFFSET = 140;
@@ -11,22 +11,6 @@ function readSections(content: HTMLElement): AnchorItem[] {
     id: section.id,
     label: section.dataset.docSection ?? section.id,
   }));
-}
-
-/** On a new page: jump to the section named in the URL hash, otherwise start at the top. */
-function useInitialScroll() {
-  useEffect(() => {
-    const hash = window.location.hash.slice(1);
-    let id = hash;
-    try {
-      id = decodeURIComponent(hash);
-    } catch {
-      // A malformed hash (a stray %) is used as it is.
-    }
-    const target = id ? document.getElementById(id) : null;
-    if (target) target.scrollIntoView({ block: "start" });
-    else window.scrollTo({ top: 0 });
-  }, []);
 }
 
 /** Below xl: the same Anchor in a collapsible tile above the content. */
@@ -66,7 +50,6 @@ export function DocPage({ header, children }: { header: ReactNode; children: Rea
   const collectSections = useCallback((content: HTMLDivElement | null) => {
     if (content) setSections(readSections(content));
   }, []);
-  useInitialScroll();
 
   const showAnchor = sections.length > 2;
   return (

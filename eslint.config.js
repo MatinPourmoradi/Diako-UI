@@ -10,7 +10,15 @@ const PHYSICAL_DIRECTION_MESSAGE =
   "Use logical utilities (ms-/me-/ps-/pe-/start-/end-/text-start) so RTL works.";
 
 export default tseslint.config(
-  { ignores: ["**/dist", "diako-ui", "**/*.generated.ts", "packages/create-diakokit/template"] },
+  {
+    ignores: [
+      "**/dist",
+      "**/.react-router",
+      "diako-ui",
+      "**/*.generated.ts",
+      "packages/create-diakokit/template",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {
@@ -40,5 +48,10 @@ export default tseslint.config(
     files: ["apps/**/*.tsx"],
     plugins: { "react-refresh": reactRefresh },
     rules: { "react-refresh/only-export-components": ["warn", { allowConstantExport: true }] },
+  },
+  {
+    // Route modules export more than their component; the router's own plugin refreshes them.
+    files: ["apps/full/src/routes/*.tsx", "apps/full/src/root.tsx", "apps/full/src/entry.server.tsx"],
+    rules: { "react-refresh/only-export-components": "off" },
   },
 );

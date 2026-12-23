@@ -5,7 +5,7 @@ import * as charts from "./demos/charts.tsx";
 import * as controls from "./demos/controls.tsx";
 import * as data from "./demos/data.tsx";
 import * as plays from "./demos/plays.ts";
-import { cells, type Placement } from "./layout.ts";
+import { cells, WORLD_H, WORLD_W, worldsFrom, type Placement } from "./layout.ts";
 
 export interface TileSpec {
   /** Docs slug of the component on show; also the tile's id. */
@@ -218,3 +218,9 @@ export const TILES: TileSpec[] = [
     play: plays.playCode,
   },
 ];
+
+/** Where a tile is when the page opens, with the introduction in the middle; camera.ts moves it from there. */
+export function openingPlace(place: Placement) {
+  const { kx, ky } = worldsFrom(place, { x: INTRO.x + INTRO.w / 2, y: INTRO.y + INTRO.h / 2 });
+  return { left: place.x + kx * WORLD_W, top: place.y + ky * WORLD_H, width: place.w, height: place.h };
+}

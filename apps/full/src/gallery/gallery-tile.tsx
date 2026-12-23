@@ -10,8 +10,8 @@ import { boxStyle, type Spot } from "./pack.ts";
 
 interface GalleryTileProps {
   item: WallItem;
-  /** Place and size in pixels. */
-  box: Spot;
+  /** Place and size in pixels; without it the style sheet of the ready-made page decides (arrange.ts). */
+  box: Spot | undefined;
   /** Near enough to the screen to be worth rendering. */
   live: boolean;
   /** Left out by the search: it steps back and disappears. */
@@ -41,12 +41,13 @@ export const GalleryTile = memo(function GalleryTile({
     <div
       ref={tileRef}
       data-piece={slug}
+      data-spot={slug}
       data-active={active || undefined}
       data-quiet={quiet || undefined}
       data-hidden={hidden || undefined}
       inert={hidden}
       // Physical corner: `translate` places it.
-      style={{ left: 0, top: 0, ...boxStyle(box) }}
+      style={{ left: 0, top: 0, ...(box && boxStyle(box)) }}
       className="wall-tile bento-tile absolute"
     >
       <Tile tone={tone} className="size-full overflow-hidden p-0">

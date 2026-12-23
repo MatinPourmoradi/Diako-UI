@@ -43,6 +43,23 @@
 
 /* ── Home: the endless bento ─────────────────────────────────────────────── */
 
+/* Where the plane starts, before camera.ts takes over; the same sums as its `resize` on an ordinary screen. */
+.home-plane {
+  --scale: 1;
+
+  left: 0;
+  top: 0;
+  transform: translate(calc(50vw - var(--at-x) * var(--scale)), calc(50dvh - var(--at-y) * var(--scale)))
+    scale(var(--scale));
+  transform-origin: 0 0;
+}
+
+@media (width < 640px) {
+  .home-plane {
+    --scale: 0.5;
+  }
+}
+
 .home-view {
   cursor: grab;
   touch-action: none;
@@ -63,6 +80,11 @@
     opacity var(--duration-slow) var(--ease-standard),
     scale var(--duration-slower) var(--ease-expo);
   animation: bento-arrive 900ms var(--ease-expo) backwards;
+}
+
+/* The headline is there from the first frame; the other tiles arrive around it. */
+.bento-tile:has(> * > h1) {
+  animation: none;
 }
 
 /* While one tile plays, the others give it the floor. */
@@ -171,7 +193,17 @@
 }
 
 /* A search moves every tile to its new place at once. */
+/* The plan of arrange.ts, until the wall is measured. `cqw` is the wall's own width. */
+.wall {
+  height: calc(var(--rows) * 192px);
+}
+
 .wall-tile {
+  --column: calc((100cqw + 12px) / var(--columns));
+
+  translate: calc(var(--x) * var(--column)) calc(var(--y) * 192px);
+  width: calc(var(--w) * var(--column) - 12px);
+  height: calc(var(--h) * 192px - 12px);
   transition:
     translate 700ms var(--ease-expo),
     width 700ms var(--ease-expo),

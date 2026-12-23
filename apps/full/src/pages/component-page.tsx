@@ -1,28 +1,17 @@
 import { DocPage } from "../components/doc-page.tsx";
 import { SegmentedControl, SlideToggle } from "diakokit";
-import { use, useState, type ReactNode } from "react";
-import { Link, useParams } from "react-router";
+import { useState, type ReactNode } from "react";
+import { Link } from "react-router";
 import { CodeBlock } from "../components/code-block.tsx";
 import { DocSection } from "../components/doc-section.tsx";
 import { InlineMarkdown, inlineCodeClass } from "../components/inline-markdown.tsx";
 import { PageHeader } from "../components/page-header.tsx";
 import { Preview } from "../components/preview.tsx";
 import { PropsTable } from "../components/props-table.tsx";
-import { findEntry, loadDoc } from "../docs/catalog.ts";
-import { REGISTRY_URL, coreFiles, installByExport } from "../docs/generated/install.generated.ts";
-import type { CatalogEntry, ComponentDoc, DocExample } from "../docs/types.ts";
-import { NotFoundPage } from "./not-found-page.tsx";
-
-/** One promise per slug, so `use()` gets a stable promise across renders. */
-const docRequests = new Map<string, Promise<ComponentDoc | undefined>>();
-function requestDoc(slug: string) {
-  let request = docRequests.get(slug);
-  if (!request) {
-    request = loadDoc(slug);
-    docRequests.set(slug, request);
-  }
-  return request;
-}
+import { useDoc } from "../docs/catalog.ts";
+import { useHydrated } from "../lib/use-hydrated.ts";
+import type { ComponentData } from "../docs/component-data.server.ts";
+import type { ComponentDoc, DocExample } from "../docs/types.ts";
 
 function SpecText({ text }: { text: string | undefined }) {
   return text ? (
@@ -39,7 +28,8 @@ const VIEWS = [
 
 /** Like HeroUI: the live example first, its code one switch away. */
 function Example({ example }: { example: DocExample }) {
-  const { Component } = example;
+  const { Component, fresh } = example;
+  const hydrated = useHydrated();
   const [view, setView] = useState<(typeof VIEWS)[number]["value"]>("preview");
   const toggle = (
     <SlideToggle aria-label={`${example.title}: view`} options={VIEWS} value={view} onValueChange={setView} />
@@ -52,9 +42,7 @@ function Example({ example }: { example: DocExample }) {
         </p>
       )}
       {view === "preview" ? (
-        <Preview start={toggle}>
-          <Component />
-        </Preview>
+        <Preview start={toggle}>{(hydrated || !fresh) && <Component />}</Preview>
       ) : (
         <div className="flex min-w-0 flex-col overflow-hidden rounded-card border border-subtle">
           <div className="flex items-center border-b border-subtle bg-tile-quiet p-2">{toggle}</div>
@@ -99,24 +87,10 @@ function FileList({ files }: { files: string[] }) {
 }
 
 /** Generated from the import graph (scripts/build-registry.ts): nothing here is written by hand. */
-function Installation({ api }: { api: string[] }) {
-  const entries = api.flatMap((name) => installByExport[name] ?? []);
-  const unique = (values: string[]) => [...new Set(values)];
-  const items = unique(entries.flatMap((entry) => entry.items));
-  const files = unique(entries.flatMap((entry) => entry.files));
-  const dependencies = unique(entries.flatMap((entry) => entry.dependencies)).sort();
+function Installation({ install }: { install: ComponentData["install"] }) {
+  const { command, imports, files, coreFiles, dependencies } = install;
   const [method, setMethod] = useState<"npm" | "copy">("npm");
-  if (!items.length) return null;
-  const command = items.map((item) => `npx shadcn@latest add ${REGISTRY_URL}/${item}.json`).join("\n");
-  // Each export's own module is its npm entry point: Button lives in "diakokit/button".
-  const byEntry = new Map<string, string[]>();
-  for (const name of api) {
-    const entry = installByExport[name]?.items[0];
-    if (entry) byEntry.set(entry, [...(byEntry.get(entry) ?? []), name]);
-  }
-  const imports = [...byEntry]
-    .map(([entry, names]) => `import { ${names.join(", ")} } from "diakokit/${entry}";`)
-    .join("\n");
+  if (!command) return null;
   return (
     <DocSection
       id="installation"
@@ -155,7 +129,7 @@ function Installation({ api }: { api: string[] }) {
           </p>
         </>
       ) : (
-        <CopyInstall command={command} files={files} dependencies={dependencies} />
+        <CopyInstall command={command} files={files} coreFiles={coreFiles} dependencies={dependencies} />
       )}
     </DocSection>
   );
@@ -164,10 +138,12 @@ function Installation({ api }: { api: string[] }) {
 function CopyInstall({
   command,
   files,
+  coreFiles,
   dependencies,
 }: {
   command: string;
   files: string[];
+  coreFiles: string[];
   dependencies: string[];
 }) {
   return (
@@ -190,11 +166,11 @@ function CopyInstall({
   );
 }
 
-function ImplementedSections({ entry, doc }: { entry: CatalogEntry; doc: ComponentDoc }) {
+function ImplementedSections({ data: { entry, install }, doc }: { data: ComponentData; doc: ComponentDoc }) {
   const [first, ...rest] = doc.examples;
   return (
     <>
-      <Installation api={entry.api} />
+      <Installation install={install} />
       {first && <ExampleSection id="usage" example={first} />}
       {rest.map((example) => (
         <ExampleSection key={example.title} example={example} />
@@ -219,8 +195,9 @@ function SpecOnlyNotice() {
   );
 }
 
-function ComponentDocView({ entry }: { entry: CatalogEntry }) {
-  const doc = use(requestDoc(entry.slug));
+function ComponentDocView({ data }: { data: ComponentData }) {
+  const { entry, props } = data;
+  const doc = useDoc(entry.slug);
   const { sections } = entry;
   return (
     <DocPage
@@ -243,7 +220,7 @@ function ComponentDocView({ entry }: { entry: CatalogEntry }) {
         <SpecText text={sections["When to use"]} />
       </DocSection>
 
-      {doc ? <ImplementedSections entry={entry} doc={doc} /> : <SpecOnlyNotice />}
+      {doc ? <ImplementedSections data={data} doc={doc} /> : <SpecOnlyNotice />}
       {!doc && (
         <DocSection id="anatomy" title="Anatomy and states">
           <SpecText text={sections["Anatomy"]} />
@@ -253,7 +230,7 @@ function ComponentDocView({ entry }: { entry: CatalogEntry }) {
       )}
 
       <DocSection id="props" title="Props" description="Generated from diako-ui/index.d.ts.">
-        <PropsTable names={entry.api} />
+        <PropsTable props={props} />
       </DocSection>
       <DocSection id="tokens" title="Tokens">
         <SpecText text={sections["Tokens"]} />
@@ -308,8 +285,6 @@ function ComponentDocView({ entry }: { entry: CatalogEntry }) {
 }
 
 /** The handoff page of one component: spec text from diako-ui/, live parts from src/docs/components/<slug>/doc.ts. */
-export function ComponentPage() {
-  const { slug = "" } = useParams();
-  const entry = findEntry(slug);
-  return entry ? <ComponentDocView key={slug} entry={entry} /> : <NotFoundPage />;
+export function ComponentPage({ data }: { data: ComponentData }) {
+  return <ComponentDocView key={data.entry.slug} data={data} />;
 }

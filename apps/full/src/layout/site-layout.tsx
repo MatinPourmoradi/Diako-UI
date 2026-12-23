@@ -1,5 +1,5 @@
 import { Suspense, type ReactNode } from "react";
-import { Outlet } from "react-router";
+import { Outlet, useOutletContext } from "react-router";
 import { SiteHeader } from "./site-header.tsx";
 
 export function PageFallback() {
@@ -8,11 +8,12 @@ export function PageFallback() {
 
 /** Frame of every page: the floating header above the page's own layout. */
 export function SiteLayout({ controls }: { controls: ReactNode }) {
+  const context: unknown = useOutletContext();
   return (
     <div className="mx-auto flex max-w-(--content-max) flex-col gap-(--gap-bento) p-(--gap-bento)">
       <SiteHeader controls={controls} />
       <Suspense fallback={<PageFallback />}>
-        <Outlet />
+        <Outlet context={context} />
       </Suspense>
     </div>
   );

@@ -5,11 +5,13 @@ import { spacedName } from "../lib/names.ts";
 import type { Camera } from "./camera.ts";
 import { GhostCursor } from "./ghost-cursor.tsx";
 import { Living } from "./living.tsx";
-import type { TileSpec } from "./tiles.tsx";
+import { openingPlace, type TileSpec } from "./tiles.tsx";
 
 interface BentoTileProps {
   spec: TileSpec;
   camera: Camera;
+  /** Whether the component itself is there yet; the server's HTML has the tile and its name. */
+  furnished: boolean;
   /** Order of arrival when the page opens. */
   order: number;
   active: boolean;
@@ -23,7 +25,17 @@ interface BentoTileProps {
 /**
  * One tile of the plane. While it is pointed at, an actor works the component. The component itself is inert here: the tile is one button that opens it for real use.
  */
-export function BentoTile({ spec, camera, order, active, quiet, onPoint, onFocus, onOpen }: BentoTileProps) {
+export function BentoTile({
+  spec,
+  camera,
+  furnished,
+  order,
+  active,
+  quiet,
+  onPoint,
+  onFocus,
+  onOpen,
+}: BentoTileProps) {
   const { slug, name, place, tone, zoom, Demo, play } = spec;
   const tileRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -40,12 +52,26 @@ export function BentoTile({ spec, camera, order, active, quiet, onPoint, onFocus
       className="bento-tile absolute"
       data-active={active || undefined}
       data-quiet={quiet || undefined}
-      style={{ width: place.w, height: place.h, animationDelay: `${120 + order * 38}ms` }}
+      style={{
+        ...openingPlace(place),
+        animationDelay: `${120 + order * 38}ms`,
+      }}
     >
       <Tile tone={tone} className="size-full overflow-hidden p-6">
-        <Living active={active} play={play} cursorRef={cursorRef} style={{ zoom }} className="flex-col gap-3">
-          <Demo />
-        </Living>
+        {furnished && (
+          <div className="wall-content flex min-h-0 flex-1">
+            {" "}
+            <Living
+              active={active}
+              play={play}
+              cursorRef={cursorRef}
+              style={{ zoom }}
+              className="flex-col gap-3"
+            >
+              <Demo />
+            </Living>
+          </div>
+        )}
       </Tile>
       <button
         type="button"

@@ -6,7 +6,7 @@ import { COLOURS, FULL_ROUND, type Brand } from "./brand-theme.ts";
 import type { Camera } from "./camera.ts";
 import type { Placement } from "./layout.ts";
 import { LivelyTitle } from "./lively-title.tsx";
-import { INTRO, STUDIO } from "./tiles.tsx";
+import { INTRO, openingPlace, STUDIO } from "./tiles.tsx";
 
 interface PlacedProps {
   id: string;
@@ -25,7 +25,10 @@ function Placed({ id, camera, place, order, quiet, children }: PlacedProps) {
       ref={ref}
       className="bento-tile absolute"
       data-quiet={quiet || undefined}
-      style={{ width: place.w, height: place.h, animationDelay: `${order * 38}ms` }}
+      style={{
+        ...openingPlace(place),
+        animationDelay: `${order * 38}ms`,
+      }}
     >
       {children}
     </div>
@@ -37,12 +40,14 @@ export function IntroTile({ camera, quiet, count }: { camera: Camera; quiet: boo
   return (
     <Placed id="intro" camera={camera} place={INTRO} order={0} quiet={quiet}>
       <Tile tone="accent" className="size-full justify-between p-8 max-sm:px-[84px] max-sm:py-12">
-        <p className="text-h3 max-sm:text-[30px] max-sm:leading-tight">Diako UI, a React kit for panels</p>
+        <h1 className="text-h3 max-sm:text-[30px] max-sm:leading-tight">Diako UI, a React kit for panels</h1>
         <LivelyTitle
+          as="h2"
           text="Point at anything"
           className="text-[104px] leading-[0.92] font-medium tracking-[-0.05em] text-balance max-sm:text-[104px] [@media(hover:none)]:hidden"
         />
         <LivelyTitle
+          as="h2"
           text="Tap anything"
           className="text-[104px] leading-[0.92] font-medium tracking-[-0.05em] text-balance max-sm:text-[104px] [@media(hover:hover)]:hidden"
         />

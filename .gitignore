@@ -1,5 +1,6 @@
 node_modules
 dist
+.react-router
 *.local
 .DS_Store
 apps/full/public/r/

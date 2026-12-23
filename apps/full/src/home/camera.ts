@@ -1,5 +1,5 @@
 import { prefersReducedMotion } from "diakokit";
-import { WORLD_H, WORLD_W, type Placement } from "./layout.ts";
+import { WORLD_H, WORLD_W, worldsFrom, type Placement } from "./layout.ts";
 
 interface Vector {
   x: number;
@@ -36,11 +36,12 @@ export class Camera {
     this.#now = { ...start };
   }
 
-  attach(plane: HTMLElement, onRest: () => void) {
+  /** `still`: the page is already on screen, so the camera must not glide in. */
+  attach(plane: HTMLElement, onRest: () => void, still: boolean) {
     this.#plane = plane;
     this.#onRest = onRest;
     this.resize();
-    if (!prefersReducedMotion()) this.#now = { x: this.#goal.x - 260, y: this.#goal.y + 200 };
+    if (!still && !prefersReducedMotion()) this.#now = { x: this.#goal.x - 260, y: this.#goal.y + 200 };
     this.#wake();
     return () => {
       cancelAnimationFrame(this.#frame);
@@ -123,8 +124,7 @@ export class Camera {
 
     for (const item of this.#items.values()) {
       const { place } = item;
-      const kx = Math.round((this.#now.x - place.x - place.w / 2) / WORLD_W);
-      const ky = Math.round((this.#now.y - place.y - place.h / 2) / WORLD_H);
+      const { kx, ky } = worldsFrom(place, this.#now);
       if (kx === item.kx && ky === item.ky) continue;
       item.kx = kx;
       item.ky = ky;

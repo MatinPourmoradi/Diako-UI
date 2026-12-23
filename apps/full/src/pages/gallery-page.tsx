@@ -14,56 +14,19 @@ import { BrandMark } from "../components/brand.tsx";
 import { ALL_ITEMS, FAMILIES } from "../gallery/families.ts";
 import { GalleryTile } from "../gallery/gallery-tile.tsx";
 import { Minimap, type MapMark } from "../gallery/minimap.tsx";
-import { boxStyle, pack, type Spot } from "../gallery/pack.ts";
+import { arrange, columnsFor, GAP, HEADING, PITCH, signId, wallPlan } from "../gallery/arrange.ts";
+import { boxStyle, type Spot } from "../gallery/pack.ts";
 import { Dock } from "../home/dock.tsx";
 import { LivelyTitle } from "../home/lively-title.tsx";
 import { ComponentAside, Stage } from "../home/stage.tsx";
 import type { Preferences } from "../hooks/use-preferences.ts";
 import { spacedName } from "../lib/names.ts";
 import { withPageTransition } from "../lib/transition.ts";
+import { useHydrated } from "../lib/use-hydrated.ts";
 
-const GAP = 12;
-/** Height of one row, and the width a column aims for. */
-const ROW = 180;
-const COLUMN = 172;
 /** Rows kept alive above and below the screen. */
 const SPARE = 1;
 const POINT_MS = 110;
-const HEADING = "sign:all";
-const signId = (family: string) => `sign:${family}`;
-
-interface Layout {
-  spots: Map<string, Spot>;
-  rows: number;
-}
-
-/** Every family under its sign, one below the other; a search is one block of what matches. */
-function arrange(query: string, columns: number): Layout {
-  const spots = new Map<string, Spot>();
-  const needles = query.toLowerCase().split(/\s+/).filter(Boolean);
-  if (needles.length > 0) {
-    const found = ALL_ITEMS.filter((item) => needles.every((needle) => item.words.includes(needle)));
-    return pack(
-      found.map(({ slug, w, h }) => ({ id: slug, w, h })),
-      columns,
-      0,
-    );
-  }
-  let rows = 0;
-  for (const [index, family] of FAMILIES.entries()) {
-    const block = pack(
-      [
-        ...(index === 0 ? [{ id: HEADING, w: 4, h: 2 }] : []),
-        { id: signId(family.name), w: 3, h: 1 },
-        ...family.items.map(({ slug, w, h }) => ({ id: slug, w, h })),
-      ],
-      columns,
-    );
-    for (const [id, spot] of block.spots) spots.set(id, { ...spot, y: spot.y + rows });
-    rows += block.rows;
-  }
-  return { spots, rows };
-}
 
 /** Every component on one wall. It rearranges itself around a search; the map shows where you are. */
 export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Preferences>) => void }) {
@@ -72,7 +35,9 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
   const pointTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const openerRef = useRef<HTMLElement>(null);
   const [params, setParams] = useSearchParams();
-  const query = params.get("q") ?? "";
+  // The ready-made page is the whole wall; a search in the address applies once the page runs.
+  const hydrated = useHydrated();
+  const query = hydrated ? (params.get("q") ?? "") : "";
   const shownQuery = useDeferredValue(query);
   const [width, setWidth] = useState(0);
   const [top, setTop] = useState(0);
@@ -81,9 +46,9 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
   const [active, setActive] = useState<string>();
   const [open, setOpen] = useState<string>();
 
-  const columns = Math.max(2, Math.round((width + GAP) / (COLUMN + GAP)));
+  const placed = width > 0;
+  const columns = columnsFor(width);
   const cell = (width - GAP * (columns - 1)) / columns;
-  const pitch = ROW + GAP;
   const layout = useMemo(() => arrange(shownQuery, columns), [shownQuery, columns]);
   const searching = shownQuery.trim() !== "";
   const found = searching ? layout.spots.size : ALL_ITEMS.length;
@@ -104,8 +69,8 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
 
   useEffect(() => {
     const look = () => {
-      const from = Math.floor((window.scrollY - top) / pitch);
-      const to = Math.ceil((window.scrollY + window.innerHeight - top) / pitch);
+      const from = Math.floor((window.scrollY - top) / PITCH);
+      const to = Math.ceil((window.scrollY + window.innerHeight - top) / PITCH);
       // New tiles are built between frames, so the scroll never waits for them.
       startTransition(() => setView((now) => (now[0] === from && now[1] === to ? now : [from, to])));
     };
@@ -116,7 +81,7 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
       window.removeEventListener("scroll", look);
       window.removeEventListener("resize", look);
     };
-  }, [pitch, top]);
+  }, [top]);
 
   // Without a pointer to hover with, the tile in the middle plays once the page rests.
   useEffect(() => {
@@ -152,7 +117,12 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  useEffect(() => () => clearTimeout(pointTimer.current), []);
+  useEffect(() => {
+    // A pointer that rested on a tile before the page ran has sent no event since.
+    const under = document.querySelector<HTMLElement>("[data-piece]:hover");
+    if (under) pointTimer.current = setTimeout(() => setActive(under.dataset.piece), POINT_MS);
+    return () => clearTimeout(pointTimer.current);
+  }, []);
 
   const [point] = useState(() => (slug: string | undefined) => {
     clearTimeout(pointTimer.current);
@@ -176,7 +146,7 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
   };
   const scrollToRow = (row: number) =>
     window.scrollTo({
-      top: Math.max(0, top + row * pitch - GAP),
+      top: Math.max(0, top + row * PITCH - GAP),
       behavior: prefersReducedMotion() ? "instant" : "smooth",
     });
   const tileOf = (slug: string) => document.querySelector<HTMLElement>(`[data-piece="${slug}"]`);
@@ -198,7 +168,7 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
     setOpen(next.slug);
     const spot = layout.spots.get(next.slug);
     // The wall follows behind the stage, so closing lands on the right tile.
-    if (spot) window.scrollTo({ top: top + (spot.y + spot.h / 2) * pitch - window.innerHeight / 2 });
+    if (spot) window.scrollTo({ top: top + (spot.y + spot.h / 2) * PITCH - window.innerHeight / 2 });
   };
 
   const near = ({ y, h }: Spot) => y + h >= view[0] - SPARE && y <= view[1] + SPARE;
@@ -210,12 +180,12 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
     for (const [id, { x, y, w, h }] of [...home, ...layout.spots])
       all.set(id, {
         x: x * (cell + GAP),
-        y: y * pitch,
+        y: y * PITCH,
         w: w * cell + (w - 1) * GAP,
-        h: h * pitch - GAP,
+        h: h * PITCH - GAP,
       });
     return all;
-  }, [home, layout, cell, pitch]);
+  }, [home, layout, cell]);
   const family = FAMILIES.findLast(
     ({ name }) => (layout.spots.get(signId(name))?.y ?? Number.POSITIVE_INFINITY) <= view[0] + 1,
   );
@@ -243,10 +213,11 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
     return (
       <div
         key={id}
+        data-spot={id}
         data-hidden={hidden || undefined}
         data-quiet={(active !== undefined && near(spot)) || undefined}
         inert={hidden}
-        style={{ left: 0, top: 0, ...boxStyle(box) }}
+        style={{ left: 0, top: 0, ...(placed ? boxStyle(box) : undefined) }}
         className="wall-tile bento-tile absolute"
       >
         <Tile tone={tone} className="size-full justify-between p-6">
@@ -271,14 +242,15 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
         <p className="sr-only" role="status">
           {searching ? `${found} components found` : ""}
         </p>
-        <div
-          ref={wallRef}
-          data-searching={searching || undefined}
-          className="wall relative"
-          // Unset until the width is known: the height then lands at once and only a search animates it.
-          style={{ height: width > 0 ? layout.rows * pitch : undefined }}
-        >
-          {width > 0 && (
+        <div className="[container:wall/inline-size]">
+          <div
+            ref={wallRef}
+            data-searching={searching || undefined}
+            className="wall relative"
+            // Unset until the width is known: the height then lands at once and only a search animates it.
+            style={{ height: placed ? layout.rows * PITCH : undefined }}
+          >
+            {!placed && <style dangerouslySetInnerHTML={{ __html: wallPlan() }} />}
             <>
               {sign(
                 HEADING,
@@ -298,8 +270,8 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
                       <GalleryTile
                         key={item.slug}
                         item={item}
-                        box={box}
-                        live={layout.spots.has(item.slug) && near(spot)}
+                        box={placed ? box : undefined}
+                        live={placed && layout.spots.has(item.slug) && near(spot)}
                         hidden={!layout.spots.has(item.slug)}
                         active={active === item.slug && !open}
                         // Only what can be seen dims: a hundred fading tiles would cost every frame.
@@ -312,26 +284,26 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
                 }),
               ])}
             </>
-          )}
-          {searching && found === 0 && (
-            <Tile className="h-92 items-start justify-between p-8">
-              <p className="text-h1">Nothing here answers to “{query.trim()}”.</p>
-              <Button variant="soft" onClick={() => search("")}>
-                Show everything again
-              </Button>
-            </Tile>
-          )}
+            {searching && found === 0 && (
+              <Tile className="h-92 items-start justify-between p-8">
+                <p className="text-h1">Nothing here answers to “{query.trim()}”.</p>
+                <Button variant="soft" onClick={() => search("")}>
+                  Show everything again
+                </Button>
+              </Tile>
+            )}
+          </div>
         </div>
       </main>
 
       {!open && (
         <>
-          {layout.rows > 8 && (
+          {placed && layout.rows > 8 && (
             <Minimap
               marks={marks}
               columns={columns}
               rows={layout.rows}
-              pitch={pitch}
+              pitch={PITCH}
               top={top}
               active={active}
               onPoint={point}
@@ -377,8 +349,12 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
                 shortcut: String(items.length),
                 onSelect: () => {
                   if (searching) search("");
-                  // Leaving a search moves the signs first.
-                  requestAnimationFrame(() => scrollToRow(home.get(signId(name))?.y ?? 0));
+                  // The closing menu hands focus back, which would stop a scroll already under way: go once it is gone.
+                  const go = () => {
+                    if (document.querySelector("[role=menu]")) requestAnimationFrame(go);
+                    else scrollToRow(home.get(signId(name))?.y ?? 0);
+                  };
+                  requestAnimationFrame(go);
                 },
               }))}
             />

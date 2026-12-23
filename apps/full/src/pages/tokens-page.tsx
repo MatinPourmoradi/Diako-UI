@@ -103,7 +103,7 @@ function FormattingDemo() {
   const rows = [
     ["formatNumber(1395.5)", formatNumber(1395.5, locale)],
     ["formatPercent(33, exceptZero)", formatPercent(33, locale, { signDisplay: "exceptZero" })],
-    ["formatDate(today)", formatDate(new Date(), locale, { dateStyle: "full" })],
+    ["formatDate(date)", formatDate(new Date(2026, 2, 21), locale, { dateStyle: "full" })],
   ];
   return (
     <dl className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-[max-content_1fr]">

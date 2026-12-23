@@ -3,8 +3,7 @@ import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router";
 import { InlineMarkdown } from "../components/inline-markdown.tsx";
-import { findEntry } from "../docs/catalog.ts";
-import { installByExport } from "../docs/generated/install.generated.ts";
+import { findItem } from "../docs/catalog.ts";
 import { spacedName } from "../lib/names.ts";
 import type { TileSpec } from "./tiles.tsx";
 
@@ -76,8 +75,7 @@ export function Stage({ title, onClose, onStep, aside, children }: StageProps) {
 }
 
 export function ComponentAside({ spec }: { spec: Pick<TileSpec, "slug" | "name"> }) {
-  const entry = findEntry(spec.slug);
-  const module = installByExport[spec.name]?.items[0] ?? spec.slug;
+  const entry = findItem(spec.slug);
   return (
     <>
       <div className="flex flex-col gap-3">
@@ -92,7 +90,7 @@ export function ComponentAside({ spec }: { spec: Pick<TileSpec, "slug" | "name">
         wrap
         language="tsx"
         aria-label="Import"
-        code={`import { ${spec.name} } from "diakokit/${module}";`}
+        code={`import { ${spec.name} } from "diakokit/${spec.slug}";`}
       />
       <Button block className="mt-auto" render={<Link to={`/components/${spec.slug}`} />}>
         Examples and props
