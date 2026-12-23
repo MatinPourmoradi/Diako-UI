@@ -59,7 +59,7 @@ export function BentoTile({
     >
       <Tile tone={tone} className="size-full overflow-hidden p-6">
         {furnished && (
-          <div className="wall-content flex min-h-0 flex-1">
+          <div className="wall-content nests-none flex min-h-0 flex-1">
             {" "}
             <Living
               active={active}

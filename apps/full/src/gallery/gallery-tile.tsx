@@ -52,7 +52,7 @@ export const GalleryTile = memo(function GalleryTile({
     >
       <Tile tone={tone} className="size-full overflow-hidden p-0">
         {live && (
-          <div className="wall-content flex min-h-0 flex-1">
+          <div className="wall-content nests-none flex min-h-0 flex-1">
             <Living active={active && !hidden} play={play} cursorRef={cursorRef}>
               <OverlayContainer className="flex min-w-0 flex-1">
                 <div

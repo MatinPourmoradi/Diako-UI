@@ -25,7 +25,7 @@ export function DocSection({ title, id = toSectionId(title), description, childr
       tabIndex={-1}
       data-doc-section={title}
       aria-labelledby={`${id}-title`}
-      className="flex min-w-0 scroll-mt-(--gap-bento) flex-col gap-(--gap-stack) rounded-tile bg-tile p-(--pad-tile) outline-none focus-visible:shadow-focus"
+      className="flex min-w-0 scroll-mt-(--gap-bento) flex-col gap-(--gap-stack) nests nests-tile rounded-tile bg-tile p-(--pad-tile) outline-none focus-visible:shadow-focus"
     >
       <header className="flex flex-col gap-1">
         <h2 id={`${id}-title`} className="text-h3 text-primary">

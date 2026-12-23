@@ -6,7 +6,7 @@ import { catalogGroups } from "../docs/catalog.ts";
 import { spacedName } from "../lib/names.ts";
 
 const GUIDES = [
-  { to: "/docs/start", label: "Installation" },
+  { to: "/docs/start", label: "Your first panel" },
   { to: "/docs/structure", label: "Project structure" },
   { to: "/tokens", label: "Tokens" },
 ] as const;
@@ -22,15 +22,23 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
   "transition-colors duration-(--duration-fast) focus-visible:shadow-focus " +
   (isActive
     ? "bg-sidebar-item-active text-on-sidebar-item-active font-medium"
-    : "text-on-sidebar hover:bg-sidebar-item-hover");
+    : "text-on-sidebar hover:bg-hover");
 
+/** One tile of the list: its corner is the round of a link plus the padding around it. A single letter stands beside its links, a longer title above them. */
 function NavGroup({ title, children }: { title: string; children: ReactNode }) {
+  const letter = title.length === 1;
   return (
-    <section aria-label={title} className="flex flex-col gap-0.5">
-      <p aria-hidden className="px-3 pt-4 pb-1 text-label-sm font-semibold text-primary">
+    <section
+      aria-label={title}
+      className={`shrink-0 rounded-[calc(min(var(--radius-control),1rem)+0.5rem)] bg-tile p-2 ${letter ? "grid grid-cols-[2rem_minmax(0,1fr)]" : ""}`}
+    >
+      <p
+        aria-hidden
+        className={letter ? "ps-3 text-h4 leading-8 text-muted" : "px-3 pt-2 pb-1 text-label-sm text-muted"}
+      >
         {title}
       </p>
-      <ul className="flex flex-col gap-px">{children}</ul>
+      <ul className="flex min-w-0 flex-col gap-px">{children}</ul>
     </section>
   );
 }
@@ -98,8 +106,8 @@ export function DocsNav({ onNavigate }: { onNavigate: () => void }) {
   }, [pathname]);
 
   return (
-    <nav ref={navRef} aria-label="Documentation" className="flex min-h-0 w-full flex-col">
-      <div className="flex flex-col pb-2 [--field-bg-soft:var(--bg-raised)]">
+    <nav ref={navRef} aria-label="Documentation" className="flex min-h-0 w-full flex-col gap-(--gap-bento)">
+      <div className="rounded-[calc(min(var(--radius-control),1rem)+0.5rem)] bg-tile p-2">
         <Input
           ref={searchRef}
           variant="soft"
@@ -120,7 +128,7 @@ export function DocsNav({ onNavigate }: { onNavigate: () => void }) {
         />
       </div>
 
-      <div className="soft-y -mx-1 min-h-0 px-1 pb-1 lg:overflow-y-auto">
+      <div className="soft-y flex min-h-0 flex-col gap-(--gap-bento) rounded-card [scrollbar-width:none] lg:overflow-y-auto">
         {!needle && (
           <NavGroup title="Getting started">
             {GUIDES.map(({ to, label }) => (
@@ -153,7 +161,7 @@ export function DocsNav({ onNavigate }: { onNavigate: () => void }) {
         ))}
 
         {letters.length === 0 && (
-          <p role="status" className="px-3 py-6 text-center text-body-sm text-muted">
+          <p role="status" className="rounded-tile bg-tile px-3 py-6 text-center text-body-sm text-muted">
             No components match “{query.trim()}”.
           </p>
         )}

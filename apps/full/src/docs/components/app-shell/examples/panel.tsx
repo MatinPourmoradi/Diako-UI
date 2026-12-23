@@ -47,7 +47,7 @@ export default function Panel() {
       {/* An app uses the default full-viewport height; the docs frame fixes it. */}
       <AppShell
         variant={variant}
-        className="h-180 rounded-tile border border-subtle"
+        className="h-180 rounded-[calc(var(--radius-tile)+var(--gap-bento))] border border-subtle"
         sidebar={
           <Sidebar
             aria-label="Main"

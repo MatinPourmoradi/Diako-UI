@@ -38,7 +38,7 @@ export function Stage({ title, onClose, onStep, aside, children }: StageProps) {
           // A component on the stage may use Escape itself (an open list, a lifted card).
           if (event.key === "Escape" && !event.defaultPrevented) onClose();
         }}
-        className="stage relative grid w-full max-w-6xl grid-cols-1 gap-(--gap-bento) rounded-tile bg-canvas p-(--gap-bento) text-primary outline-none lg:grid-cols-[minmax(0,1fr)_22rem]"
+        className="stage relative grid w-full max-w-6xl grid-cols-1 gap-(--gap-bento) rounded-[calc(var(--radius-tile)+var(--gap-bento))] bg-canvas p-(--gap-bento) text-primary outline-none lg:grid-cols-[minmax(0,1fr)_22rem]"
       >
         <div className="flex min-h-80 min-w-0 flex-col justify-center lg:min-h-[34rem]">{children}</div>
         <Tile tone="quiet" className="gap-6 p-6">

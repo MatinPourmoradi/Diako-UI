@@ -2,38 +2,15 @@ import { DocPage } from "../components/doc-page.tsx";
 import { formatDate, formatNumber, formatPercent, tokens, useLocale } from "diakokit";
 import type { CSSProperties } from "react";
 import { DocSection as Section } from "../components/doc-section.tsx";
+import { ColourTiles } from "../tokens/colour-tiles.tsx";
 import { PageHeader } from "../components/page-header.tsx";
 
-/** Token gallery: every swatch reads its CSS variable, so it follows theme, panel and direction live. */
+/** Token gallery: everything here reads its CSS variable, so it follows theme, panel and direction live. */
 
-const PRIMITIVE = /^(neutral|violet|lime|red|amber|blue)-\d+$/;
-const SEMANTIC_COLORS = tokens.colorTokens.filter((token) => !PRIMITIVE.test(token.name));
-const PRIMITIVE_COLORS = tokens.colorTokens.filter((token) => PRIMITIVE.test(token.name));
 const SHOWN_SPACING = tokens.spacingTokens.filter((name) => !name.startsWith("space-"));
 
 const grid = "grid grid-cols-[repeat(auto-fill,minmax(min(100%,11rem),1fr))] gap-3";
 const code = "font-mono text-code text-secondary break-all";
-
-function ColorGrid({ colors }: { colors: readonly { name: string; utility: string }[] }) {
-  return (
-    <ul className={grid}>
-      {colors.map(({ name, utility }) => (
-        <li key={name} className="flex items-center gap-3">
-          <span
-            className="size-10 shrink-0 rounded-check border border-subtle"
-            style={{ background: `var(--${name})` }}
-          />
-          <span className="min-w-0">
-            <span className="block text-label-sm text-primary">{name}</span>
-            <span className={code} dir="ltr">
-              {utility}
-            </span>
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 function TypeScale() {
   const locale = useLocale();
@@ -126,22 +103,11 @@ export function TokensPage() {
         <PageHeader
           overline="Foundations"
           title="Tokens"
-          description="Every value in Diako comes from a token. Generated from diako-ui/tokens.json by npm run tokens."
+          description="Every colour, size and corner in Diako UI has a name. Change the name's value and everything that uses it follows."
         />
       }
     >
-      <Section
-        title="Colours"
-        description="Semantic, role and component colours. Utility name under each token."
-      >
-        <ColorGrid colors={SEMANTIC_COLORS} />
-      </Section>
-      <Section
-        title="Primitives"
-        description="Reference only through semantic tokens; never used in components."
-      >
-        <ColorGrid colors={PRIMITIVE_COLORS} />
-      </Section>
+      <ColourTiles />
       <Section
         title="Typography"
         description="Persian switches to Vazirmatn with zero tracking. Display sizes are fluid."

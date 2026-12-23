@@ -80,7 +80,7 @@ export function Minimap({ marks, columns, rows, pitch, top, active, onPoint }: M
     <div
       // The families menu and the page itself do the same for keyboards.
       aria-hidden
-      className="fixed end-5 top-1/2 z-(--z-sticky) hidden -translate-y-1/2 rounded-card border border-subtle bg-raised p-2.5 shadow-md lg:block"
+      className="fixed end-5 top-1/2 z-(--z-sticky) hidden -translate-y-1/2 rounded-md border border-subtle bg-raised p-2.5 shadow-md lg:block"
     >
       <div
         ref={ref}

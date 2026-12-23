@@ -24,7 +24,7 @@ export function DocsLayout() {
         id={NAV_ID}
         className={
           // Above the veils: the rail has soft edges of its own.
-          "rounded-tile bg-sidebar p-2 lg:sticky lg:top-(--site-sticky-top) lg:z-3 lg:flex " +
+          "lg:sticky lg:top-(--site-sticky-top) lg:z-3 lg:flex " +
           "lg:max-h-[calc(100dvh-var(--site-sticky-top)-var(--gap-bento))] " +
           (navOpen ? "block" : "hidden")
         }
