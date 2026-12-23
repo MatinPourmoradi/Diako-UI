@@ -48,12 +48,22 @@ export function Save() {
 It needs React 19 and Tailwind CSS v4, and works with Vite and Next.js. The
 [package README](packages/ui/README.md) covers fonts, themes, language and direction.
 
+## Use it with an AI assistant
+
+[diakokit-mcp](https://www.npmjs.com/package/diakokit-mcp) is an MCP server: Claude, Cursor, VS Code, Codex and others ask
+it for the real components, props, examples and design rules while they write your panel. In Claude Code:
+
+```bash
+claude mcp add diakokit -- npx -y diakokit-mcp
+```
+
 ## What is in this repository
 
 | Folder                     | What it is                                                           |
 | -------------------------- | -------------------------------------------------------------------- |
 | `packages/ui`              | `diakokit`, the component library                                    |
 | `packages/create-diakokit` | `npm create diakokit`, which starts a new panel                      |
+| `packages/mcp`             | `diakokit-mcp`, the MCP server for AI assistants                     |
 | `apps/full`                | The docs site: examples, props and accessibility notes per component |
 | `apps/demo`                | A finished admin panel for an example shop                           |
 | `apps/starter`             | The bare panel that new projects start from                          |
