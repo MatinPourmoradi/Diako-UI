@@ -1,8 +1,12 @@
+import { setDefaultResultOrder } from "node:dns";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import { reactRouter } from "@react-router/dev/vite";
 import { defaultClientConditions, defaultServerConditions, defineConfig, type Plugin } from "vite";
+
+// Some Windows setups (VPN, proxy) block the IPv6 localhost, which Node would pick first.
+setDefaultResultOrder("ipv4first");
 
 const ui = (path: string) => fileURLToPath(new URL(`../../packages/ui/src/${path}`, import.meta.url));
 
@@ -54,8 +58,6 @@ export default defineConfig(({ isSsrBuild }) => ({
           },
         },
       },
-  // Listen on IPv4: on some Windows setups (VPN, proxy) localhost resolves to 127.0.0.1 and an IPv6-only server is unreachable.
-  server: { host: "127.0.0.1" },
   ssr: {
     noExternal: ["diakokit"],
     resolve: { conditions: ["diakokit-source", ...defaultServerConditions] },
