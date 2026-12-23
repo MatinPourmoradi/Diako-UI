@@ -1,5 +1,25 @@
 # diakokit
 
+## 0.5.0
+
+### Minor Changes
+
+- 2b7e81c: OverlayContainer: a box that keeps the overlays opened inside it, such as modals, drawers, menus, popovers and toasts. Use it for live previews and embedded panels; the page around it stays scrollable and usable.
+
+  Tile: the icon disc is visible again on the brand tone.
+
+- f6aa78a: Concentric corners: a box inside a Tile, Card, dialog, popover, Kanban column or file row now gets the radius that fits the surface around it (outer radius = inner radius + padding), in every panel theme. New utilities `nests`, `nests-tile`, `nests-none` and `rounded-box` do the same for your own surfaces.
+
+### Patch Changes
+
+- 30039ec: SwatchPicker: the check on a dark swatch is white again in the light theme. FilePreview: the play badge on a video thumbnail has its dark disc and white icon.
+
+  LineChart, BarChart and ChartCard: axis labels no longer run outside the chart in right-to-left pages.
+
+  KanbanBoard: the dragged card follows the pointer inside a transformed container.
+
+- e91811c: DiakoProvider: with `theme="system"`, a server-rendered page no longer flashes the light theme for visitors who prefer dark.
+
 ## 0.4.1
 
 ### Patch Changes
