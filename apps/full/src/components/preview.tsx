@@ -46,9 +46,11 @@ export function Preview({ children, start }: { children: ReactNode; start?: Reac
         data-theme={theme === "page" ? undefined : theme}
         dir={dir === "page" ? undefined : dir}
         lang={dir === "rtl" ? "fa" : dir === "ltr" ? "en" : undefined}
-        className="flex min-h-40 flex-wrap items-center justify-center gap-4 overflow-x-auto bg-surface p-(--pad-card) text-primary"
+        className="bg-surface text-primary"
       >
-        {children}
+        <div className="soft-x flex min-h-40 flex-wrap items-center justify-center gap-4 overflow-x-auto p-(--pad-card)">
+          {children}
+        </div>
       </div>
     </div>
   );

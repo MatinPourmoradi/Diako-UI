@@ -92,7 +92,7 @@ export function ComponentAside({ spec }: { spec: Pick<TileSpec, "slug" | "name">
         aria-label="Import"
         code={`import { ${spec.name} } from "diakokit/${spec.slug}";`}
       />
-      <Button block className="mt-auto" render={<Link to={`/components/${spec.slug}`} />}>
+      <Button block className="mt-auto" render={<Link to={`/components/${spec.slug}`} viewTransition />}>
         Examples and props
       </Button>
     </>

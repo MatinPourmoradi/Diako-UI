@@ -15,6 +15,143 @@
   --studio-rose: #c8175d;
 }
 
+/* ── Soft edges ──────────────────────────────────────────────────────────── */
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/*
+ * Over the page and under everything that floats (veils.tsx). The stops follow an ease curve: a plain
+ * two-colour gradient shows a line where it begins.
+ */
+.veil {
+  --veil: var(--bg-canvas);
+  --veil-stops:
+    var(--veil) 0%, color-mix(in oklab, var(--veil) 92%, transparent) 22%,
+    color-mix(in oklab, var(--veil) 72%, transparent) 42%,
+    color-mix(in oklab, var(--veil) 42%, transparent) 62%,
+    color-mix(in oklab, var(--veil) 16%, transparent) 82%, transparent 100%;
+
+  position: fixed;
+  inset-inline: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* The page is gone by the lower edge of the site header, where it would show a straight cut, and clear just under it. */
+.veil-top {
+  --clear: 52px;
+
+  top: 0;
+  height: calc(var(--site-sticky-top) + 28px);
+  background:
+    linear-gradient(var(--veil), var(--veil)) 0 0 / 100% calc(100% - var(--clear)) no-repeat,
+    linear-gradient(to bottom, var(--veil-stops)) 0 100% / 100% var(--clear) no-repeat;
+}
+
+.veil-bottom {
+  bottom: 0;
+  height: 56px;
+  background: linear-gradient(to top, var(--veil-stops));
+}
+
+/* A list or table that scrolls in its own box fades where more of it is hidden, and only there. */
+.soft-y,
+.soft-x {
+  --fade: 40px;
+
+  mask-image: linear-gradient(
+    var(--soft-to, to bottom),
+    transparent,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent
+  );
+}
+
+/* A mask would hide the focus ring too. */
+.soft-y:focus-visible,
+.soft-x:focus-visible {
+  mask-image: none;
+}
+
+.soft-y {
+  scroll-padding-block: var(--fade);
+}
+
+.soft-x {
+  --soft-to: to right;
+}
+
+.soft-x:dir(rtl) {
+  --soft-to: to left;
+}
+
+@supports (animation-timeline: scroll()) {
+  .soft-y,
+  .soft-x {
+    animation:
+      soft-start linear both,
+      soft-end linear both;
+    animation-timeline: scroll(self y);
+    animation-range:
+      0 48px,
+      calc(100% - 48px) 100%;
+  }
+
+  .soft-x {
+    animation-timeline: scroll(self inline);
+  }
+
+  /* At the very top and the very end there is nothing to cover. */
+  .veil-top {
+    animation: veil-in linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 72px;
+  }
+
+  .veil-bottom {
+    animation: veil-in linear reverse both;
+    animation-timeline: scroll(root);
+    animation-range: calc(100% - 72px) 100%;
+  }
+}
+
+@keyframes soft-start {
+  from {
+    --fade-start: 0px;
+  }
+
+  to {
+    --fade-start: var(--fade);
+  }
+}
+
+@keyframes soft-end {
+  from {
+    --fade-end: var(--fade);
+  }
+
+  to {
+    --fade-end: 0px;
+  }
+}
+
+@keyframes veil-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* A tile opens by growing into the stage (home-page.tsx). */
 ::view-transition-group(*) {
   animation-duration: var(--duration-slower);
@@ -32,6 +169,15 @@
 
 .stage {
   view-transition-name: stage;
+}
+
+/* Pages melt into each other; without motion they just change. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
 }
 
 /* A new look spreads as a circle (lib/transition.ts draws the clip). */

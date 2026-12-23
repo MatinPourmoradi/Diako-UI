@@ -305,10 +305,10 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
               <Kbd keys={["Mod", "K"]} />
             </span>
           </button>
-          <Button variant="ghost" className="max-sm:px-3" render={<Link to="/components" />}>
+          <Button variant="ghost" className="max-sm:px-3" render={<Link to="/components" viewTransition />}>
             See all {COMPONENT_COUNT}
           </Button>
-          <Button variant="ghost" className="max-sm:hidden" render={<Link to="/docs/start" />}>
+          <Button variant="ghost" className="max-sm:hidden" render={<Link to="/docs/start" viewTransition />}>
             Get started
           </Button>
         </Dock>

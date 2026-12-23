@@ -61,8 +61,10 @@ export function DocPage({ header, children }: { header: ReactNode; children: Rea
           {children}
         </div>
         {showAnchor && (
-          <aside className="hidden rounded-tile bg-tile-quiet p-(--pad-tile) xl:sticky xl:top-(--site-sticky-top) xl:block xl:max-h-[calc(100dvh-var(--site-sticky-top)-var(--gap-bento))] xl:overflow-y-auto">
-            <Anchor items={sections} offset={ANCHOR_OFFSET} />
+          <aside className="hidden rounded-tile bg-tile-quiet py-3 ps-(--pad-tile) pe-2 xl:sticky xl:top-(--site-sticky-top) xl:z-3 xl:flex xl:max-h-[calc(100dvh-var(--site-sticky-top)-var(--gap-bento))]">
+            <div className="soft-y min-h-0 w-full overflow-y-auto py-2">
+              <Anchor items={sections} offset={ANCHOR_OFFSET} />
+            </div>
           </aside>
         )}
       </div>

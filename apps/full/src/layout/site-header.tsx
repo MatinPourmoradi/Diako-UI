@@ -28,6 +28,7 @@ export function SiteHeader({ controls }: { controls: ReactNode }) {
         brand={
           <Link
             to="/"
+            viewTransition
             className="flex items-center gap-2.5 rounded-control outline-none focus-visible:shadow-focus"
           >
             <BrandMark />
@@ -35,7 +36,7 @@ export function SiteHeader({ controls }: { controls: ReactNode }) {
           </Link>
         }
         items={LINKS.map(({ href, label }) => ({ href, label, active: isActive(href) }))}
-        renderLink={(item) => <NavLink to={item.href} />}
+        renderLink={(item) => <NavLink to={item.href} viewTransition />}
         end={
           <>
             <IconButton

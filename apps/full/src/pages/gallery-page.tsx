@@ -312,6 +312,7 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
           <Dock onTheme={(next) => onPreference({ theme: next })}>
             <Link
               to="/"
+              viewTransition
               aria-label="Diako UI home"
               className="shrink-0 rounded-full p-1 outline-none focus-visible:shadow-focus"
             >

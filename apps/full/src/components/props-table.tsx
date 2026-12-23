@@ -19,7 +19,7 @@ function InterfaceTable({ entry }: { entry: Extract<ApiEntry, { kind: "interface
         </p>
       )}
       {entry.members.length > 0 && (
-        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`${entry.name} table`}>
+        <div className="soft-x overflow-x-auto" tabIndex={0} role="region" aria-label={`${entry.name} table`}>
           <table className="w-full min-w-xl border-collapse text-start text-body-sm">
             <thead className="text-table-header text-table-header-ink">
               <tr className="border-b border-subtle">

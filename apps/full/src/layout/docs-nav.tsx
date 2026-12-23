@@ -98,8 +98,8 @@ export function DocsNav({ onNavigate }: { onNavigate: () => void }) {
   }, [pathname]);
 
   return (
-    <nav ref={navRef} aria-label="Documentation" className="flex flex-col">
-      <div className="sticky -top-2 z-1 -mx-2 -mt-2 flex flex-col gap-2 rounded-t-tile border-b border-subtle bg-sidebar p-2 [--field-bg-soft:var(--bg-raised)]">
+    <nav ref={navRef} aria-label="Documentation" className="flex min-h-0 w-full flex-col">
+      <div className="flex flex-col pb-2 [--field-bg-soft:var(--bg-raised)]">
         <Input
           ref={searchRef}
           variant="soft"
@@ -120,37 +120,44 @@ export function DocsNav({ onNavigate }: { onNavigate: () => void }) {
         />
       </div>
 
-      {!needle && (
-        <NavGroup title="Getting started">
-          {GUIDES.map(({ to, label }) => (
-            <li key={to}>
-              <NavLink to={to} end className={linkClass} onClick={onNavigate}>
-                {label}
-              </NavLink>
-            </li>
-          ))}
-        </NavGroup>
-      )}
+      <div className="soft-y -mx-1 min-h-0 px-1 pb-1 lg:overflow-y-auto">
+        {!needle && (
+          <NavGroup title="Getting started">
+            {GUIDES.map(({ to, label }) => (
+              <li key={to}>
+                <NavLink to={to} end viewTransition className={linkClass} onClick={onNavigate}>
+                  {label}
+                </NavLink>
+              </li>
+            ))}
+          </NavGroup>
+        )}
 
-      {letters.map(([letter, entries]) => (
-        <NavGroup key={letter} title={letter}>
-          {entries.map((entry) => (
-            <li key={entry.slug}>
-              <NavLink to={`/components/${entry.slug}`} className={linkClass} onClick={onNavigate}>
-                <span className="truncate">
-                  <Highlight text={entry.label} query={needle} />
-                </span>
-              </NavLink>
-            </li>
-          ))}
-        </NavGroup>
-      ))}
+        {letters.map(([letter, entries]) => (
+          <NavGroup key={letter} title={letter}>
+            {entries.map((entry) => (
+              <li key={entry.slug}>
+                <NavLink
+                  to={`/components/${entry.slug}`}
+                  viewTransition
+                  className={linkClass}
+                  onClick={onNavigate}
+                >
+                  <span className="truncate">
+                    <Highlight text={entry.label} query={needle} />
+                  </span>
+                </NavLink>
+              </li>
+            ))}
+          </NavGroup>
+        ))}
 
-      {letters.length === 0 && (
-        <p role="status" className="px-3 py-6 text-center text-body-sm text-muted">
-          No components match “{query.trim()}”.
-        </p>
-      )}
+        {letters.length === 0 && (
+          <p role="status" className="px-3 py-6 text-center text-body-sm text-muted">
+            No components match “{query.trim()}”.
+          </p>
+        )}
+      </div>
     </nav>
   );
 }

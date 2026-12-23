@@ -86,7 +86,7 @@ const RULES = [
 
 function Table({ head, rows }: { head: [string, string]; rows: readonly (readonly [string, string])[] }) {
   return (
-    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={head.join(" and ")}>
+    <div className="soft-x overflow-x-auto" tabIndex={0} role="region" aria-label={head.join(" and ")}>
       <table className="w-full min-w-lg border-collapse text-body-sm">
         <thead className="text-table-header text-table-header-ink">
           <tr className="border-b border-subtle">
