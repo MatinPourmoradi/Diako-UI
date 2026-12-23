@@ -33,7 +33,7 @@ export const fieldBox = cva(
       },
       shape: {
         field: "rounded-field",
-        area: "h-auto min-h-24 items-stretch rounded-field-area py-3",
+        area: "h-auto min-h-24 items-stretch rounded-[var(--radius-box,var(--radius-field-area))] py-3",
       },
     },
     defaultVariants: { variant: "outline", size: "md", shape: "field" },

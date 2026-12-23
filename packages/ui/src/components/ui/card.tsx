@@ -4,29 +4,32 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 
-const card = cva("flex min-w-0 flex-col rounded-card border text-primary", {
-  variants: {
-    variant: {
-      outline: "border-card-line bg-card shadow-card",
-      /** For cards nested in a Tile: no ground, no border, no padding. */
-      flat: "border-transparent bg-transparent",
-      sunken: "border-transparent bg-sunken",
-      elevated: "border-transparent bg-card shadow-md",
+const card = cva(
+  "nests flex min-w-0 flex-col rounded-card border text-primary [--corner:var(--radius-card)]",
+  {
+    variants: {
+      variant: {
+        outline: "border-card-line bg-card shadow-card",
+        /** For cards nested in a Tile: no ground, no border, no padding. */
+        flat: "border-transparent bg-transparent",
+        sunken: "border-transparent bg-sunken",
+        elevated: "border-transparent bg-card shadow-md",
+      },
+      padding: {
+        default: "gap-4 p-(--pad-card) [--inset:var(--pad-card)]",
+        compact: "gap-3 p-(--pad-card-compact) [--inset:var(--pad-card-compact)]",
+      },
+      interactive: {
+        true:
+          "cursor-pointer no-underline outline-none transition-[translate,border-color] duration-(--duration-base) ease-standard " +
+          "hover:-translate-y-(--travel-xs) hover:border-card-line-hover hover:shadow-card-hover focus-visible:shadow-focus",
+        false: "",
+      },
     },
-    padding: {
-      default: "gap-4 p-(--pad-card)",
-      compact: "gap-3 p-(--pad-card-compact)",
-    },
-    interactive: {
-      true:
-        "cursor-pointer no-underline outline-none transition-[translate,border-color] duration-(--duration-base) ease-standard " +
-        "hover:-translate-y-(--travel-xs) hover:border-card-line-hover hover:shadow-card-hover focus-visible:shadow-focus",
-      false: "",
-    },
+    compoundVariants: [{ variant: "flat", class: "p-0 [--inset:0px]" }],
+    defaultVariants: { variant: "outline", padding: "default", interactive: false },
   },
-  compoundVariants: [{ variant: "flat", class: "p-0" }],
-  defaultVariants: { variant: "outline", padding: "default", interactive: false },
-});
+);
 
 type CardVariants = VariantProps<typeof card>;
 

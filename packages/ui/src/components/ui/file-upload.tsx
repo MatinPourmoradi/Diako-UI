@@ -162,7 +162,7 @@ export function FileUpload({
         htmlFor={inputId}
         data-drag={drag ? "true" : undefined}
         className={cn(
-          "grid cursor-pointer justify-items-center gap-2 rounded-field-area border-(length:--border-dashed) border-dashed border-strong bg-field px-6 py-8",
+          "grid cursor-pointer justify-items-center gap-2 rounded-[var(--radius-box,var(--radius-field-area))] border-(length:--border-dashed) border-dashed border-strong bg-field px-6 py-8",
           "text-center text-body-sm text-secondary transition-[border-color,background-color,color] duration-(--duration-fast)",
           "hover:border-field-line-hover peer-focus-visible:shadow-focus",
           "data-drag:border-solid data-drag:border-brand data-drag:bg-brand-subtle data-drag:text-primary",
@@ -283,14 +283,14 @@ export function FileItem({
       name={name}
       type={file?.type}
       src={src ?? objectUrl}
-      className={cn(state === "error" && "opacity-60")}
+      className={cn("rounded-box", state === "error" && "opacity-60")}
     />
   );
   return (
     <div
       data-status={state}
       className={cn(
-        "flex items-center gap-3 rounded-popover border border-card-line bg-card p-3",
+        "nests flex items-center gap-3 rounded-card border border-card-line bg-card p-3 [--corner:var(--radius-card)] [--inset:0.75rem]",
         state === "error" && "border-danger-ink",
         className,
       )}
@@ -302,7 +302,7 @@ export function FileItem({
           tabIndex={-1}
           aria-hidden
           onClick={() => setOpen(true)}
-          className="shrink-0 cursor-zoom-in rounded-item"
+          className="shrink-0 cursor-zoom-in rounded-box"
         >
           {thumb}
         </button>

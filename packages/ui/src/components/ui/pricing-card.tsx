@@ -62,7 +62,7 @@ export function PricingCard({
   return (
     <article
       className={cn(
-        "flex flex-col gap-5 rounded-overlay border p-(--pad-card)",
+        "flex flex-col gap-5 nests rounded-overlay border p-(--pad-card) [--corner:var(--radius-overlay)] [--inset:var(--pad-card)]",
         featured ? "border-inverse bg-inverse text-on-inverse" : "border-card-line bg-card text-primary",
         className,
       )}

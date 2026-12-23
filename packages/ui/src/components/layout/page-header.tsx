@@ -27,7 +27,7 @@ export function PageHeader({
     <header
       className={cn(
         "flex flex-wrap items-end justify-between gap-x-6 gap-y-4",
-        !plain && "rounded-tile bg-tile-quiet p-(--pad-tile) sm:p-6",
+        !plain && "nests nests-tile rounded-tile bg-tile-quiet p-(--pad-tile) sm:p-6",
         className,
       )}
     >

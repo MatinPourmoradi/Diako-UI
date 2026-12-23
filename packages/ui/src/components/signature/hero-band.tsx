@@ -65,7 +65,7 @@ export function HeroBand({
     <section
       className={cn(
         "flex animate-[hl-rise_var(--duration-slower)_var(--ease-expo)_backwards] flex-wrap items-center justify-between",
-        "gap-8 rounded-tile bg-tile-quiet px-(--pad-page-x) py-8",
+        "gap-8 nests nests-tile rounded-tile bg-tile-quiet px-(--pad-page-x) py-8",
         className,
       )}
     >

@@ -88,6 +88,7 @@ export function CopyButton({
         "shrink-0",
         copied && "bg-success text-on-success hover:bg-success",
         showValue && !copied && "bg-surface",
+        showValue && "rounded-[max(0px,calc(var(--radius-field)-0.25rem))]",
         !showValue && className,
       )}
       icon={

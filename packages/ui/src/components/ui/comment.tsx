@@ -100,7 +100,8 @@ export function CommentComposer({
     <div className={cn("grid gap-1.5", className)}>
       <div
         className={cn(
-          "grid rounded-card border border-field-line bg-field transition-[border-color,box-shadow] duration-(--duration-fast)",
+          // As round as its Send button plus the space around it, or as a card where that is rounder.
+          "grid rounded-[max(var(--radius-card),min(calc(var(--radius-control)+0.5625rem),1.5625rem))] border border-field-line bg-field transition-[border-color,box-shadow] duration-(--duration-fast)",
           "focus-within:border-field-line-focus focus-within:shadow-focus",
           error && "border-field-line-invalid",
           disabled && "opacity-(--opacity-disabled)",

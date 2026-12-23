@@ -81,7 +81,7 @@ export function Banner({
         role={role}
         className={cn(
           "flex items-center gap-3 py-2 text-body-sm [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-3",
-          inset ? "rounded-popover px-4" : "px-(--pad-page-x)",
+          inset ? "rounded-box px-4" : "px-(--pad-page-x)",
           TONE[tone],
           className,
         )}

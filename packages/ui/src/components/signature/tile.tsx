@@ -52,7 +52,7 @@ export function Tile({
     props: mergeProps(
       {
         className: cn(
-          "relative flex min-w-0 flex-col gap-3 rounded-tile p-(--pad-tile)",
+          "relative flex min-w-0 flex-col gap-3 rounded-tile nests nests-tile p-(--pad-tile)",
           TONE[tone],
           align === "center" && "items-center justify-center text-center",
           interactive &&

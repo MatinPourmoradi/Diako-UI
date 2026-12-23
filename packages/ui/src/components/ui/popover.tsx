@@ -23,7 +23,7 @@ const SIDE = { top: "top", bottom: "bottom", start: "inline-start", end: "inline
 
 /** The floating panel Popover and HoverCard share (menu tokens, popover radius and shadow). */
 export const popoverSurfaceClass = cn(
-  "grid w-(--popover-width) max-w-[calc(100vw-2rem)] gap-3 rounded-popover border border-menu-line bg-menu p-4",
+  "grid w-(--popover-width) max-w-[calc(100vw-2rem)] nests gap-3 rounded-popover border border-menu-line bg-menu p-4 [--corner:var(--radius-popover)] [--inset:1rem]",
   "text-body-sm text-primary shadow-popover outline-none",
 );
 

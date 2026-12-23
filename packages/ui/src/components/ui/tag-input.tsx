@@ -50,7 +50,7 @@ export interface TagInputProps {
 const SEPARATORS = /[,،\n]/;
 
 const box = cn(
-  "flex min-h-(--control-md) w-full min-w-0 flex-wrap items-center gap-1.5 rounded-field-area border border-field-line bg-field px-2 py-1",
+  "flex min-h-(--control-md) w-full min-w-0 flex-wrap items-center gap-1.5 rounded-[var(--radius-box,var(--radius-field-area))] border border-field-line bg-field px-2 py-1",
   "cursor-text text-body text-on-field transition-[border-color] duration-(--duration-fast) hover:border-field-line-hover",
   "focus-within:border-field-line-focus focus-within:shadow-focus",
   "has-[[aria-invalid=true]]:border-field-line-invalid!",

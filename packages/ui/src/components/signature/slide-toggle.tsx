@@ -37,7 +37,7 @@ export function SlideToggle<T extends string = string>({
       onValueChange={(next) => onValueChange(next as T)}
       style={style}
       className={cn(
-        "relative isolate inline-grid auto-cols-[minmax(4rem,1fr)] grid-flow-col rounded-control bg-sunken p-1",
+        "relative isolate inline-grid auto-cols-[minmax(4rem,1fr)] grid-flow-col rounded-[calc(var(--radius-control)+0.25rem)] bg-sunken p-1",
         className,
       )}
     >

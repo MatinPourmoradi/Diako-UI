@@ -469,7 +469,7 @@ export function KanbanBoard<Card extends { id: string }>({
         <section
           key={column.id}
           aria-label={column.title}
-          className="grid min-w-0 gap-2 rounded-card bg-sunken p-3"
+          className="grid min-w-0 nests gap-2 rounded-card bg-sunken p-3 [--corner:var(--radius-card)] [--inset:0.75rem]"
         >
           <header className="flex items-center gap-2 px-1 pt-1 pb-2 text-[13px] font-semibold text-primary">
             <h3 className="m-0 min-w-0 truncate text-[13px] font-semibold">{column.title}</h3>
@@ -515,7 +515,7 @@ export function KanbanBoard<Card extends { id: string }>({
                   onKeyDown={(event) => onKeyDown(event, card.id)}
                   style={placeholder && ghost ? { height: ghost.height } : undefined}
                   className={cn(
-                    "group/card relative cursor-grab touch-manipulation rounded-popover outline-none select-none",
+                    "group/card relative cursor-grab touch-manipulation rounded-box outline-none select-none",
                     "focus-visible:shadow-focus",
                     placeholder &&
                       "border-[length:var(--border-dashed)] border-dashed border-(--border-strong) [&>*]:invisible",
@@ -560,7 +560,7 @@ export function KanbanBoard<Card extends { id: string }>({
       {ghost && dragged && (
         <div
           aria-hidden
-          className="pointer-events-none fixed z-50 rounded-popover shadow-popover"
+          className="pointer-events-none fixed z-50 rounded-box shadow-popover [--radius-box:calc(var(--radius-card)-0.75rem)]"
           style={{
             // Physical corner on purpose: the transform uses clientX/clientY, which are left/top based.
             top: 0,
@@ -579,7 +579,7 @@ export function KanbanBoard<Card extends { id: string }>({
 /** A Kanban card: tag, title, and a footer with meta and the assignee. */
 export function KanbanCard({ title, tag, assignee, meta }: KanbanCardProps) {
   return (
-    <div className="grid gap-2 rounded-popover border border-card-line bg-card p-3 transition-shadow duration-(--duration-fast) group-hover/card:shadow-card-hover">
+    <div className="grid gap-2 rounded-box border border-card-line bg-card p-3 transition-shadow duration-(--duration-fast) group-hover/card:shadow-card-hover">
       {tag && (
         <Badge tone={tag.tone ?? "neutral"} size="sm" className="justify-self-start">
           {tag.label}

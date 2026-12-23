@@ -72,7 +72,7 @@ export function Alert({
       <div
         role={tone === "danger" ? "alert" : "status"}
         className={cn(
-          "flex items-start gap-3 rounded-popover p-4",
+          "flex items-start gap-3 rounded-box p-4",
           variant === "soft" && TONE[tone].ground,
           variant === "outline" && ["border bg-surface", OUTLINE[tone]],
           solid && SOLID[tone],
