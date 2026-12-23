@@ -22,7 +22,7 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.strict,
   {
-    files: ["packages/create-diakokit/**/*.js"],
+    files: ["packages/create-diakokit/**/*.js", "packages/mcp/**/*.js"],
     languageOptions: { globals: globals.node },
   },
   {

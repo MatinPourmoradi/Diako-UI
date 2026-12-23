@@ -1947,7 +1947,7 @@ export const catalog: CatalogEntry[] = [
       "Don't": "No toasts for validation errors. No more than one action."
     },
     "api": [
-      "Toast",
+      "ToastRegion",
       "useToast"
     ],
     "related": []

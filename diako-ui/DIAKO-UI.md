@@ -3370,7 +3370,7 @@ A brief ink pill that confirms an action from the bottom inline-end corner and l
 
 **Don't.** No toasts for validation errors. No more than one action.
 
-**React API.** `Toast`, `useToast` — props in `index.d.ts`. The consumer provides content (labels, icons, data) and handlers; the component owns layout, states and tokens. Markup and class names in `preview.html` are the reference to port.
+**React API.** `ToastRegion`, `useToast` — props in `index.d.ts`. The consumer provides content (labels, icons, data) and handlers; the component owns layout, states and tokens. Markup and class names in `preview.html` are the reference to port.
 
 Reference markup: `components/Toast/preview.html`
 

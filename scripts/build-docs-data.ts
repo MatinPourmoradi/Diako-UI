@@ -131,6 +131,20 @@ function buildProps() {
   return api;
 }
 
+const isPropertyOrMethod = (node: ts.TypeElement) =>
+  ts.isPropertySignature(node) || ts.isMethodSignature(node);
+
+/** `show(toast: ToastProps): string` is documented as the property it is: `(toast: ToastProps) => string`. */
+function memberType(source: ts.SourceFile, member: ts.PropertySignature | ts.MethodSignature): string {
+  const type = member.type?.getText(source) ?? "unknown";
+  if (ts.isPropertySignature(member)) return type.replace(/\s+/g, " ");
+  const generics = member.typeParameters?.length
+    ? `<${member.typeParameters.map((t) => t.getText(source)).join(", ")}>`
+    : "";
+  const parameters = member.parameters.map((p) => p.getText(source)).join(", ");
+  return `${generics}(${parameters}) => ${type}`.replace(/\s+/g, " ");
+}
+
 function readApi(source: ts.SourceFile, api: Api) {
   const isExported = (node: ts.Node) =>
     source.isDeclarationFile ||
@@ -143,9 +157,9 @@ function readApi(source: ts.SourceFile, api: Api) {
         kind: "interface",
         name: node.name.text,
         extends: node.heritageClauses?.flatMap((clause) => clause.types.map((t) => t.getText(source))) ?? [],
-        members: node.members.filter(ts.isPropertySignature).map((member) => ({
+        members: node.members.filter(isPropertyOrMethod).map((member) => ({
           name: member.name.getText(source).replace(/^"|"$/g, ""),
-          type: member.type?.getText(source).replace(/\s+/g, " ") ?? "unknown",
+          type: memberType(source, member),
           optional: Boolean(member.questionToken),
           description: jsDocBefore(source, member),
         })),
