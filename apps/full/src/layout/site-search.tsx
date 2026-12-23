@@ -1,5 +1,5 @@
 import { CommandPalette, type CommandItem } from "diakokit";
-import { BookOpen, House, Palette } from "lucide-react";
+import { BookOpen, Bot, House, Palette } from "lucide-react";
 import { useNavigate } from "react-router";
 import { catalogGroups } from "../docs/catalog.ts";
 import { spacedName } from "../lib/names.ts";
@@ -7,6 +7,7 @@ import { spacedName } from "../lib/names.ts";
 const PAGES = [
   { href: "/", label: "Home", icon: <House /> },
   { href: "/docs/start", label: "Getting started", icon: <BookOpen /> },
+  { href: "/docs/ai", label: "Use it with AI (MCP server)", icon: <Bot /> },
   { href: "/tokens", label: "Tokens", icon: <Palette /> },
 ];
 

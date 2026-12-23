@@ -6,6 +6,7 @@ export default [
   layout("routes/site.tsx", [
     layout("routes/docs.tsx", [
       route("docs/start", "routes/start.tsx"),
+      route("docs/ai", "routes/ai.tsx"),
       route("docs/structure", "routes/structure.tsx"),
       route("tokens", "routes/tokens.tsx"),
       route("components/:slug", "routes/component.tsx"),

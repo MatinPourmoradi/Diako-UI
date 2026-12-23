@@ -6,6 +6,7 @@ export const PAGES = [
   "/",
   "/components",
   "/docs/start",
+  "/docs/ai",
   "/docs/structure",
   "/tokens",
   ...[...catalogIndex, ...extensions].map(({ slug }) => `/components/${slug}`),
