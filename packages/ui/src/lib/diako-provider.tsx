@@ -41,12 +41,10 @@ function subscribeToColorScheme(onChange: () => void): () => void {
   return () => query.removeEventListener("change", onChange);
 }
 
+const preferredTheme = (): ResolvedTheme => (window.matchMedia(DARK_QUERY).matches ? "dark" : "light");
+
 function useSystemTheme(): ResolvedTheme {
-  return useSyncExternalStore(
-    subscribeToColorScheme,
-    () => (window.matchMedia(DARK_QUERY).matches ? "dark" : "light"),
-    () => "light",
-  );
+  return useSyncExternalStore(subscribeToColorScheme, preferredTheme, () => "light");
 }
 
 /** Owns the document attributes Diako styles from: lang, dir, data-theme, data-panel. Router- and framework-agnostic. */
@@ -59,10 +57,11 @@ export function DiakoProvider({ theme = "light", dir, locale = "en", panel, chil
     const html = document.documentElement;
     html.lang = locale;
     html.dir = resolvedDir;
-    html.dataset.theme = resolvedTheme;
+    // Asked again here: while server HTML is taken over, resolvedTheme is still the server's guess.
+    html.dataset.theme = theme === "system" ? preferredTheme() : theme;
     if (panel) html.dataset.panel = panel;
     else delete html.dataset.panel;
-  }, [locale, resolvedDir, resolvedTheme, panel]);
+  }, [locale, resolvedDir, theme, systemTheme, panel]);
 
   const value = useMemo(
     () => ({ theme: resolvedTheme, dir: resolvedDir, locale }),

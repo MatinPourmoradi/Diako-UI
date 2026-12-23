@@ -1,6 +1,7 @@
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import { useEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface TooltipProps {
   content: ReactNode;
@@ -71,6 +72,7 @@ export function Tooltip({
   onOpenChange: onOpenChangeProp,
   children,
 }: TooltipProps) {
+  const container = useOverlayContainer();
   const [openState, setOpenState] = useState(false);
   const open = openProp ?? openState;
   const setOpen = (next: boolean) => {
@@ -94,7 +96,7 @@ export function Tooltip({
   return (
     <BaseTooltip.Root open={open && !disabled} onOpenChange={onOpenChange} disabled={disabled}>
       <BaseTooltip.Trigger delay={0} closeDelay={closeDelay} render={children} />
-      <BaseTooltip.Portal>
+      <BaseTooltip.Portal container={container}>
         <BaseTooltip.Positioner
           side={SIDE[side]}
           align={align}

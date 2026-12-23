@@ -3,6 +3,7 @@ import { useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { useDirection } from "../../lib/diako-provider.tsx";
 import { OverlayHeader, backdropClass, footerClass, surfaceClass } from "./overlay.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface DrawerProps {
   open: boolean;
@@ -87,6 +88,7 @@ export function Drawer({
   backdrop = "opaque",
   dismissable = true,
 }: DrawerProps) {
+  const container = useOverlayContainer();
   const dir = useDirection();
   // Follow `side` only while open: callers often reset it on close, which would move the exit animation.
   const [shown, setShown] = useState(side);
@@ -103,12 +105,13 @@ export function Drawer({
 
   return (
     <BaseDrawer.Root
+      modal={!container}
       open={open}
       onOpenChange={(next) => onOpenChange(next)}
       swipeDirection={swipe}
       disablePointerDismissal={!dismissable}
     >
-      <BaseDrawer.Portal>
+      <BaseDrawer.Portal container={container}>
         <BaseDrawer.Backdrop className={cn(backdropClass, BACKDROP[backdrop])} />
         <BaseDrawer.Viewport
           className={cn("pointer-events-none fixed inset-0 z-(--z-modal) flex sm:p-(--gap-bento)", viewport)}

@@ -11,6 +11,7 @@ const doc: ComponentDoc = {
       description:
         "Switch the page to FA: Persian digits, Jalali day and month. The full date is the accessible name.",
       Component: Calendars,
+      fresh: true,
       code: calendarsCode,
     },
     {

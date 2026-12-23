@@ -152,7 +152,7 @@ function ProductList() {
         }
       />
       <div className="grid gap-(--gap-bento) lg:grid-cols-[14rem_1fr]">
-        <Card padding="compact" className="self-start max-lg:hidden">
+        <Card padding="compact" className="self-start max-lg:hidden [--radius-item:0.5rem]">
           <TreeView
             aria-label="Categories"
             nodes={TREE}

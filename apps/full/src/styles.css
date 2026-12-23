@@ -1,3 +1,433 @@
 @import "diakokit/globals.css";
 @import "diakokit/themes/customer.css";
 @import "./styles/code.css";
+
+:root {
+  /* Where sticky rails rest: under the floating site header. */
+  --site-sticky-top: calc(var(--topnav-height) + 2 * var(--gap-bento));
+  scroll-padding-top: var(--site-sticky-top);
+
+  /* Sample brand colours of the home page's theme studio. */
+  --studio-violet: #6a1ff2;
+  --studio-blue: #1f5fe0;
+  --studio-teal: #0f766e;
+  --studio-orange: #c2410c;
+  --studio-rose: #c8175d;
+}
+
+/* ── Soft edges ──────────────────────────────────────────────────────────── */
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/*
+ * Over the page and under everything that floats (veils.tsx). The stops follow an ease curve: a plain
+ * two-colour gradient shows a line where it begins.
+ */
+.veil {
+  --veil: var(--bg-canvas);
+  --veil-stops:
+    var(--veil) 0%, color-mix(in oklab, var(--veil) 92%, transparent) 22%,
+    color-mix(in oklab, var(--veil) 72%, transparent) 42%,
+    color-mix(in oklab, var(--veil) 42%, transparent) 62%,
+    color-mix(in oklab, var(--veil) 16%, transparent) 82%, transparent 100%;
+
+  position: fixed;
+  inset-inline: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* The page is gone by the lower edge of the site header, where it would show a straight cut, and clear just under it. */
+.veil-top {
+  --clear: 52px;
+
+  top: 0;
+  height: calc(var(--site-sticky-top) + 28px);
+  background:
+    linear-gradient(var(--veil), var(--veil)) 0 0 / 100% calc(100% - var(--clear)) no-repeat,
+    linear-gradient(to bottom, var(--veil-stops)) 0 100% / 100% var(--clear) no-repeat;
+}
+
+.veil-bottom {
+  bottom: 0;
+  height: 56px;
+  background: linear-gradient(to top, var(--veil-stops));
+}
+
+/* A list or table that scrolls in its own box fades where more of it is hidden, and only there. */
+.soft-y,
+.soft-x {
+  --fade: 40px;
+
+  mask-image: linear-gradient(
+    var(--soft-to),
+    transparent,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent
+  );
+}
+
+/* A mask would hide the focus ring too. */
+.soft-y:focus-visible,
+.soft-x:focus-visible {
+  mask-image: none;
+}
+
+.soft-y {
+  --soft-to: to bottom;
+
+  scroll-padding-block: var(--fade);
+}
+
+.soft-x {
+  --soft-to: var(--line-to, to right);
+}
+
+/* Not :dir(): the build turns it into a list of languages, and code reads left to right in all of them. */
+[dir="rtl"] {
+  --line-to: to left;
+}
+
+[dir="ltr"] {
+  --line-to: to right;
+}
+
+@supports (animation-timeline: scroll()) {
+  .soft-y,
+  .soft-x {
+    /* Scrolling sets the pace; without a duration the build writes 0s, which jumps straight to the end. */
+    animation:
+      soft-start 1s linear both,
+      soft-end 1s linear both;
+    animation-timeline: scroll(self y);
+    animation-range:
+      0 48px,
+      calc(100% - 48px) 100%;
+  }
+
+  .soft-x {
+    animation-timeline: scroll(self inline);
+  }
+
+  /* At the very top and the very end there is nothing to cover. */
+  .veil-top {
+    animation: veil-in 1s linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 72px;
+  }
+
+  .veil-bottom {
+    animation: veil-in 1s linear reverse both;
+    animation-timeline: scroll(root);
+    animation-range: calc(100% - 72px) 100%;
+  }
+}
+
+@keyframes soft-start {
+  from {
+    --fade-start: 0px;
+  }
+
+  to {
+    --fade-start: var(--fade);
+  }
+}
+
+@keyframes soft-end {
+  from {
+    --fade-end: var(--fade);
+  }
+
+  to {
+    --fade-end: 0px;
+  }
+}
+
+@keyframes veil-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A tile opens by growing into the stage (home-page.tsx). */
+::view-transition-group(*) {
+  animation-duration: var(--duration-slower);
+  animation-timing-function: var(--ease-expo);
+}
+
+::view-transition-old(stage),
+::view-transition-new(stage) {
+  block-size: 100%;
+  overflow: clip;
+  border-radius: var(--radius-tile);
+  object-fit: cover;
+  object-position: top;
+}
+
+.stage {
+  view-transition-name: stage;
+}
+
+/* Pages melt into each other; without motion they just change. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+/* A new look spreads as a circle (lib/transition.ts draws the clip). */
+[data-wave]::view-transition-old(root),
+[data-wave]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ── Home: the endless bento ─────────────────────────────────────────────── */
+
+/* Where the plane starts, before camera.ts takes over; the same sums as its `resize` on an ordinary screen. */
+.home-plane {
+  --scale: 1;
+
+  left: 0;
+  top: 0;
+  transform: translate(calc(50vw - var(--at-x) * var(--scale)), calc(50dvh - var(--at-y) * var(--scale)))
+    scale(var(--scale));
+  transform-origin: 0 0;
+}
+
+@media (width < 640px) {
+  .home-plane {
+    --scale: 0.5;
+  }
+}
+
+.home-view {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.home-view[data-dragging] {
+  cursor: grabbing;
+}
+
+.home-view [data-direct] {
+  cursor: auto;
+  touch-action: auto;
+}
+
+.bento-tile {
+  transition:
+    opacity var(--duration-slow) var(--ease-standard),
+    scale var(--duration-slower) var(--ease-expo);
+  animation: bento-arrive 900ms var(--ease-expo) backwards;
+}
+
+/* The headline is there from the first frame; the other tiles arrive around it. */
+.bento-tile:has(> * > h1) {
+  animation: none;
+}
+
+/* While one tile plays, the others give it the floor. */
+.bento-tile[data-quiet] {
+  opacity: 0.42;
+  scale: 0.985;
+}
+
+.bento-tile[data-active] {
+  z-index: 1;
+}
+
+.home-view[data-dragging] .bento-tile {
+  scale: 0.97;
+}
+
+.bento-name {
+  opacity: 0;
+  translate: 0 var(--space-3);
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    translate var(--duration-slow) var(--ease-spring);
+}
+
+.bento-tile[data-active] .bento-name,
+.bento-tile:has(> button:focus-visible) .bento-name {
+  opacity: 1;
+  translate: 0;
+}
+
+/* Two copies of a component trade places (living.tsx): the fresh one covers the used one before that goes. */
+.living[data-copy="next"] {
+  z-index: 1;
+  opacity: 0;
+}
+
+.living[data-copy="next"][data-swapping] {
+  opacity: 1;
+  transition: opacity 220ms var(--ease-standard);
+}
+
+.living[data-copy="front"][data-swapping] {
+  opacity: 0;
+  transition: opacity 180ms var(--ease-standard) 220ms;
+}
+
+/* The actor's cursor: placed by actor.ts through `translate`. */
+.bento-cursor {
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.bento-cursor[data-on] {
+  opacity: 1;
+  filter: drop-shadow(0 2px 4px rgb(11 11 13 / 0.3));
+}
+
+.bento-cursor > svg {
+  transform-origin: 15% 10%;
+  transition: scale var(--duration-fast) var(--ease-standard);
+}
+
+.bento-cursor[data-pressed] > svg {
+  scale: 0.78;
+}
+
+.home-dock {
+  animation: dock-arrive 800ms var(--ease-expo) 700ms backwards;
+}
+
+@keyframes bento-arrive {
+  from {
+    opacity: 0;
+    scale: 0.72;
+  }
+}
+
+@keyframes dock-arrive {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-tile,
+  .home-dock {
+    animation: none;
+  }
+
+  .bento-tile,
+  .bento-name,
+  .bento-cursor > svg {
+    transition: none;
+  }
+
+  .home-view .bento-tile {
+    scale: 1;
+  }
+}
+
+/* ── Components: the wall ────────────────────────────────────────────────── */
+
+.wall {
+  transition: height var(--duration-slower) var(--ease-expo);
+}
+
+/* A search moves every tile to its new place at once. */
+/* The plan of arrange.ts, until the wall is measured. `cqw` is the wall's own width. */
+.wall {
+  height: calc(var(--rows) * 192px);
+}
+
+.wall-tile {
+  --column: calc((100cqw + 12px) / var(--columns));
+
+  translate: calc(var(--x) * var(--column)) calc(var(--y) * 192px);
+  width: calc(var(--w) * var(--column) - 12px);
+  height: calc(var(--h) * 192px - 12px);
+  transition:
+    translate 700ms var(--ease-expo),
+    width 700ms var(--ease-expo),
+    height 700ms var(--ease-expo),
+    opacity var(--duration-slow) var(--ease-standard),
+    scale var(--duration-slower) var(--ease-expo);
+}
+
+/* The wall is long: tiles only dim, since shrinking them would redraw their contents on every frame. */
+.wall-tile[data-quiet] {
+  scale: none;
+}
+
+.wall-tile[data-hidden] {
+  opacity: 0;
+  scale: 0.8;
+  visibility: hidden;
+  transition-property: opacity, scale, visibility;
+}
+
+.wall-content {
+  animation: wall-content-in var(--duration-slow) var(--ease-standard);
+}
+
+.wall-name {
+  color: color-mix(in oklab, currentColor 62%, transparent);
+  transition: color var(--duration-base) var(--ease-standard);
+}
+
+.wall-name > svg {
+  opacity: 0;
+  translate: -4px 4px;
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    translate var(--duration-slow) var(--ease-spring);
+}
+
+.wall-tile[data-active] .wall-name,
+.wall-tile:has(> a:focus-visible) .wall-name {
+  color: currentColor;
+}
+
+.wall-tile[data-active] .wall-name > svg,
+.wall-tile:has(> a:focus-visible) .wall-name > svg {
+  opacity: 1;
+  translate: 0;
+}
+
+.map-mark {
+  transition:
+    translate 700ms var(--ease-expo),
+    background-color var(--duration-base) var(--ease-standard);
+}
+
+@keyframes wall-content-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall,
+  .wall-tile,
+  .wall-name,
+  .wall-name > svg,
+  .map-mark {
+    transition: none;
+  }
+
+  .wall-content {
+    animation: none;
+  }
+}

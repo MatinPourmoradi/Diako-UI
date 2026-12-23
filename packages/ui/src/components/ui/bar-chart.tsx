@@ -170,7 +170,7 @@ export function BarChart({
       <svg
         width={width}
         height={height}
-        className="block overflow-visible"
+        className="[direction:ltr] [&_text]:[unicode-bidi:plaintext] block overflow-visible"
         onPointerLeave={() => setHover(null)}
       >
         {/* Grid and value labels: recessive. */}

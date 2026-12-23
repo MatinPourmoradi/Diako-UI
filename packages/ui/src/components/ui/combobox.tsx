@@ -7,6 +7,7 @@ import { useInputGroupDescribedBy } from "./input-group.tsx";
 import { CheckIcon, listItemClass, listPopupClass } from "./select.tsx";
 import { Spinner } from "./spinner.tsx";
 import { CloseIcon } from "./status-icons.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface ComboboxOption<T extends string = string> {
   value: T;
@@ -117,6 +118,7 @@ export function Combobox<T extends string = string>({
   loadingLabel = "Loading…",
   className,
 }: ComboboxProps<T>) {
+  const container = useOverlayContainer();
   const field = useFormField();
   const describedBy = useInputGroupDescribedBy();
   const [query, setQuery] = useState("");
@@ -186,7 +188,7 @@ export function Combobox<T extends string = string>({
           </BaseCombobox.Clear>
         )}
       </BaseCombobox.InputGroup>
-      <BaseCombobox.Portal>
+      <BaseCombobox.Portal container={container}>
         <BaseCombobox.Positioner sideOffset={4} align="start" className="z-(--z-dropdown) outline-none">
           <BaseCombobox.Popup className={cn(listPopupClass, "empty:hidden")}>
             <BaseCombobox.Status className="sr-only">{loading ? loadingLabel : null}</BaseCombobox.Status>

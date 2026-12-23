@@ -25,7 +25,7 @@ export function ChoiceCard({
   return (
     <label
       className={cn(
-        "relative flex cursor-pointer items-start gap-3 rounded-card border border-default bg-card p-(--pad-card-compact)",
+        "relative flex cursor-pointer items-start gap-3 nests rounded-card border border-default bg-card p-(--pad-card-compact) [--corner:var(--radius-card)] [--inset:var(--pad-card-compact)]",
         "transition-[border-color,box-shadow] duration-(--duration-fast) hover:border-strong",
         "has-checked:border-selected has-checked:shadow-[inset_0_0_0_1px_var(--selected-bg)]",
         "has-focus-visible:shadow-focus has-checked:has-focus-visible:shadow-focus",

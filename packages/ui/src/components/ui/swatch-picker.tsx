@@ -55,7 +55,7 @@ export function SwatchPicker({
             "has-checked:shadow-[0_0_0_2px_var(--bg-surface),0_0_0_4px_var(--text-primary)]",
             "has-focus-visible:shadow-focus has-checked:has-focus-visible:shadow-focus",
             "has-disabled:cursor-not-allowed has-disabled:opacity-(--opacity-disabled) has-disabled:active:scale-100",
-            option.light ? "text-[#0b0b0d]" : "text-white",
+            option.light ? "text-[#0b0b0d]" : "text-[#fff]",
           )}
         >
           <input

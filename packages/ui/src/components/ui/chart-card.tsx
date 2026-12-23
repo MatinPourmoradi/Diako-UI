@@ -253,7 +253,7 @@ export function ChartCard({
       <svg
         width={width}
         height={height}
-        className="block touch-pan-y overflow-visible"
+        className="[direction:ltr] [&_text]:[unicode-bidi:plaintext] block touch-pan-y overflow-visible"
         onPointerMove={(event) => onMove(event.clientX)}
         onPointerDown={(event) => onMove(event.clientX)}
         onPointerLeave={() => setHover(null)}

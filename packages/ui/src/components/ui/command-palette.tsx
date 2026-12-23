@@ -6,6 +6,7 @@ import { matchesShortcut } from "../../lib/shortcut.ts";
 import { fieldBox } from "./field-box.ts";
 import { Kbd } from "./kbd.tsx";
 import { backdropClass, surfaceClass } from "./overlay.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface CommandItem {
   id: string;
@@ -90,6 +91,7 @@ export function CommandPalette({
   emptyText = (query) => `No results for “${query}”`,
   hints = { navigate: "Navigate", select: "Open", close: "Close" },
 }: CommandPaletteProps) {
+  const container = useOverlayContainer();
   const [query, setQuery] = useState("");
   // Every opening starts with an empty search, however the last one ended (Escape, the hotkey or a choice).
   const [wasOpen, setWasOpen] = useState(open);
@@ -135,8 +137,8 @@ export function CommandPalette({
   };
 
   return (
-    <Dialog.Root open={open} onOpenChange={(next) => onOpenChange(next)}>
-      <Dialog.Portal>
+    <Dialog.Root modal={!container} open={open} onOpenChange={(next) => onOpenChange(next)}>
+      <Dialog.Portal container={container}>
         <Dialog.Backdrop className={backdropClass} />
         <Dialog.Viewport className="fixed inset-0 z-(--z-modal) flex justify-center px-4 pt-[12vh] pb-4">
           <Dialog.Popup

@@ -1,11 +1,15 @@
 import type { ComponentType } from "react";
 
-/** One component of the spec, generated from diako-ui/ (see scripts/build-docs-data.ts). */
-export interface CatalogEntry {
+/** What lists and search know about a component. */
+export interface CatalogItem {
   name: string;
   slug: string;
   group: string;
   summary: string;
+}
+
+/** One component of the spec, generated from diako-ui/ (see scripts/build-docs-data.ts). */
+export interface CatalogEntry extends CatalogItem {
   /** README sections keyed by label: "When to use", "Anatomy", "States", "Tokens", "Accessibility", "Don't" … */
   sections: Record<string, string>;
   /** Exported React names (components and hooks) that make up this component. */
@@ -32,6 +36,8 @@ export interface DocExample {
   description?: string;
   Component: ComponentType;
   code: string;
+  /** Shows today's date or random numbers, which the ready-made page cannot know: drawn once the page runs. */
+  fresh?: boolean;
 }
 
 /** Hand-written part of a component page: `src/docs/components/<slug>/doc.ts`. Everything else comes from the spec. */

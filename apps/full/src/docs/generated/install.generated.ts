@@ -6463,6 +6463,7 @@ export const coreFiles: string[] = [
   "lib/format.ts",
   "lib/merge-refs.ts",
   "lib/motion.ts",
+  "lib/overlay-container.tsx",
   "lib/shortcut.ts",
   "lib/tokens.generated.ts",
   "styles/globals.css",

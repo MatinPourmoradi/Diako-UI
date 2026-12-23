@@ -52,7 +52,7 @@ export function SegmentedControl<T extends string = string>({
       disabled={disabled}
       className={cn(
         "inline-flex w-fit gap-0.5 rounded-control",
-        !plain && "bg-sunken p-1",
+        !plain && "rounded-[calc(var(--radius-control)+0.25rem)] bg-sunken p-1",
         fullWidth && "flex w-full",
         CHOICE_TONE[tone],
         className,

@@ -2,6 +2,7 @@ import { PreviewCard } from "@base-ui/react/preview-card";
 import type { ReactElement, ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { popoverSurfaceClass } from "./popover.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface HoverCardProps {
   /** A link to the person or record; the card only previews what that page shows. */
@@ -36,10 +37,11 @@ export function HoverCard({
   children,
   className,
 }: HoverCardProps) {
+  const container = useOverlayContainer();
   return (
     <PreviewCard.Root>
       <PreviewCard.Trigger delay={openDelay} closeDelay={closeDelay} render={trigger} />
-      <PreviewCard.Portal>
+      <PreviewCard.Portal container={container}>
         <PreviewCard.Positioner side={side} sideOffset={8} collisionPadding={16} className="z-(--z-dropdown)">
           <PreviewCard.Popup className={cn(popoverSurfaceClass, motion, className)}>
             {children}

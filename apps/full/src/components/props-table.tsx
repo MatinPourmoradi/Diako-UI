@@ -1,10 +1,6 @@
-import { api } from "../docs/generated/props.generated.ts";
 import type { ApiEntry } from "../docs/types.ts";
 import { CodeBlock } from "./code-block.tsx";
 import { inlineCodeClass } from "./inline-markdown.tsx";
-
-/** A component's props come from `<Name>Props`; hooks and helpers from their own declaration. */
-const findApi = (name: string): ApiEntry | undefined => api[`${name}Props`] ?? api[name];
 
 const cell = "px-(--pad-cell-x) py-3 align-top";
 
@@ -23,7 +19,7 @@ function InterfaceTable({ entry }: { entry: Extract<ApiEntry, { kind: "interface
         </p>
       )}
       {entry.members.length > 0 && (
-        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`${entry.name} table`}>
+        <div className="soft-x overflow-x-auto" tabIndex={0} role="region" aria-label={`${entry.name} table`}>
           <table className="w-full min-w-xl border-collapse text-start text-body-sm">
             <thead className="text-table-header text-table-header-ink">
               <tr className="border-b border-subtle">
@@ -65,11 +61,10 @@ function InterfaceTable({ entry }: { entry: Extract<ApiEntry, { kind: "interface
 }
 
 /** Props tables generated from diako-ui/index.d.ts, one per exported name of the component. */
-export function PropsTable({ names }: { names: string[] }) {
+export function PropsTable({ props }: { props: { name: string; api?: ApiEntry }[] }) {
   return (
     <div className="flex flex-col gap-(--gap-section)">
-      {names.map((name) => {
-        const entry = findApi(name);
+      {props.map(({ name, api: entry }) => {
         return (
           <div key={name} className="flex flex-col gap-3">
             <h3 className="font-mono text-h4 text-primary" dir="ltr">

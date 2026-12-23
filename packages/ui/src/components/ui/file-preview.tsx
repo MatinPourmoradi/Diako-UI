@@ -107,7 +107,7 @@ export function FileThumb({ name, type, src, size = "md", className }: FileThumb
     return (
       <span aria-hidden className={cn(box, "bg-inverse")}>
         <video src={`${src}#t=0.1`} muted preload="metadata" className="size-full object-cover" />
-        <span className="absolute inline-grid size-5 place-items-center rounded-full bg-black/55 text-white">
+        <span className="absolute inline-grid size-5 place-items-center rounded-full bg-[#000]/55 text-[#fff]">
           <PlayIcon />
         </span>
       </span>

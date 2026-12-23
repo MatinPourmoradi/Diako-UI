@@ -17,6 +17,7 @@ The package: `DESIGN.md` (this file: the rules), `IMPLEMENTATION.md` (how to bui
 - **Tokens only.** No raw hex, px radius, shadow or duration in component code. Components read role and component tokens (`radius-control`, `button-primary-bg`, `field-border`, `selected-bg`) wherever one exists, and semantic tokens (`text-muted`, `border-subtle`, `brand`) only where none does. Primitives (`neutral-*`, `violet-*`, …) are never used directly.
 - **Four tiers.** primitive (`neutral-*`, `violet-*`, `lime-*`, `red-*`, `amber-*`, `blue-*`) → semantic (`bg-surface`, `text-muted`, `brand`) → role (`radius-control`, `pad-card`, `shadow-popover`) → component (`button-primary-bg`, `field-border`, `selected-bg`, `sidebar-*`, `chart-*`). Components read role and component tokens through private `--_*` variables; variants only re-point those. To re-skin a panel, change tokens, never component code (see Customizing).
 - **Soft shapes, few lines.** Controls are pills (`radius-control`, `radius-field`), containers have large soft corners (`radius-card`, `radius-tile`, `radius-overlay`), and separation comes from the `gap-bento` gap between surfaces or a 1px `border-subtle` line, not from boxes. Shadows are for things that float.
+- **Concentric corners.** Where one rounded shape sits in the corner of another, `outer radius = inner radius + the gap between them`; otherwise the band between the two curves gets thicker or thinner in the corner. A box in a Tile (28px round, 20px padding) is 8px round; a SegmentedControl is 4px rounder than its items. Surfaces do this for their content: `nests` with `--corner` and `--inset` in `globals.css` sets the `radius-card` and `rounded-box` that boxes inside read. Never give a nested box a radius by eye. Content further in than the corner reaches keeps at least `radius-sm`; pills and circles that stand free of the corner stay round.
 - **Direction is layout, not a theme.** Write logical CSS once; `dir` on `<html>` does the rest.
 
 ## Signature
@@ -90,8 +91,8 @@ Every corner comes from a role token, so a panel theme can square or soften the 
 | `radius-avatar` | pill | Avatar |
 | `radius-item` | 10px | Menu item, tree row, table and list row hover band |
 | `radius-tooltip` | 10px | Tooltip |
-| `radius-popover` | 16px | DropdownMenu, Select list, Popover, HoverCard, Coachmark, NotificationPanel, DatePicker, chart tooltip, Alert, inset Banner, KanbanCard, file row |
-| `radius-card` | 24px | Card, ChoiceCard, CodeBlock, card List, card Accordion, Comment composer, Sidebar user footer, Kanban column |
+| `radius-popover` | 16px | DropdownMenu, Select list, Popover, HoverCard, Coachmark, NotificationPanel, DatePicker, chart tooltip, Alert, inset Banner, KanbanCard |
+| `radius-card` | 24px | Card, ChoiceCard, CodeBlock, card List, card Accordion, Comment composer, file row, Sidebar user footer, Kanban column |
 | `radius-tile` | 28px | Tile, BentoGrid tiles, Topbar, PageHeader, HeroBand, table card |
 | `radius-tile-inner` | 20px | the inner corners of a SplitTile |
 | `radius-overlay` | 28px | Modal, ConfirmDialog, Drawer (all corners; it floats `gap-bento` from the edge), BottomSheet top corners, CommandPalette, AuthCard, inset shell panel |
@@ -3369,7 +3370,7 @@ A brief ink pill that confirms an action from the bottom inline-end corner and l
 
 **Don't.** No toasts for validation errors. No more than one action.
 
-**React API.** `Toast`, `useToast` — props in `index.d.ts`. The consumer provides content (labels, icons, data) and handlers; the component owns layout, states and tokens. Markup and class names in `preview.html` are the reference to port.
+**React API.** `ToastRegion`, `useToast` — props in `index.d.ts`. The consumer provides content (labels, icons, data) and handlers; the component owns layout, states and tokens. Markup and class names in `preview.html` are the reference to port.
 
 Reference markup: `components/Toast/preview.html`
 

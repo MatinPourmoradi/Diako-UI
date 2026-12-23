@@ -31,6 +31,7 @@ const doc: ComponentDoc = {
       description:
         "min and max bound the calendar; disabledDates blocks single days (here weekends). Typed dates outside are rejected.",
       Component: Limits,
+      fresh: true,
       code: limitsCode,
     },
     {

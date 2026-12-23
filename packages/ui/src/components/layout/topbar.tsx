@@ -83,7 +83,7 @@ export function ContextSwitcher({ icon, label, className, ...props }: ContextSwi
       {icon && (
         <span
           aria-hidden
-          className="grid size-8 place-items-center rounded-control bg-sunken [&_svg]:size-(--icon-sm)"
+          className="grid size-8 place-items-center rounded-[max(0px,calc(var(--radius-control)-0.25rem))] bg-sunken [&_svg]:size-(--icon-sm)"
         >
           {icon}
         </span>

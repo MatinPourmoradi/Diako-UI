@@ -1,6 +1,9 @@
 import { Anchor, type AnchorItem } from "diakokit";
 import { ChevronDown } from "lucide-react";
-import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
+import { useCallback, useId, useState, type ReactNode } from "react";
+
+/** A section counts as current once it nears the floating header (px). */
+const ANCHOR_OFFSET = 140;
 
 /** Reads the page's DocSections, in document order, as Anchor items. */
 function readSections(content: HTMLElement): AnchorItem[] {
@@ -8,22 +11,6 @@ function readSections(content: HTMLElement): AnchorItem[] {
     id: section.id,
     label: section.dataset.docSection ?? section.id,
   }));
-}
-
-/** On a new page: jump to the section named in the URL hash, otherwise start at the top. */
-function useInitialScroll() {
-  useEffect(() => {
-    const hash = window.location.hash.slice(1);
-    let id = hash;
-    try {
-      id = decodeURIComponent(hash);
-    } catch {
-      // A malformed hash (a stray %) is used as it is.
-    }
-    const target = id ? document.getElementById(id) : null;
-    if (target) target.scrollIntoView({ block: "start" });
-    else window.scrollTo({ top: 0 });
-  }, []);
 }
 
 /** Below xl: the same Anchor in a collapsible tile above the content. */
@@ -47,7 +34,7 @@ function CompactAnchor({ items }: { items: AnchorItem[] }) {
       </button>
       {open && (
         <div id={panelId} className="px-(--pad-tile) pb-(--pad-tile)">
-          <Anchor items={items} title="Sections" onNavigate={() => setOpen(false)} />
+          <Anchor items={items} title="Sections" offset={ANCHOR_OFFSET} onNavigate={() => setOpen(false)} />
         </div>
       )}
     </div>
@@ -63,7 +50,6 @@ export function DocPage({ header, children }: { header: ReactNode; children: Rea
   const collectSections = useCallback((content: HTMLDivElement | null) => {
     if (content) setSections(readSections(content));
   }, []);
-  useInitialScroll();
 
   const showAnchor = sections.length > 2;
   return (
@@ -75,8 +61,10 @@ export function DocPage({ header, children }: { header: ReactNode; children: Rea
           {children}
         </div>
         {showAnchor && (
-          <aside className="hidden rounded-tile bg-tile-quiet p-(--pad-tile) xl:sticky xl:top-(--gap-bento) xl:block xl:max-h-[calc(100dvh-2*var(--gap-bento))] xl:overflow-y-auto">
-            <Anchor items={sections} />
+          <aside className="hidden rounded-tile bg-tile-quiet py-3 ps-(--pad-tile) pe-2 xl:sticky xl:top-(--site-sticky-top) xl:z-3 xl:flex xl:max-h-[calc(100dvh-var(--site-sticky-top)-var(--gap-bento))]">
+            <div className="soft-y min-h-0 w-full overflow-y-auto py-2">
+              <Anchor items={sections} offset={ANCHOR_OFFSET} />
+            </div>
           </aside>
         )}
       </div>

@@ -13,6 +13,7 @@ const doc: ComponentDoc = {
       description:
         "A preset applies at once and is marked when it matches the value. Only a complete range is emitted.",
       Component: Report,
+      fresh: true,
       code: reportCode,
     },
     { title: "Jalali", Component: Jalali, code: jalaliCode },

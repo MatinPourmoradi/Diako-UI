@@ -4,6 +4,7 @@ import { cn } from "../../lib/cn.ts";
 import { fieldBox, type FieldBoxVariants } from "./field-box.ts";
 import { useFormField } from "./form-field.tsx";
 import { useInputGroupDescribedBy } from "./input-group.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface SelectOption<T extends string = string> {
   value: T;
@@ -154,6 +155,7 @@ export function Select<T extends string = string>({
   "aria-label": ariaLabel,
   ...props
 }: SelectProps<T>) {
+  const container = useOverlayContainer();
   const field = useFormField();
   const describedBy = useInputGroupDescribedBy();
   const labelOf = (item: T) => options.find((option) => option.value === item);
@@ -207,7 +209,7 @@ export function Select<T extends string = string>({
           <ChevronIcon />
         </BaseSelect.Icon>
       </BaseSelect.Trigger>
-      <BaseSelect.Portal>
+      <BaseSelect.Portal container={container}>
         <BaseSelect.Positioner
           alignItemWithTrigger={false}
           sideOffset={4}
@@ -240,6 +242,7 @@ export function Select<T extends string = string>({
   return multiple ? (
     <BaseSelect.Root<T, true>
       {...props}
+      modal={!container}
       multiple
       items={options}
       value={values}
@@ -252,6 +255,7 @@ export function Select<T extends string = string>({
   ) : (
     <BaseSelect.Root<T>
       {...props}
+      modal={!container}
       items={options}
       value={value}
       defaultValue={defaultValue}

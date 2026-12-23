@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode, type RefObject } from "react";
 import { cn } from "../../lib/cn.ts";
 import { popoverSurfaceClass } from "./popover.tsx";
 import { popupMotion } from "./select.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface CoachmarkProps {
   /** The feature it points at; it gets a focus ring and is scrolled into view. */
@@ -31,14 +32,17 @@ const defaultProgress = (current: number, count: number) => `Step ${current} of 
 
 /** Rings the target (globals.css: [data-hl-coach-target]) and scrolls it into view while shown. */
 function useTargetRing(target: RefObject<HTMLElement | null>, open: boolean) {
+  const contained = useOverlayContainer() !== undefined;
   useEffect(() => {
     const element = target.current;
     if (!open || !element) return;
     element.setAttribute("data-hl-coach-target", "");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    element.scrollIntoView({ block: "center", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
+    // Inside an OverlayContainer the page is not the tour's to move.
+    if (!contained)
+      element.scrollIntoView({ block: "center", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
     return () => element.removeAttribute("data-hl-coach-target");
-  }, [target, open]);
+  }, [target, open, contained]);
 }
 
 /**
@@ -58,6 +62,7 @@ export function Coachmark({
   side = "bottom",
   open = true,
 }: CoachmarkProps) {
+  const container = useOverlayContainer();
   useTargetRing(target, open);
   const progress = step && progressLabel(step.index + 1, step.count);
 
@@ -68,7 +73,7 @@ export function Coachmark({
         if (!next && details.reason === "escape-key") onSkip?.();
       }}
     >
-      <BasePopover.Portal>
+      <BasePopover.Portal container={container}>
         <BasePopover.Positioner
           anchor={target}
           side={SIDE[side]}

@@ -1,9 +1,10 @@
+import { use } from "react";
 import { extensions } from "./extensions.ts";
-import { catalog as specCatalog } from "./generated/catalog.generated.ts";
-import type { CatalogEntry, ComponentDoc } from "./types.ts";
+import { catalogIndex } from "./generated/index.generated.ts";
+import type { CatalogItem, ComponentDoc } from "./types.ts";
 
 /** Spec components, then library-only extensions (each lands at the end of its group). */
-const catalog = [...specCatalog, ...extensions];
+export const catalogItems: CatalogItem[] = [...catalogIndex, ...extensions];
 
 type DocModule = { default: ComponentDoc };
 
@@ -13,16 +14,28 @@ const docLoaders = import.meta.glob<DocModule>("./components/*/doc.ts");
 const slugFromPath = (path: string) => path.split("/").at(-2) ?? "";
 const loaderBySlug = new Map(Object.entries(docLoaders).map(([path, load]) => [slugFromPath(path), load]));
 
-export const isImplemented = (slug: string) => loaderBySlug.has(slug);
+export const findItem = (slug: string) => catalogItems.find((item) => item.slug === slug);
 
-export const findEntry = (slug: string): CatalogEntry | undefined =>
-  catalog.find((entry) => entry.slug === slug);
+const requests = new Map<string, Promise<ComponentDoc | undefined>>();
+const loaded = new Map<string, ComponentDoc | undefined>();
 
-export async function loadDoc(slug: string): Promise<ComponentDoc | undefined> {
-  return (await loaderBySlug.get(slug)?.())?.default;
+/** One promise per slug, so `use()` gets a stable promise across renders. */
+export function loadDoc(slug: string): Promise<ComponentDoc | undefined> {
+  let request = requests.get(slug);
+  if (!request) {
+    request = (loaderBySlug.get(slug)?.() ?? Promise.resolve(undefined)).then((module) => {
+      loaded.set(slug, module?.default);
+      return module?.default;
+    });
+    requests.set(slug, request);
+  }
+  return request;
 }
 
+/** The hand-written part of a page; suspends until it is there. */
+export const useDoc = (slug: string) => (loaded.has(slug) ? loaded.get(slug) : use(loadDoc(slug)));
+
 /** Components grouped in spec order: [["Signature", [...]], ["Layout", [...]], …]. */
-export const catalogGroups: [group: string, entries: CatalogEntry[]][] = [
-  ...Map.groupBy(catalog, (entry) => entry.group),
+export const catalogGroups: [group: string, items: CatalogItem[]][] = [
+  ...Map.groupBy(catalogItems, (item) => item.group),
 ];
