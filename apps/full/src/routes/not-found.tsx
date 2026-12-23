@@ -1,3 +1,5 @@
-export const meta = () => [{ title: "Page not found | Diako UI" }, { name: "robots", content: "noindex" }];
+import { ProblemPage } from "../pages/problem-page.tsx";
 
-export { NotFoundPage as default } from "../pages/not-found-page.tsx";
+export default function NotFound() {
+  return <ProblemPage problem="missing" />;
+}

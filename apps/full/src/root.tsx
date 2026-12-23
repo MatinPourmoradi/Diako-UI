@@ -9,19 +9,23 @@ import regular from "@fontsource/urbanist/files/urbanist-latin-400-normal.woff2?
 import medium from "@fontsource/urbanist/files/urbanist-latin-500-normal.woff2?url";
 
 import { DiakoProvider, ToastRegion } from "diakokit";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
-  isRouteErrorResponse,
   Links,
   Meta,
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
   useRouteError,
+  type Blocker,
 } from "react-router";
 import { usePreferences, type SiteContext } from "./hooks/use-preferences.ts";
-import { NotFoundPage } from "./pages/not-found-page.tsx";
-import { SITE_NAME } from "./site.ts";
+import { OfflineGuard } from "./layout/offline-guard.tsx";
+import { SiteControls } from "./layout/site-controls.tsx";
+import { SiteLayout } from "./layout/site-layout.tsx";
+import { problemOf } from "./lib/problem.ts";
+import { ProblemPage } from "./pages/problem-page.tsx";
 
 /** Applies saved preferences before first paint, so the page never flashes the wrong theme or direction. */
 const PRE_PAINT = `try {
@@ -58,31 +62,61 @@ export function Layout({ children }: { children: ReactNode }) {
   );
 }
 
-export default function Root() {
+/** What the whole site stands in: the visitor's theme, language and look. */
+function Site({ children }: { children: (context: SiteContext) => ReactNode }) {
   const [preferences, update] = usePreferences();
   const panel = preferences.panel === "default" ? undefined : preferences.panel;
   return (
     <DiakoProvider theme={preferences.theme} locale={preferences.locale} panel={panel}>
-      <ToastRegion>
-        <Outlet context={{ preferences, update } satisfies SiteContext} />
-      </ToastRegion>
+      <ToastRegion>{children({ preferences, update })}</ToastRegion>
     </DiakoProvider>
   );
 }
 
-/** Only an address the site was not built for ends up here, unless something is broken. */
-export function ErrorBoundary() {
-  const error = useRouteError();
-  if (!isRouteErrorResponse(error) || error.status !== 404) throw error;
+export default function Root() {
+  const [visit, setVisit] = useState<Blocker>();
   return (
-    <main className="mx-auto max-w-(--content-max) p-(--gap-bento)">
-      <title>{`Page not found | ${SITE_NAME}`}</title>
-      <NotFoundPage />
-    </main>
+    <Site>
+      {(context) => (
+        <>
+          <OfflineGuard onChange={setVisit} />
+          {visit?.state === "blocked" ? (
+            <SiteLayout controls={<SiteControls {...context} />}>
+              <ProblemPage problem="offline" open={visit.proceed} back={visit.reset} />
+            </SiteLayout>
+          ) : (
+            <Outlet context={context} />
+          )}
+        </>
+      )}
+    </Site>
   );
 }
 
-/** Shown while an unknown address is looked at (the host's 404 page). */
+/** A page outside the docs failed, or the frame around them did. */
+export function ErrorBoundary() {
+  const error = useRouteError();
+  const { pathname } = useLocation();
+  return (
+    <Site>
+      {(context) => (
+        <SiteLayout controls={<SiteControls {...context} />}>
+          <ProblemPage problem={problemOf(error, pathname)} error={error} />
+        </SiteLayout>
+      )}
+    </Site>
+  );
+}
+
+/** The host's 404 page: only an address without a page of its own is answered with it. */
 export function HydrateFallback() {
-  return null;
+  return (
+    <Site>
+      {(context) => (
+        <SiteLayout controls={<SiteControls {...context} />}>
+          <ProblemPage problem="missing" />
+        </SiteLayout>
+      )}
+    </Site>
+  );
 }
