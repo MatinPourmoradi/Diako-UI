@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import { Outlet, useOutletContext } from "react-router";
+import { Veils } from "../components/veils.tsx";
 import { SiteHeader } from "./site-header.tsx";
 
 export function PageFallback() {
@@ -12,6 +13,7 @@ export function SiteLayout({ controls }: { controls: ReactNode }) {
   return (
     <div className="mx-auto flex max-w-(--content-max) flex-col gap-(--gap-bento) p-(--gap-bento)">
       <SiteHeader controls={controls} />
+      <Veils />
       <Suspense fallback={<PageFallback />}>
         <Outlet context={context} />
       </Suspense>

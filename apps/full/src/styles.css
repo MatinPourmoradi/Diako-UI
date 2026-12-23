@@ -70,7 +70,7 @@
   --fade: 40px;
 
   mask-image: linear-gradient(
-    var(--soft-to, to bottom),
+    var(--soft-to),
     transparent,
     #000 var(--fade-start),
     #000 calc(100% - var(--fade-end)),
@@ -85,23 +85,31 @@
 }
 
 .soft-y {
+  --soft-to: to bottom;
+
   scroll-padding-block: var(--fade);
 }
 
 .soft-x {
-  --soft-to: to right;
+  --soft-to: var(--line-to, to right);
 }
 
-.soft-x:dir(rtl) {
-  --soft-to: to left;
+/* Not :dir(): the build turns it into a list of languages, and code reads left to right in all of them. */
+[dir="rtl"] {
+  --line-to: to left;
+}
+
+[dir="ltr"] {
+  --line-to: to right;
 }
 
 @supports (animation-timeline: scroll()) {
   .soft-y,
   .soft-x {
+    /* Scrolling sets the pace; without a duration the build writes 0s, which jumps straight to the end. */
     animation:
-      soft-start linear both,
-      soft-end linear both;
+      soft-start 1s linear both,
+      soft-end 1s linear both;
     animation-timeline: scroll(self y);
     animation-range:
       0 48px,
@@ -114,13 +122,13 @@
 
   /* At the very top and the very end there is nothing to cover. */
   .veil-top {
-    animation: veil-in linear both;
+    animation: veil-in 1s linear both;
     animation-timeline: scroll(root);
     animation-range: 0 72px;
   }
 
   .veil-bottom {
-    animation: veil-in linear reverse both;
+    animation: veil-in 1s linear reverse both;
     animation-timeline: scroll(root);
     animation-range: calc(100% - 72px) 100%;
   }

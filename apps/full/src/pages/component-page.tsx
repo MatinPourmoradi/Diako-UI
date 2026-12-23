@@ -1,5 +1,4 @@
 import { DocPage } from "../components/doc-page.tsx";
-import { Veils } from "../components/veils.tsx";
 import { SegmentedControl, SlideToggle } from "diakokit";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
@@ -201,90 +200,87 @@ function ComponentDocView({ data }: { data: ComponentData }) {
   const doc = useDoc(entry.slug);
   const { sections } = entry;
   return (
-    <>
-      <Veils />
-      <DocPage
-        header={
-          <PageHeader
-            overline={entry.group}
-            title={entry.name}
-            description={<InlineMarkdown text={entry.summary} />}
-            end={
-              entry.extension && (
-                <span className="inline-flex h-(--badge-height) items-center rounded-badge bg-brand-subtle px-2.5 text-label-sm text-brand-ink">
-                  Diako extension
-                </span>
-              )
-            }
+    <DocPage
+      header={
+        <PageHeader
+          overline={entry.group}
+          title={entry.name}
+          description={<InlineMarkdown text={entry.summary} />}
+          end={
+            entry.extension && (
+              <span className="inline-flex h-(--badge-height) items-center rounded-badge bg-brand-subtle px-2.5 text-label-sm text-brand-ink">
+                Diako extension
+              </span>
+            )
+          }
+        />
+      }
+    >
+      <DocSection id="when-to-use" title="When to use">
+        <SpecText text={sections["When to use"]} />
+      </DocSection>
+
+      {doc ? <ImplementedSections data={data} doc={doc} /> : <SpecOnlyNotice />}
+      {!doc && (
+        <DocSection id="anatomy" title="Anatomy and states">
+          <SpecText text={sections["Anatomy"]} />
+          <SpecText text={sections["Variants and sizes"]} />
+          <SpecText text={sections["States"]} />
+        </DocSection>
+      )}
+
+      <DocSection id="props" title="Props" description="Generated from diako-ui/index.d.ts.">
+        <PropsTable props={props} />
+      </DocSection>
+      <DocSection id="tokens" title="Tokens">
+        <SpecText text={sections["Tokens"]} />
+      </DocSection>
+      <DocSection id="direction" title="Direction (LTR / RTL)">
+        <SpecText text={sections["Direction (LTR / RTL)"]} />
+      </DocSection>
+      {doc?.keyboard && (
+        <DocSection id="keyboard" title="Keyboard">
+          <dl className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-[max-content_1fr]">
+            {doc.keyboard.map(({ keys, action }) => (
+              <div key={keys} className="contents">
+                <dt>
+                  <kbd className={inlineCodeClass} dir="ltr">
+                    {keys}
+                  </kbd>
+                </dt>
+                <dd className="text-body text-secondary">{action}</dd>
+              </div>
+            ))}
+          </dl>
+        </DocSection>
+      )}
+      {doc?.responsive && (
+        <DocSection id="responsive" title="Responsive">
+          <List items={doc.responsive} />
+        </DocSection>
+      )}
+      <DocSection id="accessibility" title="Accessibility">
+        <SpecText text={sections["Accessibility"]} />
+      </DocSection>
+      <DocSection id="dont" title="Do and don't">
+        <SpecText text={sections["Don't"]} />
+      </DocSection>
+      {entry.related.length > 0 && (
+        <DocSection id="related" title="Related">
+          <List
+            items={entry.related.map((related) => (
+              <>
+                <Link to={`/components/${related.slug}`} className="font-medium text-link hover:underline">
+                  {related.name}
+                </Link>
+                {" — "}
+                {related.rule}
+              </>
+            ))}
           />
-        }
-      >
-        <DocSection id="when-to-use" title="When to use">
-          <SpecText text={sections["When to use"]} />
         </DocSection>
-
-        {doc ? <ImplementedSections data={data} doc={doc} /> : <SpecOnlyNotice />}
-        {!doc && (
-          <DocSection id="anatomy" title="Anatomy and states">
-            <SpecText text={sections["Anatomy"]} />
-            <SpecText text={sections["Variants and sizes"]} />
-            <SpecText text={sections["States"]} />
-          </DocSection>
-        )}
-
-        <DocSection id="props" title="Props" description="Generated from diako-ui/index.d.ts.">
-          <PropsTable props={props} />
-        </DocSection>
-        <DocSection id="tokens" title="Tokens">
-          <SpecText text={sections["Tokens"]} />
-        </DocSection>
-        <DocSection id="direction" title="Direction (LTR / RTL)">
-          <SpecText text={sections["Direction (LTR / RTL)"]} />
-        </DocSection>
-        {doc?.keyboard && (
-          <DocSection id="keyboard" title="Keyboard">
-            <dl className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-[max-content_1fr]">
-              {doc.keyboard.map(({ keys, action }) => (
-                <div key={keys} className="contents">
-                  <dt>
-                    <kbd className={inlineCodeClass} dir="ltr">
-                      {keys}
-                    </kbd>
-                  </dt>
-                  <dd className="text-body text-secondary">{action}</dd>
-                </div>
-              ))}
-            </dl>
-          </DocSection>
-        )}
-        {doc?.responsive && (
-          <DocSection id="responsive" title="Responsive">
-            <List items={doc.responsive} />
-          </DocSection>
-        )}
-        <DocSection id="accessibility" title="Accessibility">
-          <SpecText text={sections["Accessibility"]} />
-        </DocSection>
-        <DocSection id="dont" title="Do and don't">
-          <SpecText text={sections["Don't"]} />
-        </DocSection>
-        {entry.related.length > 0 && (
-          <DocSection id="related" title="Related">
-            <List
-              items={entry.related.map((related) => (
-                <>
-                  <Link to={`/components/${related.slug}`} className="font-medium text-link hover:underline">
-                    {related.name}
-                  </Link>
-                  {" — "}
-                  {related.rule}
-                </>
-              ))}
-            />
-          </DocSection>
-        )}
-      </DocPage>
-    </>
+      )}
+    </DocPage>
   );
 }
 
