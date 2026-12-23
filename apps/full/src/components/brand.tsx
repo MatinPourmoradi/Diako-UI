@@ -1,10 +1,16 @@
-/** The Diako mark: a lime disc orbiting an ink tile, drawn in tokens so it follows the theme. */
+/** The Diako mark: three bento tiles that make a D, drawn in tokens so it follows the theme. public/favicon.svg repeats it. */
 export function BrandMark({ className = "size-8" }: { className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 32 32" className={className}>
-      <rect width="32" height="32" rx="10" className="fill-inverse" />
-      <path d="M10 9h5.5a7 7 0 0 1 0 14H10z" className="fill-none stroke-(--text-inverse)" strokeWidth="3" />
-      <circle cx="23" cy="9" r="4" className="fill-accent" />
+    <svg aria-hidden viewBox="0 0 64 64" className={className}>
+      <rect x="5" y="6" width="23" height="52" rx="8" className="fill-inverse" />
+      <path
+        d="M38 6h3a18 18 0 0 1 18 18 6 6 0 0 1-6 6H38a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z"
+        className="fill-brand"
+      />
+      <path
+        d="M38 34h15a6 6 0 0 1 6 6 18 18 0 0 1-18 18h-3a6 6 0 0 1-6-6V40a6 6 0 0 1 6-6z"
+        className="fill-accent"
+      />
     </svg>
   );
 }
