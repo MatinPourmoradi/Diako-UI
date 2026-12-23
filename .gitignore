@@ -1,6 +1,8 @@
 node_modules
 dist
+.react-router
 *.local
 .DS_Store
 apps/full/public/r/
 packages/create-diakokit/template
+packages/mcp/data.json

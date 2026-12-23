@@ -88,7 +88,7 @@ export function OnboardingChecklist({
     <section
       aria-label={title}
       className={cn(
-        "grid gap-4 rounded-card border border-subtle bg-surface p-5 transition-opacity duration-(--duration-base) ease-standard",
+        "grid gap-4 nests rounded-card border border-subtle bg-surface p-5 [--corner:var(--radius-card)] [--inset:1.25rem] transition-opacity duration-(--duration-base) ease-standard",
         leaving && "opacity-0",
         className,
       )}
@@ -116,7 +116,7 @@ export function OnboardingChecklist({
             <li
               key={step.id}
               aria-current={isCurrent ? "step" : undefined}
-              className={cn("flex items-start gap-3 rounded-popover px-3 py-2.5", isCurrent && "bg-sunken")}
+              className={cn("flex items-start gap-3 rounded-box px-3 py-2.5", isCurrent && "bg-sunken")}
             >
               <span
                 aria-hidden

@@ -89,7 +89,7 @@ export function AccordionItem({
       disabled={disabled}
       className={cn(
         card
-          ? "rounded-card border border-card-line bg-card px-(--pad-card-compact)"
+          ? "nests rounded-card border border-card-line bg-card px-(--pad-card-compact) [--corner:var(--radius-card)] [--inset:var(--pad-card-compact)]"
           : "border-subtle not-first:border-t",
         className,
       )}

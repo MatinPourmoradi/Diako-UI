@@ -6,6 +6,9 @@
     "packages/*",
     "apps/*"
   ],
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "tokens": "node scripts/build-tokens.ts",
     "docs-data": "node scripts/build-docs-data.ts",

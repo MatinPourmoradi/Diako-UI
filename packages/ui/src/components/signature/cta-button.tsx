@@ -65,7 +65,7 @@ export function CtaButton({
             <span
               aria-hidden
               className={cn(
-                "inline-grid size-(--cta-disc-size) shrink-0 place-items-center rounded-full",
+                "inline-grid size-(--cta-disc-size) shrink-0 place-items-center rounded-[max(0px,calc(var(--radius-control)-0.375rem))]",
                 "bg-(--cta-disc) text-(--cta-arrow) transition-[translate] duration-(--duration-base) ease-expo",
                 "group-hover/cta:translate-x-[calc(var(--travel-sm)*var(--hl-dir))]",
               )}

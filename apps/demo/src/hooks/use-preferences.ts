@@ -12,7 +12,10 @@ const DEFAULTS: Preferences = { theme: "system", locale: "en" };
 
 function load(): Preferences {
   try {
-    return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}") };
+    const saved = { ...DEFAULTS, ...JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}") };
+    // The docs site opens the demo in the look the visitor already has there.
+    const asked = new URLSearchParams(location.search).get("theme");
+    return asked === "light" || asked === "dark" ? { ...saved, theme: asked } : saved;
   } catch {
     return DEFAULTS;
   }

@@ -14,6 +14,7 @@ import { highlightMatch } from "./combobox.tsx";
 import { useFormField } from "./form-field.tsx";
 import { CheckIcon, listItemClass, listPopupClass } from "./select.tsx";
 import { CloseIcon } from "./status-icons.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface TagInputOption {
   value: string;
@@ -49,7 +50,7 @@ export interface TagInputProps {
 const SEPARATORS = /[,،\n]/;
 
 const box = cn(
-  "flex min-h-(--control-md) w-full min-w-0 flex-wrap items-center gap-1.5 rounded-field-area border border-field-line bg-field px-2 py-1",
+  "flex min-h-(--control-md) w-full min-w-0 flex-wrap items-center gap-1.5 rounded-[var(--radius-box,var(--radius-field-area))] border border-field-line bg-field px-2 py-1",
   "cursor-text text-body text-on-field transition-[border-color] duration-(--duration-fast) hover:border-field-line-hover",
   "focus-within:border-field-line-focus focus-within:shadow-focus",
   "has-[[aria-invalid=true]]:border-field-line-invalid!",
@@ -224,6 +225,7 @@ function OptionTags({
   emptyText = "No results",
   className,
 }: TagInputProps & { options: TagInputOption[] }) {
+  const container = useOverlayContainer();
   const field = useFormField();
   const disabled = ownDisabled || field.disabled;
   const countId = useId();
@@ -272,7 +274,7 @@ function OptionTags({
         />
         <Count id={countId} count={selected.length} label={countLabel} />
       </BaseCombobox.Chips>
-      <BaseCombobox.Portal>
+      <BaseCombobox.Portal container={container}>
         <BaseCombobox.Positioner sideOffset={4} align="start" className="z-(--z-dropdown) outline-none">
           <BaseCombobox.Popup className={listPopupClass}>
             <BaseCombobox.Empty className="px-3 py-4 text-center text-body-sm text-muted empty:hidden">

@@ -2409,7 +2409,32 @@ export const api: Record<string, ApiEntry> = {
     "kind": "interface",
     "name": "ToastApi",
     "extends": [],
-    "members": []
+    "members": [
+      {
+        "name": "show",
+        "type": "(toast: ToastProps) => string",
+        "optional": false,
+        "description": "Shows a toast and returns its id. Max 3 visible; older ones leave first."
+      },
+      {
+        "name": "update",
+        "type": "(id: string, toast: Partial<ToastProps>) => void",
+        "optional": false,
+        "description": "Updates a visible toast, e.g. \"Exporting…\" → \"Export ready\"."
+      },
+      {
+        "name": "close",
+        "type": "(id: string) => void",
+        "optional": false,
+        "description": ""
+      },
+      {
+        "name": "promise",
+        "type": "<T>(promise: Promise<T>, messages: { loading: string; success: string | ((value: T) => string); error: string | ((error: unknown) => string) }) => Promise<T>",
+        "optional": false,
+        "description": "Shows a loading toast that turns into success or danger when the promise settles."
+      }
+    ]
   },
   "useToast": {
     "kind": "function",

@@ -53,7 +53,7 @@ export function SettingsPage() {
             { value: "payments", label: "Payments", icon: <CreditCard /> },
           ]}
         />
-        <div className="min-w-0 rounded-tile bg-surface p-(--pad-tile) sm:p-6">
+        <div className="min-w-0 nests nests-tile rounded-tile bg-surface p-(--pad-tile) sm:p-6">
           {section === "store" && <StoreSettings />}
           {section === "security" && <SecuritySettings />}
           {section === "notifications" && <NotificationSettings />}

@@ -125,7 +125,7 @@ export function TimelineItem({
           {time}
         </time>
         {quote && (
-          <blockquote className="m-0 mt-1 rounded-popover bg-sunken p-3 text-[13px] leading-5 text-secondary">
+          <blockquote className="m-0 mt-1 rounded-box bg-sunken p-3 text-[13px] leading-5 text-secondary">
             {quote}
           </blockquote>
         )}

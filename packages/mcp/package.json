@@ -1,0 +1,46 @@
+{
+  "name": "diakokit-mcp",
+  "version": "0.5.0",
+  "description": "MCP server for diakokit: lets AI assistants look up its components, props, examples, tokens and design rules.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "diakokit",
+    "react",
+    "tailwindcss",
+    "admin",
+    "dashboard"
+  ],
+  "license": "MIT",
+  "author": "Matin Poormoradi",
+  "homepage": "https://matinpourmoradi.github.io/Diako-UI/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MatinPourmoradi/Diako-UI.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/MatinPourmoradi/Diako-UI/issues"
+  },
+  "type": "module",
+  "bin": {
+    "diakokit-mcp": "index.js"
+  },
+  "files": [
+    "index.js",
+    "data.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-mcp-data.ts",
+    "prepack": "node ../../scripts/build-mcp-data.ts",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  }
+}

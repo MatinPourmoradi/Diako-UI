@@ -68,7 +68,7 @@ export function CodeBlock({ code, language = "tsx", label }: CodeBlockProps) {
         <span className="font-mono text-caption text-muted">{label ?? LANGUAGE_LABEL[language]}</span>
         <CopyButton code={source} />
       </div>
-      <pre className="overflow-x-auto p-(--pad-card-compact) font-mono text-code">
+      <pre className="soft-x overflow-x-auto p-(--pad-card-compact) font-mono text-code">
         {isHighlighted ? (
           <code className="code-block" dangerouslySetInnerHTML={{ __html: html }} />
         ) : (

@@ -4,6 +4,7 @@ import { cn } from "../../lib/cn.ts";
 import { EmptyState } from "./empty-state.tsx";
 import { popupMotion } from "./select.tsx";
 import { Tab, TabList, Tabs } from "./tabs.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 type Tone = "neutral" | "brand" | "danger";
 
@@ -129,6 +130,7 @@ export function NotificationPanel({
   emptyTitle = "You're all caught up",
   unreadLabel,
 }: NotificationPanelProps) {
+  const container = useOverlayContainer();
   const heading = trigger ? (
     <BasePopover.Title className="text-h4 text-primary">{title}</BasePopover.Title>
   ) : (
@@ -201,7 +203,7 @@ export function NotificationPanel({
   return (
     <BasePopover.Root>
       <BasePopover.Trigger render={trigger} />
-      <BasePopover.Portal>
+      <BasePopover.Portal container={container}>
         <BasePopover.Positioner
           side="bottom"
           align="end"

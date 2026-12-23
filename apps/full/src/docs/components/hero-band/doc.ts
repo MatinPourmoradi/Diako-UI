@@ -13,6 +13,7 @@ const doc: ComponentDoc = {
       description:
         "Date, the one forward action, round actions, and the greeting with a command prompt. The prompt's focus is where a CommandPalette opens.",
       Component: Home,
+      fresh: true,
       code: homeCode,
     },
     {
@@ -20,6 +21,7 @@ const doc: ComponentDoc = {
       description:
         "The greeting types once per session. Press the button to clear that memory and watch it type again.",
       Component: Typing,
+      fresh: true,
       code: typingCode,
     },
     {
@@ -27,6 +29,7 @@ const doc: ComponentDoc = {
       description:
         'calendar="persian" shows the Jalali date in the disc. typeOnce={false} shows the greeting at once. Switch the stage to RTL.',
       Component: Persian,
+      fresh: true,
       code: persianCode,
     },
   ],

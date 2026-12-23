@@ -63,6 +63,15 @@ import { DiakoProvider } from "diakokit/diako-provider";
 A few animated components (the counters and the magnetic hover) load [GSAP](https://gsap.com) when they
 run. If you use them, install it: `npm install gsap`. Other components never load it.
 
+## Use it with an AI assistant
+
+[diakokit-mcp](https://www.npmjs.com/package/diakokit-mcp) is an MCP server: Claude, Cursor, VS Code, Codex and others ask
+it for the real components, props, examples and design rules while they write your panel. In Claude Code:
+
+```bash
+claude mcp add diakokit -- npx -y diakokit-mcp
+```
+
 ## Copy the code instead
 
 If you'd rather keep a component's source in your own project, you can copy it in with the shadcn CLI. The

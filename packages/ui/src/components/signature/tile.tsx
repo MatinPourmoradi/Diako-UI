@@ -18,6 +18,7 @@ const TONE: Record<TileTone, string> = {
     "[--mark-off:var(--gauge-track)] [--mark-on:var(--gauge-arc)]",
   brand:
     "bg-brand text-on-brand [--figure-unit:color-mix(in_oklab,currentColor_70%,transparent)] " +
+    "[--icon-disc-bg:color-mix(in_oklab,currentColor_16%,transparent)] " +
     "[--icon-disc-fg:currentColor] [--tile-label:color-mix(in_oklab,currentColor_72%,transparent)]",
   accent:
     "bg-accent text-on-accent [--figure-unit:color-mix(in_oklab,currentColor_70%,transparent)] " +
@@ -51,7 +52,7 @@ export function Tile({
     props: mergeProps(
       {
         className: cn(
-          "relative flex min-w-0 flex-col gap-3 rounded-tile p-(--pad-tile)",
+          "relative flex min-w-0 flex-col gap-3 rounded-tile nests nests-tile p-(--pad-tile)",
           TONE[tone],
           align === "center" && "items-center justify-center text-center",
           interactive &&

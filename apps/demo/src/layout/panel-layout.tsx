@@ -60,7 +60,11 @@ export function PanelLayout() {
   const [notifications, setNotifications] = useState(allNotifications);
   const [tourOpen, setTourOpen] = useState(
     // The tour points at the docked sidebar and the search field, so it runs on wide screens only.
-    () => localStorage.getItem(TOUR_KEY) === null && matchMedia("(min-width: 64rem)").matches,
+    // Not in the small copy that the docs site shows in a frame.
+    () =>
+      window.parent === window &&
+      localStorage.getItem(TOUR_KEY) === null &&
+      matchMedia("(min-width: 64rem)").matches,
   );
   const [preferences, updatePreferences] = usePreferences();
   const { pathname } = useLocation();

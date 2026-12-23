@@ -2,6 +2,7 @@ import { Menu } from "@base-ui/react/menu";
 import type { ReactElement, ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { popupMotion } from "./select.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export type DropdownMenuItem =
   | {
@@ -140,10 +141,11 @@ function Entry({ item }: { item: DropdownMenuItem }) {
  * Not for choosing a form value: that is Select.
  */
 export function DropdownMenu({ trigger, align = "end", items }: DropdownMenuProps) {
+  const container = useOverlayContainer();
   return (
-    <Menu.Root>
+    <Menu.Root modal={!container}>
       <Menu.Trigger render={trigger} />
-      <Menu.Portal>
+      <Menu.Portal container={container}>
         <Menu.Positioner align={align} sideOffset={4} className="z-(--z-dropdown) outline-none">
           <Menu.Popup
             className={cn(

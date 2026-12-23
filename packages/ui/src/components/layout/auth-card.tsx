@@ -23,7 +23,7 @@ export function AuthCard({ brand, title, description, footer, children, classNam
   return (
     <section
       className={cn(
-        "grid w-full max-w-(--auth-width) gap-6 rounded-overlay border border-card-line bg-card p-6 text-primary sm:p-8",
+        "grid w-full max-w-(--auth-width) gap-6 nests rounded-overlay [--corner:var(--radius-overlay)] [--inset:1.5rem] border border-card-line bg-card p-6 text-primary sm:p-8",
         className,
       )}
     >

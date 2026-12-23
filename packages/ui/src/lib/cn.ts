@@ -7,7 +7,8 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: [...typeStyles],
-      radius: [...radiusTokens],
+      // "box" is the utility in globals.css that fits a box into the surface around it.
+      radius: [...radiusTokens, "box"],
       shadow: [...shadowTokens],
       ease: [...easingTokens],
       tracking: [...trackingTokens],

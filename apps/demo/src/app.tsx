@@ -14,7 +14,7 @@ export function App() {
     <PreferenceContext value={state}>
       <DiakoProvider theme={preferences.theme} locale={preferences.locale}>
         <ToastRegion>
-          <BrowserRouter>
+          <BrowserRouter basename={import.meta.env.BASE_URL}>
             <Routes>
               <Route path="sign-in" element={<SignInPage />} />
               <Route element={<PanelLayout />}>

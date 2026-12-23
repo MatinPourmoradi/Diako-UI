@@ -359,3 +359,4 @@ export {
   type MotionTokens,
 } from "./lib/motion.ts";
 export * as tokens from "./lib/tokens.generated.ts";
+export { OverlayContainer, type OverlayContainerProps } from "./lib/overlay-container.tsx";

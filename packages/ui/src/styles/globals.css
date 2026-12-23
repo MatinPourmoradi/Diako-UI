@@ -137,6 +137,40 @@
   }
 }
 
+/*
+ * Concentric corners. A corner inside another follows its curve only when
+ *   outer radius = inner radius + the gap between them.
+ * A padded surface says how round it is (--corner) and how far in its content starts (--inset); every box in it
+ * that uses `rounded-card` or `rounded-box` then gets the radius that fits. Content further in than the corner
+ * reaches keeps a small radius instead of a sharp one.
+ */
+@utility nests {
+  --nested: max(min(var(--radius-sm), var(--corner)), calc(var(--corner) - var(--inset)));
+  --card-outside: var(--radius-card);
+
+  :where(&) > * {
+    --radius-card: var(--nested);
+    --radius-box: var(--nested);
+  }
+}
+
+/* The usual case: a tile with the tile padding. */
+@utility nests-tile {
+  --corner: var(--radius-tile);
+  --inset: var(--pad-tile);
+}
+
+/* For a stage that only shows other components: inside it they look as they do on a page. */
+@utility nests-none {
+  --radius-card: var(--card-outside);
+  --radius-box: initial;
+}
+
+/* Smaller boxes (alerts, file rows, quotes, text areas): fitted inside a surface, their own role elsewhere. */
+@utility rounded-box {
+  border-radius: var(--radius-box, var(--radius-popover));
+}
+
 /* Key-cap bottom edge (Kbd), from the spec reference styles. */
 @utility shadow-kbd {
   box-shadow: inset 0 -1px 0 var(--border-default);

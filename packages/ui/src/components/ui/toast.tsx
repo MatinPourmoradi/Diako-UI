@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { Spinner } from "./spinner.tsx";
 import { CloseIcon } from "./status-icons.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface ToastProps {
   title: string;
@@ -173,11 +174,12 @@ export function ToastRegion({
   dismissLabel = "Dismiss",
   children,
 }: ToastRegionProps) {
+  const container = useOverlayContainer();
   const { edge, align } = placement(position);
   return (
     <BaseToast.Provider timeout={DEFAULT_DURATION} limit={limit}>
       {children}
-      <BaseToast.Portal>
+      <BaseToast.Portal container={container}>
         <BaseToast.Viewport
           className={cn(
             "pointer-events-none fixed z-(--z-toast) flex w-max gap-2 outline-none",

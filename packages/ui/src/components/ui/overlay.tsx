@@ -11,7 +11,7 @@ export const backdropClass = cn(
 
 /** The floating surface every overlay shares. */
 export const surfaceClass =
-  "flex flex-col bg-overlay-surface text-primary shadow-overlay rounded-overlay outline-none";
+  "flex flex-col bg-overlay-surface text-primary shadow-overlay nests rounded-overlay outline-none [--corner:var(--radius-overlay)] [--inset:var(--pad-overlay)]";
 
 type Part = ComponentType<{ className?: string; children?: ReactNode; render?: ReactElement }>;
 

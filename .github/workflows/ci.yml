@@ -40,3 +40,6 @@ jobs:
       - run: npm run build:package
       # Fails when a tracked import grows past its budget in packages/ui/.size-limit.json.
       - run: npm run size -w diakokit
+      # Builds the MCP server's data from the docs and talks to it as an AI client does.
+      - run: npm run build -w diakokit-mcp
+      - run: npm test -w diakokit-mcp

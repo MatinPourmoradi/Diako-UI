@@ -2,6 +2,7 @@ import { Popover as BasePopover } from "@base-ui/react/popover";
 import type { ReactElement, ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { popupMotion } from "./select.tsx";
+import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
 export interface PopoverProps {
   /** The element that opens it on click: a Button, an IconButton… */
@@ -22,7 +23,7 @@ const SIDE = { top: "top", bottom: "bottom", start: "inline-start", end: "inline
 
 /** The floating panel Popover and HoverCard share (menu tokens, popover radius and shadow). */
 export const popoverSurfaceClass = cn(
-  "grid w-(--popover-width) max-w-[calc(100vw-2rem)] gap-3 rounded-popover border border-menu-line bg-menu p-4",
+  "grid w-(--popover-width) max-w-[calc(100vw-2rem)] nests gap-3 rounded-popover border border-menu-line bg-menu p-4 [--corner:var(--radius-popover)] [--inset:1rem]",
   "text-body-sm text-primary shadow-popover outline-none",
 );
 
@@ -40,10 +41,11 @@ export function Popover({
   children,
   className,
 }: PopoverProps) {
+  const container = useOverlayContainer();
   return (
     <BasePopover.Root open={open} onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}>
       <BasePopover.Trigger render={trigger} />
-      <BasePopover.Portal>
+      <BasePopover.Portal container={container}>
         <BasePopover.Positioner
           side={SIDE[side]}
           align={align}

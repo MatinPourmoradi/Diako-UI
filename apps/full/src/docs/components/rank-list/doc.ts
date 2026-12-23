@@ -17,6 +17,7 @@ const doc: ComponentDoc = {
       title: "Neutral tone, live data",
       description: "Bars glide to new shares. Shuffle the numbers.",
       Component: Neutral,
+      fresh: true,
       code: neutralCode,
     },
   ],
