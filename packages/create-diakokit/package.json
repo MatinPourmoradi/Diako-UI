@@ -1,6 +1,6 @@
 {
   "name": "create-diakokit",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Create a React admin panel with diakokit: npm create diakokit@latest my-panel",
   "keywords": [
     "diakokit",
