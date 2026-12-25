@@ -13,7 +13,7 @@
     "@fontsource/urbanist": "^5.3.0",
     "@fontsource/vazirmatn": "^5.3.0",
     "@react-router/node": "^8.5.5",
-    "diakokit": "^0.5.0",
+    "diakokit": "^0.5.1",
     "isbot": "^5.2.6",
     "lucide-react": "^1.72.0",
     "react": "^19.3.1",
