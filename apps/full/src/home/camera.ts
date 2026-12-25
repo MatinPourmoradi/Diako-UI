@@ -1,5 +1,5 @@
 import { prefersReducedMotion } from "diakokit";
-import { WORLD_H, WORLD_W, worldsFrom, type Placement } from "./layout.ts";
+import { centre, DESK, PHONE, PHONE_QUERY, worldsFrom, type Places, type World } from "./layout.ts";
 
 interface Vector {
   x: number;
@@ -7,14 +7,12 @@ interface Vector {
 }
 interface Item {
   element: HTMLElement;
-  place: Placement;
+  places: Places;
   /** How many worlds this tile is shifted by, so it sits as near the camera as it can. */
   kx: number;
   ky: number;
 }
 
-/** The largest tile; the world must exceed the screen by this much for the wrap to stay out of sight. */
-const MAX_TILE = { w: 740, h: 560 };
 const FOLLOW = 9;
 
 /**
@@ -24,6 +22,9 @@ const FOLLOW = 9;
 export class Camera {
   #plane: HTMLElement | null = null;
   readonly #items = new Map<string, Item>();
+  readonly #start: { desk: Vector; phone: Vector };
+  #kind: keyof Places = "desk";
+  #world: World = DESK;
   #now: Vector;
   #goal: Vector;
   #scale = 1;
@@ -31,9 +32,10 @@ export class Camera {
   #last = 0;
   #onRest: () => void = () => {};
 
-  constructor(start: Vector) {
-    this.#goal = { ...start };
-    this.#now = { ...start };
+  constructor(start: { desk: Vector; phone: Vector }) {
+    this.#start = start;
+    this.#goal = { ...start.desk };
+    this.#now = { ...start.desk };
   }
 
   /** `still`: the page is already on screen, so the camera must not glide in. */
@@ -50,18 +52,23 @@ export class Camera {
     };
   }
 
-  add(id: string, element: HTMLElement, place: Placement) {
-    this.#items.set(id, { element, place, kx: Number.NaN, ky: Number.NaN });
+  add(id: string, element: HTMLElement, places: Places) {
+    this.#items.set(id, { element, places, kx: Number.NaN, ky: Number.NaN });
     return () => void this.#items.delete(id);
   }
 
   resize() {
-    const small = window.innerWidth < 640 ? 0.5 : 1;
-    this.#scale = Math.max(
-      small,
-      window.innerWidth / (WORLD_W - MAX_TILE.w),
-      window.innerHeight / (WORLD_H - MAX_TILE.h),
-    );
+    const kind = window.matchMedia(PHONE_QUERY).matches ? "phone" : "desk";
+    if (kind !== this.#kind) {
+      // The other arrangement has everything elsewhere, so it opens at its own start.
+      this.#kind = kind;
+      this.#world = kind === "phone" ? PHONE : DESK;
+      this.#goal = { ...this.#start[kind] };
+      this.#now = { ...this.#goal };
+      for (const item of this.#items.values()) item.kx = item.ky = Number.NaN;
+    }
+    const { w, h, scale, tile } = this.#world;
+    this.#scale = Math.max(scale, window.innerWidth / (w - tile.w), window.innerHeight / (h - tile.h));
     this.#wake();
   }
 
@@ -76,11 +83,11 @@ export class Camera {
   flyTo(id: string) {
     const item = this.#items.get(id);
     if (!item) return false;
-    const { place } = item;
+    const { x, y } = centre(item.places[this.#kind]);
     const near = (goal: number, at: number, size: number) => goal + Math.round((at - goal) / size) * size;
     this.#goal = {
-      x: near(place.x + place.w / 2, this.#goal.x, WORLD_W),
-      y: near(place.y + place.h / 2, this.#goal.y, WORLD_H),
+      x: near(x, this.#goal.x, this.#world.w),
+      y: near(y, this.#goal.y, this.#world.h),
     };
     this.#wake();
     return true;
@@ -89,9 +96,10 @@ export class Camera {
   /** The tile in the middle of the screen. */
   nearest(): string | undefined {
     let best: { id: string; distance: number } | undefined;
-    for (const [id, { place, kx, ky }] of this.#items) {
-      const dx = Math.abs(place.x + place.w / 2 + kx * WORLD_W - this.#goal.x);
-      const dy = Math.abs(place.y + place.h / 2 + ky * WORLD_H - this.#goal.y);
+    for (const [id, { places, kx, ky }] of this.#items) {
+      const place = places[this.#kind];
+      const dx = Math.abs(place.x + place.w / 2 + kx * this.#world.w - this.#goal.x);
+      const dy = Math.abs(place.y + place.h / 2 + ky * this.#world.h - this.#goal.y);
       const distance = Math.hypot(Math.max(0, dx - place.w / 2), Math.max(0, dy - place.h / 2));
       if (!best || distance < best.distance) best = { id, distance };
     }
@@ -123,13 +131,13 @@ export class Camera {
     plane.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
 
     for (const item of this.#items.values()) {
-      const { place } = item;
-      const { kx, ky } = worldsFrom(place, this.#now);
+      const place = item.places[this.#kind];
+      const { kx, ky } = worldsFrom(place, this.#now, this.#world);
       if (kx === item.kx && ky === item.ky) continue;
       item.kx = kx;
       item.ky = ky;
-      item.element.style.left = `${place.x + kx * WORLD_W}px`;
-      item.element.style.top = `${place.y + ky * WORLD_H}px`;
+      item.element.style.left = `${place.x + kx * this.#world.w}px`;
+      item.element.style.top = `${place.y + ky * this.#world.h}px`;
     }
 
     this.#frame = 0;
