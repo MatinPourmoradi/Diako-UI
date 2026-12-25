@@ -1,5 +1,5 @@
 import { Button, CodeBlock, Kbd, prefersReducedMotion, Tile, useResolvedTheme } from "diakokit";
-import { Search } from "lucide-react";
+import { Move, Search } from "lucide-react";
 import { useDeferredValue, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Link } from "react-router";
 import { BrandMark } from "../components/brand.tsx";
@@ -9,25 +9,32 @@ import { brandCss, brandTokens, DEFAULT_BRAND } from "../home/brand-theme.ts";
 import { Camera } from "../home/camera.ts";
 import { Dock } from "../home/dock.tsx";
 import { IntroTile, StudioTile } from "../home/fixed-tiles.tsx";
-import type { Placement } from "../home/layout.ts";
+import { centre } from "../home/layout.ts";
 import { ComponentAside, Stage } from "../home/stage.tsx";
-import { INTRO, TILES } from "../home/tiles.tsx";
+import { PLACES, START, TILES } from "../home/tiles.tsx";
 import type { Preferences } from "../hooks/use-preferences.ts";
 import { SiteSearch } from "../layout/site-search.tsx";
 import { withPageTransition } from "../lib/transition.ts";
 import { useHydrated } from "../lib/use-hydrated.ts";
 
 const COMPONENT_COUNT = catalogGroups.reduce((sum, [, entries]) => sum + entries.length, 0);
-const centre = (place: Placement) => ({ x: place.x + place.w / 2, y: place.y + place.h / 2 });
-const start = centre(INTRO);
-const distance = (place: Placement) => Math.hypot(centre(place).x - start.x, centre(place).y - start.y);
+/** From the introduction, on the wide plane. */
+const distance = (slug: string) => {
+  const places = PLACES.get(slug);
+  if (!places) return 0;
+  const desk = centre(places.desk);
+  return Math.hypot(desk.x - START.desk.x, desk.y - START.desk.y);
+};
 /** Tiles arrive from the middle outwards. */
 const ORDER = new Map(
-  [...TILES].sort((a, b) => distance(a.place) - distance(b.place)).map((tile, index) => [tile.slug, index]),
+  [...TILES].sort((a, b) => distance(a.slug) - distance(b.slug)).map((tile, index) => [tile.slug, index]),
 );
 /** Pointing has to last this long, so crossing the plane does not set every tile off. */
 const POINT_MS = 110;
 const DRAG_PX = 6;
+/** The opening nudge, in screen pixels, once the tiles have arrived. */
+const NUDGE_PX = 110;
+const NUDGE_AFTER_MS = 1500;
 const ARROWS: Record<string, [number, number]> = {
   ArrowLeft: [-240, 0],
   ArrowRight: [240, 0],
@@ -39,7 +46,7 @@ const THEME = "theme";
 
 /** The home page is one endless bento of components: point to watch, drag to explore, open to use. */
 export function HomePage({ onPreference }: { onPreference: (patch: Partial<Preferences>) => void }) {
-  const [camera] = useState(() => new Camera(start));
+  const [camera] = useState(() => new Camera(START));
   const planeRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
   const pointTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -60,6 +67,8 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
   /** A tile that plays by itself once the page has arrived, until the visitor does anything. */
   const [hint, setHint] = useState<string>();
   const [searching, setSearching] = useState(false);
+  /** Whether the visitor has moved the plane; until then a touch screen says that it can be. */
+  const [explored, setExplored] = useState(false);
   const [brand, setBrand] = useState(DEFAULT_BRAND);
   const theme = useResolvedTheme();
   const tokens = brandTokens(brand, theme === "dark");
@@ -78,7 +87,10 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
     const detach = camera.attach(
       plane,
       () => {
-        if (touch) setActive(camera.nearest());
+        if (!touch) return;
+        const middle = camera.nearest();
+        // The introduction has nothing to play.
+        setActive(TILES.some(({ slug }) => slug === middle) ? middle : undefined);
       },
       arrivedWithHtml,
     );
@@ -137,6 +149,30 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
     };
   }, []);
 
+  // On a touch screen the plane moves aside once and comes back, which shows that it can be dragged.
+  useEffect(() => {
+    if (prefersReducedMotion() || window.matchMedia("(hover: hover)").matches) return;
+    let away = false;
+    const back = () => {
+      if (away) camera.pan(-NUDGE_PX, 0);
+      away = false;
+    };
+    let timer = setTimeout(() => {
+      away = true;
+      camera.pan(NUDGE_PX, 0);
+      timer = setTimeout(back, 520);
+    }, NUDGE_AFTER_MS);
+    const stop = () => {
+      clearTimeout(timer);
+      back();
+    };
+    window.addEventListener("pointerdown", stop, { once: true, passive: true });
+    return () => {
+      stop();
+      window.removeEventListener("pointerdown", stop);
+    };
+  }, [camera]);
+
   const point = (slug: string | undefined) => {
     clearTimeout(pointTimer.current);
     if (drag.current?.moved) return;
@@ -168,6 +204,7 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
     if (!now.moved) {
       if (Math.hypot(dx, dy) < DRAG_PX) return;
       now.moved = true;
+      setExplored(true);
       clearTimeout(pointTimer.current);
       setActive(undefined);
       event.currentTarget.setPointerCapture(event.pointerId);
@@ -252,7 +289,14 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
         <div
           ref={planeRef}
           className="home-plane absolute will-change-transform"
-          style={{ "--at-x": `${start.x}px`, "--at-y": `${start.y}px` } as CSSProperties}
+          style={
+            {
+              "--desk-at-x": `${START.desk.x}px`,
+              "--desk-at-y": `${START.desk.y}px`,
+              "--phone-at-x": `${START.phone.x}px`,
+              "--phone-at-y": `${START.phone.y}px`,
+            } as CSSProperties
+          }
         >
           <IntroTile camera={camera} quiet={active !== undefined} count={COMPONENT_COUNT} />
           <StudioTile
@@ -284,6 +328,15 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
           ))}
         </div>
       </main>
+      {!open && !explored && (
+        <p
+          aria-hidden
+          className="home-drag pointer-events-none fixed inset-x-0 bottom-24 z-(--z-sticky) mx-auto hidden w-fit items-center gap-2 rounded-full bg-inverse px-4 py-2 text-label text-on-inverse shadow-lg [@media(hover:none)_and_(height>=480px)]:flex"
+        >
+          <Move className="size-(--icon-md) stroke-[1.5]" />
+          Drag any way
+        </p>
+      )}
       {!open && (
         <Dock onTheme={(next) => onPreference({ theme: next })}>
           <button
@@ -308,8 +361,14 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
           <Button variant="ghost" className="max-sm:px-3" render={<Link to="/components" viewTransition />}>
             See all {COMPONENT_COUNT}
           </Button>
-          <Button variant="ghost" className="max-sm:hidden" render={<Link to="/docs/start" viewTransition />}>
-            Get started
+          <Button
+            variant="ghost"
+            aria-label="Get started"
+            className="max-sm:px-3"
+            render={<Link to="/docs/start" viewTransition />}
+          >
+            <span className="max-sm:hidden">Get started</span>
+            <span className="sm:hidden">Start</span>
           </Button>
         </Dock>
       )}

@@ -213,7 +213,15 @@ const ORDER_COLUMNS: DataTableColumn<Order>[] = [
   {
     id: "customer",
     header: "Customer",
-    cell: (order) => <UserCell size="sm" name={order.customer} meta={order.city} />,
+    // A phone's tile has no room for the picture beside a whole name.
+    cell: (order) => (
+      <>
+        <span className="phone:hidden">
+          <UserCell size="sm" name={order.customer} meta={order.city} />
+        </span>
+        <span className="hidden phone:inline">{order.customer}</span>
+      </>
+    ),
     sortValue: (order) => order.customer,
     primary: true,
   },

@@ -8,6 +8,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type ReactNode,
 } from "react";
 import { Link, useSearchParams } from "react-router";
 import { BrandMark } from "../components/brand.tsx";
@@ -203,7 +204,7 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
     id: string,
     tone: (typeof FAMILIES)[number]["tone"],
     title: string,
-    note: string,
+    note: ReactNode,
     first = false,
   ) => {
     const spot = layout.spots.get(id) ?? home.get(id);
@@ -256,7 +257,10 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
                 HEADING,
                 "accent",
                 `All ${ALL_ITEMS.length} of them`,
-                "Point at one to see it work. Open one to use it yourself.",
+                <>
+                  <span className="[@media(hover:none)]:hidden">Point at one to see it work. </span>
+                  Open one to use it yourself.
+                </>,
                 true,
               )}
               {FAMILIES.map(({ name, tone, line, items }) => [

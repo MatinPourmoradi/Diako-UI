@@ -2,6 +2,9 @@
 @import "diakokit/themes/customer.css";
 @import "./styles/code.css";
 
+/* A phone, held either way: the home page then has its own arrangement (home/layout.ts has the same query). */
+@custom-variant phone (@media (width < 640px) or (height < 480px));
+
 :root {
   /* Where sticky rails rest: under the floating site header. */
   --site-sticky-top: calc(var(--topnav-height) + 2 * var(--gap-bento));
@@ -200,6 +203,8 @@
 /* Where the plane starts, before camera.ts takes over; the same sums as its `resize` on an ordinary screen. */
 .home-plane {
   --scale: 1;
+  --at-x: var(--desk-at-x);
+  --at-y: var(--desk-at-y);
 
   left: 0;
   top: 0;
@@ -208,9 +213,26 @@
   transform-origin: 0 0;
 }
 
-@media (width < 640px) {
+/* Two arrangements of the same tiles (home/tiles.tsx); camera.ts takes over left and top. */
+.home-plane > .bento-tile {
+  left: var(--desk-x);
+  top: var(--desk-y);
+  width: var(--desk-w);
+  height: var(--desk-h);
+}
+
+@media (width < 640px) or (height < 480px) {
   .home-plane {
-    --scale: 0.5;
+    --scale: 0.8;
+    --at-x: var(--phone-at-x);
+    --at-y: var(--phone-at-y);
+  }
+
+  .home-plane > .bento-tile {
+    left: var(--phone-x);
+    top: var(--phone-y);
+    width: var(--phone-w);
+    height: var(--phone-h);
   }
 }
 
@@ -245,6 +267,14 @@
 .bento-tile[data-quiet] {
   opacity: 0.42;
   scale: 0.985;
+}
+
+/* Without a pointer nobody chose the tile that plays, and a dimmed page only looks switched off. */
+@media (hover: none) {
+  .bento-tile[data-quiet] {
+    opacity: 1;
+    scale: none;
+  }
 }
 
 .bento-tile[data-active] {
@@ -309,6 +339,10 @@
   animation: dock-arrive 800ms var(--ease-expo) 700ms backwards;
 }
 
+.home-drag {
+  animation: dock-arrive 800ms var(--ease-expo) 1300ms backwards;
+}
+
 @keyframes bento-arrive {
   from {
     opacity: 0;
@@ -325,7 +359,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bento-tile,
-  .home-dock {
+  .home-dock,
+  .home-drag {
     animation: none;
   }
 
