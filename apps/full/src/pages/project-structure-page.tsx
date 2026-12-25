@@ -1,10 +1,12 @@
 import { DocPage } from "../components/doc-page.tsx";
 import { Link } from "react-router";
 import { CodeBlock } from "../components/code-block.tsx";
+import { CommandBlock, YarnNote } from "../components/command-block.tsx";
 import { DocSection } from "../components/doc-section.tsx";
 import { inlineCodeClass } from "../components/inline-markdown.tsx";
 import { PageHeader } from "../components/page-header.tsx";
 import { REGISTRY_URL } from "../docs/generated/install.generated.ts";
+import { COMMANDS, RUNNERS } from "../lib/package-manager.ts";
 
 const TREE = `template-panel/
 ├── diako-ui/                     Design spec (source of truth). Read-only: change it, then regenerate.
@@ -54,7 +56,7 @@ const TREE = `template-panel/
     ├── build-registry.ts        packages/ui imports → public/r/*.json + install data
     └── create-panel.ts          apps/starter → apps/<name>`;
 
-const COMMANDS = [
+const SCRIPTS = [
   ["npm run dev", "Generate tokens and docs data, then start the docs site."],
   ["npm run build", "Generate, type-check and build the docs site for production."],
   [
@@ -177,15 +179,15 @@ export function ProjectStructurePage() {
         title="Using diakokit in a project"
         description="Install it from npm, copy the source in, or work inside this repo."
       >
-        <h3 className="text-h4 text-primary">From npm</h3>
+        <h3 className="text-h4 text-primary">As a package</h3>
         <p className="text-body text-secondary">
           Start a new panel, or add the package to a project that already uses React 19 and Tailwind CSS v4.
         </p>
-        <CodeBlock
-          language="bash"
-          label="Install"
-          code={`npm create diakokit@latest acme-admin   # a new panel
-npm install diakokit                    # an existing project`}
+        <CommandBlock
+          code={(manager) => `# a new panel
+${COMMANDS[manager].create} acme-admin
+# an existing project
+${COMMANDS[manager].add} diakokit`}
         />
         <h3 className="text-h4 text-primary">Inside this monorepo</h3>
         <p className="text-body text-secondary">
@@ -201,12 +203,11 @@ npm install diakokit                    # an existing project`}
           first component also installs <strong className="text-primary">diakokit core</strong>: lib/ (cn,
           format, provider, motion) and the token styles. Everything a component builds on comes along.
         </p>
-        <CodeBlock
-          language="bash"
-          label="Add components"
-          code={`npx shadcn@latest add ${REGISTRY_URL}/pagination.json
-npx shadcn@latest add ${REGISTRY_URL}/all.json   # everything, with the index.ts barrel`}
+        <CommandBlock
+          code={(manager) => `${RUNNERS[manager]} shadcn@latest add ${REGISTRY_URL}/pagination.json
+${RUNNERS[manager]} shadcn@latest add ${REGISTRY_URL}/all.json   # everything, with the index.ts barrel`}
         />
+        <YarnNote />
         <CodeBlock
           language="tsx"
           label="Wire it up once"
@@ -230,7 +231,7 @@ import { Pagination } from "./diakokit/components/ui/pagination.tsx";`}
         <Table head={["What", "Where"]} rows={WHERE} />
       </DocSection>
       <DocSection id="commands" title="Commands" description="Run from the repository root.">
-        <Table head={["Command", "What it does"]} rows={COMMANDS} />
+        <Table head={["Command", "What it does"]} rows={SCRIPTS} />
       </DocSection>
       <DocSection id="rules" title="Rules">
         <ul className="flex list-disc flex-col gap-1 ps-5 text-body text-secondary">

@@ -10,7 +10,7 @@ from TypeScript or plain JavaScript.
 ## Install
 
 ```bash
-npm install diakokit
+npm install diakokit    # or: pnpm add diakokit, yarn add diakokit, bun add diakokit
 ```
 
 ## Set up the styles
@@ -61,7 +61,7 @@ import { DiakoProvider } from "diakokit/diako-provider";
 ## Optional dependency: GSAP
 
 A few animated components (the counters and the magnetic hover) load [GSAP](https://gsap.com) when they
-run. If you use them, install it: `npm install gsap`. Other components never load it.
+run. If you use them, install `gsap` the same way as diakokit. Other components never load it.
 
 ## Use it with an AI assistant
 

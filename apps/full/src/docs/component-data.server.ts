@@ -26,9 +26,10 @@ export function componentData(slug: string) {
       api: api[`${name}Props`] ?? api[name],
     })),
     install: {
-      command: unique(installs.flatMap((install) => install.items))
-        .map((item) => `npx shadcn@latest add ${REGISTRY_URL}/${item}.json`)
-        .join("\n"),
+      /** Addresses for the shadcn CLI. */
+      urls: unique(installs.flatMap((install) => install.items)).map(
+        (item) => `${REGISTRY_URL}/${item}.json`,
+      ),
       imports: [...byModule]
         .map(([module, names]) => `import { ${names.join(", ")} } from "diakokit/${module}";`)
         .join("\n"),

@@ -3,12 +3,14 @@ import { SegmentedControl, SlideToggle } from "diakokit";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { CodeBlock } from "../components/code-block.tsx";
+import { CommandBlock, YarnNote } from "../components/command-block.tsx";
 import { DocSection } from "../components/doc-section.tsx";
 import { InlineMarkdown, inlineCodeClass } from "../components/inline-markdown.tsx";
 import { PageHeader } from "../components/page-header.tsx";
 import { Preview } from "../components/preview.tsx";
 import { PropsTable } from "../components/props-table.tsx";
 import { useDoc } from "../docs/catalog.ts";
+import { COMMANDS, RUNNERS } from "../lib/package-manager.ts";
 import { useHydrated } from "../lib/use-hydrated.ts";
 import type { ComponentData } from "../docs/component-data.server.ts";
 import type { ComponentDoc, DocExample } from "../docs/types.ts";
@@ -88,15 +90,15 @@ function FileList({ files }: { files: string[] }) {
 
 /** Generated from the import graph (scripts/build-registry.ts): nothing here is written by hand. */
 function Installation({ install }: { install: ComponentData["install"] }) {
-  const { command, imports, files, coreFiles, dependencies } = install;
-  const [method, setMethod] = useState<"npm" | "copy">("npm");
-  if (!command) return null;
+  const { urls, imports, files, coreFiles, dependencies } = install;
+  const [method, setMethod] = useState<"package" | "copy">("package");
+  if (!urls.length) return null;
   return (
     <DocSection
       id="installation"
       title="Installation"
       description={
-        method === "npm"
+        method === "package"
           ? "Install the package and import from this component's own entry point; your bundle gets only what you import."
           : "Copies the source into src/diakokit/ of your project. The first component also brings in diakokit core; anything it builds on comes along too."
       }
@@ -106,49 +108,52 @@ function Installation({ install }: { install: ComponentData["install"] }) {
         value={method}
         onChange={setMethod}
         options={[
-          { value: "npm", label: "npm package" },
+          { value: "package", label: "Package" },
           { value: "copy", label: "Copy the source" },
         ]}
         className="self-start"
       />
-      {method === "npm" ? (
+      {method === "package" ? (
         <>
-          <CodeBlock code="npm install diakokit" language="bash" label="Terminal" />
+          <CommandBlock
+            code={(manager) =>
+              `${COMMANDS[manager].add} diakokit${dependencies.includes("gsap") ? " gsap" : ""}`
+            }
+          />
           <CodeBlock code={imports} language="tsx" label="Import" />
           <p className="text-body text-secondary">
             Needs React 19 and Tailwind CSS v4. Once per project, put{" "}
             <code className={inlineCodeClass}>@import "diakokit/globals.css";</code> in your main CSS file in
             place of <code className={inlineCodeClass}>@import "tailwindcss";</code>.
             {dependencies.includes("gsap") && (
-              <>
-                {" "}
-                This component animates with GSAP: also run{" "}
-                <code className={inlineCodeClass}>npm install gsap</code>.
-              </>
+              <> This component animates with GSAP, so the command adds that too.</>
             )}
           </p>
         </>
       ) : (
-        <CopyInstall command={command} files={files} coreFiles={coreFiles} dependencies={dependencies} />
+        <CopyInstall urls={urls} files={files} coreFiles={coreFiles} dependencies={dependencies} />
       )}
     </DocSection>
   );
 }
 
 function CopyInstall({
-  command,
+  urls,
   files,
   coreFiles,
   dependencies,
 }: {
-  command: string;
+  urls: string[];
   files: string[];
   coreFiles: string[];
   dependencies: string[];
 }) {
   return (
     <>
-      <CodeBlock code={command} language="bash" label="shadcn CLI" />
+      <CommandBlock
+        code={(manager) => urls.map((url) => `${RUNNERS[manager]} shadcn@latest add ${url}`).join("\n")}
+      />
+      <YarnNote />
       <details className="rounded-card border border-subtle">
         <summary className="cursor-pointer rounded-card px-4 py-3 text-label text-primary outline-none focus-visible:shadow-focus">
           Manual installation
@@ -158,8 +163,8 @@ function CopyInstall({
           <FileList files={coreFiles} />
           <p className="text-body text-secondary">2. This component and the components it uses:</p>
           <FileList files={files} />
-          <p className="text-body text-secondary">3. Its npm packages:</p>
-          <CodeBlock code={["npm i", ...dependencies].join(" ")} language="bash" />
+          <p className="text-body text-secondary">3. Its packages:</p>
+          <CommandBlock code={(manager) => [COMMANDS[manager].add, ...dependencies].join(" ")} />
         </div>
       </details>
     </>

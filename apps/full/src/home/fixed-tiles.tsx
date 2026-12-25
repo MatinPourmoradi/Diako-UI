@@ -1,7 +1,7 @@
 import { CopyButton, Slider, SwatchPicker, Tile } from "diakokit";
 import { useEffect, useRef, type ReactNode } from "react";
+import { createCommand, useManager } from "../lib/package-manager.ts";
 import { withWave } from "../lib/transition.ts";
-import { CREATE_COMMAND } from "../site.ts";
 import { COLOURS, FULL_ROUND, type Brand } from "./brand-theme.ts";
 import type { Camera } from "./camera.ts";
 import type { Placement } from "./layout.ts";
@@ -37,6 +37,7 @@ function Placed({ id, camera, place, order, quiet, children }: PlacedProps) {
 
 /** What Diako UI is, as a tile among the others. */
 export function IntroTile({ camera, quiet, count }: { camera: Camera; quiet: boolean; count: number }) {
+  const [manager] = useManager();
   return (
     <Placed id="intro" camera={camera} place={INTRO} order={0} quiet={quiet}>
       <Tile tone="accent" className="size-full justify-between p-8 max-sm:px-[84px] max-sm:py-12">
@@ -56,7 +57,7 @@ export function IntroTile({ camera, quiet, count }: { camera: Camera; quiet: boo
             {count} components that show you what they do. Drag to look around, open one to use it.
           </p>
           <div data-direct className="shrink-0 [--copy-value-bg:transparent] max-sm:hidden">
-            <CopyButton showValue value={CREATE_COMMAND} label="Copy command" />
+            <CopyButton showValue value={createCommand(manager)} label="Copy command" />
           </div>
         </div>
       </Tile>
