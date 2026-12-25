@@ -1,34 +1,32 @@
 import { CopyButton, Slider, SwatchPicker, Tile } from "diakokit";
 import { useEffect, useRef, type ReactNode } from "react";
+import { createCommand } from "../lib/package-manager.ts";
 import { withWave } from "../lib/transition.ts";
-import { CREATE_COMMAND } from "../site.ts";
 import { COLOURS, FULL_ROUND, type Brand } from "./brand-theme.ts";
 import type { Camera } from "./camera.ts";
-import type { Placement } from "./layout.ts";
 import { LivelyTitle } from "./lively-title.tsx";
-import { INTRO, openingPlace, STUDIO } from "./tiles.tsx";
+import { openingStyle, PLACES } from "./tiles.tsx";
 
 interface PlacedProps {
   id: string;
   camera: Camera;
-  place: Placement;
   order: number;
   quiet: boolean;
   children: ReactNode;
 }
 
-function Placed({ id, camera, place, order, quiet, children }: PlacedProps) {
+function Placed({ id, camera, order, quiet, children }: PlacedProps) {
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => (ref.current ? camera.add(id, ref.current, place) : undefined), [camera, id, place]);
+  useEffect(() => {
+    const places = PLACES.get(id);
+    return ref.current && places ? camera.add(id, ref.current, places) : undefined;
+  }, [camera, id]);
   return (
     <div
       ref={ref}
       className="bento-tile absolute"
       data-quiet={quiet || undefined}
-      style={{
-        ...openingPlace(place),
-        animationDelay: `${order * 38}ms`,
-      }}
+      style={openingStyle(id, order)}
     >
       {children}
     </div>
@@ -38,25 +36,25 @@ function Placed({ id, camera, place, order, quiet, children }: PlacedProps) {
 /** What Diako UI is, as a tile among the others. */
 export function IntroTile({ camera, quiet, count }: { camera: Camera; quiet: boolean; count: number }) {
   return (
-    <Placed id="intro" camera={camera} place={INTRO} order={0} quiet={quiet}>
-      <Tile tone="accent" className="size-full justify-between p-8 max-sm:px-[84px] max-sm:py-12">
-        <h1 className="text-h3 max-sm:text-[30px] max-sm:leading-tight">Diako UI, a React kit for panels</h1>
+    <Placed id="intro" camera={camera} order={0} quiet={quiet}>
+      <Tile tone="accent" className="size-full justify-between p-8 phone:p-6">
+        <h1 className="text-h3 phone:text-h4">Diako UI, a React kit for panels</h1>
         <LivelyTitle
           as="h2"
           text="Point at anything"
-          className="text-[104px] leading-[0.92] font-medium tracking-[-0.05em] text-balance max-sm:text-[104px] [@media(hover:none)]:hidden"
+          className="text-[104px] leading-[0.92] font-medium tracking-[-0.05em] text-balance phone:text-[68px] [@media(hover:none)]:hidden"
         />
         <LivelyTitle
           as="h2"
           text="Tap anything"
-          className="text-[104px] leading-[0.92] font-medium tracking-[-0.05em] text-balance max-sm:text-[104px] [@media(hover:hover)]:hidden"
+          className="text-[104px] leading-[0.92] font-medium tracking-[-0.05em] text-balance phone:text-[68px] [@media(hover:hover)]:hidden"
         />
         <div className="flex items-end justify-between gap-6">
-          <p className="max-w-80 text-body-lg max-sm:max-w-none max-sm:text-[28px] max-sm:leading-snug">
-            {count} components that show you what they do. Drag to look around, open one to use it.
+          <p className="max-w-80 text-body-lg">
+            {count} components that show you what they do. Drag around, open one to use it.
           </p>
-          <div data-direct className="shrink-0 [--copy-value-bg:transparent] max-sm:hidden">
-            <CopyButton showValue value={CREATE_COMMAND} label="Copy command" />
+          <div data-direct className="shrink-0 [--copy-value-bg:transparent] phone:hidden">
+            <CopyButton showValue value={createCommand("npm")} label="Copy command" />
           </div>
         </div>
       </Tile>
@@ -75,7 +73,7 @@ interface StudioTileProps {
 /** Colour and corners for the whole plane. The one tile whose controls work in place. */
 export function StudioTile({ camera, quiet, brand, onChange, onShowCss }: StudioTileProps) {
   return (
-    <Placed id="studio" camera={camera} place={STUDIO} order={2} quiet={quiet}>
+    <Placed id="studio" camera={camera} order={2} quiet={quiet}>
       <Tile className="size-full justify-between p-6">
         <div className="flex flex-col gap-1">
           <h2 className="text-h2">Paint the page</h2>

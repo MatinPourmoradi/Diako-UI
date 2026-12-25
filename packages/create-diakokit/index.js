@@ -2,12 +2,16 @@
 /**
  * npm create diakokit@latest <name>             → ./<name>, diakokit installed from npm
  * npm create diakokit@latest <name> -- --copy   → same, with diakokit's source in src/diakokit/ to edit freely
+ * Also through pnpm, yarn and bun, which take --copy without the extra dashes.
  */
-import { cpSync, existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { basename, dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
+// Every package manager says who it is in this variable: "pnpm/10.29.2 npm/? node/v22 …".
+const agent = process.env.npm_config_user_agent ?? "";
+const manager = /^(pnpm|yarn|bun)\//.exec(agent)?.[1] ?? "npm";
 const TEMPLATE = resolve(dirname(fileURLToPath(import.meta.url)), "template");
 
 const fail = (message) => {
@@ -29,10 +33,16 @@ const { values, positionals } = parsed;
 const copy = values.copy || process.env.npm_config_copy === "true";
 
 if (values.help || positionals.length === 0) {
-  console.log(`Usage: npm create diakokit@latest <name> [-- --copy]
+  const usage = {
+    npm: "npm create diakokit@latest <name> [-- --copy]",
+    pnpm: "pnpm create diakokit@latest <name> [--copy]",
+    yarn: "yarn create diakokit <name> [--copy]",
+    bun: "bun create diakokit@latest <name> [--copy]",
+  };
+  console.log(`Usage: ${usage[manager]}
 
   <name>   folder to create (lowercase letters, digits and dashes)
-  --copy   put diakokit's source in src/diakokit/ instead of installing it from npm`);
+  --copy   put diakokit's source in src/diakokit/ instead of installing the package`);
   process.exit(values.help ? 0 : 1);
 }
 
@@ -47,6 +57,12 @@ const writeJson = (path, data) => write(path, `${JSON.stringify(data, null, 2)}\
 
 cpSync(resolve(TEMPLATE, "app"), target, { recursive: true });
 renameSync(resolve(target, "gitignore"), resolve(target, ".gitignore"));
+
+// Yarn 2 and newer leave out node_modules unless told otherwise, and Vite does not support that.
+if (manager === "yarn" && !agent.startsWith("yarn/1.")) {
+  write(".yarnrc.yml", "nodeLinker: node-modules\n");
+  appendFileSync(resolve(target, ".gitignore"), ".yarn/install-state.gz\n");
+}
 
 const pkg = readJson(resolve(target, "package.json"));
 pkg.name = name;
@@ -83,4 +99,4 @@ pkg.dependencies = Object.fromEntries(
 writeJson("package.json", pkg);
 
 console.log(`\nCreated ${name}${copy ? " (diakokit source in src/diakokit/)" : ""}\n\nNext:`);
-console.log(`  cd ${relative(process.cwd(), target)}\n  npm install\n  npm run dev\n`);
+console.log(`  cd ${relative(process.cwd(), target)}\n  ${manager} install\n  ${manager} run dev\n`);

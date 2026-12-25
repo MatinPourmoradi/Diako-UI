@@ -46,20 +46,24 @@ Every component must:
 
 ## Before you open a pull request
 
-Run the checks that CI runs:
+Run these checks (CI runs them too, except `npm test`):
 
 ```bash
 npm run generate
 npm run typecheck
 npm run lint
+npm test
 npx prettier --check .
 npm run build
 npm run build:package
 npm run size -w diakokit
 ```
 
-There are no automated UI tests, so check your change in the browser too. If it affects people who use the
-library, run `npx changeset` and describe the change in one or two sentences.
+`npm test` opens every example of the docs in Chrome and in Safari's engine: light, dark and right-to-left. Run
+`npx playwright install webkit` once before it. It does not click or look, so check your change in the browser too.
+
+If your change affects people who use the library, run `npx changeset` and describe the change in one or two
+sentences.
 
 ## Branches and commits
 

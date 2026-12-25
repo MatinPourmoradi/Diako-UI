@@ -29,8 +29,9 @@ export function Preview({ children, start }: { children: ReactNode; start?: Reac
 
   return (
     <div className="flex min-w-0 flex-col overflow-hidden rounded-card border border-subtle">
-      <div className="flex flex-wrap items-center justify-end gap-2 border-b border-subtle bg-tile-quiet p-2">
-        {start && <div className="me-auto">{start}</div>}
+      {/* One row that scrolls sideways on a phone; three rows of switches would push the example away. */}
+      <div className="soft-x flex items-center gap-2 overflow-x-auto border-b border-subtle bg-tile-quiet p-2 [scrollbar-width:none] *:shrink-0">
+        <div className="me-auto">{start}</div>
         <SlideToggle aria-label="Preview theme" options={THEMES} value={theme} onValueChange={setTheme} />
         <SlideToggle aria-label="Preview direction" options={DIRS} value={dir} onValueChange={setDir} />
         <IconButton

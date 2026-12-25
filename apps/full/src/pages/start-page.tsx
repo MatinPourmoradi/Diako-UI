@@ -15,15 +15,17 @@ import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { BentoSection } from "../components/bento-section.tsx";
 import { CodeBlock } from "../components/code-block.tsx";
+import { CommandBlock } from "../components/command-block.tsx";
 import { DocPage } from "../components/doc-page.tsx";
 import { DemoFrame } from "../guide/demo-frame.tsx";
 import { OrdersPage } from "../guide/orders-page.tsx";
 import ordersCode from "../guide/orders-page.tsx?raw";
 import { PanelWindow } from "../guide/panel-window.tsx";
 import { brandCss, brandTokens, COLOURS, DEFAULT_BRAND, FULL_ROUND } from "../home/brand-theme.ts";
+import { COMMANDS, createCommand, useManager } from "../lib/package-manager.ts";
 import { useDemoPath } from "../lib/use-demo-path.ts";
 import { useHydrated } from "../lib/use-hydrated.ts";
-import { CREATE_COMMAND, INSTALL_COMMAND, REPO_URL } from "../site.ts";
+import { REPO_URL } from "../site.ts";
 
 const halves = "grid grid-cols-1 gap-(--gap-bento) @min-[46rem]:grid-cols-2";
 const tile = "flex min-w-0 flex-col gap-4 nests nests-tile rounded-tile bg-tile p-(--pad-tile)";
@@ -38,6 +40,7 @@ function Note({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function Hero() {
+  const [manager] = useManager();
   const demo = useDemoPath();
   return (
     <header className="grid grid-cols-1 gap-(--gap-bento) lg:grid-cols-3">
@@ -48,7 +51,7 @@ function Hero() {
             Every step shows what you type on one side and what you get on the other.
           </p>
           <div className="max-w-full [--copy-value-bg:transparent]">
-            <CopyButton showValue value={CREATE_COMMAND} label="Copy command" />
+            <CopyButton showValue value={createCommand(manager)} label="Copy command" />
           </div>
         </div>
       </Tile>
@@ -90,10 +93,10 @@ function Create() {
         {way === "new" ? (
           <div className={tile}>
             <Note title="Four lines in the terminal">Then open the address it prints.</Note>
-            <CodeBlock
-              language="bash"
-              label="Create a panel"
-              code={`${CREATE_COMMAND}\ncd my-panel\nnpm install\nnpm run dev`}
+            <CommandBlock
+              code={(manager) =>
+                `${createCommand(manager)}\ncd my-panel\n${COMMANDS[manager].install}\n${COMMANDS[manager].run} dev`
+              }
             />
             <ul className="mt-auto grid grid-cols-1 gap-3 pt-4 text-body text-primary @min-[30rem]:grid-cols-2">
               {INCLUDED.map((item) => (
@@ -109,7 +112,7 @@ function Create() {
         ) : (
           <div className={tile}>
             <Note title="Install it">You need React 19 and Tailwind CSS v4.</Note>
-            <CodeBlock language="bash" label="Install" code={INSTALL_COMMAND} />
+            <CommandBlock code={(manager) => `${COMMANDS[manager].add} diakokit`} />
             <Note title="Load the styles">In your main CSS file, in place of the Tailwind import.</Note>
             <CodeBlock language="text" label="Styles" code={`@import "diakokit/globals.css";`} />
             <Note title="Use a component">Each has its own entry point, so your bundle stays small.</Note>

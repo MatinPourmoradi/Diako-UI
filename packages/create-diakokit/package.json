@@ -31,6 +31,7 @@
     "index.js",
     "template"
   ],
+  "preferUnplugged": true,
   "engines": {
     "node": ">=20"
   },

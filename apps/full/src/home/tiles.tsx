@@ -1,11 +1,21 @@
 import type { TileTone } from "diakokit";
-import type { ComponentType } from "react";
+import type { ComponentType, CSSProperties } from "react";
 import type { Actor } from "./actor.ts";
 import * as charts from "./demos/charts.tsx";
 import * as controls from "./demos/controls.tsx";
 import * as data from "./demos/data.tsx";
 import * as plays from "./demos/plays.ts";
-import { cells, WORLD_H, WORLD_W, worldsFrom, type Placement } from "./layout.ts";
+import {
+  cells,
+  centre,
+  DESK,
+  PHONE,
+  PHONE_ROWS,
+  worldsFrom,
+  type Placement,
+  type Places,
+  type World,
+} from "./layout.ts";
 
 export interface TileSpec {
   /** Docs slug of the component on show; also the tile's id. */
@@ -219,8 +229,103 @@ export const TILES: TileSpec[] = [
   },
 ];
 
-/** Where a tile is when the page opens, with the introduction in the middle; camera.ts moves it from there. */
-export function openingPlace(place: Placement) {
-  const { kx, ky } = worldsFrom(place, { x: INTRO.x + INTRO.w / 2, y: INTRO.y + INTRO.h / 2 });
-  return { left: place.x + kx * WORLD_W, top: place.y + ky * WORLD_H, width: place.w, height: place.h };
+/**
+ * The phone's plane: four columns of 14 rows, each started at a different row. Every tile is two cells wide
+ * and keeps a readable size, instead of the wide plane made small.
+ */
+const PHONE_COLUMNS: [from: number, tiles: [id: string, rows: number][]][] = [
+  [
+    0,
+    [
+      ["intro", 2],
+      ["wave-bars", 2],
+      ["table", 3],
+      ["otp-input", 1],
+      ["onboarding-checklist", 3],
+      ["line-chart", 2],
+      ["cta-button", 1],
+    ],
+  ],
+  [
+    1,
+    [
+      ["orbit-gauge", 2],
+      ["donut-chart", 3],
+      ["tag-input", 1],
+      ["switch", 3],
+      ["bar-chart", 2],
+      ["accordion", 3],
+    ],
+  ],
+  [
+    2,
+    [
+      ["date-range-picker", 3],
+      ["password-input", 1],
+      ["heatmap", 2],
+      ["notification-panel", 3],
+      ["scale-rating", 2],
+      ["floating-rail", 1],
+      ["file-upload", 2],
+    ],
+  ],
+  [
+    13,
+    [
+      ["studio", 3],
+      ["dot-matrix", 2],
+      ["slide-toggle", 1],
+      ["kanban-board", 3],
+      ["rating", 1],
+      ["ring-stack", 3],
+      ["slider", 1],
+    ],
+  ],
+];
+const ON_PHONE = new Map(
+  PHONE_COLUMNS.flatMap(([from, tiles], column) => {
+    let row = from;
+    return tiles.map(([id, high]): [string, Placement] => {
+      const place = cells(column * 2, row, 2, high, PHONE_ROWS);
+      row += high;
+      return [id, place];
+    });
+  }),
+);
+const places = (id: string, desk: Placement): Places => {
+  const phone = ON_PHONE.get(id);
+  if (!phone) throw new Error(`"${id}" has no place on the phone's plane`);
+  return { desk, phone };
+};
+
+/** Every tile's place in both worlds, by id. */
+export const PLACES: ReadonlyMap<string, Places> = new Map([
+  ["intro", places("intro", INTRO)],
+  ["studio", places("studio", STUDIO)],
+  ...TILES.map(({ slug, place }): [string, Places] => [slug, places(slug, place)]),
+]);
+/** The page opens with the introduction in the middle. */
+export const START = { desk: centre(INTRO), phone: centre(places("intro", INTRO).phone) };
+
+/**
+ * Where a tile is when the page opens, for both worlds: the server cannot know the screen, so the style sheet
+ * picks one (`.home-plane > .bento-tile`). camera.ts moves it from there.
+ */
+export function openingStyle(id: string, order: number): CSSProperties {
+  const at = PLACES.get(id);
+  if (!at) return {};
+  const box = (place: Placement, world: World, from: { x: number; y: number }, name: string) => {
+    const { kx, ky } = worldsFrom(place, from, world);
+    return {
+      [`--${name}-x`]: `${place.x + kx * world.w}px`,
+      [`--${name}-y`]: `${place.y + ky * world.h}px`,
+      [`--${name}-w`]: `${place.w}px`,
+      [`--${name}-h`]: `${place.h}px`,
+    };
+  };
+  return {
+    ...box(at.desk, DESK, START.desk, "desk"),
+    ...box(at.phone, PHONE, START.phone, "phone"),
+    animationDelay: `${order * 38}ms`,
+  } as CSSProperties;
 }

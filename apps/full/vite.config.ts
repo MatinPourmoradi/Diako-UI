@@ -3,12 +3,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import { reactRouter } from "@react-router/dev/vite";
-import { defaultClientConditions, defaultServerConditions, defineConfig, type Plugin } from "vite";
+import { defaultServerConditions, defineConfig, type Plugin } from "vite";
+import { kitSource } from "./kit-source.ts";
 
 // Some Windows setups (VPN, proxy) block the IPv6 localhost, which Node would pick first.
 setDefaultResultOrder("ipv4first");
-
-const ui = (path: string) => fileURLToPath(new URL(`../../packages/ui/src/${path}`, import.meta.url));
 
 /** `npm run preview` answers like the static host: a folder gets its slash, an unknown address gets 404.html. */
 const likeTheHost: Plugin = {
@@ -62,13 +61,5 @@ export default defineConfig(({ isSsrBuild }) => ({
     noExternal: ["diakokit"],
     resolve: { conditions: ["diakokit-source", ...defaultServerConditions] },
   },
-  resolve: {
-    // Use the workspace diakokit's src/, not a built dist/: JS through the "diakokit-source" export condition,
-    // CSS through aliases (CSS resolvers ignore custom conditions).
-    conditions: ["diakokit-source", ...defaultClientConditions],
-    alias: [
-      { find: /^diakokit\/(globals|tokens\.vars)\.css$/, replacement: ui("styles/$1.css") },
-      { find: /^diakokit\/themes\/(.+)$/, replacement: ui("themes/$1") },
-    ],
-  },
+  resolve: kitSource,
 }));

@@ -2,7 +2,7 @@ import { Badge, Switch, Tile } from "diakokit";
 import type { ReactNode } from "react";
 import { BentoSection } from "../components/bento-section.tsx";
 import { catalogItems } from "../docs/catalog.ts";
-import { CREATE_COMMAND } from "../site.ts";
+import { createCommand } from "../lib/package-manager.ts";
 
 const chip = "rounded-full bg-sunken px-3 py-1.5 text-label-sm text-primary";
 const COLOURS = ["bg-brand", "bg-accent", "bg-inverse", "bg-warning", "bg-danger"];
@@ -91,7 +91,7 @@ const TOOLS: Tool[] = [
     wide: true,
     picture: (
       <code dir="ltr" className="block truncate font-mono text-body-lg">
-        {CREATE_COMMAND}
+        {createCommand("npm")}
       </code>
     ),
   },

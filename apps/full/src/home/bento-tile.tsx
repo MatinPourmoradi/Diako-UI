@@ -1,11 +1,11 @@
 import { Tile } from "diakokit";
 import { ArrowUpRight } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { spacedName } from "../lib/names.ts";
 import type { Camera } from "./camera.ts";
 import { GhostCursor } from "./ghost-cursor.tsx";
 import { Living } from "./living.tsx";
-import { openingPlace, type TileSpec } from "./tiles.tsx";
+import { openingStyle, PLACES, type TileSpec } from "./tiles.tsx";
 
 interface BentoTileProps {
   spec: TileSpec;
@@ -42,8 +42,9 @@ export function BentoTile({
 
   useEffect(() => {
     const tile = tileRef.current;
-    return tile ? camera.add(slug, tile, place) : undefined;
-  }, [camera, slug, place]);
+    const places = PLACES.get(slug);
+    return tile && places ? camera.add(slug, tile, places) : undefined;
+  }, [camera, slug]);
 
   return (
     <div
@@ -52,21 +53,20 @@ export function BentoTile({
       className="bento-tile absolute"
       data-active={active || undefined}
       data-quiet={quiet || undefined}
-      style={{
-        ...openingPlace(place),
-        animationDelay: `${120 + order * 38}ms`,
-      }}
+      style={openingStyle(slug, order + 3)}
     >
       <Tile tone={tone} className="size-full overflow-hidden p-6">
         {furnished && (
           <div className="wall-content nests-none flex min-h-0 flex-1">
-            {" "}
             <Living
               active={active}
               play={play}
               cursorRef={cursorRef}
-              style={{ zoom }}
-              className="flex-col gap-3"
+              // A phone's tile is two cells wide: what was enlarged for a wider one keeps its own size there.
+              style={
+                { "--zoom": zoom ?? 1, "--zoom-phone": place.w > 364 ? 1 : (zoom ?? 1) } as CSSProperties
+              }
+              className="flex-col gap-3 [zoom:var(--zoom)] phone:[zoom:var(--zoom-phone)]"
             >
               <Demo />
             </Living>
