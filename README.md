@@ -20,13 +20,22 @@ npm install
 npm run dev
 ```
 
+With another package manager, use its own command; it then tells you what to run next:
+
+```bash
+pnpm create diakokit@latest my-panel
+yarn create diakokit my-panel
+bun create diakokit@latest my-panel
+```
+
 You get a sidebar and topbar shell, a sign-in page, a 404 page, and theme and language toggles. To own the
-component source instead of installing it from npm, add `-- --copy` to the first command.
+component source instead of installing it from npm, add `-- --copy` to the first command
+(just `--copy` with pnpm, yarn and bun).
 
 ## Add it to an existing project
 
 ```bash
-npm install diakokit
+npm install diakokit    # or: pnpm add diakokit, yarn add diakokit, bun add diakokit
 ```
 
 In your main CSS file, replace `@import "tailwindcss"` with:

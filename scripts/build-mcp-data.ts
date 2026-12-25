@@ -236,14 +236,14 @@ const section = (title: string) => {
 };
 const setup = [
   "# Set up diakokit",
-  "## A new panel\n\n```bash\nnpm create diakokit@latest my-panel\ncd my-panel\nnpm install\nnpm run dev\n```\n\nIt comes with the shell (sidebar and topbar), a dashboard, a sign-in page, and theme and language toggles. Add pages in `src/pages` and link them from `src/layout/panel-layout.tsx`.",
+  "## A new panel\n\n```bash\nnpm create diakokit@latest my-panel\ncd my-panel\nnpm install\nnpm run dev\n```\n\nIf the user works with another package manager, start with `pnpm create diakokit@latest my-panel`, `yarn create diakokit my-panel` or `bun create diakokit@latest my-panel`, then install and run with it.\n\nIt comes with the shell (sidebar and topbar), a dashboard, a sign-in page, and theme and language toggles. Add pages in `src/pages` and link them from `src/layout/panel-layout.tsx`.",
   "# In an existing project\n\nNeeds React 19 and Tailwind CSS v4.",
   section("Install"),
   section("Set up the styles"),
   section("Use a component"),
   section("Theme, direction and language"),
   section("Optional dependency: GSAP"),
-  "## Icons\n\nThe examples use `lucide-react` (`npm install lucide-react`). Any icon element works.",
+  "## Icons\n\nThe examples use `lucide-react` (install it like diakokit). Any icon element works.",
 ].join("\n\n");
 
 const slugs = [...catalog, ...extensions].map(({ slug }) => slug);

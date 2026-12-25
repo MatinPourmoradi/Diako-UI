@@ -49,6 +49,9 @@ command = "npx"
 args = ["-y", "diakokit-mcp"]
 ```
 
+Without npm, start it with `pnpm dlx diakokit-mcp`, `yarn dlx -q diakokit-mcp` (Yarn 2 or newer) or `bunx diakokit-mcp`
+instead of `npx -y diakokit-mcp`.
+
 If a client on Windows cannot start `npx`, use `"command": "cmd"` and `"args": ["/c", "npx", "-y", "diakokit-mcp"]`.
 
 Then ask for what you want, for example: _"Build an orders page with diakokit: three figures on top, then a table with

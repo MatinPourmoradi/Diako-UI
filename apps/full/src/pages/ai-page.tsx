@@ -6,7 +6,9 @@ import { Replay } from "../ai/replay.tsx";
 import { ToolTiles } from "../ai/tool-tiles.tsx";
 import { BentoSection } from "../components/bento-section.tsx";
 import { CodeBlock } from "../components/code-block.tsx";
+import { ManagerSwitch, YarnNote } from "../components/command-block.tsx";
 import { DocPage } from "../components/doc-page.tsx";
+import { useManager } from "../lib/package-manager.ts";
 
 function Hero() {
   return (
@@ -43,6 +45,7 @@ const TRY = "Build a customers page with diakokit: a title with an Add button, a
 
 function Connect() {
   const [value, setValue] = useState(CLIENTS[0].value);
+  const [manager] = useManager();
   const client = CLIENTS.find((c) => c.value === value) ?? CLIENTS[0];
   return (
     <BentoSection
@@ -64,7 +67,9 @@ function Connect() {
         <Tile className="gap-4">
           <h3 className="text-h4 text-primary">1. Add the server</h3>
           <p className="text-body text-secondary">{client.where}</p>
-          <CodeBlock language="text" label={client.file} code={client.code} />
+          <ManagerSwitch />
+          <CodeBlock language="text" label={client.file} code={client.code(manager)} />
+          <YarnNote />
         </Tile>
         <Tile className="gap-4">
           <div className="flex h-6 items-center justify-between gap-3">

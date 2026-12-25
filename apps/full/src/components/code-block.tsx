@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { highlight } from "sugar-high";
 
 type Language = "tsx" | "ts" | "bash" | "text";
@@ -7,8 +7,8 @@ interface CodeBlockProps {
   code: string;
   /** tsx and ts are highlighted with line numbers; bash and text are shown as they are. */
   language?: Language;
-  /** Shown in the header instead of the language (a file name, "Dependencies"). */
-  label?: string;
+  /** Shown in the header instead of the language (a file name, "Dependencies", a switch). */
+  label?: ReactNode;
 }
 
 const LANGUAGE_LABEL: Record<Language, string> = {
@@ -65,7 +65,7 @@ export function CodeBlock({ code, language = "tsx", label }: CodeBlockProps) {
   return (
     <div dir="ltr" className="min-w-0 overflow-hidden rounded-card bg-code-fill text-on-code">
       <div className="flex items-center justify-between gap-3 border-b border-subtle py-1 ps-(--pad-card-compact) pe-1">
-        <span className="font-mono text-caption text-muted">{label ?? LANGUAGE_LABEL[language]}</span>
+        <span className="min-w-0 font-mono text-caption text-muted">{label ?? LANGUAGE_LABEL[language]}</span>
         <CopyButton code={source} />
       </div>
       <pre className="soft-x overflow-x-auto p-(--pad-card-compact) font-mono text-code">
