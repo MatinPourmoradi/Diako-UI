@@ -1,6 +1,6 @@
 {
   "name": "diakokit-mcp",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "MCP server for diakokit: lets AI assistants look up its components, props, examples, tokens and design rules.",
   "keywords": [
     "mcp",
