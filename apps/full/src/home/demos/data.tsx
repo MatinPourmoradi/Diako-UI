@@ -46,7 +46,7 @@ const BOARD: KanbanColumn<Task>[] = [
     id: "todo",
     title: "To do",
     cards: [
-      task("t1", "New pricing page", "Design", "brand", "Friday", "Ava Chen"),
+      task("t1", "New pricing page", "Design", "brand", "Friday", "Iris Chen"),
       task("t2", "Export orders to CSV", "Feature", "neutral", "Monday", "Daniel Kim"),
       task("t5", "Welcome email", "Content", "neutral", "Tuesday", "Noor Haddad"),
     ],
@@ -56,7 +56,7 @@ const BOARD: KanbanColumn<Task>[] = [
     title: "In progress",
     cards: [
       task("t3", "Refund flow", "Urgent", "warning", "Today", "Leila Rahimi"),
-      task("t6", "Dark theme charts", "Design", "brand", "Thursday", "Ava Chen"),
+      task("t6", "Dark theme charts", "Design", "brand", "Thursday", "Iris Chen"),
     ],
   },
   {
@@ -107,7 +107,7 @@ const NEWS: NotificationPanelItem[] = [
     id: "1",
     icon: <AtSign />,
     tone: "brand",
-    content: "Ava mentioned you in “Pricing page”.",
+    content: "Iris mentioned you in “Pricing page”.",
     time: "2 min ago",
     read: false,
   },
@@ -201,7 +201,7 @@ interface Order {
   total: number;
 }
 const ORDERS: Order[] = [
-  { id: "1042", customer: "Ava Chen", city: "Toronto", status: "Paid", total: 240 },
+  { id: "1042", customer: "Iris Chen", city: "Toronto", status: "Paid", total: 240 },
   { id: "1043", customer: "Daniel Kim", city: "Seoul", status: "Pending", total: 86 },
   { id: "1044", customer: "Leila Rahimi", city: "Berlin", status: "Paid", total: 512 },
   { id: "1045", customer: "Sam Ortiz", city: "Lisbon", status: "Refunded", total: 129 },

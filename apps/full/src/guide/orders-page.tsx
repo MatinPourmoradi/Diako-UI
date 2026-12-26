@@ -2,7 +2,7 @@ import { Badge, Button, List, ListItem, PageHeader, StatCard } from "diakokit";
 import { useState } from "react";
 
 const FIRST = [
-  { id: 1042, customer: "Ava Chen", paid: true },
+  { id: 1042, customer: "Iris Chen", paid: true },
   { id: 1041, customer: "Noah Reed", paid: false },
   { id: 1040, customer: "Mia Lopez", paid: false },
 ];

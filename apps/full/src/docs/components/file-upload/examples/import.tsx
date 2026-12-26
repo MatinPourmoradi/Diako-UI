@@ -19,7 +19,7 @@ const sampleCsv = new File(
   [
     [
       "name,email,plan,seats",
-      "Ava Moradi,ava@diako.app,Team,12",
+      "Iris Moradi,iris@diako.app,Team,12",
       "Ben Carter,ben@acme.com,Starter,3",
       "Chloe Kim,chloe@kim.dev,Scale,40",
     ].join("\n"),

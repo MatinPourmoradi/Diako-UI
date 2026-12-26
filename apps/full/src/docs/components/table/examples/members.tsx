@@ -43,7 +43,7 @@ const members: Member[] = [
     seats: 2,
     joined: "2026-02-21",
   },
-  { id: "u5", name: "Ava Chen", email: "ava@northwind.io", role: "Admin", seats: 6, joined: "2023-11-30" },
+  { id: "u5", name: "Iris Chen", email: "iris@northwind.io", role: "Admin", seats: 6, joined: "2023-11-30" },
   {
     id: "u6",
     name: "Reza Moradi",
