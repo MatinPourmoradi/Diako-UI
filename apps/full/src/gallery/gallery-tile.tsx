@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import { GhostCursor } from "../home/ghost-cursor.tsx";
 import { Living } from "../home/living.tsx";
 import { spacedName } from "../lib/names.ts";
+import { useBuilt } from "./build-ahead.ts";
 import type { WallItem } from "./families.ts";
 import { boxStyle, type Spot } from "./pack.ts";
 
@@ -12,8 +13,10 @@ interface GalleryTileProps {
   item: WallItem;
   /** Place and size in pixels; without it the style sheet of the ready-made page decides (arrange.ts). */
   box: Spot | undefined;
-  /** Near enough to the screen to be worth rendering. */
-  live: boolean;
+  /** On the wall now, so its component is to be built. */
+  placed: boolean;
+  /** Close to the screen: it is built before the others. */
+  near: boolean;
   /** Left out by the search: it steps back and disappears. */
   hidden: boolean;
   active: boolean;
@@ -26,7 +29,8 @@ interface GalleryTileProps {
 export const GalleryTile = memo(function GalleryTile({
   item,
   box,
-  live,
+  placed,
+  near,
   hidden,
   active,
   quiet,
@@ -36,6 +40,7 @@ export const GalleryTile = memo(function GalleryTile({
   const { slug, name, tone, zoom, top, Demo, play } = item;
   const tileRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
+  const live = useBuilt(placed, near);
 
   return (
     <div

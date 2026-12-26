@@ -9,7 +9,7 @@ import { InlineMarkdown, inlineCodeClass } from "../components/inline-markdown.t
 import { PageHeader } from "../components/page-header.tsx";
 import { Preview } from "../components/preview.tsx";
 import { PropsTable } from "../components/props-table.tsx";
-import { useDoc } from "../docs/catalog.ts";
+import { useDoc, warmLink } from "../docs/catalog.ts";
 import { COMMANDS, RUNNERS } from "../lib/package-manager.ts";
 import { useHydrated } from "../lib/use-hydrated.ts";
 import type { ComponentData } from "../docs/component-data.server.ts";
@@ -275,7 +275,11 @@ function ComponentDocView({ data }: { data: ComponentData }) {
           <List
             items={entry.related.map((related) => (
               <>
-                <Link to={`/components/${related.slug}`} className="font-medium text-link hover:underline">
+                <Link
+                  to={`/components/${related.slug}`}
+                  {...warmLink(related.slug)}
+                  className="font-medium text-link hover:underline"
+                >
                   {related.name}
                 </Link>
                 {" — "}

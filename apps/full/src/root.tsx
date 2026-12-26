@@ -1,12 +1,6 @@
-import "@fontsource/urbanist/400.css";
-import "@fontsource/urbanist/500.css";
-import "@fontsource/urbanist/600.css";
-import "@fontsource/vazirmatn/400.css";
-import "@fontsource/vazirmatn/500.css";
-import "@fontsource/vazirmatn/600.css";
-import "./styles.css";
 import regular from "@fontsource/urbanist/files/urbanist-latin-400-normal.woff2?url";
 import medium from "@fontsource/urbanist/files/urbanist-latin-500-normal.woff2?url";
+import styles from "./styles.css?url";
 
 import { DiakoProvider, ToastRegion } from "diakokit";
 import { useState, type ReactNode } from "react";
@@ -45,6 +39,8 @@ export function Layout({ children }: { children: ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* Ahead of the scripts: nothing can be drawn without it. */}
+        <link rel="stylesheet" href={styles} precedence="default" />
         <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
         <script dangerouslySetInnerHTML={{ __html: PRE_PAINT }} />
         {[regular, medium].map((font) => (

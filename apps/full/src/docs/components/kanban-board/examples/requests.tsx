@@ -59,7 +59,7 @@ const initial: KanbanColumn<Task>[] = [
         title: "Conference tickets (2)",
         tag: { label: "Travel", tone: "neutral" },
         due: "Feb 10",
-        owner: "Ava Chen",
+        owner: "Iris Chen",
       },
     ],
   },

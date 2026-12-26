@@ -124,7 +124,7 @@ export function Topics() {
   );
 }
 
-const TEAM = ["Ava Chen", "Daniel Kim", "Leila Rahimi", "Sam Ortiz", "Noor Haddad", "Mia Rossi"];
+const TEAM = ["Iris Chen", "Daniel Kim", "Leila Rahimi", "Sam Ortiz", "Noor Haddad", "Mia Rossi"];
 const FACES = ["brand", "success", "warning", "info", "danger", "inverse"] as const;
 
 export function Team() {
@@ -179,9 +179,9 @@ export function Nothing() {
       ) : (
         <List interactive aria-label="Orders" className="animate-rise-in">
           <ListItem
-            leading={<Avatar name="Ava Chen" />}
+            leading={<Avatar name="Iris Chen" />}
             title="Order #1042"
-            description="Ava Chen, just now"
+            description="Iris Chen, just now"
             end="$240"
             onClick={() => setItems(0)}
           />
@@ -218,7 +218,7 @@ export function Loading() {
 }
 
 export function People() {
-  const [selected, setSelected] = useState("Ava Chen");
+  const [selected, setSelected] = useState("Iris Chen");
   return (
     <Frame title="Assign to">
       <List interactive aria-label="People" className="-mx-3">
@@ -306,7 +306,7 @@ export function Snippet() {
 
 export function Person() {
   const [turn, setTurn] = useState(0);
-  const name = TEAM[turn % TEAM.length] ?? "Ava Chen";
+  const name = TEAM[turn % TEAM.length] ?? "Iris Chen";
   return (
     <button
       type="button"
@@ -325,7 +325,7 @@ export function Thread() {
   return (
     <div className="flex flex-1 flex-col justify-center">
       <Comment
-        author={{ name: "Ava Chen" }}
+        author={{ name: "Iris Chen" }}
         time="2 min ago"
         actions={
           <Button size="sm" variant="ghost" onClick={() => setAnswered(!answered)}>

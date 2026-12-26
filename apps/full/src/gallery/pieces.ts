@@ -124,7 +124,7 @@ export const PIECES: Record<string, Piece> = {
   grid: { w: 2, h: 2, Demo: layout.Columns, play: press("[role=radio]", 1, 2, 0) },
   divider: { w: 2, h: 1, zoom: 0.92, Demo: layout.Or, play: press("button", 1, 0) },
   "section-header": { w: 3, h: 1, Demo: layout.Section, play: press("button", 0, 0) },
-  "auth-card": { w: 3, h: 3, Demo: layout.SignIn, play: write("input", "ava@northwind.com", 70) },
+  "auth-card": { w: 3, h: 3, Demo: layout.SignIn, play: write("input", "iris@northwind.com", 70) },
 
   // Actions
   button: {
@@ -170,7 +170,7 @@ export const PIECES: Record<string, Piece> = {
   checkbox: { w: 2, h: 1, zoom: 0.92, Demo: forms.Tasks, play: press("[role=checkbox]", 0, 1) },
   radio: { w: 2, h: 2, Demo: forms.Shipping, play: press("[role=radio]", 1, 2) },
   switch: fromHome("switch", 2, 2, 0.95),
-  "form-field": { w: 2, h: 1, Demo: forms.Email, play: write("input", "ava@northwind.com", 130) },
+  "form-field": { w: 2, h: 1, Demo: forms.Email, play: write("input", "iris@northwind.com", 130) },
   textarea: {
     w: 2,
     h: 1,
