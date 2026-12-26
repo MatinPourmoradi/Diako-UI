@@ -96,8 +96,13 @@ export function DonutChart({
 
   return (
     // The box takes its least height from the content and grows with the parent; the drawing sits out of
-    // flow, so a larger ring never props the box open (it can shrink again).
-    <div ref={ref} className={cn("relative min-h-0 flex-1", className)} style={{ minHeight }}>
+    // flow, so a larger ring never props the box open (it can shrink again). In a parent that fits its content the
+    // box is as wide as the ring with its list beside it, and gives way down to the list's own width.
+    <div
+      ref={ref}
+      className={cn("relative min-h-0 min-w-50 flex-1 contain-inline-size", className)}
+      style={{ minHeight, containIntrinsicInlineSize: minBox + 32 + 200 }}
+    >
       <div
         className={cn(
           "absolute inset-0 flex items-center justify-center gap-x-8 gap-y-4",

@@ -2,7 +2,7 @@ import { DonutChart } from "diakokit";
 
 export default function Small() {
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex min-w-0 items-center gap-4">
       <DonutChart
         size="small"
         aria-label="Storage"
