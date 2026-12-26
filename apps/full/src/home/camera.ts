@@ -14,6 +14,8 @@ interface Item {
 }
 
 const FOLLOW = 9;
+/** The plane steps back a little while it is held. */
+const HELD = 0.97;
 
 /**
  * An endless plane without copies: every tile exists once and jumps by a whole world when that brings it
@@ -28,6 +30,8 @@ export class Camera {
   #now: Vector;
   #goal: Vector;
   #scale = 1;
+  #grip = 1;
+  #gripGoal = 1;
   #frame = 0;
   #last = 0;
   #onRest: () => void = () => {};
@@ -69,6 +73,12 @@ export class Camera {
     }
     const { w, h, scale, tile } = this.#world;
     this.#scale = Math.max(scale, window.innerWidth / (w - tile.w), window.innerHeight / (h - tile.h));
+    this.#wake();
+  }
+
+  /** Part of the plane's own transform: shrinking every tile by itself would cost an animation per tile. */
+  hold(held: boolean) {
+    this.#gripGoal = held && !prefersReducedMotion() ? HELD : 1;
     this.#wake();
   }
 
@@ -120,10 +130,16 @@ export class Camera {
     const k = prefersReducedMotion() ? 1 : 1 - Math.exp(-FOLLOW * dt);
     this.#now.x += (this.#goal.x - this.#now.x) * k;
     this.#now.y += (this.#goal.y - this.#now.y) * k;
-    const rest = Math.hypot(this.#goal.x - this.#now.x, this.#goal.y - this.#now.y) < 0.3;
-    if (rest) this.#now = { ...this.#goal };
+    this.#grip += (this.#gripGoal - this.#grip) * k;
+    const rest =
+      Math.hypot(this.#goal.x - this.#now.x, this.#goal.y - this.#now.y) < 0.3 &&
+      Math.abs(this.#gripGoal - this.#grip) < 0.0005;
+    if (rest) {
+      this.#now = { ...this.#goal };
+      this.#grip = this.#gripGoal;
+    }
 
-    const s = this.#scale;
+    const s = this.#scale * this.#grip;
     let x = window.innerWidth / 2 - this.#now.x * s;
     let y = window.innerHeight / 2 - this.#now.y * s;
     // Whole pixels at rest, so text is sharp.

@@ -19,20 +19,34 @@ export function LivelyTitle({ text, className, as: Heading = "h1" }: LivelyTitle
     const area = title?.parentElement;
     if (!title || !area || prefersReducedMotion()) return;
     const letters = [...title.querySelectorAll<HTMLElement>("[data-letter]")];
-    const move = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
+    let frame = 0;
+    let at = { x: 0, y: 0 };
+    /** Once per frame, and everything is read before anything is written. */
+    const part = () => {
+      frame = 0;
       const box = title.getBoundingClientRect();
-      for (const letter of letters) {
-        const x = box.left + letter.offsetLeft + letter.offsetWidth / 2;
-        const y = box.top + letter.offsetTop + letter.offsetHeight / 2;
-        const [dx, dy] = [x - event.clientX, y - event.clientY];
+      const places = letters.map((letter) => ({
+        letter,
+        x: box.left + letter.offsetLeft + letter.offsetWidth / 2,
+        y: box.top + letter.offsetTop + letter.offsetHeight / 2,
+      }));
+      for (const { letter, x, y } of places) {
+        const [dx, dy] = [x - at.x, y - at.y];
         const far = Math.hypot(dx, dy) || 1;
         const pull = Math.max(0, 1 - far / REACH) ** 2 * LIFT;
         letter.style.translate = `${((dx / far) * pull).toFixed(1)}px ${((dy / far) * pull).toFixed(1)}px`;
         letter.style.rotate = `${((dx / far) * pull * 0.5).toFixed(1)}deg`;
       }
     };
+    const move = (event: PointerEvent) => {
+      // A pressed pointer is dragging the page, which has the frame to itself.
+      if (event.pointerType !== "mouse" || event.buttons) return;
+      at = { x: event.clientX, y: event.clientY };
+      frame ||= requestAnimationFrame(part);
+    };
     const rest = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
       for (const letter of letters) {
         letter.style.translate = "";
         letter.style.rotate = "";
@@ -41,6 +55,7 @@ export function LivelyTitle({ text, className, as: Heading = "h1" }: LivelyTitle
     area.addEventListener("pointermove", move);
     area.addEventListener("pointerleave", rest);
     return () => {
+      cancelAnimationFrame(frame);
       area.removeEventListener("pointermove", move);
       area.removeEventListener("pointerleave", rest);
     };

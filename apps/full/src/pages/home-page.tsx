@@ -31,6 +31,8 @@ const ORDER = new Map(
 );
 /** Pointing has to last this long, so crossing the plane does not set every tile off. */
 const POINT_MS = 110;
+/** The opening performance ends by itself, so a page left open rests. */
+const HINT_MS = 9000;
 const DRAG_PX = 6;
 /** The opening nudge, in screen pixels, once the tiles have arrived. */
 const NUDGE_PX = 110;
@@ -64,7 +66,7 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
   const opener = useRef<HTMLElement>(null);
   const [active, setActive] = useState<string>();
   const [open, setOpen] = useState<string>();
-  /** A tile that plays by itself once the page has arrived, until the visitor does anything. */
+  /** A tile that plays by itself for a while once the page has arrived, until the visitor does anything. */
   const [hint, setHint] = useState<string>();
   const [searching, setSearching] = useState(false);
   /** Whether the visitor has moved the plane; until then a touch screen says that it can be. */
@@ -136,15 +138,24 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
     if (prefersReducedMotion() || !window.matchMedia("(hover: hover)").matches) return;
     // A pointer that rested on a tile before the page ran has sent no event since.
     const under = document.querySelector<HTMLElement>("[data-bento]:hover")?.dataset.bento;
-    const start = setTimeout(() => setHint(under ?? "wave-bars"), under ? POINT_MS : 1900);
+    let end: ReturnType<typeof setTimeout> | undefined;
+    const start = setTimeout(
+      () => {
+        setHint(under ?? "wave-bars");
+        end = setTimeout(() => setHint(undefined), HINT_MS);
+      },
+      under ? POINT_MS : 1900,
+    );
     const stop = () => {
       clearTimeout(start);
+      clearTimeout(end);
       setHint(undefined);
     };
     const events = ["pointerdown", "wheel", "keydown"] as const;
     for (const name of events) window.addEventListener(name, stop, { once: true, passive: true });
     return () => {
       clearTimeout(start);
+      clearTimeout(end);
       for (const name of events) window.removeEventListener(name, stop);
     };
   }, []);
@@ -209,6 +220,7 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
       setActive(undefined);
       event.currentTarget.setPointerCapture(event.pointerId);
       event.currentTarget.dataset.dragging = "";
+      camera.hold(true);
     }
     const dt = Math.max(1, event.timeStamp - now.at);
     drag.current = {
@@ -227,6 +239,7 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
     drag.current = undefined;
     delete event.currentTarget.dataset.dragging;
     if (!now.moved) return;
+    camera.hold(false);
     swallowClick.current = event.type === "pointerup";
     // A flick keeps going; a drag held still before release stays where it is.
     if (!prefersReducedMotion() && event.timeStamp - now.at < 60) camera.pan(-now.vx * 260, -now.vy * 260);
@@ -327,6 +340,7 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
             />
           ))}
         </div>
+        <div aria-hidden className="home-grip absolute inset-0 hidden cursor-grabbing" />
       </main>
       {!open && !explored && (
         <p
@@ -358,14 +372,18 @@ export function HomePage({ onPreference }: { onPreference: (patch: Partial<Prefe
               <Kbd keys={["Mod", "K"]} />
             </span>
           </button>
-          <Button variant="ghost" className="max-sm:px-3" render={<Link to="/components" viewTransition />}>
+          <Button
+            variant="ghost"
+            className="max-sm:px-3"
+            render={<Link to="/components" prefetch="intent" viewTransition />}
+          >
             See all {COMPONENT_COUNT}
           </Button>
           <Button
             variant="ghost"
             aria-label="Get started"
             className="max-sm:px-3"
-            render={<Link to="/docs/start" viewTransition />}
+            render={<Link to="/docs/start" prefetch="intent" viewTransition />}
           >
             <span className="max-sm:hidden">Get started</span>
             <span className="sm:hidden">Start</span>
