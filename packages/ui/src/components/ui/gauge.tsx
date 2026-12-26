@@ -68,14 +68,19 @@ export function Gauge({
       : formatNumber(value, locale);
 
   // The box takes spare room (a stretched card); the gauge, out of flow, keeps its 200:108 arc and grows
-  // to fit the box, from 220px up to 400px wide.
+  // to fit the box, from 220px up to 400px wide. The box states that least width as its own, or a parent that
+  // fits its content would close up around nothing.
   const boxRef = useRef<HTMLDivElement>(null);
   const [boxWidth, boxHeight] = useSize(boxRef, 220);
   const gaugeWidth = Math.round(Math.min(400, Math.max(220, Math.min(boxWidth, (boxHeight - 8) * 1.6))));
   const big = gaugeWidth >= 300;
 
   return (
-    <div ref={boxRef} className={cn("relative min-h-36 flex-1", className)}>
+    <div
+      ref={boxRef}
+      className={cn("relative min-h-36 flex-1 contain-inline-size", className)}
+      style={{ containIntrinsicInlineSize: 220 }}
+    >
       <div className="absolute inset-0 grid place-items-center">
         <div
           ref={ref}
