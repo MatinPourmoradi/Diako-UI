@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router";
 import { InlineMarkdown } from "../components/inline-markdown.tsx";
-import { findItem } from "../docs/catalog.ts";
+import { findItem, warmLink } from "../docs/catalog.ts";
 import { spacedName } from "../lib/names.ts";
 import type { TileSpec } from "./tiles.tsx";
 
@@ -92,7 +92,11 @@ export function ComponentAside({ spec }: { spec: Pick<TileSpec, "slug" | "name">
         aria-label="Import"
         code={`import { ${spec.name} } from "diakokit/${spec.slug}";`}
       />
-      <Button block className="mt-auto" render={<Link to={`/components/${spec.slug}`} viewTransition />}>
+      <Button
+        block
+        className="mt-auto"
+        render={<Link to={`/components/${spec.slug}`} {...warmLink(spec.slug)} viewTransition />}
+      >
         Examples and props
       </Button>
     </>

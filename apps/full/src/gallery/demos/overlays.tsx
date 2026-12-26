@@ -285,14 +285,14 @@ export function Card() {
           side="bottom"
           trigger={
             <button type="button" className="text-link underline underline-offset-4 outline-none">
-              Ava Chen
+              Iris Chen
             </button>
           }
         >
           <span className="flex items-center gap-3">
-            <Avatar name="Ava Chen" status="online" />
+            <Avatar name="Iris Chen" status="online" />
             <span className="grid">
-              <span className="text-label text-primary">Ava Chen</span>
+              <span className="text-label text-primary">Iris Chen</span>
               <span className="text-body-sm text-muted">Design lead</span>
             </span>
           </span>

@@ -162,7 +162,7 @@ export function Sections() {
         <p className="text-body text-secondary">Two lamps, a desk and a very good chair.</p>
       </TabPanel>
       <TabPanel value="history">
-        <p className="text-body text-secondary">Ava placed the order on Monday at 09:14.</p>
+        <p className="text-body text-secondary">Iris placed the order on Monday at 09:14.</p>
       </TabPanel>
     </Tabs>
   );

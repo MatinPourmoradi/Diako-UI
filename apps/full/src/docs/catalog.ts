@@ -32,6 +32,13 @@ export function loadDoc(slug: string): Promise<ComponentDoc | undefined> {
   return request;
 }
 
+/** For a link to a component's page: pointing at it, or touching it, fetches everything the page needs. */
+export const warmLink = (slug: string) =>
+  ({
+    prefetch: "intent",
+    onPointerEnter: () => void loadDoc(slug).catch(() => undefined),
+  }) as const;
+
 /** The hand-written part of a page; suspends until it is there. */
 export const useDoc = (slug: string) => (loaded.has(slug) ? loaded.get(slug) : use(loadDoc(slug)));
 

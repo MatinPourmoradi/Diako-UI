@@ -1,3 +1,9 @@
+@import "@fontsource/urbanist/400.css";
+@import "@fontsource/urbanist/500.css";
+@import "@fontsource/urbanist/600.css";
+@import "@fontsource/vazirmatn/400.css";
+@import "@fontsource/vazirmatn/500.css";
+@import "@fontsource/vazirmatn/600.css";
 @import "diakokit/globals.css";
 @import "diakokit/themes/customer.css";
 @import "./styles/code.css";
@@ -71,20 +77,6 @@
 .soft-y,
 .soft-x {
   --fade: 40px;
-
-  mask-image: linear-gradient(
-    var(--soft-to),
-    transparent,
-    #000 var(--fade-start),
-    #000 calc(100% - var(--fade-end)),
-    transparent
-  );
-}
-
-/* A mask would hide the focus ring too. */
-.soft-y:focus-visible,
-.soft-x:focus-visible {
-  mask-image: none;
 }
 
 .soft-y {
@@ -111,12 +103,20 @@
   .soft-x {
     /* Scrolling sets the pace; without a duration the build writes 0s, which jumps straight to the end. */
     animation:
+      soft-mask 1s linear both,
       soft-start 1s linear both,
       soft-end 1s linear both;
     animation-timeline: scroll(self y);
     animation-range:
+      0 100%,
       0 48px,
       calc(100% - 48px) 100%;
+  }
+
+  /* A mask would hide the focus ring too. */
+  .soft-y:focus-visible,
+  .soft-x:focus-visible {
+    animation: none;
   }
 
   .soft-x {
@@ -134,6 +134,32 @@
     animation: veil-in 1s linear reverse both;
     animation-timeline: scroll(root);
     animation-range: calc(100% - 72px) 100%;
+  }
+}
+
+/* Until the page has been painted once (entry.client.tsx). */
+html:not([data-painted]) :is(.soft-y, .soft-x) {
+  animation: none;
+}
+
+html:not([data-painted]) .veil {
+  display: none;
+}
+
+/*
+ * The mask is part of the animation, so a box with nothing to scroll has none. Masks are slow to draw the first
+ * time, and a component page has dozens of these boxes, of which few scroll.
+ */
+@keyframes soft-mask {
+  from,
+  to {
+    mask-image: linear-gradient(
+      var(--soft-to),
+      transparent,
+      #000 var(--fade-start),
+      #000 calc(100% - var(--fade-end)),
+      transparent
+    );
   }
 }
 
@@ -242,8 +268,9 @@
   user-select: none;
 }
 
-.home-view[data-dragging] {
-  cursor: grabbing;
+/* The closed hand is a sheet over the tiles: they inherit the view's cursor, so changing that one would restyle them all. */
+.home-view[data-dragging] > .home-grip {
+  display: block;
 }
 
 .home-view [data-direct] {
@@ -279,10 +306,6 @@
 
 .bento-tile[data-active] {
   z-index: 1;
-}
-
-.home-view[data-dragging] .bento-tile {
-  scale: 0.97;
 }
 
 .bento-name {
@@ -369,10 +392,6 @@
   .bento-cursor > svg {
     transition: none;
   }
-
-  .home-view .bento-tile {
-    scale: 1;
-  }
 }
 
 /* ── Components: the wall ────────────────────────────────────────────────── */
@@ -411,6 +430,11 @@
   scale: 0.8;
   visibility: hidden;
   transition-property: opacity, scale, visibility;
+}
+
+/* Built ahead of the scroll (build-ahead.ts), but not laid out or drawn until it is near the screen. */
+.wall-tile .wall-content {
+  content-visibility: auto;
 }
 
 .wall-content {

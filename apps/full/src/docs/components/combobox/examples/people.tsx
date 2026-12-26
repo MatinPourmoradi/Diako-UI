@@ -2,7 +2,6 @@ import { Avatar, Combobox, FormField } from "diakokit";
 import { useState } from "react";
 
 const people = [
-  "Ava Moradi",
   "Ben Carter",
   "Chloe Kim",
   "Daniel Rossi",
@@ -10,6 +9,7 @@ const people = [
   "Farid Rahimi",
   "Grace Lee",
   "Hugo Martin",
+  "Iris Moradi",
 ].map((name) => ({
   value: name.toLowerCase().replace(" ", "-"),
   label: name,

@@ -40,7 +40,7 @@ export function Header() {
         plain
         breadcrumb={<Breadcrumb items={[{ label: "Orders", href: "#orders" }, { label: "#1042" }]} />}
         title="Order #1042"
-        description="Ava Chen, placed on Monday"
+        description="Iris Chen, placed on Monday"
         actions={
           <Button variant={saved ? "soft" : "primary"} onClick={() => setSaved(!saved)}>
             {saved ? "Shipped" : "Mark as shipped"}

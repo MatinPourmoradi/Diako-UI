@@ -30,7 +30,8 @@ export function Preview({ children, start }: { children: ReactNode; start?: Reac
   return (
     <div className="flex min-w-0 flex-col overflow-hidden rounded-card border border-subtle">
       {/* One row that scrolls sideways on a phone; three rows of switches would push the example away. */}
-      <div className="soft-x flex items-center gap-2 overflow-x-auto border-b border-subtle bg-tile-quiet p-2 [scrollbar-width:none] *:shrink-0">
+      {/* Contained: the switches' hidden inputs are `fixed`, and a page full of them gave Chrome a hundred layers to sort per frame. */}
+      <div className="soft-x flex items-center gap-2 overflow-x-auto border-b contain-layout border-subtle bg-tile-quiet p-2 [scrollbar-width:none] *:shrink-0">
         <div className="me-auto">{start}</div>
         <SlideToggle aria-label="Preview theme" options={THEMES} value={theme} onValueChange={setTheme} />
         <SlideToggle aria-label="Preview direction" options={DIRS} value={dir} onValueChange={setDir} />

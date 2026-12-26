@@ -84,7 +84,7 @@ export function Hero() {
     <div className="flex flex-1 flex-col justify-center">
       <HeroBand
         date={TODAY}
-        greeting="Good to see you, Ava"
+        greeting="Good to see you, Iris"
         typeOnce={false}
         cta={<CtaButton>Review requests</CtaButton>}
         actions={<RingButton icon={<Bell />} interaction="ring" dot aria-label="Notifications" />}

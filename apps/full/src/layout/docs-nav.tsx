@@ -2,7 +2,7 @@ import { Input, Kbd } from "diakokit";
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { NavLink, useLocation } from "react-router";
-import { catalogGroups } from "../docs/catalog.ts";
+import { catalogGroups, warmLink } from "../docs/catalog.ts";
 import { spacedName } from "../lib/names.ts";
 
 const GUIDES = [
@@ -134,7 +134,14 @@ export function DocsNav({ onNavigate }: { onNavigate: () => void }) {
           <NavGroup title="Getting started">
             {GUIDES.map(({ to, label }) => (
               <li key={to}>
-                <NavLink to={to} end viewTransition className={linkClass} onClick={onNavigate}>
+                <NavLink
+                  to={to}
+                  end
+                  prefetch="intent"
+                  viewTransition
+                  className={linkClass}
+                  onClick={onNavigate}
+                >
                   {label}
                 </NavLink>
               </li>
@@ -148,6 +155,7 @@ export function DocsNav({ onNavigate }: { onNavigate: () => void }) {
               <li key={entry.slug}>
                 <NavLink
                   to={`/components/${entry.slug}`}
+                  {...warmLink(entry.slug)}
                   viewTransition
                   className={linkClass}
                   onClick={onNavigate}

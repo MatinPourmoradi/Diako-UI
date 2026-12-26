@@ -35,6 +35,7 @@ export function SiteHeader({ controls }: { controls: ReactNode }) {
         brand={
           <Link
             to="/"
+            prefetch="intent"
             viewTransition
             className="flex items-center gap-2.5 rounded-control outline-none focus-visible:shadow-focus"
           >
@@ -44,7 +45,11 @@ export function SiteHeader({ controls }: { controls: ReactNode }) {
         }
         items={LINKS.map(({ href, label }) => ({ href, label, active: isActive(href) }))}
         renderLink={(item) =>
-          item.href === DEMO ? <Link reloadDocument to={demo} /> : <NavLink to={item.href} viewTransition />
+          item.href === DEMO ? (
+            <Link reloadDocument to={demo} />
+          ) : (
+            <NavLink to={item.href} prefetch="intent" viewTransition />
+          )
         }
         end={
           <>

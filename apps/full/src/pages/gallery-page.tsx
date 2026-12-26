@@ -17,6 +17,7 @@ import { GalleryTile } from "../gallery/gallery-tile.tsx";
 import { Minimap, type MapMark } from "../gallery/minimap.tsx";
 import { arrange, columnsFor, GAP, HEADING, PITCH, signId, wallPlan } from "../gallery/arrange.ts";
 import { boxStyle, type Spot } from "../gallery/pack.ts";
+import { scrolledWithin } from "../gallery/scrolling.ts";
 import { Dock } from "../home/dock.tsx";
 import { LivelyTitle } from "../home/lively-title.tsx";
 import { ComponentAside, Stage } from "../home/stage.tsx";
@@ -25,8 +26,10 @@ import { spacedName } from "../lib/names.ts";
 import { withPageTransition } from "../lib/transition.ts";
 import { useHydrated } from "../lib/use-hydrated.ts";
 
-/** Rows kept alive above and below the screen. */
+/** Rows above and below the screen that take part in what happens on it. */
 const SPARE = 1;
+/** Rows whose components are built first. */
+const AHEAD = 4;
 const POINT_MS = 110;
 
 /** Every component on one wall. It rearranges itself around a search; the map shows where you are. */
@@ -38,7 +41,11 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
   const [params, setParams] = useSearchParams();
   // The ready-made page is the whole wall; a search in the address applies once the page runs.
   const hydrated = useHydrated();
-  const query = hydrated ? (params.get("q") ?? "") : "";
+  const address = params.get("q") ?? "";
+  /** What was typed, until the address has it: the router takes a moment, and fast typing would lose letters. */
+  const [typed, setTyped] = useState<string>();
+  if (typed === address) setTyped(undefined);
+  const query = hydrated ? (typed ?? address) : "";
   const shownQuery = useDeferredValue(query);
   const [width, setWidth] = useState(0);
   const [top, setTop] = useState(0);
@@ -127,7 +134,12 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
 
   const [point] = useState(() => (slug: string | undefined) => {
     clearTimeout(pointTimer.current);
-    pointTimer.current = setTimeout(() => setActive(slug), POINT_MS);
+    // Tiles that pass under the pointer while the page scrolls are not pointed at.
+    const settle = () => {
+      if (scrolledWithin(POINT_MS)) pointTimer.current = setTimeout(settle, POINT_MS);
+      else setActive(slug);
+    };
+    pointTimer.current = setTimeout(settle, POINT_MS);
   });
   const [openStage] = useState(() => (slug: string, tile: HTMLElement) => {
     clearTimeout(pointTimer.current);
@@ -142,6 +154,7 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
 
   const search = (value: string) => {
     setActive(undefined);
+    setTyped(value);
     setParams(value ? { q: value } : {}, { replace: true, preventScrollReset: true });
     window.scrollTo({ top: 0 });
   };
@@ -172,7 +185,7 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
     if (spot) window.scrollTo({ top: top + (spot.y + spot.h / 2) * PITCH - window.innerHeight / 2 });
   };
 
-  const near = ({ y, h }: Spot) => y + h >= view[0] - SPARE && y <= view[1] + SPARE;
+  const near = ({ y, h }: Spot, spare = SPARE) => y + h >= view[0] - spare && y <= view[1] + spare;
   /** Where a tile was before the search left it out, so it fades in place. */
   const home = useMemo(() => arrange("", columns).spots, [columns]);
   /** Pixel boxes keep their identity between renders, so pointing at one tile leaves the others alone. */
@@ -275,7 +288,8 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
                         key={item.slug}
                         item={item}
                         box={placed ? box : undefined}
-                        live={placed && layout.spots.has(item.slug) && near(spot)}
+                        placed={placed && layout.spots.has(item.slug)}
+                        near={near(spot, AHEAD)}
                         hidden={!layout.spots.has(item.slug)}
                         active={active === item.slug && !open}
                         // Only what can be seen dims: a hundred fading tiles would cost every frame.
@@ -316,6 +330,7 @@ export function GalleryPage({ onPreference }: { onPreference: (patch: Partial<Pr
           <Dock onTheme={(next) => onPreference({ theme: next })}>
             <Link
               to="/"
+              prefetch="intent"
               viewTransition
               aria-label="Diako UI home"
               className="shrink-0 rounded-full p-1 outline-none focus-visible:shadow-focus"
