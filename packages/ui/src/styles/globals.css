@@ -332,6 +332,11 @@
   }
 }
 
+/* Fixed-width Persian digits stand far apart (Vazirmatn), so right-to-left text keeps their natural widths. */
+[dir="rtl"] .tabular-nums {
+  font-variant-numeric: proportional-nums;
+}
+
 /* Reduced motion: every transition and animation becomes an instant state change. */
 @media (prefers-reduced-motion: reduce) {
   *,

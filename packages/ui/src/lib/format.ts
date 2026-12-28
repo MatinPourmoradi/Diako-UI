@@ -34,6 +34,10 @@ export function formatPercent(value: number, locale: Locale, options: Intl.Numbe
 export const latinDigits = (text: string): string =>
   text.replace(/[۰-۹٠-٩]/g, (digit) => String(digit.charCodeAt(0) & 0xf));
 
+/** A plain number as text ("12.5") in Persian digits ("۱۲٫۵"), for a field that is being typed in. */
+export const localNumber = (text: string): string =>
+  text.replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".charAt(Number(digit))).replace(".", "٫");
+
 const SAME_LETTER: Record<string, string> = {
   ي: "ی",
   ى: "ی",

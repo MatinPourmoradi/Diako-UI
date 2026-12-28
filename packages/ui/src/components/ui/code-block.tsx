@@ -95,7 +95,9 @@ export function CodeBlock({
     >
       {heading ? (
         <div className="flex items-center justify-between gap-3 border-b border-default py-2 ps-4 pe-2 font-mono text-caption text-muted">
-          <span className="min-w-0 truncate">{heading}</span>
+          <span className={cn("min-w-0 truncate", /[\u0600-\u06ff]/.test(title ?? "") && "font-sans")}>
+            {heading}
+          </span>
           {copy}
         </div>
       ) : (

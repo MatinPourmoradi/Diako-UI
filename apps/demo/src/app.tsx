@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { DiakoProvider, ToastRegion } from "diakokit";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { PreferenceContext, usePreferenceState } from "./hooks/use-preferences.ts";
@@ -9,6 +10,10 @@ import { SignInPage } from "./pages/sign-in-page.tsx";
 export function App() {
   const state = usePreferenceState();
   const [preferences] = state;
+
+  useEffect(() => {
+    document.title = preferences.locale === "fa" ? "پنل نمایشی | Diako UI" : "Demo panel | Diako UI";
+  }, [preferences.locale]);
 
   return (
     <PreferenceContext value={state}>

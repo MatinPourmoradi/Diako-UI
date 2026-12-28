@@ -193,7 +193,7 @@ export function DatePicker({
           aria-describedby={describedBy}
           aria-required={required || field.required || undefined}
           {...((invalid || typedInvalid) && { "aria-invalid": true })}
-          className={cn(fieldControl, "h-full tabular-nums rtl:proportional-nums rtl:text-end")}
+          className={cn(fieldControl, "h-full tabular-nums rtl:text-end")}
         />
         <BasePopover.Trigger
           disabled={disabled}

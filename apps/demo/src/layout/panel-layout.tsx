@@ -33,9 +33,11 @@ import {
 import { Suspense, useRef, useState, type ReactNode } from "react";
 import { Link, Outlet, matchPath, useLocation, useNavigate } from "react-router";
 import { notifications as allNotifications, orders, type Notification } from "../data/shop.ts";
+import { useFormat } from "../lib/format.ts";
 import { usePreferences } from "../hooks/use-preferences.ts";
 import { pages } from "../nav.tsx";
 import { PreferenceMenu } from "./preference-menu.tsx";
+import { useWords } from "../lib/words.ts";
 
 const sections = [...Map.groupBy(pages, (page) => page.section)];
 const STORES = ["Northwind", "Northwind Outlet", "Northwind EU"];
@@ -54,6 +56,8 @@ const NOTIFICATION_LOOK: Record<
 
 /** The signed-in frame. Pages, links, the bottom bar and the command palette all come from src/nav.tsx. */
 export function PanelLayout() {
+  const { t, term } = useWords();
+  const format = useFormat();
   const [collapsed, setCollapsed] = useState(false);
   const [store, setStore] = useState(STORES[0] ?? "");
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -79,40 +83,46 @@ export function PanelLayout() {
 
   const commandGroups: CommandGroup[] = [
     {
-      label: "Pages",
+      label: t("Pages", "صفحه‌ها"),
       items: pages.map((page) => ({
         id: `page-${page.path}`,
-        label: page.label,
+        label: t(...page.label),
+        keywords: [...page.label],
         icon: page.icon,
         onSelect: () => navigate(`/${page.path}`),
       })),
     },
     {
-      label: "Actions",
+      label: t("Actions", "کارها"),
       items: [
         {
           id: "new-product",
-          label: "Add a product",
+          label: t("Add a product", "افزودن محصول"),
           icon: <Plus />,
           onSelect: () => navigate("/products/new"),
         },
         {
           id: "theme",
-          label: "Toggle dark theme",
+          label: t("Toggle dark theme", "روشن یا تیره کردن تم"),
           icon: <Moon />,
           onSelect: () => updatePreferences({ theme: preferences.theme === "dark" ? "light" : "dark" }),
         },
-        { id: "settings", label: "Open settings", icon: <Settings />, onSelect: () => navigate("/settings") },
+        {
+          id: "settings",
+          label: t("Open settings", "باز کردن تنظیمات"),
+          icon: <Settings />,
+          onSelect: () => navigate("/settings"),
+        },
       ],
     },
     {
-      label: "Latest orders",
+      label: t("Latest orders", "آخرین سفارش‌ها"),
       items: orders.slice(0, 5).map((o) => ({
         id: `order-${o.id}`,
-        label: `Order ${o.id}`,
-        hint: o.customer.name,
+        label: t(`Order ${o.id}`, `سفارش ${format.digits(o.id)}`),
+        hint: term(o.customer.name),
         icon: <Package />,
-        keywords: [o.customer.name],
+        keywords: [o.customer.name, term(o.customer.name), o.id],
         onSelect: () => navigate(`/orders?order=${o.id.slice(1)}`),
       })),
     },
@@ -127,7 +137,7 @@ export function PanelLayout() {
     <AppShell
       sidebar={
         <Sidebar
-          aria-label="Main"
+          aria-label={t("Main", "منوی اصلی")}
           collapsed={collapsed}
           onCollapsedChange={setCollapsed}
           brand={
@@ -137,27 +147,37 @@ export function PanelLayout() {
             </>
           }
           footer={
-            <SidebarUser name="Sara Karimi" detail="sara@northwind.shop" render={<Link to="/settings" />} />
+            <SidebarUser
+              name={term("Sara Karimi")}
+              detail="sara@northwind.shop"
+              render={<Link to="/settings" />}
+            />
           }
         >
           <div ref={navRef} className="grid gap-(--gap-stack)">
             {sections.map(([section, items]) => (
-              <SidebarSection key={section} label={section}>
+              <SidebarSection key={section[0]} label={t(...section)}>
                 {items.map((item) => (
                   <NavItem
                     key={item.path}
                     icon={item.icon}
-                    label={item.label}
+                    label={t(...item.label)}
                     active={isActive(item.path)}
-                    badge={item.path === "orders" && pendingCount > 0 ? pendingCount : undefined}
+                    badge={
+                      item.path === "orders" && pendingCount > 0 ? format.count(pendingCount) : undefined
+                    }
                     render={<Link to={`/${item.path}`} />}
                   />
                 ))}
               </SidebarSection>
             ))}
           </div>
-          <SidebarSection label="Session">
-            <NavItem icon={<LogOut />} label="Sign out" render={<Link to="/sign-in" />} />
+          <SidebarSection label={t("Session", "نشست")}>
+            <NavItem
+              icon={<LogOut className="rtl:-scale-x-100" />}
+              label={t("Sign out", "خروج")}
+              render={<Link to="/sign-in" />}
+            />
           </SidebarSection>
         </Sidebar>
       }
@@ -169,18 +189,21 @@ export function PanelLayout() {
               <DropdownMenu
                 trigger={<ContextSwitcher icon={<Store />} label={store} className="max-sm:hidden" />}
                 items={[
-                  { type: "label", label: "Switch store" },
+                  { type: "label", label: t("Switch store", "تغییر فروشگاه") },
                   ...STORES.map((name) => ({
                     label: name,
                     checked: name === store,
                     onSelect: () => setStore(name),
                   })),
                   { type: "separator" },
-                  { label: "Add a store", icon: <Plus />, disabled: true },
+                  { label: t("Add a store", "افزودن فروشگاه"), icon: <Plus />, disabled: true },
                 ]}
               />
               <span ref={searchRef} className="max-md:hidden">
-                <CommandPaletteTrigger onClick={() => setPaletteOpen(true)} label="Search pages, orders…" />
+                <CommandPaletteTrigger
+                  onClick={() => setPaletteOpen(true)}
+                  label={t("Search pages, orders…", "جستجو در پنل…")}
+                />
               </span>
             </>
           }
@@ -190,8 +213,8 @@ export function PanelLayout() {
                 <NotificationPanel
                   items={notifications.map((n) => ({
                     id: n.id,
-                    content: n.text,
-                    time: n.time,
+                    content: t(...n.text),
+                    time: t(...n.time),
                     read: n.read,
                     ...NOTIFICATION_LOOK[n.kind],
                   }))}
@@ -203,7 +226,14 @@ export function PanelLayout() {
                     <IconButton
                       variant="soft"
                       icon={<Bell />}
-                      aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"}
+                      aria-label={
+                        unread
+                          ? t(
+                              `Notifications, ${unread} unread`,
+                              `اعلان‌ها، ${format.count(unread)} خوانده‌نشده`,
+                            )
+                          : t("Notifications", "اعلان‌ها")
+                      }
                       dot={unread > 0}
                     />
                   }
@@ -213,7 +243,7 @@ export function PanelLayout() {
                 variant="soft"
                 className="md:hidden"
                 icon={<Search />}
-                aria-label="Search"
+                aria-label={t("Search", "جستجو")}
                 onClick={() => setPaletteOpen(true)}
               />
               <PreferenceMenu />
@@ -223,10 +253,15 @@ export function PanelLayout() {
       }
       bottomNav={
         <BottomNav
-          aria-label="Main"
+          aria-label={t("Main", "منوی اصلی")}
           items={pages
             .filter((p) => p.bottomNav)
-            .map((p) => ({ href: `/${p.path}`, label: p.label, icon: p.icon, active: isActive(p.path) }))}
+            .map((p) => ({
+              href: `/${p.path}`,
+              label: t(...p.label),
+              icon: p.icon,
+              active: isActive(p.path),
+            }))}
           renderLink={(item) => <Link to={item.href} />}
         />
       }
@@ -234,7 +269,7 @@ export function PanelLayout() {
       <Suspense
         fallback={
           <div className="grid min-h-64 place-items-center">
-            <Spinner size="lg" tone="brand" label="Loading page" />
+            <Spinner size="lg" tone="brand" label={t("Loading page", "در حال بارگذاری صفحه")} />
           </div>
         }
       >
@@ -248,20 +283,29 @@ export function PanelLayout() {
           {
             id: "nav",
             target: navRef,
-            title: "Your store, page by page",
-            description: "Orders, products and customers live here. On a phone they move to the bottom bar.",
+            title: t("Your store, page by page", "فروشگاه شما، صفحه به صفحه"),
+            description: t(
+              "Orders, products and customers live here. On a phone they move to the bottom bar.",
+              "سفارش‌ها، محصولات و مشتریان اینجا هستند. در موبایل به نوار پایین می‌روند.",
+            ),
           },
           {
             id: "search",
             target: searchRef,
-            title: "Find anything",
-            description: "Search pages, orders and actions. Press Ctrl K from anywhere.",
+            title: t("Find anything", "هر چیزی را پیدا کنید"),
+            description: t(
+              "Search pages, orders and actions. Press Ctrl K from anywhere.",
+              "صفحه‌ها، سفارش‌ها و کارها را جستجو کنید. از هر جا Ctrl K را بزنید.",
+            ),
           },
           {
             id: "bell",
             target: bellRef,
-            title: "Stay on top of things",
-            description: "New orders, low stock and reviews show up here.",
+            title: t("Stay on top of things", "از همه چیز باخبر باشید"),
+            description: t(
+              "New orders, low stock and reviews show up here.",
+              "سفارش‌های تازه، موجودی کم و نظرها اینجا دیده می‌شوند.",
+            ),
           },
         ]}
       />

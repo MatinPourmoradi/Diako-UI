@@ -185,10 +185,7 @@ export function DateRangePicker({
       >
         <span
           id={valueId}
-          className={cn(
-            "min-w-0 flex-1 truncate tabular-nums rtl:proportional-nums",
-            !label && "text-field-placeholder",
-          )}
+          className={cn("min-w-0 flex-1 truncate tabular-nums", !label && "text-field-placeholder")}
         >
           {label ?? placeholder}
         </span>

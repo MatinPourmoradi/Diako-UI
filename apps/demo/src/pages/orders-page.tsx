@@ -44,7 +44,8 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { OrderStatusBadge } from "../components/order-status.tsx";
 import { STATUS_LABEL, TODAY, orders as allOrders, type Order, type OrderStatus } from "../data/shop.ts";
-import { useFormat } from "../lib/format.ts";
+import { plain, useFormat } from "../lib/format.ts";
+import { useWords } from "../lib/words.ts";
 
 type TabValue = "all" | OrderStatus;
 const TABS: TabValue[] = ["all", "pending", "paid", "shipped", "delivered", "refunded"];
@@ -54,6 +55,7 @@ const iso = (d: Date) =>
 const DAY = 86_400_000;
 
 export function OrdersPage() {
+  const { t, term } = useWords();
   const format = useFormat();
   const toast = useToast();
   const [params, setParams] = useSearchParams();
@@ -87,19 +89,24 @@ export function OrdersPage() {
 
   const day = (date: string) => format.date(new Date(`${date}T00:00`));
   const filters: AppliedFilter[] = [
-    ...(range ? [{ id: "date", field: "Placed", value: `${day(range.from)} – ${day(range.to)}` }] : []),
-    ...(highValue ? [{ id: "value", field: "Total", value: "over $200" }] : []),
+    ...(range
+      ? [{ id: "date", field: t("Placed", "تاریخ ثبت"), value: `${day(range.from)} – ${day(range.to)}` }]
+      : []),
+    ...(highValue
+      ? [{ id: "value", field: t("Total", "مبلغ"), value: t("over $200", `بیشتر از ${format.money(200)}`) }]
+      : []),
   ];
 
-  const q = query.trim().toLowerCase();
+  const q = plain(query);
   const rows = orders.filter(
     (o) =>
       (tab === "all" || o.status === tab) &&
-      (!q || o.id.includes(q) || o.customer.name.toLowerCase().includes(q)) &&
+      (!q || o.id.includes(q) || plain(`${o.customer.name} ${term(o.customer.name)}`).includes(q)) &&
       (!range || (iso(o.placed) >= range.from && iso(o.placed) <= range.to)) &&
       (!highValue || o.total > 200),
   );
-  const count = (t: TabValue) => (t === "all" ? orders.length : orders.filter((o) => o.status === t).length);
+  const count = (value: TabValue) =>
+    value === "all" ? orders.length : orders.filter((o) => o.status === value).length;
 
   const setStatus = (ids: string[], status: OrderStatus) =>
     setOrders((list) => list.map((o) => (ids.includes(o.id) ? { ...o, status } : o)));
@@ -109,29 +116,34 @@ export function OrdersPage() {
     const ids = orders.filter((o) => o.status === "paid" && chosen.includes(o.id)).map((o) => o.id);
     setSelected([]);
     if (ids.length === 0) {
-      toast.show({ title: "Only paid orders can be shipped" });
+      toast.show({ title: t("Only paid orders can be shipped", "فقط سفارش‌های پرداخت‌شده ارسال می‌شوند") });
       return;
     }
     setStatus(ids, "shipped");
     toast.show({
       title:
-        ids.length === 1 ? `Order ${ids[0]} marked as shipped` : `${ids.length} orders marked as shipped`,
+        ids.length === 1
+          ? t(`Order ${ids[0]} marked as shipped`, `سفارش ${format.digits(ids[0] ?? "")} ارسال‌شده شد`)
+          : t(`${ids.length} orders marked as shipped`, `${format.count(ids.length)} سفارش ارسال‌شده شد`),
       status: "success",
-      action: { label: "Undo", onClick: () => setStatus(ids, "paid") },
+      action: { label: t("Undo", "برگرداندن"), onClick: () => setStatus(ids, "paid") },
     });
   };
 
   const exportRows = (kind: string) =>
     toast.promise(new Promise((resolve) => setTimeout(resolve, 1200)), {
-      loading: `Preparing ${kind}…`,
-      success: `${rows.length} orders exported as ${kind}`,
-      error: "Export failed",
+      loading: t(`Preparing ${kind}…`, `در حال آماده‌سازی ${kind}…`),
+      success: t(
+        `${rows.length} orders exported as ${kind}`,
+        `خروجی ${kind} از ${format.count(rows.length)} سفارش آماده شد`,
+      ),
+      error: t("Export failed", "خروجی گرفته نشد"),
     });
 
   const columns: DataTableColumn<Order>[] = [
     {
       id: "id",
-      header: "Order",
+      header: t("Order", "سفارش"),
       primary: true,
       sortValue: (o) => Number(o.id.slice(1)),
       cell: (o) => (
@@ -140,35 +152,40 @@ export function OrdersPage() {
           className="cursor-pointer font-medium text-primary underline-offset-4 hover:underline"
           onClick={() => show(o)}
         >
-          {o.id}
+          {format.digits(o.id)}
         </button>
       ),
     },
     {
       id: "customer",
-      header: "Customer",
-      sortValue: (o) => o.customer.name,
-      cell: (o) => <UserCell name={o.customer.name} meta={o.customer.email} metaLtr size="sm" />,
+      header: t("Customer", "مشتری"),
+      sortValue: (o) => term(o.customer.name),
+      cell: (o) => <UserCell name={term(o.customer.name)} meta={o.customer.email} metaLtr size="sm" />,
     },
-    { id: "product", header: "Product", cell: (o) => `${o.product.name} × ${o.quantity}`, muted: true },
-    { id: "status", header: "Status", cell: (o) => <OrderStatusBadge status={o.status} /> },
+    {
+      id: "product",
+      header: t("Product", "محصول"),
+      cell: (o) => `${term(o.product.name)} × ${format.count(o.quantity)}`,
+      muted: true,
+    },
+    { id: "status", header: t("Status", "وضعیت"), cell: (o) => <OrderStatusBadge status={o.status} /> },
     {
       id: "placed",
-      header: "Placed",
+      header: t("Placed", "تاریخ ثبت"),
       sortValue: (o) => o.placed,
       cell: (o) => format.date(o.placed),
       muted: true,
     },
     {
       id: "total",
-      header: "Total",
+      header: t("Total", "مبلغ"),
       align: "end",
       sortValue: (o) => o.total,
       cell: (o) => format.money(o.total),
     },
     {
       id: "actions",
-      header: <span className="sr-only">Actions</span>,
+      header: <span className="sr-only">{t("Actions", "کارها")}</span>,
       align: "end",
       width: "3rem",
       cell: (o) => (
@@ -179,21 +196,21 @@ export function OrdersPage() {
               variant="ghost"
               size="sm"
               icon={<MoreHorizontal />}
-              aria-label={`Actions for ${o.id}`}
+              aria-label={t(`Actions for ${o.id}`, `کارهای سفارش ${format.digits(o.id)}`)}
             />
           }
           items={[
-            { label: "View details", onSelect: () => show(o) },
+            { label: t("View details", "دیدن جزئیات"), onSelect: () => show(o) },
             {
-              label: "Mark as shipped",
+              label: t("Mark as shipped", "ثبت ارسال"),
               icon: <Truck />,
               disabled: o.status !== "paid",
               onSelect: () => markShipped([o.id]),
             },
-            { label: "Print packing slip", icon: <Printer />, shortcut: "P" },
+            { label: t("Print packing slip", "چاپ برگهٔ بسته‌بندی"), icon: <Printer />, shortcut: "P" },
             { type: "separator" },
             {
-              label: "Refund",
+              label: t("Refund", "برگشت وجه"),
               icon: <RotateCcw />,
               danger: true,
               disabled: o.status === "refunded",
@@ -208,18 +225,18 @@ export function OrdersPage() {
   return (
     <>
       <PageHeader
-        title="Orders"
-        description="Everything customers bought, newest first."
+        title={t("Orders", "سفارش‌ها")}
+        description={t("Everything customers bought, newest first.", "همهٔ خریدهای مشتریان، از تازه‌ترین.")}
         actions={
           <SplitButton
-            label="Export CSV"
+            label={t("Export CSV", "خروجی CSV")}
             leadingIcon={<Download />}
             variant="secondary"
             onClick={() => exportRows("CSV")}
-            menuLabel="More export formats"
+            menuLabel={t("More export formats", "قالب‌های دیگر خروجی")}
             menu={[
-              { label: "Export as Excel", onSelect: () => exportRows("Excel") },
-              { label: "Export as PDF", onSelect: () => exportRows("PDF") },
+              { label: t("Export as Excel", "خروجی Excel"), onSelect: () => exportRows("Excel") },
+              { label: t("Export as PDF", "خروجی PDF"), onSelect: () => exportRows("PDF") },
             ]}
           />
         }
@@ -232,10 +249,10 @@ export function OrdersPage() {
           setPage(1);
         }}
       >
-        <TabList aria-label="Order status">
-          {TABS.map((t) => (
-            <Tab key={t} value={t} badge={format.count(count(t))}>
-              {t === "all" ? "All" : STATUS_LABEL[t]}
+        <TabList aria-label={t("Order status", "وضعیت سفارش")}>
+          {TABS.map((value) => (
+            <Tab key={value} value={value} badge={format.count(count(value))}>
+              {value === "all" ? t("All", "همه") : t(...STATUS_LABEL[value])}
             </Tab>
           ))}
         </TabList>
@@ -243,13 +260,16 @@ export function OrdersPage() {
 
       <div className="grid gap-3">
         <TableToolbar
-          count={{ value: format.count(rows.length), label: rows.length === 1 ? "order" : "orders" }}
+          count={{
+            value: format.count(rows.length),
+            label: t(rows.length === 1 ? "order" : "orders", "سفارش"),
+          }}
           search={
             <Input
               ref={searchRef}
               type="search"
-              aria-label="Search orders"
-              placeholder="Order number or customer"
+              aria-label={t("Search orders", "جستجوی سفارش‌ها")}
+              placeholder={t("Order number or customer", "شمارهٔ سفارش یا مشتری")}
               leadingIcon={<Search />}
               kbd="/"
               value={query}
@@ -262,15 +282,17 @@ export function OrdersPage() {
           actions={
             selected.length > 0 ? (
               <>
-                <span className="text-label-sm text-secondary">{selected.length} selected</span>
+                <span className="text-label-sm text-secondary">
+                  {t(`${selected.length} selected`, `${format.count(selected.length)} انتخاب‌شده`)}
+                </span>
                 <Button size="sm" leadingIcon={<Truck />} onClick={() => markShipped(selected)}>
-                  Mark as shipped
+                  {t("Mark as shipped", "ثبت ارسال")}
                 </Button>
               </>
             ) : (
               <DateRangePicker
-                aria-label="Placed between"
-                placeholder="Any date"
+                aria-label={t("Placed between", "ثبت‌شده در بازهٔ")}
+                placeholder={t("Any date", "هر تاریخی")}
                 value={range}
                 onValueChange={(r) => {
                   setRange(r);
@@ -279,12 +301,12 @@ export function OrdersPage() {
                 presets={[
                   {
                     id: "7",
-                    label: "Last 7 days",
+                    label: t("Last 7 days", "۷ روز گذشته"),
                     range: () => ({ from: iso(new Date(TODAY.getTime() - 7 * DAY)), to: iso(TODAY) }),
                   },
                   {
                     id: "30",
-                    label: "Last 30 days",
+                    label: t("Last 30 days", "۳۰ روز گذشته"),
                     range: () => ({ from: iso(new Date(TODAY.getTime() - 30 * DAY)), to: iso(TODAY) }),
                   },
                 ]}
@@ -300,7 +322,7 @@ export function OrdersPage() {
               setPage(1);
             }}
           >
-            Over $200
+            {t("Over $200", `بیشتر از ${format.money(200)}`)}
           </Chip>
           <Chip
             selected={tab === "pending"}
@@ -309,10 +331,10 @@ export function OrdersPage() {
               setPage(1);
             }}
           >
-            Needs action
+            {t("Needs action", "نیازمند پیگیری")}
           </Chip>
           <span className="ms-auto text-caption text-muted max-sm:hidden">
-            Press <Kbd keys="/" /> to search
+            {t("Press", "کلید")} <Kbd keys="/" /> {t("to search", "برای جستجو")}
           </span>
         </div>
         {filters.length > 0 && (
@@ -327,11 +349,11 @@ export function OrdersPage() {
         )}
 
         <DataTable
-          aria-label="Orders"
+          aria-label={t("Orders", "سفارش‌ها")}
           columns={columns}
           rows={rows}
           getRowId={(o) => o.id}
-          rowLabel={(o) => `Order ${o.id}`}
+          rowLabel={(o) => t(`Order ${o.id}`, `سفارش ${format.digits(o.id)}`)}
           defaultSort={{ column: "placed", direction: "desc" }}
           selectable
           selected={selected}
@@ -343,8 +365,11 @@ export function OrdersPage() {
           empty={
             <EmptyState
               icon={<SearchX />}
-              title="No orders match"
-              description="Try another word, or clear the filters."
+              title={t("No orders match", "سفارشی پیدا نشد")}
+              description={t(
+                "Try another word, or clear the filters.",
+                "کلمهٔ دیگری بنویسید یا فیلترها را پاک کنید.",
+              )}
               actions={
                 <Button
                   variant="secondary"
@@ -355,7 +380,7 @@ export function OrdersPage() {
                     setTab("all");
                   }}
                 >
-                  Clear everything
+                  {t("Clear everything", "پاک کردن همه")}
                 </Button>
               }
             />
@@ -366,7 +391,7 @@ export function OrdersPage() {
       <Drawer
         open={open !== null}
         onOpenChange={(next) => !next && show(null)}
-        title={open ? `Order ${open.id}` : "Order"}
+        title={open ? t(`Order ${open.id}`, `سفارش ${format.digits(open.id)}`) : t("Order", "سفارش")}
         footer={
           open && (
             <>
@@ -376,14 +401,14 @@ export function OrdersPage() {
                 disabled={open.status === "refunded"}
                 onClick={() => setRefunding(open)}
               >
-                Refund
+                {t("Refund", "برگشت وجه")}
               </Button>
               <Button
                 leadingIcon={<Truck />}
                 disabled={open.status !== "paid"}
                 onClick={() => markShipped([open.id])}
               >
-                Mark as shipped
+                {t("Mark as shipped", "ثبت ارسال")}
               </Button>
             </>
           )
@@ -397,17 +422,29 @@ export function OrdersPage() {
         onOpenChange={(next) => !next && setRefunding(null)}
         tone="danger"
         icon={<RotateCcw />}
-        title={`Refund order ${refunding?.id ?? ""}?`}
+        title={t(
+          `Refund order ${refunding?.id ?? ""}?`,
+          `وجه سفارش ${format.digits(refunding?.id ?? "")} برگردد؟`,
+        )}
         description={
           refunding &&
-          `${format.money(refunding.total)} goes back to ${refunding.customer.name}. This cannot be undone.`
+          t(
+            `${format.money(refunding.total)} goes back to ${refunding.customer.name}. This cannot be undone.`,
+            `${format.money(refunding.total)} به ${term(refunding.customer.name)} برمی‌گردد. این کار بازگشت‌پذیر نیست.`,
+          )
         }
-        confirmLabel="Refund"
+        confirmLabel={t("Refund", "برگشت وجه")}
         onConfirm={async () => {
           if (!refunding) return;
           await new Promise((resolve) => setTimeout(resolve, 900));
           setStatus([refunding.id], "refunded");
-          toast.show({ title: `Order ${refunding.id} refunded`, status: "success" });
+          toast.show({
+            title: t(
+              `Order ${refunding.id} refunded`,
+              `وجه سفارش ${format.digits(refunding.id)} برگشت داده شد`,
+            ),
+            status: "success",
+          });
           setRefunding(null);
         }}
       />
@@ -418,6 +455,7 @@ export function OrdersPage() {
 const STEP_ORDER: OrderStatus[] = ["pending", "paid", "shipped", "delivered"];
 
 function OrderDetail({ order }: { order: Order }) {
+  const { t, term } = useWords();
   const format = useFormat();
   const reached = STEP_ORDER.indexOf(order.status);
   const tracking = `NW${order.id.slice(1)}TR`;
@@ -425,17 +463,17 @@ function OrderDetail({ order }: { order: Order }) {
   return (
     <div className="grid gap-6">
       <div className="flex items-center justify-between gap-3">
-        <UserCell name={order.customer.name} meta={order.customer.email} metaLtr />
+        <UserCell name={term(order.customer.name)} meta={order.customer.email} metaLtr />
         <OrderStatusBadge status={order.status} />
       </div>
 
       {order.status !== "refunded" && (
         <Stepper
-          aria-label="Fulfilment"
+          aria-label={t("Fulfilment", "آماده‌سازی")}
           orientation="horizontal"
           steps={STEP_ORDER.map((s, i) => ({
             id: s,
-            title: STATUS_LABEL[s],
+            title: t(...STATUS_LABEL[s]),
             status:
               i < reached || order.status === "delivered" ? "done" : i === reached ? "current" : "upcoming",
           }))}
@@ -445,13 +483,16 @@ function OrderDetail({ order }: { order: Order }) {
       <DescriptionList
         layout="columns"
         items={[
-          { label: "Product", value: `${order.product.name} × ${order.quantity}` },
-          { label: "Total", value: format.money(order.total, 2) },
-          { label: "Placed", value: format.date(order.placed) },
-          { label: "Ship to", value: order.customer.city },
-          { label: "SKU", value: <Code>{order.product.sku}</Code>, ltr: true },
           {
-            label: "Tracking",
+            label: t("Product", "محصول"),
+            value: `${term(order.product.name)} × ${format.count(order.quantity)}`,
+          },
+          { label: t("Total", "مبلغ"), value: format.money(order.total, 2) },
+          { label: t("Placed", "تاریخ ثبت"), value: format.date(order.placed) },
+          { label: t("Ship to", "ارسال به"), value: term(order.customer.city) },
+          { label: t("SKU", "کد کالا"), value: <Code>{order.product.sku}</Code>, ltr: true },
+          {
+            label: t("Tracking", "کد رهگیری"),
             value: <CopyButton value={tracking} showValue size="sm" variant="ghost" />,
             ltr: true,
           },
@@ -459,7 +500,7 @@ function OrderDetail({ order }: { order: Order }) {
       />
 
       <Timeline
-        aria-label="Order history"
+        aria-label={t("Order history", "تاریخچهٔ سفارش")}
         items={[
           ...(order.status === "refunded"
             ? [
@@ -467,8 +508,8 @@ function OrderDetail({ order }: { order: Order }) {
                   id: "r",
                   icon: <RotateCcw />,
                   tone: "danger" as const,
-                  time: "Today",
-                  content: "Refunded to the card",
+                  time: t("Today", "امروز"),
+                  content: t("Refunded to the card", "وجه به کارت برگشت"),
                 },
               ]
             : []),
@@ -478,13 +519,20 @@ function OrderDetail({ order }: { order: Order }) {
                   id: "d",
                   icon: <CircleCheck />,
                   tone: "success" as const,
-                  time: "Yesterday",
-                  content: "Delivered",
+                  time: t("Yesterday", "دیروز"),
+                  content: t("Delivered", "تحویل شد"),
                 },
               ]
             : []),
           ...(reached >= 2
-            ? [{ id: "s", icon: <Truck />, time: "2 days ago", content: "Handed to the courier" }]
+            ? [
+                {
+                  id: "s",
+                  icon: <Truck />,
+                  time: t("2 days ago", "۲ روز پیش"),
+                  content: t("Handed to the courier", "تحویل پیک شد"),
+                },
+              ]
             : []),
           ...(reached >= 1 || order.status === "refunded"
             ? [
@@ -492,7 +540,7 @@ function OrderDetail({ order }: { order: Order }) {
                   id: "p",
                   icon: <CreditCard />,
                   time: format.date(order.placed),
-                  content: "Payment captured",
+                  content: t("Payment captured", "پرداخت انجام شد"),
                 },
               ]
             : []),
@@ -501,7 +549,7 @@ function OrderDetail({ order }: { order: Order }) {
             icon: <PackageCheck />,
             tone: "brand" as const,
             time: format.date(order.placed),
-            content: "Order placed",
+            content: t("Order placed", "سفارش ثبت شد"),
           },
         ]}
       />

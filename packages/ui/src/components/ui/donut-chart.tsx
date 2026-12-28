@@ -164,7 +164,7 @@ export function DonutChart({
           >
             <span
               className={cn(
-                "font-medium text-primary tabular-nums rtl:proportional-nums",
+                "font-medium text-primary tabular-nums",
                 size === "small" ? "text-stat-sm" : "text-stat",
               )}
             >

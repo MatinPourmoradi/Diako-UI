@@ -66,7 +66,7 @@ Make a new theme by overriding tokens only; start from the role and component ti
 - Latin text and numerals are Urbanist; Persian is Vazirmatn. `font-sans` (`Urbanist, Vazirmatn, …`) is the default stack; under `dir="rtl"` / `lang="fa"` switch to `font-fa` (`Vazirmatn, Urbanist, …`) so Persian and its digits come from one face. `font-mono` is for IDs, hostnames and shortcuts, always `dir="ltr"`.
 - Weights are light on purpose: display and headings at 500, card titles and emphasis at 600, body at 400. Nothing above 600 except Persian headings (`fa-h1` 600).
 - One `display-xl` figure per dashboard; KPI values use `stat`; page title `h1`; card title `h4` or `h3`; default text `body`; table headers `table-header` in `table-header-text`; labels and buttons `label`.
-- Numbers use `font-variant-numeric: tabular-nums` in tables, stats and charts.
+- Numbers use `font-variant-numeric: tabular-nums` in tables, stats and charts; in right-to-left text the digits keep their natural widths (fixed-width Persian digits stand too far apart).
 - **Persian rules:** tracking is always `0` (negative tracking breaks joined letters), line-height is taller (`fa-body` 24px for 14px), no uppercase, no italics. Use `fa-h1` / `fa-body` / `fa-label` metrics. Format numbers with `Intl.NumberFormat("fa-IR")` and dates with the Persian calendar.
 - Copy: sentence case everywhere ("Audit log overview", "New request"). Buttons are verb-first, one or two words. No exclamation marks, no emoji. Address the user as "you" / «شما»; Persian copy is plain and formal-neutral («ذخیره تغییرات», «انصراف»). Empty states say what will appear and how to add it.
 
