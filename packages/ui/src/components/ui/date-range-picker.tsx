@@ -89,9 +89,8 @@ export function DateRangePicker({
   const locale = useLocale();
   const field = useFormField();
   const disabled = ownDisabled || field.disabled;
-  // A label replaces the button's text as its name, so the chosen dates are read as its description.
   const valueId = useId();
-  const describedBy = useInputGroupDescribedBy(valueId);
+  const describedBy = useInputGroupDescribedBy();
   const wide = useWide();
   const system: CalendarSystem = calendar ?? (locale === "fa" ? "persian" : "gregory");
   const [open, setOpen] = useState(false);
@@ -146,7 +145,12 @@ export function DateRangePicker({
         ))}
       {/* Field.Control, so a FormField around it names and describes the button. */}
       <Field.Control
-        render={<BasePopover.Trigger ref={triggerRef} />}
+        ref={triggerRef}
+        // A label replaces the button's text as its name, so the name is made of both: "Period, 1 May – 7 May".
+        render={(props) => {
+          const label = props["aria-labelledby"] ?? (ariaLabel && props.id);
+          return <BasePopover.Trigger {...props} aria-labelledby={label && `${label} ${valueId}`} />;
+        }}
         id={id}
         disabled={disabled}
         aria-label={ariaLabel}

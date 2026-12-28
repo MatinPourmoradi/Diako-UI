@@ -44,6 +44,8 @@ export interface ToastRegionProps {
   limit?: number;
   /** Name of each toast's close button. Default "Dismiss". */
   dismissLabel?: string;
+  /** Name of the region for screen readers. Default "Messages". */
+  "aria-label"?: string;
   /** The app; the region renders its toasts in a portal. */
   children: ReactNode;
 }
@@ -172,6 +174,7 @@ export function ToastRegion({
   position = "bottom-end",
   limit = 3,
   dismissLabel = "Dismiss",
+  "aria-label": ariaLabel = "Messages",
   children,
 }: ToastRegionProps) {
   const container = useOverlayContainer();
@@ -181,6 +184,7 @@ export function ToastRegion({
       {children}
       <BaseToast.Portal container={container}>
         <BaseToast.Viewport
+          aria-label={ariaLabel}
           className={cn(
             "pointer-events-none fixed z-(--z-toast) flex w-max gap-2 outline-none",
             edge.viewport,

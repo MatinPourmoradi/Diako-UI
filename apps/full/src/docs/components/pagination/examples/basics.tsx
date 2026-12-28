@@ -6,7 +6,13 @@ export default function Basics() {
   return (
     <div className="flex flex-col items-start gap-5">
       <Pagination page={page} pageCount={16} onPageChange={setPage} />
-      <Pagination page={page} pageCount={16} onPageChange={setPage} variant="compact" />
+      <Pagination
+        page={page}
+        pageCount={16}
+        onPageChange={setPage}
+        variant="compact"
+        aria-label="Pagination, compact"
+      />
     </div>
   );
 }

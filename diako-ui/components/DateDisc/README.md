@@ -14,7 +14,7 @@ The day number in a hairline ring with the weekday and month beside it.
 
 **Direction (LTR / RTL).** Disc at inline-start. Persian uses Jalali day and month with Persian digits.
 
-**Accessibility.** Wrap in `<time datetime>`; the full date is the accessible name.
+**Accessibility.** Wrap in `<time datetime>`; the full date is visually hidden text inside it (`aria-label` is not allowed on `<time>`).
 
 **Don't.** Not a button: to open a calendar, pair it with a RingButton.
 

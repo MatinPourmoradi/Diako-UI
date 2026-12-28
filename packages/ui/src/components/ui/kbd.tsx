@@ -42,23 +42,26 @@ export function Kbd({ keys, className, "aria-label": ariaLabel, ...props }: KbdP
     key === "Mod" ? (apple ? "⌘" : "Ctrl") : key,
   );
   const spoken = ariaLabel ?? resolved.map((key) => SPOKEN[key] ?? key).join(" ");
+  // Text for screen readers: aria-label is not allowed on <kbd>, so some of them skip it.
   const isolate = "[unicode-bidi:isolate]";
 
   if (resolved.length === 1) {
     return (
-      <kbd {...props} dir="ltr" aria-label={spoken} className={cn(keyClass, isolate, className)}>
-        {resolved[0]}
+      <kbd {...props} dir="ltr" className={cn("relative", keyClass, isolate, className)}>
+        <span aria-hidden>{resolved[0]}</span>
+        <span className="sr-only">{spoken}</span>
       </kbd>
     );
   }
   // A chord is a <kbd> of <kbd>s, per HTML.
   return (
-    <kbd {...props} dir="ltr" aria-label={spoken} className={cn("inline-flex gap-1", isolate, className)}>
+    <kbd {...props} dir="ltr" className={cn("relative inline-flex gap-1", isolate, className)}>
       {resolved.map((key, index) => (
         <kbd key={index} aria-hidden className={keyClass}>
           {key}
         </kbd>
       ))}
+      <span className="sr-only">{spoken}</span>
     </kbd>
   );
 }

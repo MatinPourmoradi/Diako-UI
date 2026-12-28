@@ -1,4 +1,4 @@
-import { Button, OnboardingChecklist, ToastRegion, useToast } from "diakokit";
+import { Button, OnboardingChecklist, useToast } from "diakokit";
 import { useState } from "react";
 
 const STEPS = [
@@ -16,7 +16,7 @@ const STEPS = [
   { id: "alert", title: "Create your first alert", description: "Get told when a metric crosses a line." },
 ];
 
-function Demo() {
+export default function Setup() {
   const toast = useToast();
   const [done, setDone] = useState<string[]>(["profile"]);
   const [hidden, setHidden] = useState(false);
@@ -46,13 +46,5 @@ function Demo() {
         setHidden(true);
       }}
     />
-  );
-}
-
-export default function Setup() {
-  return (
-    <ToastRegion>
-      <Demo />
-    </ToastRegion>
   );
 }

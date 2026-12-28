@@ -14,7 +14,7 @@ export interface PaginationProps {
   "aria-label"?: string;
   previousLabel?: string;
   nextLabel?: string;
-  /** Spoken per page, e.g. (n) => `Page ${n}`. */
+  /** Spoken per page, e.g. (n) => `Page ${n}`. The default uses the locale's digits, like the button. */
   pageLabel?: (page: number) => string;
   /** The compact counter, e.g. (page, count) => `${page} of ${count}`. */
   ofLabel?: (page: string, count: string) => string;
@@ -89,7 +89,7 @@ export function Pagination({
   "aria-label": ariaLabel = "Pagination",
   previousLabel = "Previous page",
   nextLabel = "Next page",
-  pageLabel = (n) => `Page ${n}`,
+  pageLabel,
   ofLabel = (current, count) => `${current} of ${count}`,
   className,
 }: PaginationProps) {
@@ -118,7 +118,7 @@ export function Pagination({
               <li key={slot}>
                 <button
                   type="button"
-                  aria-label={pageLabel(slot)}
+                  aria-label={pageLabel ? pageLabel(slot) : `Page ${digits(slot)}`}
                   aria-current={slot === page ? "page" : undefined}
                   onClick={() => go(slot)}
                   className={cn(

@@ -25,11 +25,9 @@ export function DateDisc({ date, calendar, size = "md", className }: DateDiscPro
     formatDate(date, locale, { calendar: resolvedCalendar, ...options });
 
   return (
-    <time
-      dateTime={toIsoDate(date)}
-      aria-label={part({ dateStyle: "full" })}
-      className={cn("inline-flex items-center gap-4", className)}
-    >
+    <time dateTime={toIsoDate(date)} className={cn("relative inline-flex items-center gap-4", className)}>
+      {/* Text, since aria-label is not allowed on <time>. */}
+      <span className="sr-only">{part({ dateStyle: "full" })}</span>
       <span
         aria-hidden
         className={cn(

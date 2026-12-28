@@ -283,7 +283,7 @@ export function FileItem({
       name={name}
       type={file?.type}
       src={src ?? objectUrl}
-      className={cn("rounded-box", state === "error" && "opacity-60")}
+      className={cn("rounded-box", state === "error" && "grayscale")}
     />
   );
   return (

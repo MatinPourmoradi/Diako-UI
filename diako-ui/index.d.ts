@@ -93,7 +93,7 @@ export interface ToastApi {
   promise<T>(promise: Promise<T>, messages: { loading: string; success: string | ((value: T) => string); error: string | ((error: unknown) => string) }): Promise<T>;
 }
 export declare function useToast(): ToastApi;
-export interface ToastRegionProps { /** Logical, so start and end swap sides in RTL. Default "bottom-end". */ position?: "top-start" | "top" | "top-end" | "bottom-start" | "bottom" | "bottom-end"; limit?: number; /** Name of each toast's close button. Default "Dismiss". */ dismissLabel?: string; /** The app; the region renders its toasts in a portal. */ children: React.ReactNode; }
+export interface ToastRegionProps { /** Logical, so start and end swap sides in RTL. Default "bottom-end". */ position?: "top-start" | "top" | "top-end" | "bottom-start" | "bottom" | "bottom-end"; limit?: number; /** Name of each toast's close button. Default "Dismiss". */ dismissLabel?: string; /** Name of the region for screen readers. Default "Messages". */ "aria-label"?: string; /** The app; the region renders its toasts in a portal. */ children: React.ReactNode; }
 export interface TooltipProps { content: React.ReactNode; shortcut?: string; side?: "top" | "bottom" | "start" | "end"; align?: "start" | "center" | "end"; /** Gap in px. Default 8. */ offset?: number; /** ms from pointer arrival; default 400. */ delay?: number; closeDelay?: number; arrow?: boolean; tone?: "default" | "brand" | "success" | "warning" | "danger" | "info"; disabled?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; children: React.ReactElement; }
 
 /* ── Overlay ── */
