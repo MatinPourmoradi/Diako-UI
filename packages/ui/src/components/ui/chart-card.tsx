@@ -209,9 +209,7 @@ export function ChartCard({
           {loading ? (
             <Skeleton shape="title" width={160} height={48} />
           ) : (
-            <span className="text-display-xl text-primary tabular-nums rtl:proportional-nums">
-              {headline.value}
-            </span>
+            <span className="text-display-xl text-primary tabular-nums">{headline.value}</span>
           )}
           <span className="text-caption text-muted">{headline.caption}</span>
         </div>
@@ -440,7 +438,11 @@ export function ChartCard({
       <div aria-hidden className="relative h-4 text-caption whitespace-nowrap text-muted">
         {points.map((p, i) =>
           i % step === 0 ? (
-            <span key={i} className="absolute top-0 -translate-x-1/2" style={{ left: x(i) }}>
+            <span
+              key={i}
+              className="absolute top-0 -translate-x-1/2 [unicode-bidi:plaintext]"
+              style={{ left: x(i) }}
+            >
               {fmtX(p.x)}
             </span>
           ) : null,

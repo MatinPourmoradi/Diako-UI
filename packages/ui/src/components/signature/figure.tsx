@@ -66,7 +66,7 @@ export function Figure({
       .join(" ");
 
   return (
-    <span className={cn("inline-flex font-medium tabular-nums rtl:proportional-nums", SIZE[size], className)}>
+    <span className={cn("inline-flex font-medium tabular-nums", SIZE[size], className)}>
       <span aria-hidden className="inline-flex items-baseline gap-[0.18em]">
         {unitPosition === "before" && unitNode}
         {isNumber ? <span ref={digitsRef} /> : <span>{text}</span>}

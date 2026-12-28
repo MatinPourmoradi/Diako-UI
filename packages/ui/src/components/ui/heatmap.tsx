@@ -95,7 +95,9 @@ export function Heatmap({
       <div className="grid gap-0.5" style={grid}>
         {rows.map((row, r) => (
           <div key={row + r} className="contents">
-            <span className="self-center truncate pe-2 text-[11px] text-muted">{row}</span>
+            <span className="max-w-full self-center justify-self-start truncate pe-2 text-[11px] [unicode-bidi:plaintext] text-muted">
+              {row}
+            </span>
             {columns.map((column, c) => {
               const v = values[r]?.[c];
               return (

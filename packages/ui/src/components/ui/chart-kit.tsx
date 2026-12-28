@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, type ReactNode, type RefObject } from "react";
 import { cn } from "../../lib/cn.ts";
+import { useLocale } from "../../lib/diako-provider.tsx";
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "./table.tsx";
 
 export const CHART_TEXT = {
@@ -142,9 +143,12 @@ export function ChartTooltip({
 }) {
   // Flip to the other side of the pointer near the right edge.
   const flip = x > width - 180;
+  const locale = useLocale();
   return (
     <div
       aria-hidden
+      // Its text reads in the panel's direction, also inside a plot that always runs left to right.
+      dir={locale === "fa" ? "rtl" : "ltr"}
       className="pointer-events-none absolute z-10 grid min-w-36 gap-1.5 rounded-popover border border-menu-line bg-menu px-3 py-2.5 text-caption shadow-popover"
       style={{ left: x, top: y, transform: `translate(${flip ? "calc(-100% - 12px)" : "12px"}, -50%)` }}
     >

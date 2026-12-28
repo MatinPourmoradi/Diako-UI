@@ -130,7 +130,7 @@ export function Gauge({
             <b
               className={cn(
                 big ? "text-display-lg" : "text-display-md",
-                "font-medium text-primary tabular-nums rtl:proportional-nums rtl:tracking-normal",
+                "font-medium text-primary tabular-nums rtl:tracking-normal",
               )}
             >
               {text}

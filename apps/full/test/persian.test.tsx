@@ -3,6 +3,7 @@ import {
   DatePicker,
   DiakoProvider,
   formatDate,
+  InlineEdit,
   NumberInput,
   OTPInput,
   Pagination,
@@ -84,4 +85,12 @@ test("dates are in Persian order and built-in texts are Persian", async () => {
   show(<Pagination page={3} pageCount={16} onPageChange={() => {}} />);
   await expect.element(page.getByRole("button", { name: "صفحهٔ ۳" })).toBeVisible();
   await expect.element(page.getByRole("button", { name: "صفحهٔ بعد" })).toBeVisible();
+});
+
+test("a number edited in place shows and takes Persian digits", async () => {
+  const onSave = vi.fn();
+  show(<InlineEdit aria-label="موجودی" type="number" value="12.5" onSave={onSave} />);
+  await userEvent.click(page.getByRole("button", { name: "ویرایش موجودی, ۱۲٫۵" }));
+  await userEvent.keyboard("۳۴٫۲۵{Enter}");
+  await vi.waitFor(() => expect(onSave).toHaveBeenCalledWith("34.25"));
 });

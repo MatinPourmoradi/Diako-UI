@@ -10,7 +10,8 @@ import {
 import { cn } from "../../lib/cn.ts";
 import { IconButton } from "./icon-button.tsx";
 import { Input } from "./input.tsx";
-import { useText } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
+import { latinDigits, localNumber } from "../../lib/format.ts";
 
 const TEXT = {
   en: {
@@ -33,6 +34,7 @@ export interface InlineEditProps {
   "aria-label": string;
   /** Return an error message to block saving. */
   validate?: (value: string) => string | undefined;
+  /** "number" shows and accepts Persian digits in fa; `value` and `onSave` keep 0–9. */
   type?: "text" | "number";
   /** Shown in the read state when value is empty. */
   placeholder?: ReactNode;
@@ -92,6 +94,9 @@ export function InlineEdit({
   editLabel ??= texts.edit(ariaLabel);
   saveLabel ??= texts.saveLabel;
   cancelLabel ??= texts.cancelLabel;
+  // A native number input refuses Persian digits, so in fa the field is a text one with a number keyboard.
+  const persianNumber = useLocale() === "fa" && type === "number";
+  const shown = persianNumber ? localNumber(value) : value;
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value);
   const [error, setError] = useState<string>();
@@ -157,7 +162,7 @@ export function InlineEdit({
         type="button"
         disabled={disabled}
         onClick={start}
-        aria-label={`${editLabel}, ${value}`}
+        aria-label={`${editLabel}, ${shown}`}
         className={cn(
           "group -mx-2 inline-flex min-h-(--control-sm) max-w-full cursor-text items-center gap-2 rounded-item px-2",
           "text-start font-[inherit] text-primary transition-colors duration-(--duration-fast) outline-none",
@@ -165,7 +170,7 @@ export function InlineEdit({
           className,
         )}
       >
-        <span className={cn("min-w-0 truncate", !value && "text-muted")}>{value || placeholder}</span>
+        <span className={cn("min-w-0 truncate", !value && "text-muted")}>{shown || placeholder}</span>
         <PencilIcon
           className={cn(
             "size-(--icon-sm) shrink-0 text-muted opacity-0 transition-opacity duration-(--duration-fast)",
@@ -182,11 +187,19 @@ export function InlineEdit({
         <Input
           ref={inputRef}
           size="sm"
-          type={type}
-          value={draft}
+          type={persianNumber ? "text" : type}
+          inputMode={persianNumber ? "decimal" : undefined}
+          value={persianNumber ? localNumber(draft) : draft}
           onChange={(event) => {
             if (saving) return;
-            setDraft(event.target.value);
+            const typed = event.target.value;
+            setDraft(
+              persianNumber
+                ? latinDigits(typed)
+                    .replace(/[٫/]/g, ".")
+                    .replace(/[^\d.-]/g, "")
+                : typed,
+            );
             setError(undefined);
           }}
           onKeyDown={onKeyDown}
