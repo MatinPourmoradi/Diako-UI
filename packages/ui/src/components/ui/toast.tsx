@@ -4,6 +4,18 @@ import { cn } from "../../lib/cn.ts";
 import { Spinner } from "./spinner.tsx";
 import { CloseIcon } from "./status-icons.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    dismissLabel: "Dismiss",
+    ariaLabel: "Messages",
+  },
+  fa: {
+    dismissLabel: "بستن",
+    ariaLabel: "پیام‌ها",
+  },
+};
 
 export interface ToastProps {
   title: string;
@@ -44,6 +56,8 @@ export interface ToastRegionProps {
   limit?: number;
   /** Name of each toast's close button. Default "Dismiss". */
   dismissLabel?: string;
+  /** Name of the region for screen readers. Default "Messages". */
+  "aria-label"?: string;
   /** The app; the region renders its toasts in a portal. */
   children: ReactNode;
 }
@@ -171,9 +185,13 @@ function ToastList({ enter, dismissLabel }: { enter: string; dismissLabel: strin
 export function ToastRegion({
   position = "bottom-end",
   limit = 3,
-  dismissLabel = "Dismiss",
+  dismissLabel,
+  "aria-label": ariaLabel,
   children,
 }: ToastRegionProps) {
+  const texts = useText(TEXT);
+  dismissLabel ??= texts.dismissLabel;
+  ariaLabel ??= texts.ariaLabel;
   const container = useOverlayContainer();
   const { edge, align } = placement(position);
   return (
@@ -181,6 +199,7 @@ export function ToastRegion({
       {children}
       <BaseToast.Portal container={container}>
         <BaseToast.Viewport
+          aria-label={ariaLabel}
           className={cn(
             "pointer-events-none fixed z-(--z-toast) flex w-max gap-2 outline-none",
             edge.viewport,

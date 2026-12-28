@@ -19,7 +19,8 @@ const TONE: Record<TileTone, string> = {
   brand:
     "bg-brand text-on-brand [--figure-unit:color-mix(in_oklab,currentColor_70%,transparent)] " +
     "[--icon-disc-bg:color-mix(in_oklab,currentColor_16%,transparent)] " +
-    "[--icon-disc-fg:currentColor] [--tile-label:color-mix(in_oklab,currentColor_72%,transparent)]",
+    // 92%: white on the dark theme's brand has little contrast to give away.
+    "[--icon-disc-fg:currentColor] [--tile-label:color-mix(in_oklab,currentColor_92%,transparent)]",
   accent:
     "bg-accent text-on-accent [--figure-unit:color-mix(in_oklab,currentColor_70%,transparent)] " +
     "[--icon-disc-fg:currentColor] [--tile-label:color-mix(in_oklab,currentColor_72%,transparent)]",

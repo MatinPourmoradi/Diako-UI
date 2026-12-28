@@ -5,6 +5,24 @@ import { EmptyState } from "./empty-state.tsx";
 import { popupMotion } from "./select.tsx";
 import { Tab, TabList, Tabs } from "./tabs.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    unreadLabel: "Unread",
+    title: "Notifications",
+    markAllLabel: "Mark all read",
+    footerLabel: "View all notifications",
+    emptyTitle: "You're all caught up",
+  },
+  fa: {
+    unreadLabel: "خوانده‌نشده",
+    title: "اعلان‌ها",
+    markAllLabel: "همه خوانده شد",
+    footerLabel: "دیدن همهٔ اعلان‌ها",
+    emptyTitle: "همه را دیده‌اید",
+  },
+};
 
 type Tone = "neutral" | "brand" | "danger";
 
@@ -37,9 +55,11 @@ export function NotificationItem({
   read,
   href,
   onClick,
-  unreadLabel = "Unread",
+  unreadLabel,
   children,
 }: NotificationItemProps) {
+  const texts = useText(TEXT);
+  unreadLabel ??= texts.unreadLabel;
   const className = cn(
     "grid w-full grid-cols-[auto_minmax(0,1fr)_auto] gap-3 px-4 py-3 text-start text-body-sm outline-none",
     (href || onClick) &&
@@ -124,12 +144,17 @@ export function NotificationPanel({
   onMarkAllRead,
   footerHref,
   trigger,
-  title = "Notifications",
-  markAllLabel = "Mark all read",
-  footerLabel = "View all notifications",
-  emptyTitle = "You're all caught up",
+  title,
+  markAllLabel,
+  footerLabel,
+  emptyTitle,
   unreadLabel,
 }: NotificationPanelProps) {
+  const texts = useText(TEXT);
+  title ??= texts.title;
+  markAllLabel ??= texts.markAllLabel;
+  footerLabel ??= texts.footerLabel;
+  emptyTitle ??= texts.emptyTitle;
   const container = useOverlayContainer();
   const heading = trigger ? (
     <BasePopover.Title className="text-h4 text-primary">{title}</BasePopover.Title>
@@ -145,7 +170,7 @@ export function NotificationPanel({
           <button
             type="button"
             onClick={onMarkAllRead}
-            className="rounded-control px-1 text-label-sm text-brand outline-none hover:underline focus-visible:shadow-focus"
+            className="rounded-control px-1 text-label-sm text-brand-ink outline-none hover:underline focus-visible:shadow-focus"
           >
             {markAllLabel}
           </button>

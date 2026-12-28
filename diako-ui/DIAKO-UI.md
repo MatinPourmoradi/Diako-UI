@@ -66,7 +66,7 @@ Make a new theme by overriding tokens only; start from the role and component ti
 - Latin text and numerals are Urbanist; Persian is Vazirmatn. `font-sans` (`Urbanist, Vazirmatn, …`) is the default stack; under `dir="rtl"` / `lang="fa"` switch to `font-fa` (`Vazirmatn, Urbanist, …`) so Persian and its digits come from one face. `font-mono` is for IDs, hostnames and shortcuts, always `dir="ltr"`.
 - Weights are light on purpose: display and headings at 500, card titles and emphasis at 600, body at 400. Nothing above 600 except Persian headings (`fa-h1` 600).
 - One `display-xl` figure per dashboard; KPI values use `stat`; page title `h1`; card title `h4` or `h3`; default text `body`; table headers `table-header` in `table-header-text`; labels and buttons `label`.
-- Numbers use `font-variant-numeric: tabular-nums` in tables, stats and charts.
+- Numbers use `font-variant-numeric: tabular-nums` in tables, stats and charts; in right-to-left text the digits keep their natural widths (fixed-width Persian digits stand too far apart).
 - **Persian rules:** tracking is always `0` (negative tracking breaks joined letters), line-height is taller (`fa-body` 24px for 14px), no uppercase, no italics. Use `fa-h1` / `fa-body` / `fa-label` metrics. Format numbers with `Intl.NumberFormat("fa-IR")` and dates with the Persian calendar.
 - Copy: sentence case everywhere ("Audit log overview", "New request"). Buttons are verb-first, one or two words. No exclamation marks, no emoji. Address the user as "you" / «شما»; Persian copy is plain and formal-neutral («ذخیره تغییرات», «انصراف»). Empty states say what will appear and how to add it.
 
@@ -455,6 +455,8 @@ Every component follows the same contract:
 - Use Tailwind logical utilities only: `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `border-s`, `border-e`, `rounded-s-*`, `rounded-e-*`, `text-start`, `text-end`. Lint against `ml-`, `mr-`, `pl-`, `pr-`, `left-`, `right-`, `text-left`, `text-right`.
 - Flip directional icons with `rtl:-scale-x-100` (the `.hl-icon--flip` rule).
 - AppShell is a flex row with the Sidebar first in the DOM, so it lands on the left in LTR and the right in RTL. `sidebarSide="end"` adds `flex-row-reverse`.
+- Built-in texts ("Cancel", "Next page", what screen readers hear) follow the locale: each component keeps its English and Persian words in a `TEXT` table read with `useText()`. A label prop always wins. "Default …" in `index.d.ts` names the English word.
+- What people type is read in Persian and Arabic digits too, and searches treat ي/ی and ك/ک as one letter (`latinDigits`, `searchText` in `lib/format.ts`).
 - `lib/format.ts`: `formatNumber(n, locale)`, `formatPercent`, `formatDate` (Persian calendar for `fa`). Never concatenate signs and digits by hand.
 - Wrap emails, hostnames, codes and chart plots in `dir="ltr"`.
 
@@ -1288,7 +1290,7 @@ The day number in a hairline ring with the weekday and month beside it.
 
 **Direction (LTR / RTL).** Disc at inline-start. Persian uses Jalali day and month with Persian digits.
 
-**Accessibility.** Wrap in `<time datetime>`; the full date is the accessible name.
+**Accessibility.** Wrap in `<time datetime>`; the full date is visually hidden text inside it (`aria-label` is not allowed on `<time>`).
 
 **Don't.** Not a button: to open a calendar, pair it with a RingButton.
 
@@ -3100,7 +3102,7 @@ A small key cap for keyboard shortcuts.
 
 **Direction (LTR / RTL).** Always LTR, even inside Persian text (`unicode-bidi: isolate`).
 
-**Accessibility.** Use `<kbd>`; spell out symbol keys for screen readers (`aria-label="Command K"`).
+**Accessibility.** Use `<kbd>`; spell out symbol keys for screen readers in visually hidden text ("Command K"); `aria-label` is not allowed on `<kbd>`.
 
 **Don't.** Show the platform's real modifier (⌘ on macOS, Ctrl elsewhere).
 
@@ -3982,7 +3984,7 @@ export interface ToastApi {
   promise<T>(promise: Promise<T>, messages: { loading: string; success: string | ((value: T) => string); error: string | ((error: unknown) => string) }): Promise<T>;
 }
 export declare function useToast(): ToastApi;
-export interface ToastRegionProps { /** Logical, so start and end swap sides in RTL. Default "bottom-end". */ position?: "top-start" | "top" | "top-end" | "bottom-start" | "bottom" | "bottom-end"; limit?: number; /** Name of each toast's close button. Default "Dismiss". */ dismissLabel?: string; /** The app; the region renders its toasts in a portal. */ children: React.ReactNode; }
+export interface ToastRegionProps { /** Logical, so start and end swap sides in RTL. Default "bottom-end". */ position?: "top-start" | "top" | "top-end" | "bottom-start" | "bottom" | "bottom-end"; limit?: number; /** Name of each toast's close button. Default "Dismiss". */ dismissLabel?: string; /** Name of the region for screen readers. Default "Messages". */ "aria-label"?: string; /** The app; the region renders its toasts in a portal. */ children: React.ReactNode; }
 export interface TooltipProps { content: React.ReactNode; shortcut?: string; side?: "top" | "bottom" | "start" | "end"; align?: "start" | "center" | "end"; /** Gap in px. Default 8. */ offset?: number; /** ms from pointer arrival; default 400. */ delay?: number; closeDelay?: number; arrow?: boolean; tone?: "default" | "brand" | "success" | "warning" | "danger" | "info"; disabled?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; children: React.ReactElement; }
 
 /* ── Overlay ── */
@@ -3991,7 +3993,7 @@ export interface DrawerProps { open: boolean; onOpenChange: (open: boolean) => v
 export interface DropdownMenuProps { trigger: React.ReactElement; align?: "start" | "end"; items: ({ type?: "item"; label: string; icon?: React.ReactNode; shortcut?: string; /** Muted second line. */ description?: string; danger?: boolean; disabled?: boolean; checked?: boolean; onSelect?: () => void } | { type: "separator" } | { type: "label"; label: string })[]; }
 
 /* ── Providers ── */
-export interface DiakoProviderProps { /** Sets data-theme on <html>; "system" follows prefers-color-scheme and updates live. */ theme?: "light" | "dark" | "system"; /** Sets dir on <html> and Base UI's DirectionProvider. Defaults from locale (fa → rtl). */ dir?: Dir; /** Sets lang on <html>; switches the font stack, digits and calendar. */ locale?: "en" | "fa"; /** Sets data-panel on <html>, selecting a panel theme (themes/<panel>.css). */ panel?: string; children: React.ReactNode; }
+export interface DiakoProviderProps { /** Sets data-theme on <html>; "system" follows prefers-color-scheme and updates live. */ theme?: "light" | "dark" | "system"; /** Sets dir on <html> and Base UI's DirectionProvider. Defaults from locale (fa → rtl). */ dir?: Dir; /** Sets lang on <html>; switches the font stack, digits, calendar and the components' built-in texts. */ locale?: "en" | "fa"; /** Sets data-panel on <html>, selecting a panel theme (themes/<panel>.css). */ panel?: string; children: React.ReactNode; }
 
 /* ═════════ v2 ═════════ */
 type Item<T extends string = string> = { value: T; label: string; icon?: React.ReactNode; disabled?: boolean };
@@ -4627,7 +4629,7 @@ button.hl-input { cursor: pointer; inline-size: 100%; }
 .hl-calendar__dow { display: grid; place-items: center; block-size: 28px; font-size: 12px; color: var(--text-muted); }
 .hl-day { display: grid; place-items: center; inline-size: var(--calendar-day, 36px); block-size: var(--calendar-day, 36px); padding: 0; border: 0; border-radius: var(--radius-full); background: none; color: var(--text-primary); font-size: 13px; cursor: pointer; }
 .hl-day:hover { background: var(--bg-hover); }
-.hl-day[data-outside] { color: var(--text-disabled); }
+.hl-day[data-outside] { color: var(--text-muted); }
 .hl-day:disabled { color: var(--text-disabled); text-decoration: line-through; cursor: not-allowed; background: none; }
 .hl-day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--border-strong); font-weight: 600; }
 .hl-day[aria-selected="true"] { background: var(--selected-bg); color: var(--selected-text); font-weight: 600; box-shadow: none; }

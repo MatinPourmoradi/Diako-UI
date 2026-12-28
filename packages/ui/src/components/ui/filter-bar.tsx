@@ -2,6 +2,23 @@ import type { ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { Chip } from "./chip.tsx";
 import { DropdownMenu } from "./dropdown-menu.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    label: "Filters",
+    addLabel: "Add filter",
+    clearLabel: "Clear all",
+    removeLabel: (filter: { field: string; value: string }) =>
+      `Remove filter ${filter.field}: ${filter.value}`,
+  },
+  fa: {
+    label: "فیلترها",
+    addLabel: "افزودن فیلتر",
+    clearLabel: "پاک کردن همه",
+    removeLabel: (filter: { field: string; value: string }) => `حذف فیلتر ${filter.field}: ${filter.value}`,
+  },
+};
 
 export interface AppliedFilter {
   id: string;
@@ -61,12 +78,17 @@ export function FilterBar({
   onAdd,
   onClear,
   end,
-  label = "Filters",
-  addLabel = "Add filter",
-  clearLabel = "Clear all",
-  removeLabel = (filter) => `Remove filter ${filter.field}: ${filter.value}`,
+  label,
+  addLabel,
+  clearLabel,
+  removeLabel,
   className,
 }: FilterBarProps) {
+  const texts = useText(TEXT);
+  label ??= texts.label;
+  addLabel ??= texts.addLabel;
+  clearLabel ??= texts.clearLabel;
+  removeLabel ??= texts.removeLabel;
   const addButton = (
     <button type="button" className={DASHED} onClick={fields ? undefined : () => onAdd?.()}>
       <PlusIcon />

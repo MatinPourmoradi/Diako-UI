@@ -14,7 +14,7 @@ A small key cap for keyboard shortcuts.
 
 **Direction (LTR / RTL).** Always LTR, even inside Persian text (`unicode-bidi: isolate`).
 
-**Accessibility.** Use `<kbd>`; spell out symbol keys for screen readers (`aria-label="Command K"`).
+**Accessibility.** Use `<kbd>`; spell out symbol keys for screen readers in visually hidden text ("Command K"); `aria-label` is not allowed on `<kbd>`.
 
 **Don't.** Show the platform's real modifier (⌘ on macOS, Ctrl elsewhere).
 

@@ -7,6 +7,16 @@ import { useFormField } from "./form-field.tsx";
 import { useInputGroupDescribedBy } from "./input-group.tsx";
 import { Kbd } from "./kbd.tsx";
 import { CloseIcon } from "./status-icons.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    clearLabel: "Clear",
+  },
+  fa: {
+    clearLabel: "پاک کردن",
+  },
+};
 
 export interface InputProps extends Omit<ComponentProps<"input">, "size"> {
   /** outline in forms; soft (borderless) only for search and toolbars. */
@@ -75,7 +85,7 @@ export function Input({
   invalid = false,
   clearable = false,
   onClear,
-  clearLabel = "Clear",
+  clearLabel,
   radius = "default",
   readOnly,
   required,
@@ -83,6 +93,8 @@ export function Input({
   inputClassName,
   ...props
 }: InputProps) {
+  const texts = useText(TEXT);
+  clearLabel ??= texts.clearLabel;
   const field = useFormField();
   const describedBy = useInputGroupDescribedBy(props["aria-describedby"]);
   const inputRef = useRef<HTMLInputElement>(null);

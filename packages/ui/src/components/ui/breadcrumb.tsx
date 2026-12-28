@@ -1,6 +1,19 @@
 import { useRender } from "@base-ui/react/use-render";
 import { Fragment, useState, type ReactElement, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
+import { useText } from "../../lib/diako-provider.tsx";
+import { formatNumber } from "../../lib/format.ts";
+
+const TEXT = {
+  en: {
+    ariaLabel: "Breadcrumb",
+    expandLabel: (hidden: number) => `Show ${hidden} more`,
+  },
+  fa: {
+    ariaLabel: "مسیر صفحه",
+    expandLabel: (hidden: number) => `نمایش ${formatNumber(hidden, "fa")} مورد دیگر`,
+  },
+};
 
 export interface BreadcrumbItem {
   label: string;
@@ -75,10 +88,13 @@ export function Breadcrumb({
   items,
   maxItems = 4,
   renderLink,
-  "aria-label": ariaLabel = "Breadcrumb",
-  expandLabel = (hidden) => `Show ${hidden} more`,
+  "aria-label": ariaLabel,
+  expandLabel,
   className,
 }: BreadcrumbProps) {
+  const texts = useText(TEXT);
+  ariaLabel ??= texts.ariaLabel;
+  expandLabel ??= texts.expandLabel;
   const [expanded, setExpanded] = useState(false);
   const tailCount = Math.max(1, maxItems - 2);
   const hidden = items.length - 1 - tailCount;

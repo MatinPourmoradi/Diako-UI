@@ -15,6 +15,17 @@ import { cn } from "../../lib/cn.ts";
 import { Avatar } from "../ui/avatar.tsx";
 import { IconButton } from "../ui/icon-button.tsx";
 import { Tooltip } from "../ui/tooltip.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    toggleLabel: (isCollapsed: boolean): string => (isCollapsed ? "Expand sidebar" : "Collapse sidebar"),
+  },
+  fa: {
+    toggleLabel: (isCollapsed: boolean): string =>
+      isCollapsed ? "باز کردن نوار کناری" : "جمع کردن نوار کناری",
+  },
+};
 
 interface SidebarState {
   collapsed: boolean;
@@ -72,10 +83,12 @@ export function Sidebar({
   onCollapsedChange,
   footer,
   "aria-label": ariaLabel,
-  toggleLabel = (isCollapsed) => (isCollapsed ? "Expand sidebar" : "Collapse sidebar"),
+  toggleLabel,
   children,
   className,
 }: SidebarProps) {
+  const texts = useText(TEXT);
+  toggleLabel ??= texts.toggleLabel;
   const toggle = onCollapsedChange && (
     <IconButton
       variant="ghost"

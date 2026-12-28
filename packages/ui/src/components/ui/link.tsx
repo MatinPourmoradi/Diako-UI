@@ -3,6 +3,16 @@ import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    externalLabel: "opens in a new tab",
+  },
+  fa: {
+    externalLabel: "در برگهٔ جدید باز می‌شود",
+  },
+};
 
 const linkVariants = cva(
   [
@@ -64,12 +74,14 @@ export function Link({
   render,
   variant,
   external = false,
-  externalLabel = "opens in a new tab",
+  externalLabel,
   trailingIcon,
   className,
   children,
   ...props
 }: LinkProps) {
+  const texts = useText(TEXT);
+  externalLabel ??= texts.externalLabel;
   return useRender({
     defaultTagName: "a",
     render,

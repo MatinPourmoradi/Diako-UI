@@ -1,9 +1,11 @@
 import { IconButton } from "diakokit";
 import { Languages, Moon, Sun } from "lucide-react";
 import { usePreferences } from "../hooks/use-preferences.ts";
+import { useWords } from "../lib/words.ts";
 
 /** Theme and language toggles for the topbar. */
 export function PreferenceMenu() {
+  const { t } = useWords();
   const [preferences, update] = usePreferences();
   const dark =
     preferences.theme === "dark" ||
@@ -14,7 +16,9 @@ export function PreferenceMenu() {
       <IconButton
         variant="soft"
         icon={dark ? <Sun /> : <Moon />}
-        aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+        aria-label={
+          dark ? t("Switch to light theme", "رفتن به تم روشن") : t("Switch to dark theme", "رفتن به تم تیره")
+        }
         onClick={() => update({ theme: dark ? "light" : "dark" })}
       />
       <IconButton

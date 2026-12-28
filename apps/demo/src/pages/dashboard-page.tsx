@@ -19,17 +19,15 @@ import { MoreInsights, SetupSection } from "../components/dashboard-extras.tsx";
 import { OrderStatusBadge } from "../components/order-status.tsx";
 import { ordersInRange, revenueOf, revenueSeries, type Order } from "../data/shop.ts";
 import { useFormat } from "../lib/format.ts";
+import { useWords } from "../lib/words.ts";
 
 type Range = "7" | "30" | "90";
 /** StatCard counts numbers (not preformatted strings) from the old value to the new one. */
 const USD = { style: "currency", currency: "USD", maximumFractionDigits: 0 } as const;
-const RANGES: { value: Range; label: string }[] = [
-  { value: "7", label: "7 days" },
-  { value: "30", label: "30 days" },
-  { value: "90", label: "90 days" },
-];
+const RANGES: Range[] = ["7", "30", "90"];
 
 export function DashboardPage() {
+  const { t, term } = useWords();
   const [range, setRange] = useState<Range>("30");
   const format = useFormat();
   const days = Number(range);
@@ -43,44 +41,57 @@ export function DashboardPage() {
 
   const delta = (now: number, before: number) => {
     const change = format.change(now, before);
-    return { ...change, "aria-label": `${change.value} compared with the previous ${days} days` };
+    return {
+      ...change,
+      "aria-label": t(
+        `${change.value} compared with the previous ${days} days`,
+        `${change.value} نسبت به ${format.count(days)} روز پیش از آن`,
+      ),
+    };
   };
 
+  const lastDays = t(`Last ${days} days`, `${format.count(days)} روز گذشته`);
   const series = revenueSeries(days);
 
   const byCategory = [...Map.groupBy(current, (o) => o.product.category)].map(([category, list]) => ({
     id: category,
-    label: category,
+    label: term(category),
     value: revenueOf(list),
   }));
 
   const byProduct = [...Map.groupBy(current, (o) => o.product.name)]
-    .map(([name, list]) => ({ name, revenue: revenueOf(list) }))
+    .map(([name, list]) => ({ name: term(name), revenue: revenueOf(list) }))
     .sort((a, b) => b.revenue - a.revenue)
     .slice(0, 8);
   const best = byProduct[0]?.revenue ?? 1;
 
   const columns: DataTableColumn<Order>[] = [
-    { id: "id", header: "Order", cell: (o) => o.id, primary: true },
+    { id: "id", header: t("Order", "سفارش"), cell: (o) => format.digits(o.id), primary: true },
     {
       id: "customer",
-      header: "Customer",
-      cell: (o) => <UserCell name={o.customer.name} meta={o.customer.city} size="sm" />,
+      header: t("Customer", "مشتری"),
+      cell: (o) => <UserCell name={term(o.customer.name)} meta={term(o.customer.city)} size="sm" />,
     },
-    { id: "status", header: "Status", cell: (o) => <OrderStatusBadge status={o.status} /> },
-    { id: "date", header: "Date", cell: (o) => format.date(o.placed), muted: true },
-    { id: "total", header: "Total", cell: (o) => format.money(o.total), align: "end" },
+    { id: "status", header: t("Status", "وضعیت"), cell: (o) => <OrderStatusBadge status={o.status} /> },
+    { id: "date", header: t("Date", "تاریخ"), cell: (o) => format.date(o.placed), muted: true },
+    { id: "total", header: t("Total", "مبلغ"), cell: (o) => format.money(o.total), align: "end" },
   ];
 
   return (
     <>
       <PageHeader
-        title="Overview"
-        description="How the store is doing, compared with the period before."
+        title={t("Overview", "نمای کلی")}
+        description={t(
+          "How the store is doing, compared with the period before.",
+          "وضعیت فروشگاه در مقایسه با دورهٔ قبل.",
+        )}
         actions={
           <SegmentedControl
-            aria-label="Period"
-            options={RANGES}
+            aria-label={t("Period", "بازهٔ زمانی")}
+            options={RANGES.map((value) => ({
+              value,
+              label: t(`${value} days`, `${format.count(Number(value))} روز`),
+            }))}
             value={range}
             onChange={(value) => setRange(value)}
           />
@@ -90,58 +101,61 @@ export function DashboardPage() {
       <Grid>
         <GridItem span={3} mobileSpan={6}>
           <StatCard
-            label="Revenue"
+            label={t("Revenue", "درآمد")}
             value={revenue}
             format={USD}
             delta={delta(revenue, revenueOf(previous))}
-            meta={`Last ${days} days`}
+            meta={lastDays}
           />
         </GridItem>
         <GridItem span={3} mobileSpan={6}>
           <StatCard
-            label="Orders"
+            label={t("Orders", "سفارش‌ها")}
             value={current.length}
             delta={delta(current.length, previous.length)}
-            meta={`Last ${days} days`}
+            meta={lastDays}
           />
         </GridItem>
         <GridItem span={3} mobileSpan={6}>
           <StatCard
-            label="Average order"
+            label={t("Average order", "میانگین سفارش")}
             value={Math.round(average)}
             format={USD}
             delta={delta(average, previousAverage)}
-            meta="Refunds left out"
+            meta={t("Refunds left out", "بدون سفارش‌های برگشتی")}
           />
         </GridItem>
         <GridItem span={3} mobileSpan={6}>
           <StatCard
-            label="Customers"
+            label={t("Customers", "مشتریان")}
             value={customers}
             delta={delta(customers, previousCustomers)}
-            meta="Who ordered at least once"
+            meta={t("Who ordered at least once", "با دست‌کم یک سفارش")}
           />
         </GridItem>
 
         <GridItem span={8}>
-          <Card title="Revenue" description={days > 30 ? "Per week" : "Per day"}>
+          <Card
+            title={t("Revenue", "درآمد")}
+            description={days > 30 ? t("Per week", "هفتگی") : t("Per day", "روزانه")}
+          >
             <LineChart
-              aria-label={`Revenue over the last ${days} days`}
+              aria-label={t(`Revenue over the last ${days} days`, `درآمد ${format.count(days)} روز گذشته`)}
               height={300}
               labels={series.labels.map(format.date)}
-              series={[{ id: "revenue", label: "Revenue", data: series.values }]}
+              series={[{ id: "revenue", label: t("Revenue", "درآمد"), data: series.values }]}
               formatValue={(v) => format.money(v)}
               smooth
             />
           </Card>
         </GridItem>
         <GridItem span={4}>
-          <Card title="Sales by category">
+          <Card title={t("Sales by category", "فروش هر دسته")}>
             <DonutChart
-              aria-label="Revenue by category"
+              aria-label={t("Revenue by category", "درآمد هر دسته")}
               parts={byCategory}
               total={format.money(revenue)}
-              totalLabel="Revenue"
+              totalLabel={t("Revenue", "درآمد")}
               formatValue={(v) => format.money(v)}
             />
           </Card>
@@ -149,15 +163,15 @@ export function DashboardPage() {
 
         <GridItem span={8}>
           <Card
-            title="Latest orders"
+            title={t("Latest orders", "آخرین سفارش‌ها")}
             actions={
               <Button variant="ghost" size="sm" render={<Link to="/orders" />}>
-                All orders
+                {t("All orders", "همهٔ سفارش‌ها")}
               </Button>
             }
           >
             <DataTable
-              aria-label="Latest orders"
+              aria-label={t("Latest orders", "آخرین سفارش‌ها")}
               columns={columns}
               rows={current.slice(0, 6)}
               getRowId={(o) => o.id}
@@ -166,9 +180,9 @@ export function DashboardPage() {
           </Card>
         </GridItem>
         <GridItem span={4}>
-          <Card title="Best sellers">
+          <Card title={t("Best sellers", "پرفروش‌ها")}>
             <RankList
-              aria-label="Best-selling products by revenue"
+              aria-label={t("Best-selling products by revenue", "پرفروش‌ترین محصولات بر اساس درآمد")}
               items={byProduct.map((p) => ({
                 label: p.name,
                 value: format.money(p.revenue),

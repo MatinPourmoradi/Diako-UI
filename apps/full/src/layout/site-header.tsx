@@ -2,9 +2,9 @@ import { IconButton, TopNav } from "diakokit";
 import { Search } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { BrandMark, GitHubIcon } from "../components/brand.tsx";
+import { BrandMark, FigmaIcon, GitHubIcon } from "../components/brand.tsx";
 import { useDemoPath } from "../lib/use-demo-path.ts";
-import { REPO_URL } from "../site.ts";
+import { FIGMA_URL, REPO_URL } from "../site.ts";
 import { SiteSearch } from "./site-search.tsx";
 
 /** The demo panel is an app of its own, so the browser has to load it. */
@@ -19,7 +19,7 @@ const LINKS = [
   { href: DEMO, label: "Demo" },
 ];
 
-/** Site-wide header, floating above the page: links, ⌘K search over every component, preferences and GitHub. */
+/** Site-wide header, floating above the page: links, ⌘K search over every component, preferences, Figma and GitHub. */
 export function SiteHeader({ controls }: { controls: ReactNode }) {
   const { pathname } = useLocation();
   const demo = useDemoPath();
@@ -60,6 +60,13 @@ export function SiteHeader({ controls }: { controls: ReactNode }) {
               onClick={() => setSearching(true)}
             />
             {controls}
+            <IconButton
+              variant="ghost"
+              icon={<FigmaIcon />}
+              aria-label="Diako UI kit on Figma"
+              className="max-sm:hidden"
+              render={<a href={FIGMA_URL} target="_blank" rel="noreferrer" />}
+            />
             <IconButton
               variant="ghost"
               icon={<GitHubIcon />}

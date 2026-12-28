@@ -1,14 +1,16 @@
 import { Button, EmptyState } from "diakokit";
 import { SearchX } from "lucide-react";
 import { Link } from "react-router";
+import { useText } from "../text.ts";
 
 export function NotFoundPage() {
+  const text = useText();
   return (
     <EmptyState
       icon={<SearchX />}
-      title="Page not found"
-      description="The address may be mistyped, or the page has moved."
-      actions={<Button render={<Link to="/" />}>Back to dashboard</Button>}
+      title={text.notFound}
+      description={text.notFoundText}
+      actions={<Button render={<Link to="/" />}>{text.backToDashboard}</Button>}
     />
   );
 }

@@ -3,7 +3,20 @@ import { RadioGroup } from "@base-ui/react/radio-group";
 import { useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    starLabel: (stars: number) => `${stars} star${stars === 1 ? "" : "s"}`,
+    score: (value: string, max: string) => `${value} of ${max}`,
+    rating: "Rating",
+  },
+  fa: {
+    starLabel: (stars: number) => `${formatNumber(stars, "fa")} ستاره`,
+    score: (value: string, max: string) => `${value} از ${max}`,
+    rating: "امتیاز",
+  },
+};
 
 export interface RatingProps {
   /** 0–5; 0 means nothing chosen yet. Read-only ratings may be fractional (4.3 shows four stars). */
@@ -65,13 +78,15 @@ export function Rating({
   tone = "amber",
   label,
   "aria-label": ariaLabel,
-  starLabel = (n) => `${n} star${n === 1 ? "" : "s"}`,
+  starLabel,
   disabled = false,
   max = 5,
   size = "md",
   icon,
   className,
 }: RatingProps) {
+  const texts = useText(TEXT);
+  starLabel ??= texts.starLabel;
   const STARS = Array.from({ length: max }, (_, index) => index + 1);
   const locale = useLocale();
   const [hover, setHover] = useState(0);
@@ -83,7 +98,10 @@ export function Rating({
     return (
       <span
         role="img"
-        aria-label={ariaLabel ?? `${formatNumber(value, locale, { maximumFractionDigits: 1 })} of ${max}`}
+        aria-label={
+          ariaLabel ??
+          texts.score(formatNumber(value, locale, { maximumFractionDigits: 1 }), formatNumber(max, locale))
+        }
         className={root}
       >
         {STARS.map((n) => (
@@ -100,7 +118,7 @@ export function Rating({
   return (
     <span className={root}>
       <RadioGroup
-        aria-label={ariaLabel ?? "Rating"}
+        aria-label={ariaLabel ?? texts.rating}
         // null keeps the group controlled while nothing is chosen.
         value={value ? String(value) : null}
         onValueChange={(next) => onValueChange(Number(next))}

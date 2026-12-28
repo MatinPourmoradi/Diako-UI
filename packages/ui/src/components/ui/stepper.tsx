@@ -1,7 +1,20 @@
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    ariaLabel: "Progress",
+    done: "completed",
+    error: "has an error",
+  },
+  fa: {
+    ariaLabel: "مراحل",
+    done: "انجام‌شده",
+    error: "خطا دارد",
+  },
+};
 
 export type StepStatus = "upcoming" | "current" | "done" | "error";
 
@@ -66,12 +79,14 @@ export function Stepper({
   orientation = "horizontal",
   onStepClick,
   statusLabels,
-  "aria-label": ariaLabel = "Progress",
+  "aria-label": ariaLabel,
   className,
 }: StepperProps) {
+  const texts = useText(TEXT);
+  ariaLabel ??= texts.ariaLabel;
   const statusText: Partial<Record<StepStatus, string>> = {
-    done: "completed",
-    error: "has an error",
+    done: texts.done,
+    error: texts.error,
     ...statusLabels,
   };
   const locale = useLocale();

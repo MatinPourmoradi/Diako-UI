@@ -31,35 +31,45 @@ import {
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { CATEGORIES, products } from "../data/shop.ts";
-import { useFormat } from "../lib/format.ts";
+import { plain, useFormat } from "../lib/format.ts";
+import { useWords, type Words } from "../lib/words.ts";
 
-const SUPPLIERS = [
-  { value: "atelier", label: "Atelier Nord", description: "Lisbon · apparel" },
-  { value: "stride", label: "Stride Works", description: "Porto · footwear" },
-  { value: "kiln", label: "Kiln & Co", description: "Isfahan · home" },
+const SUPPLIERS: { value: string; label: Words; description: Words }[] = [
+  {
+    value: "atelier",
+    label: ["Atelier Nord", "آتلیه نورد"],
+    description: ["Lisbon · apparel", "لیسبون · پوشاک"],
+  },
+  {
+    value: "stride",
+    label: ["Stride Works", "کفش‌سازی استراید"],
+    description: ["Porto · footwear", "پورتو · کفش"],
+  },
+  { value: "kiln", label: ["Kiln & Co", "سرامیک کوره"], description: ["Isfahan · home", "اصفهان · خانه"] },
 ];
 
-const COLOURS = [
-  { token: "neutral", label: "Natural" },
-  { token: "brand", label: "Violet" },
-  { token: "info", label: "Sky" },
-  { token: "success", label: "Moss" },
-  { token: "warning", label: "Amber", light: true },
+const COLOURS: { token: string; label: Words; light?: boolean }[] = [
+  { token: "neutral", label: ["Natural", "طبیعی"] },
+  { token: "brand", label: ["Violet", "بنفش"] },
+  { token: "info", label: ["Sky", "آسمانی"] },
+  { token: "success", label: ["Moss", "خزه‌ای"] },
+  { token: "warning", label: ["Amber", "کهربایی"], light: true },
 ];
 
 /** Add or edit a product. Every field validates on submit; the first error is summarised at the top. */
 export function ProductEditor() {
+  const { t, term } = useWords();
   const { id } = useParams();
   const existing = products.find((p) => p.id === id);
   const navigate = useNavigate();
   const toast = useToast();
   const format = useFormat();
 
-  const [name, setName] = useState(existing?.name ?? "");
+  const [name, setName] = useState(existing ? term(existing.name) : "");
   const [description, setDescription] = useState("");
-  const [price, setPrice] = useState(existing ? String(existing.price) : "");
+  const [price, setPrice] = useState(existing ? format.digits(String(existing.price)) : "");
   const [stock, setStock] = useState<number | null>(existing?.stock ?? 0);
-  const [category, setCategory] = useState<string>(existing?.category ?? "Apparel");
+  const [category, setCategory] = useState<string>(existing?.category ?? t("Apparel", "پوشاک"));
   const [supplier, setSupplier] = useState<string | null>(null);
   const [tags, setTags] = useState<string[]>(existing?.tags ?? []);
   const [kind, setKind] = useState("physical");
@@ -83,30 +93,39 @@ export function ProductEditor() {
 
   const save = async () => {
     const next: Record<string, string> = {};
-    if (!name.trim()) next.name = "Give the product a name.";
-    if (!(Number(price) > 0)) next.price = "Enter a price above 0, like 48 or 48.50.";
+    if (!name.trim()) next.name = t("Give the product a name.", "برای محصول یک نام بنویسید.");
+    if (!(Number(plain(price)) > 0))
+      next.price = t(
+        "Enter a price above 0, like 48 or 48.50.",
+        "قیمتی بیشتر از ۰ بنویسید، مثل ۴۸ یا ۴۸٫۵۰.",
+      );
     setErrors(next);
     if (Object.keys(next).length > 0) return;
     setSaving(true);
     await new Promise((resolve) => setTimeout(resolve, 1100));
     setSaving(false);
     setDirty(false);
-    toast.show({ title: existing ? "Product saved" : `${name} added to the shop`, status: "success" });
+    toast.show({
+      title: existing
+        ? t("Product saved", "محصول ذخیره شد")
+        : t(`${name} added to the shop`, `${name} به فروشگاه اضافه شد`),
+      status: "success",
+    });
     navigate("/products");
   };
 
   const errorList = Object.values(errors);
 
   return (
-    <LoadingOverlay loading={saving} label="Saving the product">
+    <LoadingOverlay loading={saving} label={t("Saving the product", "در حال ذخیرهٔ محصول")}>
       <div className="grid gap-(--gap-bento)">
         <PageHeader
-          title={existing ? existing.name : "Add a product"}
+          title={existing ? term(existing.name) : t("Add a product", "افزودن محصول")}
           breadcrumb={
             <Breadcrumb
               items={[
-                { label: "Products", href: "/products" },
-                { label: existing ? existing.name : "New product" },
+                { label: t("Products", "محصولات"), href: "/products" },
+                { label: existing ? term(existing.name) : t("New product", "محصول تازه") },
               ]}
               renderLink={(item) => <Link to={item.href ?? "/"} />}
             />
@@ -116,7 +135,10 @@ export function ProductEditor() {
         {errorList.length > 0 && (
           <Alert
             tone="danger"
-            title={`Fix ${errorList.length === 1 ? "one thing" : `${errorList.length} things`} before saving`}
+            title={t(
+              `Fix ${errorList.length === 1 ? "one thing" : `${errorList.length} things`} before saving`,
+              `پیش از ذخیره ${format.count(errorList.length)} مورد را درست کنید`,
+            )}
           >
             <ul className="list-disc ps-5">
               {errorList.map((e) => (
@@ -133,15 +155,21 @@ export function ProductEditor() {
             void save();
           }}
         >
-          <FormSection title="Basics" description="What shoppers see first.">
-            <FormField label="Name" required error={errors.name}>
+          <FormSection
+            title={t("Basics", "اطلاعات اصلی")}
+            description={t("What shoppers see first.", "چیزی که خریداران اول می‌بینند.")}
+          >
+            <FormField label={t("Name", "نام")} required error={errors.name}>
               <Input
                 value={name}
                 invalid={Boolean(errors.name)}
                 onChange={(e) => touch(setName)(e.target.value)}
               />
             </FormField>
-            <FormField label="Description" hint="Two or three sentences work best.">
+            <FormField
+              label={t("Description", "توضیح")}
+              hint={t("Two or three sentences work best.", "دو یا سه جمله کافی است.")}
+            >
               <Textarea
                 autoGrow
                 maxCount={300}
@@ -149,28 +177,28 @@ export function ProductEditor() {
                 onChange={(e) => touch(setDescription)(e.target.value)}
               />
             </FormField>
-            <ChoiceCardGroup legend="Product type" layout="grid" columns={2}>
+            <ChoiceCardGroup legend={t("Product type", "نوع محصول")} layout="grid" columns={2}>
               <ChoiceCard
                 name="kind"
                 value="physical"
-                title="Physical"
-                description="Shipped in a parcel"
+                title={t("Physical", "فیزیکی")}
+                description={t("Shipped in a parcel", "با بسته ارسال می‌شود")}
                 checked={kind === "physical"}
                 onChange={() => touch(setKind)("physical")}
               />
               <ChoiceCard
                 name="kind"
                 value="digital"
-                title="Digital"
-                description="A download or a code"
+                title={t("Digital", "دیجیتال")}
+                description={t("A download or a code", "فایل دانلودی یا کد")}
                 checked={kind === "digital"}
                 onChange={() => touch(setKind)("digital")}
               />
             </ChoiceCardGroup>
           </FormSection>
 
-          <FormSection title="Price and stock">
-            <FormField label="Price" required error={errors.price}>
+          <FormSection title={t("Price and stock", "قیمت و موجودی")}>
+            <FormField label={t("Price", "قیمت")} required error={errors.price}>
               <InputGroup>
                 <InputGroupAddon>$</InputGroupAddon>
                 <Input
@@ -183,75 +211,97 @@ export function ProductEditor() {
               </InputGroup>
             </FormField>
             <FormField
-              label="Launch discount"
+              label={t("Launch discount", "تخفیف شروع فروش")}
               hint={
                 discount
-                  ? `Sells for ${format.money(Number(price || 0) * (1 - discount / 100), 2)}`
-                  : "No discount"
+                  ? t("Sells for", "قیمت فروش:") +
+                    ` ${format.money(Number(plain(price) || 0) * (1 - discount / 100), 2)}`
+                  : t("No discount", "بدون تخفیف")
               }
             >
               <Slider
-                aria-label="Launch discount"
+                aria-label={t("Launch discount", "تخفیف شروع فروش")}
                 value={discount}
                 onValueChange={(v) => touch(setDiscount)(v as number)}
                 min={0}
                 max={50}
                 step={5}
-                formatValue={(v) => `${v}%`}
+                formatValue={format.percent}
                 showScale
               />
             </FormField>
             <Checkbox
-              label="Track stock"
-              description="Hide the product when it sells out."
+              label={t("Track stock", "پیگیری موجودی")}
+              description={t("Hide the product when it sells out.", "وقتی تمام شد، محصول پنهان شود.")}
               checked={trackStock}
               onCheckedChange={touch(setTrackStock)}
             />
             {trackStock && (
-              <FormField label="In stock">
-                <NumberInput value={stock} onValueChange={touch(setStock)} min={0} unit="pcs" />
+              <FormField label={t("In stock", "موجود")}>
+                <NumberInput value={stock} onValueChange={touch(setStock)} min={0} unit={t("pcs", "عدد")} />
               </FormField>
             )}
           </FormSection>
 
-          <FormSection title="Organise" description="Helps shoppers and your team find it.">
-            <FormField label="Category">
+          <FormSection
+            title={t("Organise", "دسته‌بندی")}
+            description={t(
+              "Helps shoppers and your team find it.",
+              "تا خریداران و تیم شما راحت پیدایش کنند.",
+            )}
+          >
+            <FormField label={t("Category", "دسته")}>
               <Select
-                options={CATEGORIES.map((c) => ({ value: c, label: c }))}
+                options={CATEGORIES.map((c) => ({ value: c, label: term(c) }))}
                 value={category}
                 onValueChange={touch(setCategory)}
               />
             </FormField>
-            <FormField label="Supplier" hint="Type to search, or add a new one.">
+            <FormField
+              label={t("Supplier", "تأمین‌کننده")}
+              hint={t("Type to search, or add a new one.", "برای جستجو بنویسید، یا یکی تازه اضافه کنید.")}
+            >
               <Combobox
-                options={SUPPLIERS}
+                options={SUPPLIERS.map((s) => ({
+                  ...s,
+                  label: t(...s.label),
+                  description: t(...s.description),
+                }))}
                 value={supplier}
                 onValueChange={touch(setSupplier)}
-                placeholder="Choose a supplier"
+                placeholder={t("Choose a supplier", "انتخاب تأمین‌کننده")}
                 creatable
-                onCreate={(q) => toast.show({ title: `Supplier “${q}” added` })}
+                onCreate={(q) =>
+                  toast.show({ title: t(`Supplier “${q}” added`, `تأمین‌کنندهٔ «${q}» اضافه شد`) })
+                }
               />
             </FormField>
-            <FormField label="Tags">
+            <FormField label={t("Tags", "برچسب‌ها")}>
               <TagInput
                 value={tags}
                 onValueChange={touch(setTags)}
-                options={["bestseller", "new", "eco", "gift", "limited"].map((t) => ({ value: t, label: t }))}
-                placeholder="Add a tag"
+                options={["bestseller", "new", "eco", "gift", "limited"].map((tag) => ({
+                  value: tag,
+                  label: term(tag),
+                }))}
+                placeholder={t("Add a tag", "افزودن برچسب")}
                 max={5}
               />
             </FormField>
-            <FormField label="Colour">
+            <FormField label={t("Colour", "رنگ")}>
               <SwatchPicker
-                aria-label="Colour"
-                options={COLOURS}
+                aria-label={t("Colour", "رنگ")}
+                options={COLOURS.map((c) => ({ ...c, label: t(...c.label) }))}
                 value={colour}
                 onValueChange={touch(setColour)}
               />
             </FormField>
           </FormSection>
 
-          <FormSection title="Photos" description="JPG or PNG, up to 5 MB each.">
+          <FormSection
+            title={t("Photos", "عکس‌ها")}
+            description={t("JPG or PNG, up to 5 MB each.", "JPG یا PNG، هر کدام تا ۵ مگابایت.")}
+          >
             <FileUpload
               accept="image/*"
               multiple
@@ -259,7 +309,10 @@ export function ProductEditor() {
               onFiles={(added) => touch(setFiles)([...files, ...added])}
               onReject={(r) =>
                 toast.show({
-                  title: `${r.length} file(s) skipped: too big or not an image`,
+                  title: t(
+                    `${r.length} file(s) skipped: too big or not an image`,
+                    `${format.count(r.length)} فایل اضافه نشد: حجمش زیاد است یا تصویر نیست`,
+                  ),
                   status: "danger",
                 })
               }
@@ -276,30 +329,52 @@ export function ProductEditor() {
             ))}
           </FormSection>
 
-          <FormSection title="Availability">
+          <FormSection title={t("Availability", "زمان عرضه")}>
             <Switch
               layout="row"
-              label="Show in the shop"
-              description="Off keeps it as a draft."
+              label={t("Show in the shop", "نمایش در فروشگاه")}
+              description={t("Off keeps it as a draft.", "اگر خاموش باشد، پیش‌نویس می‌ماند.")}
               checked={published}
               onCheckedChange={touch(setPublished)}
             />
-            <FormField label="Launch date" hint="Leave empty to launch now.">
-              <DatePicker value={launch} onValueChange={touch(setLaunch)} placeholder="Pick a date" />
+            <FormField
+              label={t("Launch date", "تاریخ شروع فروش")}
+              hint={t("Leave empty to launch now.", "برای شروع از همین حالا، خالی بگذارید.")}
+            >
+              <DatePicker
+                value={launch}
+                onValueChange={touch(setLaunch)}
+                placeholder={t("Pick a date", "انتخاب تاریخ")}
+              />
             </FormField>
-            <RadioGroup legend="Shipping" value={shipping} onValueChange={touch(setShipping)}>
-              <Radio value="standard" label="Standard" description="3–5 days, free over $80" />
-              <Radio value="express" label="Express" description="Next day, $12" />
-              <Radio value="pickup" label="Pickup only" disabled={kind === "digital"} />
+            <RadioGroup legend={t("Shipping", "ارسال")} value={shipping} onValueChange={touch(setShipping)}>
+              <Radio
+                value="standard"
+                label={t("Standard", "عادی")}
+                description={t(
+                  "3–5 days, free over $80",
+                  `۳ تا ۵ روز، رایگان برای خرید بالای ${format.money(80)}`,
+                )}
+              />
+              <Radio
+                value="express"
+                label={t("Express", "فوری")}
+                description={t("Next day, $12", `روز بعد، ${format.money(12)}`)}
+              />
+              <Radio
+                value="pickup"
+                label={t("Pickup only", "فقط تحویل حضوری")}
+                disabled={kind === "digital"}
+              />
             </RadioGroup>
           </FormSection>
 
           <FormActions sticky={dirty}>
             <Button variant="ghost" render={<Link to="/products" />}>
-              Cancel
+              {t("Cancel", "انصراف")}
             </Button>
             <Button type="submit" loading={saving}>
-              {existing ? "Save" : "Add product"}
+              {existing ? t("Save", "ذخیره") : t("Add product", "افزودن محصول")}
             </Button>
           </FormActions>
         </form>

@@ -2,9 +2,11 @@ import { AuthCard, AuthLayout, Button, FormField, Input, PasswordInput } from "d
 import { Mail } from "lucide-react";
 import type { FormEvent } from "react";
 import { useNavigate } from "react-router";
+import { useText } from "../text.ts";
 
 export function SignInPage() {
   const navigate = useNavigate();
+  const text = useText();
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -18,14 +20,14 @@ export function SignInPage() {
         brand={
           <>
             <span className="size-6 shrink-0 rounded-full border-6 border-current" />
-            <span>Panel</span>
+            <span>{text.panel}</span>
           </>
         }
-        title="Sign in"
-        description="Use your work email to continue."
+        title={text.signIn}
+        description={text.signInIntro}
       >
         <form onSubmit={submit} className="grid gap-4" noValidate>
-          <FormField label="Email">
+          <FormField label={text.email}>
             <Input
               size="lg"
               type="email"
@@ -36,11 +38,11 @@ export function SignInPage() {
               leadingIcon={<Mail />}
             />
           </FormField>
-          <FormField label="Password">
+          <FormField label={text.password}>
             <PasswordInput size="lg" name="password" autoComplete="current-password" dir="ltr" />
           </FormField>
           <Button type="submit" size="lg">
-            Sign in
+            {text.signIn}
           </Button>
         </form>
       </AuthCard>

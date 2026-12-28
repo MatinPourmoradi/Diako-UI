@@ -93,7 +93,7 @@ export interface ToastApi {
   promise<T>(promise: Promise<T>, messages: { loading: string; success: string | ((value: T) => string); error: string | ((error: unknown) => string) }): Promise<T>;
 }
 export declare function useToast(): ToastApi;
-export interface ToastRegionProps { /** Logical, so start and end swap sides in RTL. Default "bottom-end". */ position?: "top-start" | "top" | "top-end" | "bottom-start" | "bottom" | "bottom-end"; limit?: number; /** Name of each toast's close button. Default "Dismiss". */ dismissLabel?: string; /** The app; the region renders its toasts in a portal. */ children: React.ReactNode; }
+export interface ToastRegionProps { /** Logical, so start and end swap sides in RTL. Default "bottom-end". */ position?: "top-start" | "top" | "top-end" | "bottom-start" | "bottom" | "bottom-end"; limit?: number; /** Name of each toast's close button. Default "Dismiss". */ dismissLabel?: string; /** Name of the region for screen readers. Default "Messages". */ "aria-label"?: string; /** The app; the region renders its toasts in a portal. */ children: React.ReactNode; }
 export interface TooltipProps { content: React.ReactNode; shortcut?: string; side?: "top" | "bottom" | "start" | "end"; align?: "start" | "center" | "end"; /** Gap in px. Default 8. */ offset?: number; /** ms from pointer arrival; default 400. */ delay?: number; closeDelay?: number; arrow?: boolean; tone?: "default" | "brand" | "success" | "warning" | "danger" | "info"; disabled?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; children: React.ReactElement; }
 
 /* ── Overlay ── */
@@ -102,7 +102,7 @@ export interface DrawerProps { open: boolean; onOpenChange: (open: boolean) => v
 export interface DropdownMenuProps { trigger: React.ReactElement; align?: "start" | "end"; items: ({ type?: "item"; label: string; icon?: React.ReactNode; shortcut?: string; /** Muted second line. */ description?: string; danger?: boolean; disabled?: boolean; checked?: boolean; onSelect?: () => void } | { type: "separator" } | { type: "label"; label: string })[]; }
 
 /* ── Providers ── */
-export interface DiakoProviderProps { /** Sets data-theme on <html>; "system" follows prefers-color-scheme and updates live. */ theme?: "light" | "dark" | "system"; /** Sets dir on <html> and Base UI's DirectionProvider. Defaults from locale (fa → rtl). */ dir?: Dir; /** Sets lang on <html>; switches the font stack, digits and calendar. */ locale?: "en" | "fa"; /** Sets data-panel on <html>, selecting a panel theme (themes/<panel>.css). */ panel?: string; children: React.ReactNode; }
+export interface DiakoProviderProps { /** Sets data-theme on <html>; "system" follows prefers-color-scheme and updates live. */ theme?: "light" | "dark" | "system"; /** Sets dir on <html> and Base UI's DirectionProvider. Defaults from locale (fa → rtl). */ dir?: Dir; /** Sets lang on <html>; switches the font stack, digits, calendar and the components' built-in texts. */ locale?: "en" | "fa"; /** Sets data-panel on <html>, selecting a panel theme (themes/<panel>.css). */ panel?: string; children: React.ReactNode; }
 
 /* ═════════ v2 ═════════ */
 type Item<T extends string = string> = { value: T; label: string; icon?: React.ReactNode; disabled?: boolean };

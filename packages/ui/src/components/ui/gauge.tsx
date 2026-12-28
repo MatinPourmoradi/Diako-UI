@@ -2,8 +2,17 @@ import { useRef } from "react";
 import { cn } from "../../lib/cn.ts";
 import { useSize } from "./chart-kit.tsx";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
 import { useSeen } from "../../lib/motion.ts";
+
+const TEXT = {
+  en: {
+    stateLabels: { normal: "Healthy", warning: "Warning", danger: "Critical" },
+  },
+  fa: {
+    stateLabels: { normal: "سالم", warning: "هشدار", danger: "بحرانی" },
+  },
+};
 
 export type GaugeState = "normal" | "warning" | "danger";
 
@@ -52,9 +61,11 @@ export function Gauge({
   label,
   thresholds = {},
   formatValue,
-  stateLabels = { normal: "Healthy", warning: "Warning", danger: "Critical" },
+  stateLabels,
   className,
 }: GaugeProps) {
+  const texts = useText(TEXT);
+  stateLabels ??= texts.stateLabels;
   const locale = useLocale();
   const ref = useRef<HTMLDivElement>(null);
   const seen = useSeen(ref);

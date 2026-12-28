@@ -30,6 +30,48 @@ export function formatPercent(value: number, locale: Locale, options: Intl.Numbe
   return formatNumber(value / 100, locale, { style: "percent", maximumFractionDigits: 1, ...options });
 }
 
+/** Persian and Arabic digits as 0–9: what someone typed, for a value the program reads. */
+export const latinDigits = (text: string): string =>
+  text.replace(/[۰-۹٠-٩]/g, (digit) => String(digit.charCodeAt(0) & 0xf));
+
+/** A plain number as text ("12.5") in Persian digits ("۱۲٫۵"), for a field that is being typed in. */
+export const localNumber = (text: string): string =>
+  text.replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".charAt(Number(digit))).replace(".", "٫");
+
+const SAME_LETTER: Record<string, string> = {
+  ي: "ی",
+  ى: "ی",
+  ك: "ک",
+  ة: "ه",
+  أ: "ا",
+  إ: "ا",
+  آ: "ا",
+  "\u200c": " ",
+};
+/**
+ * Text as a search compares it: no case, and one form for the letters and digits that Persian and Arabic
+ * keyboards write differently (ي and ی, ك and ک). One character stays one character, so positions still fit.
+ */
+export const searchText = (text: string): string =>
+  latinDigits(text.toLocaleLowerCase()).replace(
+    /[يىكةأإآ\u200c]/g,
+    (letter) => SAME_LETTER[letter] ?? letter,
+  );
+
+const DATE_PARTS = ["weekday", "day", "month", "year"];
+/**
+ * Browsers write some Jalali dates back to front ("۱۴۰۵ دی ۷, دوشنبه", "۱۴۰۵ دی"). A date that starts with its
+ * year and names its month is put in the order Persian uses: "دوشنبه ۷ دی ۱۴۰۵", "دی ۱۴۰۵".
+ */
+export function writeDate(format: Intl.DateTimeFormat, value: Date | number): string {
+  const parts = format.formatToParts(value);
+  const written = (type: string) => parts.find((part) => part.type === type)?.value;
+  if (parts[0]?.type !== "year" || !/\p{L}/u.test(written("month") ?? "")) return format.format(value);
+  const end = parts.findLastIndex((part) => DATE_PARTS.includes(part.type));
+  const time = parts.slice(end + 1).map((part) => part.value);
+  return DATE_PARTS.map(written).filter(Boolean).join(" ") + time.join("");
+}
+
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
@@ -45,5 +87,8 @@ export function formatDate(
   const value = typeof date === "string" ? new Date(date) : date;
   // JavaScript reads a date-only string as midnight UTC, so it must be written in UTC as well.
   const zoned = typeof date === "string" && DATE_ONLY.test(date) ? { ...options, timeZone: "UTC" } : options;
-  return cached(dateFormats, tag, zoned, () => new Intl.DateTimeFormat(tag, zoned)).format(value);
+  return writeDate(
+    cached(dateFormats, tag, zoned, () => new Intl.DateTimeFormat(tag, zoned)),
+    value,
+  );
 }

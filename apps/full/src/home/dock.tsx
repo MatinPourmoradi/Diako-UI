@@ -1,9 +1,9 @@
 import { IconButton, useResolvedTheme } from "diakokit";
 import { Moon, Sun } from "lucide-react";
 import type { ReactNode } from "react";
-import { GitHubIcon } from "../components/brand.tsx";
+import { FigmaIcon, GitHubIcon } from "../components/brand.tsx";
 import { withWave } from "../lib/transition.ts";
-import { REPO_URL } from "../site.ts";
+import { FIGMA_URL, REPO_URL } from "../site.ts";
 
 interface DockProps {
   onTheme: (theme: "light" | "dark") => void;
@@ -26,6 +26,14 @@ export function Dock({ onTheme, children }: DockProps) {
         aria-label={dark ? "Use light theme" : "Use dark theme"}
         tooltipSide="top"
         onClick={() => withWave(() => onTheme(dark ? "light" : "dark"))}
+      />
+      <IconButton
+        variant="ghost"
+        icon={<FigmaIcon />}
+        aria-label="Diako UI kit on Figma"
+        tooltipSide="top"
+        className="max-sm:hidden"
+        render={<a href={FIGMA_URL} target="_blank" rel="noreferrer" />}
       />
       <IconButton
         variant="ghost"

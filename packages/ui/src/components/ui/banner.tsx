@@ -3,6 +3,16 @@ import { cn } from "../../lib/cn.ts";
 import { DismissCollapse, useDismissCollapse } from "./dismiss-collapse.tsx";
 import { IconButton } from "./icon-button.tsx";
 import { CloseIcon } from "./status-icons.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    dismissLabel: "Dismiss",
+  },
+  fa: {
+    dismissLabel: "بستن",
+  },
+};
 
 export interface BannerProps {
   tone?: "ink" | "brand" | "accent" | "warning" | "danger";
@@ -49,11 +59,13 @@ export function Banner({
   inset = false,
   onDismiss,
   dismissKey,
-  dismissLabel = "Dismiss",
+  dismissLabel,
   role = "status",
   children,
   className,
 }: BannerProps) {
+  const texts = useText(TEXT);
+  dismissLabel ??= texts.dismissLabel;
   // The server cannot see localStorage, so the first render matches its HTML and this hides right after.
   const dismissedBefore = useSyncExternalStore(
     neverChanges,

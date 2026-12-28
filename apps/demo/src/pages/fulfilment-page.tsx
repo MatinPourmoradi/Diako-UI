@@ -13,10 +13,11 @@ import { Printer } from "lucide-react";
 import { useState } from "react";
 import { orders } from "../data/shop.ts";
 import { useFormat } from "../lib/format.ts";
+import { useWords, type Words } from "../lib/words.ts";
 
 interface Parcel {
   id: string;
-  title: string;
+  product: string;
   customer: string;
   total: number;
   express: boolean;
@@ -24,22 +25,22 @@ interface Parcel {
 }
 
 const TEAM = ["Omid Rahimi", "Lena Weber", "Kian Moradi"];
-const COLUMNS = [
-  { id: "to-pack", title: "To pack" },
-  { id: "packing", title: "Packing" },
-  { id: "ready", title: "Ready to ship" },
-  { id: "shipped", title: "Shipped" },
+const COLUMNS: { id: string; title: Words }[] = [
+  { id: "to-pack", title: ["To pack", "در صف بسته‌بندی"] },
+  { id: "packing", title: ["Packing", "در حال بسته‌بندی"] },
+  { id: "ready", title: ["Ready to ship", "آمادهٔ ارسال"] },
+  { id: "shipped", title: ["Shipped", "ارسال‌شده"] },
 ];
 
-const initial = (): KanbanColumn<Parcel>[] => {
+const initial = () => {
   const open = orders.filter((o) => o.status === "paid" || o.status === "shipped").slice(0, 16);
   return COLUMNS.map((column, c) => ({
-    ...column,
+    id: column.id,
     cards: open
       .filter((_, i) => i % COLUMNS.length === c)
-      .map((o, i) => ({
+      .map((o, i): Parcel => ({
         id: o.id,
-        title: `${o.id} · ${o.product.name}`,
+        product: o.product.name,
         customer: o.customer.name,
         total: o.total,
         express: o.total > 200,
@@ -49,13 +50,23 @@ const initial = (): KanbanColumn<Parcel>[] => {
 };
 
 export function FulfilmentPage() {
+  const { t, term } = useWords();
   const format = useFormat();
   const toast = useToast();
-  const [columns, setColumns] = useState(initial);
+  const [parcels, setColumns] = useState(initial);
+  const columns: KanbanColumn<Parcel>[] = parcels.map((column, i) => ({
+    ...column,
+    title: t(...(COLUMNS[i]?.title ?? ["", ""])),
+  }));
+  const titleOf = (p: Parcel) => `${format.digits(p.id)} · ${term(p.product)}`;
 
   const move = (cardId: string, toColumnId: string, index: number) => {
     // Side effects stay outside the state updater (StrictMode runs updaters twice).
-    if (toColumnId === "shipped") toast.show({ title: `${cardId} handed to the courier`, status: "success" });
+    if (toColumnId === "shipped")
+      toast.show({
+        title: t(`${cardId} handed to the courier`, `${format.digits(cardId)} به پیک تحویل شد`),
+        status: "success",
+      });
     moveCard(cardId, toColumnId, index);
   };
 
@@ -75,37 +86,48 @@ export function FulfilmentPage() {
   return (
     <>
       <PageHeader
-        title="Fulfilment"
-        description="Drag a parcel to the next step, or use its Move menu with the keyboard."
+        title={t("Fulfilment", "آماده‌سازی")}
+        description={t(
+          "Drag a parcel to the next step, or use its Move menu with the keyboard.",
+          "بسته را به مرحلهٔ بعد بکشید، یا با کیبورد از منوی جابه‌جایی آن استفاده کنید.",
+        )}
         actions={
           <div className="flex items-center gap-3">
             <StatusDot tone="success" pulse>
-              Courier pickup at 16:00
+              {t("Courier pickup at 16:00", "پیک ساعت ۱۶:۰۰ می‌آید")}
             </StatusDot>
             <RailButton
               icon={<Printer />}
-              aria-label="Print all packing slips"
-              onClick={() => toast.show({ title: "Packing slips sent to the printer" })}
+              aria-label={t("Print all packing slips", "چاپ همهٔ برگه‌های بسته‌بندی")}
+              onClick={() =>
+                toast.show({
+                  title: t("Packing slips sent to the printer", "برگه‌های بسته‌بندی به چاپگر فرستاده شد"),
+                })
+              }
             />
             <AvatarGroup max={3} size="sm">
               {TEAM.map((name) => (
-                <Avatar key={name} name={name} status="online" />
+                <Avatar key={name} name={term(name)} status="online" />
               ))}
             </AvatarGroup>
           </div>
         }
       />
       <KanbanBoard
-        aria-label="Parcels by step"
+        aria-label={t("Parcels by step", "بسته‌ها در هر مرحله")}
         columns={columns}
         onMove={move}
-        getCardLabel={(p) => p.title}
+        getCardLabel={titleOf}
         renderCard={(p) => (
           <KanbanCard
-            title={p.title}
-            tag={p.express ? { label: "Express", tone: "danger" } : { label: "Standard", tone: "neutral" }}
-            meta={`${p.customer} · ${format.money(p.total)}`}
-            assignee={<Avatar name={p.packer} size="xs" />}
+            title={titleOf(p)}
+            tag={
+              p.express
+                ? { label: t("Express", "فوری"), tone: "danger" }
+                : { label: t("Standard", "عادی"), tone: "neutral" }
+            }
+            meta={`${term(p.customer)} · ${format.money(p.total)}`}
+            assignee={<Avatar name={term(p.packer)} size="xs" />}
           />
         )}
       />

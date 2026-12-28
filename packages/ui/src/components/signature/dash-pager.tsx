@@ -1,4 +1,17 @@
 import { cn } from "../../lib/cn.ts";
+import { useText } from "../../lib/diako-provider.tsx";
+import { formatNumber } from "../../lib/format.ts";
+
+const TEXT = {
+  en: {
+    label: (position: number) => `Slide ${position}`,
+    ariaLabel: "Slides",
+  },
+  fa: {
+    label: (position: number) => `اسلاید ${formatNumber(position, "fa")}`,
+    ariaLabel: "اسلایدها",
+  },
+};
 
 export interface DashPagerProps {
   /** 3–6 positions. */
@@ -19,10 +32,13 @@ export function DashPager({
   count,
   index,
   onIndexChange,
-  label = (position) => `Slide ${position}`,
-  "aria-label": ariaLabel = "Slides",
+  label,
+  "aria-label": ariaLabel,
   className,
 }: DashPagerProps) {
+  const texts = useText(TEXT);
+  label ??= texts.label;
+  ariaLabel ??= texts.ariaLabel;
   return (
     <div
       role="group"

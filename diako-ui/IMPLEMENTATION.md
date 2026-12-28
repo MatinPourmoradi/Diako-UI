@@ -299,6 +299,8 @@ Every component follows the same contract:
 - Use Tailwind logical utilities only: `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `border-s`, `border-e`, `rounded-s-*`, `rounded-e-*`, `text-start`, `text-end`. Lint against `ml-`, `mr-`, `pl-`, `pr-`, `left-`, `right-`, `text-left`, `text-right`.
 - Flip directional icons with `rtl:-scale-x-100` (the `.hl-icon--flip` rule).
 - AppShell is a flex row with the Sidebar first in the DOM, so it lands on the left in LTR and the right in RTL. `sidebarSide="end"` adds `flex-row-reverse`.
+- Built-in texts ("Cancel", "Next page", what screen readers hear) follow the locale: each component keeps its English and Persian words in a `TEXT` table read with `useText()`. A label prop always wins. "Default …" in `index.d.ts` names the English word.
+- What people type is read in Persian and Arabic digits too, and searches treat ي/ی and ك/ک as one letter (`latinDigits`, `searchText` in `lib/format.ts`).
 - `lib/format.ts`: `formatNumber(n, locale)`, `formatPercent`, `formatDate` (Persian calendar for `fa`). Never concatenate signs and digits by hand.
 - Wrap emails, hostnames, codes and chart plots in `dir="ltr"`.
 

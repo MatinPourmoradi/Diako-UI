@@ -1,6 +1,23 @@
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    ariaLabel: "Pagination",
+    previousLabel: "Previous page",
+    nextLabel: "Next page",
+    page: (page: string) => `Page ${page}`,
+    ofLabel: (page: string, count: string) => `${page} of ${count}`,
+  },
+  fa: {
+    ariaLabel: "صفحه‌بندی",
+    previousLabel: "صفحهٔ قبل",
+    nextLabel: "صفحهٔ بعد",
+    page: (page: string) => `صفحهٔ ${page}`,
+    ofLabel: (page: string, count: string) => `${page} از ${count}`,
+  },
+};
 
 export interface PaginationProps {
   /** 1-based. */
@@ -14,7 +31,7 @@ export interface PaginationProps {
   "aria-label"?: string;
   previousLabel?: string;
   nextLabel?: string;
-  /** Spoken per page, e.g. (n) => `Page ${n}`. */
+  /** Spoken per page, e.g. (n) => `Page ${n}`. The default uses the locale's digits, like the button. */
   pageLabel?: (page: number) => string;
   /** The compact counter, e.g. (page, count) => `${page} of ${count}`. */
   ofLabel?: (page: string, count: string) => string;
@@ -86,13 +103,18 @@ export function Pagination({
   onPageChange,
   siblingCount = 1,
   variant = "full",
-  "aria-label": ariaLabel = "Pagination",
-  previousLabel = "Previous page",
-  nextLabel = "Next page",
-  pageLabel = (n) => `Page ${n}`,
-  ofLabel = (current, count) => `${current} of ${count}`,
+  "aria-label": ariaLabel,
+  previousLabel,
+  nextLabel,
+  pageLabel,
+  ofLabel,
   className,
 }: PaginationProps) {
+  const texts = useText(TEXT);
+  ariaLabel ??= texts.ariaLabel;
+  previousLabel ??= texts.previousLabel;
+  nextLabel ??= texts.nextLabel;
+  ofLabel ??= texts.ofLabel;
   const locale = useLocale();
   const digits = (n: number) => formatNumber(n, locale, { useGrouping: false });
   const go = (target: number) => onPageChange(Math.min(pageCount, Math.max(1, target)));
@@ -118,7 +140,7 @@ export function Pagination({
               <li key={slot}>
                 <button
                   type="button"
-                  aria-label={pageLabel(slot)}
+                  aria-label={pageLabel ? pageLabel(slot) : texts.page(digits(slot))}
                   aria-current={slot === page ? "page" : undefined}
                   onClick={() => go(slot)}
                   className={cn(

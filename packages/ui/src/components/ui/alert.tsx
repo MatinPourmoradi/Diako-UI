@@ -3,6 +3,16 @@ import { cn } from "../../lib/cn.ts";
 import { DismissCollapse, useDismissCollapse } from "./dismiss-collapse.tsx";
 import { IconButton } from "./icon-button.tsx";
 import { CloseIcon, STATUS_ICON, type StatusTone } from "./status-icons.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    dismissLabel: "Dismiss",
+  },
+  fa: {
+    dismissLabel: "بستن",
+  },
+};
 
 export interface AlertProps {
   tone?: StatusTone;
@@ -59,11 +69,13 @@ export function Alert({
   children,
   actions,
   onDismiss,
-  dismissLabel = "Dismiss",
+  dismissLabel,
   variant = "soft",
   icon,
   className,
 }: AlertProps) {
+  const texts = useText(TEXT);
+  dismissLabel ??= texts.dismissLabel;
   const solid = variant === "solid";
   const collapse = useDismissCollapse(onDismiss);
   const Icon = STATUS_ICON[tone];

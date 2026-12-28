@@ -1,6 +1,16 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { CloseIcon } from "./status-icons.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    remove: (name: unknown) => `Remove ${name}`,
+  },
+  fa: {
+    remove: (name: unknown) => `حذف ${name}`,
+  },
+};
 
 type ChipTone = "neutral" | "brand" | "success" | "warning" | "danger" | "info";
 
@@ -102,6 +112,7 @@ export function Chip({
   children,
   ...props
 }: ChipProps) {
+  const texts = useText(TEXT);
   const toggle = selected !== undefined || props.onClick !== undefined;
   const pressed = selected === true;
   const look = pressed
@@ -176,7 +187,7 @@ export function Chip({
         <button
           type="button"
           disabled={disabled}
-          aria-label={removeLabel ?? `Remove ${children}`}
+          aria-label={removeLabel ?? texts.remove(children)}
           onClick={onRemove}
           className="-ms-1.5 grid size-[calc(var(--chip-h)-0.5rem)] shrink-0 cursor-pointer place-items-center rounded-[inherit] opacity-72 outline-none transition-[opacity,background-color] duration-(--duration-fast) hover:bg-current/15 hover:opacity-100 focus-visible:shadow-focus disabled:cursor-not-allowed disabled:hover:bg-transparent"
         >

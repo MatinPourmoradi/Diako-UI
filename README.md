@@ -8,6 +8,7 @@ React 19, TypeScript, Tailwind CSS v4 and [Base UI](https://base-ui.com).
 - **English (left-to-right) and Persian (right-to-left)** from one codebase, including a Jalali calendar
 - **Accessible**: keyboard support, visible focus and reduced motion
 - **One entry point per component**, so your bundle only gets what you import
+- **A [Figma kit](https://www.figma.com/community/file/1718025866985785983/diako-ui-admin-panel-dashboard-ui-kit)** to design your screens with
 
 Diako UI is at version 0.x: the API can still change between minor versions.
 

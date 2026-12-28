@@ -1,6 +1,16 @@
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { Button } from "./button.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    currentLabel: "Current plan",
+  },
+  fa: {
+    currentLabel: "طرح فعلی",
+  },
+};
 
 export interface PricingCardProps {
   /** Plan name; rendered as a heading. */
@@ -53,10 +63,12 @@ export function PricingCard({
   featured = false,
   badge,
   current = false,
-  currentLabel = "Current plan",
+  currentLabel,
   headingLevel = 3,
   className,
 }: PricingCardProps) {
+  const texts = useText(TEXT);
+  currentLabel ??= texts.currentLabel;
   const Heading = `h${headingLevel}` as "h3";
   const label = current ? currentLabel : cta.label;
   return (

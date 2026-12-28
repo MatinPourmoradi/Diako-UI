@@ -13,7 +13,26 @@ import {
   type CalendarSystem,
 } from "../../lib/calendar.ts";
 import { cn } from "../../lib/cn.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    previousLabel: "Previous month",
+    nextLabel: "Next month",
+    previousYearLabel: "Previous year",
+    nextYearLabel: "Next year",
+    startLabel: "start date",
+    endLabel: "end date",
+  },
+  fa: {
+    previousLabel: "ماه قبل",
+    nextLabel: "ماه بعد",
+    previousYearLabel: "سال قبل",
+    nextYearLabel: "سال بعد",
+    startLabel: "تاریخ شروع",
+    endLabel: "تاریخ پایان",
+  },
+};
 
 export type DateRange = { from: string; to?: string };
 
@@ -80,7 +99,7 @@ const NaturalWidth = ({ className }: { className?: string }) => (
 const dayButton = cn(
   "relative grid aspect-square max-h-(--calendar-day) w-full min-w-0 cursor-pointer place-items-center rounded-full text-body-sm text-primary tabular-nums outline-none",
   "transition-[background-color,color] duration-(--duration-fast) hover:bg-hover focus-visible:z-1 focus-visible:shadow-focus",
-  "data-outside:text-disabled",
+  "data-outside:text-muted aria-disabled:data-outside:text-disabled",
   "data-today:font-semibold data-today:shadow-[inset_0_0_0_1px_var(--border-strong)]",
   "data-in-range:rounded-none data-in-range:bg-brand-subtle data-in-range:hover:bg-brand-subtle",
   "data-selected:bg-selected data-selected:font-semibold data-selected:text-on-selected data-selected:shadow-none data-selected:hover:bg-selected",
@@ -109,14 +128,21 @@ export function Calendar({
   months = 1,
   footer,
   autoFocus = false,
-  previousLabel = "Previous month",
-  nextLabel = "Next month",
-  previousYearLabel = "Previous year",
-  nextYearLabel = "Next year",
-  startLabel = "start date",
-  endLabel = "end date",
+  previousLabel,
+  nextLabel,
+  previousYearLabel,
+  nextYearLabel,
+  startLabel,
+  endLabel,
   className,
 }: CalendarProps) {
+  const texts = useText(TEXT);
+  previousLabel ??= texts.previousLabel;
+  nextLabel ??= texts.nextLabel;
+  previousYearLabel ??= texts.previousYearLabel;
+  nextYearLabel ??= texts.nextYearLabel;
+  startLabel ??= texts.startLabel;
+  endLabel ??= texts.endLabel;
   const locale = useLocale();
   const system: CalendarSystem = calendar ?? (locale === "fa" ? "persian" : "gregory");
   const today = todayDay();

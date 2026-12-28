@@ -1,5 +1,15 @@
 import { useId, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    dirtyLabel: "Unsaved changes",
+  },
+  fa: {
+    dirtyLabel: "تغییرات ذخیره نشده",
+  },
+};
 
 export interface FormSectionProps {
   title: string;
@@ -44,12 +54,9 @@ export interface FormActionsProps {
 }
 
 /** The single row of form buttons at inline-end. While dirty it sticks to the viewport bottom. */
-export function FormActions({
-  children,
-  sticky = false,
-  dirtyLabel = "Unsaved changes",
-  className,
-}: FormActionsProps) {
+export function FormActions({ children, sticky = false, dirtyLabel, className }: FormActionsProps) {
+  const texts = useText(TEXT);
+  dirtyLabel ??= texts.dirtyLabel;
   return (
     <div
       className={cn(

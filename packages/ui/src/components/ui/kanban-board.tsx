@@ -10,11 +10,25 @@ import {
 } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText, type Locale } from "../../lib/diako-provider.tsx";
 import { motionTokens, prefersReducedMotion } from "../../lib/motion.ts";
 import { Badge, type BadgeProps } from "./badge.tsx";
 import { DropdownMenu } from "./dropdown-menu.tsx";
 import { IconButton } from "./icon-button.tsx";
+
+const TEXT = {
+  en: {
+    moveLabel: "Move to…",
+    addLabel: (title: string) => `Add card to ${title}`,
+    instructions: "Press Space to lift. Arrow keys move it, Space drops it, Escape cancels.",
+  },
+  fa: {
+    moveLabel: "انتقال به…",
+    addLabel: (title: string) => `افزودن کارت به ${title}`,
+    instructions:
+      "برای برداشتن کارت Space را بزنید. با کلیدهای جهت‌نما جابه‌جا کنید، با Space رها کنید و با Escape لغو کنید.",
+  },
+};
 
 export interface KanbanColumn<Card> {
   id: string;
@@ -36,14 +50,25 @@ export interface KanbanMessages {
   cardRole: string;
 }
 
-const MESSAGES: KanbanMessages = {
-  position: (column, position, size) => `${column}, position ${position} of ${size}`,
-  lifted: (card, position) => `Lifted ${card}. ${position}.`,
-  pickedUp: (card) => `Picked up ${card}.`,
-  moved: (card, position) => `${card} moved to ${position}.`,
-  returned: (card) => `${card} dropped back in place.`,
-  cancelled: (card) => `Move cancelled. ${card} is back in place.`,
-  cardRole: "Draggable card",
+const MESSAGES: Record<Locale, KanbanMessages> = {
+  en: {
+    position: (column, position, size) => `${column}, position ${position} of ${size}`,
+    lifted: (card, position) => `Lifted ${card}. ${position}.`,
+    pickedUp: (card) => `Picked up ${card}.`,
+    moved: (card, position) => `${card} moved to ${position}.`,
+    returned: (card) => `${card} dropped back in place.`,
+    cancelled: (card) => `Move cancelled. ${card} is back in place.`,
+    cardRole: "Draggable card",
+  },
+  fa: {
+    position: (column, position, size) => `${column}، جایگاه ${position} از ${size}`,
+    lifted: (card, position) => `${card} برداشته شد. ${position}.`,
+    pickedUp: (card) => `${card} برداشته شد.`,
+    moved: (card, position) => `${card} جابه‌جا شد: ${position}.`,
+    returned: (card) => `${card} سر جای خود برگشت.`,
+    cancelled: (card) => `جابه‌جایی لغو شد. ${card} سر جای خود است.`,
+    cardRole: "کارت قابل جابه‌جایی",
+  },
 };
 
 export interface KanbanBoardProps<Card extends { id: string }> {
@@ -158,14 +183,18 @@ export function KanbanBoard<Card extends { id: string }>({
   getCardLabel,
   "aria-label": ariaLabel,
   columnMaxHeight,
-  moveLabel = "Move to…",
-  addLabel = (title) => `Add card to ${title}`,
-  instructions = "Press Space to lift. Arrow keys move it, Space drops it, Escape cancels.",
+  moveLabel,
+  addLabel,
+  instructions,
   messages,
   className,
 }: KanbanBoardProps<Card>) {
+  const texts = useText(TEXT);
+  moveLabel ??= texts.moveLabel;
+  addLabel ??= texts.addLabel;
+  instructions ??= texts.instructions;
   const locale = useLocale();
-  const say = { ...MESSAGES, ...messages };
+  const say = { ...useText(MESSAGES), ...messages };
   const [move, setMove] = useState<Move | null>(null);
   const [ghost, setGhost] = useState<Ghost | null>(null);
   const [message, setMessage] = useState("");

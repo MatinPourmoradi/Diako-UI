@@ -23,3 +23,19 @@ export function GitHubIcon() {
     </svg>
   );
 }
+
+/** Figma's mark as an outline. */
+export function FigmaIcon() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    >
+      <path d="M12 2H8.5a3.5 3.5 0 0 0 0 7H12zM12 2h3.5a3.5 3.5 0 0 1 0 7H12zM12 9H8.5a3.5 3.5 0 0 0 0 7H12zM12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0zM12 16H8.5a3.5 3.5 0 1 0 3.5 3.5z" />
+    </svg>
+  );
+}

@@ -3,7 +3,7 @@ import { Popover as BasePopover } from "@base-ui/react/popover";
 import { useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { formatDay, isoToDay, type CalendarSystem } from "../../lib/calendar.ts";
 import { cn } from "../../lib/cn.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
 import { Button } from "./button.tsx";
 import { Calendar, type DateRange } from "./calendar.tsx";
 import { CalendarIcon, calendarPopupClass, type DatePickerProps } from "./date-picker.tsx";
@@ -12,6 +12,21 @@ import { useFormField } from "./form-field.tsx";
 import { useInputGroupDescribedBy } from "./input-group.tsx";
 import { listItemClass } from "./select.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
+
+const TEXT = {
+  en: {
+    placeholder: "Select dates",
+    presetsLabel: "Presets",
+    applyLabel: "Apply",
+    cancelLabel: "Cancel",
+  },
+  fa: {
+    placeholder: "انتخاب بازه",
+    presetsLabel: "بازه‌های آماده",
+    applyLabel: "تأیید",
+    cancelLabel: "انصراف",
+  },
+};
 
 export interface DateRangeValue {
   from: string;
@@ -68,7 +83,7 @@ export function DateRangePicker({
   max,
   disabledDates,
   showFooter = false,
-  placeholder = "Select dates",
+  placeholder,
   months = 2,
   size = "md",
   invalid = false,
@@ -79,19 +94,23 @@ export function DateRangePicker({
   "aria-label": ariaLabel,
   startLabel,
   endLabel,
-  presetsLabel = "Presets",
-  applyLabel = "Apply",
-  cancelLabel = "Cancel",
+  presetsLabel,
+  applyLabel,
+  cancelLabel,
   calendarLabels,
   className,
 }: DateRangePickerProps) {
+  const texts = useText(TEXT);
+  placeholder ??= texts.placeholder;
+  presetsLabel ??= texts.presetsLabel;
+  applyLabel ??= texts.applyLabel;
+  cancelLabel ??= texts.cancelLabel;
   const container = useOverlayContainer();
   const locale = useLocale();
   const field = useFormField();
   const disabled = ownDisabled || field.disabled;
-  // A label replaces the button's text as its name, so the chosen dates are read as its description.
   const valueId = useId();
-  const describedBy = useInputGroupDescribedBy(valueId);
+  const describedBy = useInputGroupDescribedBy();
   const wide = useWide();
   const system: CalendarSystem = calendar ?? (locale === "fa" ? "persian" : "gregory");
   const [open, setOpen] = useState(false);
@@ -146,7 +165,12 @@ export function DateRangePicker({
         ))}
       {/* Field.Control, so a FormField around it names and describes the button. */}
       <Field.Control
-        render={<BasePopover.Trigger ref={triggerRef} />}
+        ref={triggerRef}
+        // A label replaces the button's text as its name, so the name is made of both: "Period, 1 May – 7 May".
+        render={(props) => {
+          const label = props["aria-labelledby"] ?? (ariaLabel && props.id);
+          return <BasePopover.Trigger {...props} aria-labelledby={label && `${label} ${valueId}`} />;
+        }}
         id={id}
         disabled={disabled}
         aria-label={ariaLabel}

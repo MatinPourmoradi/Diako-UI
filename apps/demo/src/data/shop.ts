@@ -1,13 +1,15 @@
 /** Made-up shop data for the demo. Seeded, so every visit shows the same numbers. */
 
+import type { Words } from "../lib/words.ts";
+
 export type OrderStatus = "pending" | "paid" | "shipped" | "delivered" | "refunded";
 
-export const STATUS_LABEL: Record<OrderStatus, string> = {
-  pending: "Pending",
-  paid: "Paid",
-  shipped: "Shipped",
-  delivered: "Delivered",
-  refunded: "Refunded",
+export const STATUS_LABEL: Record<OrderStatus, Words> = {
+  pending: ["Pending", "در انتظار"],
+  paid: ["Paid", "پرداخت‌شده"],
+  shipped: ["Shipped", "ارسال‌شده"],
+  delivered: ["Delivered", "تحویل‌شده"],
+  refunded: ["Refunded", "برگشت وجه"],
 };
 
 export type Category = "Apparel" | "Footwear" | "Accessories" | "Home" | "Beauty";
@@ -176,17 +178,47 @@ export const CATEGORIES: Category[] = ["Apparel", "Footwear", "Accessories", "Ho
 export interface Notification {
   id: string;
   kind: "order" | "stock" | "review" | "system";
-  text: string;
-  time: string;
+  text: Words;
+  time: Words;
   read: boolean;
 }
 
 export const notifications: Notification[] = [
-  { id: "n1", kind: "order", text: "New order #6200 from Sara Karimi", time: "2 min ago", read: false },
-  { id: "n2", kind: "stock", text: "Steel watch is down to 3 in stock", time: "1 h ago", read: false },
-  { id: "n3", kind: "review", text: "Trail runners got a 5-star review", time: "3 h ago", read: false },
-  { id: "n4", kind: "order", text: "Order #6188 was refunded", time: "Yesterday", read: true },
-  { id: "n5", kind: "system", text: "Your payout of $4,210 is on its way", time: "2 days ago", read: true },
+  {
+    id: "n1",
+    kind: "order",
+    text: ["New order #6200 from Sara Karimi", "سفارش تازهٔ #۶۲۰۰ از سارا کریمی"],
+    time: ["2 min ago", "۲ دقیقه پیش"],
+    read: false,
+  },
+  {
+    id: "n2",
+    kind: "stock",
+    text: ["Steel watch is down to 3 in stock", "از ساعت استیل فقط ۳ عدد مانده است"],
+    time: ["1 h ago", "۱ ساعت پیش"],
+    read: false,
+  },
+  {
+    id: "n3",
+    kind: "review",
+    text: ["Trail runners got a 5-star review", "کفش کوه‌پیمایی یک نظر ۵ ستاره گرفت"],
+    time: ["3 h ago", "۳ ساعت پیش"],
+    read: false,
+  },
+  {
+    id: "n4",
+    kind: "order",
+    text: ["Order #6188 was refunded", "وجه سفارش #۶۱۸۸ برگشت داده شد"],
+    time: ["Yesterday", "دیروز"],
+    read: true,
+  },
+  {
+    id: "n5",
+    kind: "system",
+    text: ["Your payout of $4,210 is on its way", "واریزی $۴٬۲۱۰ شما در راه است"],
+    time: ["2 days ago", "۲ روز پیش"],
+    read: true,
+  },
 ];
 
 /** Orders of one customer, newest first. */

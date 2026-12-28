@@ -2,6 +2,16 @@ import { useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { RingButton } from "./ring-button.tsx";
 import { Tile } from "./tile.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    dismissLabel: "Dismiss",
+  },
+  fa: {
+    dismissLabel: "بستن",
+  },
+};
 
 export interface PromoTileProps {
   tone?: "brand" | "ink";
@@ -56,9 +66,11 @@ export function PromoTile({
   description,
   cta,
   onDismiss,
-  dismissLabel = "Dismiss",
+  dismissLabel,
   className,
 }: PromoTileProps) {
+  const texts = useText(TEXT);
+  dismissLabel ??= texts.dismissLabel;
   const [leaving, setLeaving] = useState(false);
   return (
     <Tile
@@ -76,7 +88,7 @@ export function PromoTile({
       <PillPattern />
       <div className="relative flex max-w-[60%] flex-col items-start gap-3">
         <h3 className="text-h3">{title}</h3>
-        {description && <p className="text-body opacity-80">{description}</p>}
+        {description && <p className="text-body opacity-92">{description}</p>}
         {cta}
       </div>
       {onDismiss && (

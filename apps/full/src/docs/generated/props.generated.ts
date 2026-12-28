@@ -2466,6 +2466,12 @@ export const api: Record<string, ApiEntry> = {
         "description": "Name of each toast's close button. Default \"Dismiss\"."
       },
       {
+        "name": "aria-label",
+        "type": "string",
+        "optional": true,
+        "description": "Name of the region for screen readers. Default \"Messages\"."
+      },
+      {
         "name": "children",
         "type": "React.ReactNode",
         "optional": false,
@@ -2756,7 +2762,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "locale",
         "type": "\"en\" | \"fa\"",
         "optional": true,
-        "description": "Sets lang on <html>; switches the font stack, digits and calendar."
+        "description": "Sets lang on <html>; switches the font stack, digits, calendar and the components' built-in texts."
       },
       {
         "name": "panel",

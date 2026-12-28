@@ -7,6 +7,18 @@ import { Input } from "./input.tsx";
 import { backdropClass, surfaceClass } from "./overlay.tsx";
 import { DangerIcon, InfoIcon, WarningIcon } from "./status-icons.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    cancelLabel: "Cancel",
+    confirm: (phrase: string) => `Type “${phrase}” to confirm`,
+  },
+  fa: {
+    cancelLabel: "انصراف",
+    confirm: (phrase: string) => `برای تأیید، «${phrase}» را بنویسید`,
+  },
+};
 
 export interface ConfirmDialogProps {
   open: boolean;
@@ -51,11 +63,13 @@ export function ConfirmDialog({
   title,
   description,
   confirmLabel,
-  cancelLabel = "Cancel",
+  cancelLabel,
   onConfirm,
   confirmText,
   confirmTextLabel,
 }: ConfirmDialogProps) {
+  const texts = useText(TEXT);
+  cancelLabel ??= texts.cancelLabel;
   const container = useOverlayContainer();
   // An alert dialog always locks the page; inside a container only the container is covered.
   const Root = container ? RegionRoot : AlertDialog.Root;
@@ -115,7 +129,7 @@ export function ConfirmDialog({
           {confirmText !== undefined && (
             <div className="flex w-full flex-col gap-2 text-start">
               <label htmlFor={fieldId} className="text-label text-field-label">
-                {confirmTextLabel ?? `Type “${confirmText}” to confirm`}
+                {confirmTextLabel ?? texts.confirm(confirmText)}
               </label>
               <Input
                 id={fieldId}
