@@ -1288,7 +1288,7 @@ The day number in a hairline ring with the weekday and month beside it.
 
 **Direction (LTR / RTL).** Disc at inline-start. Persian uses Jalali day and month with Persian digits.
 
-**Accessibility.** Wrap in `<time datetime>`; the full date is the accessible name.
+**Accessibility.** Wrap in `<time datetime>`; the full date is visually hidden text inside it (`aria-label` is not allowed on `<time>`).
 
 **Don't.** Not a button: to open a calendar, pair it with a RingButton.
 
@@ -3100,7 +3100,7 @@ A small key cap for keyboard shortcuts.
 
 **Direction (LTR / RTL).** Always LTR, even inside Persian text (`unicode-bidi: isolate`).
 
-**Accessibility.** Use `<kbd>`; spell out symbol keys for screen readers (`aria-label="Command K"`).
+**Accessibility.** Use `<kbd>`; spell out symbol keys for screen readers in visually hidden text ("Command K"); `aria-label` is not allowed on `<kbd>`.
 
 **Don't.** Show the platform's real modifier (⌘ on macOS, Ctrl elsewhere).
 
@@ -3982,7 +3982,7 @@ export interface ToastApi {
   promise<T>(promise: Promise<T>, messages: { loading: string; success: string | ((value: T) => string); error: string | ((error: unknown) => string) }): Promise<T>;
 }
 export declare function useToast(): ToastApi;
-export interface ToastRegionProps { /** Logical, so start and end swap sides in RTL. Default "bottom-end". */ position?: "top-start" | "top" | "top-end" | "bottom-start" | "bottom" | "bottom-end"; limit?: number; /** Name of each toast's close button. Default "Dismiss". */ dismissLabel?: string; /** The app; the region renders its toasts in a portal. */ children: React.ReactNode; }
+export interface ToastRegionProps { /** Logical, so start and end swap sides in RTL. Default "bottom-end". */ position?: "top-start" | "top" | "top-end" | "bottom-start" | "bottom" | "bottom-end"; limit?: number; /** Name of each toast's close button. Default "Dismiss". */ dismissLabel?: string; /** Name of the region for screen readers. Default "Messages". */ "aria-label"?: string; /** The app; the region renders its toasts in a portal. */ children: React.ReactNode; }
 export interface TooltipProps { content: React.ReactNode; shortcut?: string; side?: "top" | "bottom" | "start" | "end"; align?: "start" | "center" | "end"; /** Gap in px. Default 8. */ offset?: number; /** ms from pointer arrival; default 400. */ delay?: number; closeDelay?: number; arrow?: boolean; tone?: "default" | "brand" | "success" | "warning" | "danger" | "info"; disabled?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; children: React.ReactElement; }
 
 /* ── Overlay ── */
@@ -4627,7 +4627,7 @@ button.hl-input { cursor: pointer; inline-size: 100%; }
 .hl-calendar__dow { display: grid; place-items: center; block-size: 28px; font-size: 12px; color: var(--text-muted); }
 .hl-day { display: grid; place-items: center; inline-size: var(--calendar-day, 36px); block-size: var(--calendar-day, 36px); padding: 0; border: 0; border-radius: var(--radius-full); background: none; color: var(--text-primary); font-size: 13px; cursor: pointer; }
 .hl-day:hover { background: var(--bg-hover); }
-.hl-day[data-outside] { color: var(--text-disabled); }
+.hl-day[data-outside] { color: var(--text-muted); }
 .hl-day:disabled { color: var(--text-disabled); text-decoration: line-through; cursor: not-allowed; background: none; }
 .hl-day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--border-strong); font-weight: 600; }
 .hl-day[aria-selected="true"] { background: var(--selected-bg); color: var(--selected-text); font-weight: 600; box-shadow: none; }

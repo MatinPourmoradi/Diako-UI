@@ -26,6 +26,7 @@ export default function Portal() {
       />
       <TopNav
         align="start"
+        aria-label="Acme portal"
         brand={<span>Acme portal</span>}
         items={[
           { href: "#", label: "Home" },

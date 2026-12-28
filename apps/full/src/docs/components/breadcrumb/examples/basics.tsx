@@ -11,6 +11,7 @@ export default function Basics() {
         ]}
       />
       <Breadcrumb
+        aria-label="Breadcrumb, long path"
         items={[
           { label: "Dashboard", href: "#" },
           { label: "Settings", href: "#" },

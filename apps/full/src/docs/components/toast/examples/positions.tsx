@@ -23,7 +23,7 @@ export default function Positions() {
   const [position, setPosition] = useState<ToastPosition>("top-end");
   // In an app, ToastRegion wraps everything once; this demo nests its own region to move it live.
   return (
-    <ToastRegion position={position}>
+    <ToastRegion position={position} aria-label="Messages of this demo">
       <div className="flex flex-wrap items-center gap-3">
         <Select
           aria-label="Toast position"

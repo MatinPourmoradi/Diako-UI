@@ -42,11 +42,7 @@ export default function Panel() {
             <IconButton variant="soft" icon={<Settings />} aria-label="Settings" className="max-sm:hidden" />
             <DropdownMenu
               trigger={
-                <button
-                  type="button"
-                  aria-label="Account"
-                  className="rounded-full outline-none focus-visible:shadow-focus"
-                >
+                <button type="button" className="rounded-full outline-none focus-visible:shadow-focus">
                   <Avatar name="Sara Ahmadi" />
                 </button>
               }

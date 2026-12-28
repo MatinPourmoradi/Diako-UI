@@ -145,7 +145,7 @@ export function NotificationPanel({
           <button
             type="button"
             onClick={onMarkAllRead}
-            className="rounded-control px-1 text-label-sm text-brand outline-none hover:underline focus-visible:shadow-focus"
+            className="rounded-control px-1 text-label-sm text-brand-ink outline-none hover:underline focus-visible:shadow-focus"
           >
             {markAllLabel}
           </button>

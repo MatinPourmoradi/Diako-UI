@@ -80,7 +80,7 @@ const NaturalWidth = ({ className }: { className?: string }) => (
 const dayButton = cn(
   "relative grid aspect-square max-h-(--calendar-day) w-full min-w-0 cursor-pointer place-items-center rounded-full text-body-sm text-primary tabular-nums outline-none",
   "transition-[background-color,color] duration-(--duration-fast) hover:bg-hover focus-visible:z-1 focus-visible:shadow-focus",
-  "data-outside:text-disabled",
+  "data-outside:text-muted aria-disabled:data-outside:text-disabled",
   "data-today:font-semibold data-today:shadow-[inset_0_0_0_1px_var(--border-strong)]",
   "data-in-range:rounded-none data-in-range:bg-brand-subtle data-in-range:hover:bg-brand-subtle",
   "data-selected:bg-selected data-selected:font-semibold data-selected:text-on-selected data-selected:shadow-none data-selected:hover:bg-selected",

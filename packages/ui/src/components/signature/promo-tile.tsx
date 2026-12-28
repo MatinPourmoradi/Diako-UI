@@ -76,7 +76,7 @@ export function PromoTile({
       <PillPattern />
       <div className="relative flex max-w-[60%] flex-col items-start gap-3">
         <h3 className="text-h3">{title}</h3>
-        {description && <p className="text-body opacity-80">{description}</p>}
+        {description && <p className="text-body opacity-92">{description}</p>}
         {cta}
       </div>
       {onDismiss && (

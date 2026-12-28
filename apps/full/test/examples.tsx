@@ -72,9 +72,9 @@ export function testExamples(look: Pick<DiakoProviderProps, "theme" | "locale">)
         <DiakoProvider {...look}>
           <ToastRegion>
             <MemoryRouter>
-              <div data-example className="bg-surface text-primary">
+              <article data-example className="bg-surface text-primary">
                 <Example />
-              </div>
+              </article>
             </MemoryRouter>
           </ToastRegion>
         </DiakoProvider>

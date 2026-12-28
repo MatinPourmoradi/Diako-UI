@@ -116,7 +116,7 @@ export const catalog: CatalogEntry[] = [
       "States": "At midnight the number cross-fades: the old one moves up `travel-sm` and fades, the new one rises in (`duration-base`).",
       "Tokens": "`datedisc`, `ring-border`, type `stat`, `text-muted`",
       "Direction (LTR / RTL)": "Disc at inline-start. Persian uses Jalali day and month with Persian digits.",
-      "Accessibility": "Wrap in `<time datetime>`; the full date is the accessible name.",
+      "Accessibility": "Wrap in `<time datetime>`; the full date is visually hidden text inside it (`aria-label` is not allowed on `<time>`).",
       "Don't": "Not a button: to open a calendar, pair it with a RingButton."
     },
     "api": [
@@ -1709,7 +1709,7 @@ export const catalog: CatalogEntry[] = [
       "States": "Static.",
       "Tokens": "`kbd-bg`, `kbd-text`, `border-default`, `radius-check`, type `kbd`, `font-mono`",
       "Direction (LTR / RTL)": "Always LTR, even inside Persian text (`unicode-bidi: isolate`).",
-      "Accessibility": "Use `<kbd>`; spell out symbol keys for screen readers (`aria-label=\"Command K\"`).",
+      "Accessibility": "Use `<kbd>`; spell out symbol keys for screen readers in visually hidden text (\"Command K\"); `aria-label` is not allowed on `<kbd>`.",
       "Don't": "Show the platform's real modifier (⌘ on macOS, Ctrl elsewhere)."
     },
     "api": [
