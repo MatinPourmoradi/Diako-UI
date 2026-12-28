@@ -25,7 +25,7 @@ import { brandCss, brandTokens, COLOURS, DEFAULT_BRAND, FULL_ROUND } from "../ho
 import { COMMANDS, createCommand, useManager } from "../lib/package-manager.ts";
 import { useDemoPath } from "../lib/use-demo-path.ts";
 import { useHydrated } from "../lib/use-hydrated.ts";
-import { REPO_URL } from "../site.ts";
+import { FIGMA_URL, REPO_URL } from "../site.ts";
 
 const halves = "grid grid-cols-1 gap-(--gap-bento) @min-[46rem]:grid-cols-2";
 const tile = "flex min-w-0 flex-col gap-4 nests nests-tile rounded-tile bg-tile p-(--pad-tile)";
@@ -296,13 +296,14 @@ function Demo() {
 const NEXT = [
   { to: "/components", title: "Components", text: "All of them on one wall. Point at one to see it work." },
   { to: "/tokens", title: "Tokens", text: "Every colour, size and corner, by what it is for." },
+  { to: FIGMA_URL, title: "Figma kit", text: "Design your screens before you build them." },
   { to: REPO_URL, title: "GitHub", text: "The source, the changes and a place to ask." },
 ];
 
 function Next() {
   return (
     <BentoSection id="next" title="Where to go next">
-      <div className="grid grid-cols-1 gap-(--gap-bento) @min-[46rem]:grid-cols-3">
+      <div className="grid grid-cols-1 gap-(--gap-bento) @min-[30rem]:grid-cols-2 @min-[60rem]:grid-cols-4">
         {NEXT.map(({ to, title, text }) => (
           <Tile
             key={to}
