@@ -4,6 +4,7 @@
  * never shift a date. Values in and out are ISO "YYYY-MM-DD" strings (always Gregorian).
  */
 import type { Locale } from "./diako-provider.tsx";
+import { latinDigits, writeDate } from "./format.ts";
 
 export type CalendarSystem = "gregory" | "persian";
 
@@ -125,7 +126,7 @@ export function formatDay(
     format = new Intl.DateTimeFormat(tag, { timeZone: "UTC", ...options });
     displayFormats.set(key, format);
   }
-  return format.format(day * MS_PER_DAY);
+  return writeDate(format, day * MS_PER_DAY);
 }
 
 /** Numeric date in the calendar's own order, with locale digits: 2026/11/25 or ۱۴۰۵/۰۹/۰۴. */
@@ -137,10 +138,7 @@ export function formatNumeric(day: number, locale: Locale, system: CalendarSyste
 
 /** Parses typed "yyyy/mm/dd" (also - or . and Persian or Arabic digits) in the given calendar. */
 export function parseNumeric(text: string, system: CalendarSystem): number | null {
-  const ascii = text
-    .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0))
-    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660));
-  const match = /^\s*(\d{4})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*$/.exec(ascii);
+  const match = /^\s*(\d{4})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*$/.exec(latinDigits(text));
   if (!match) return null;
   return fromParts({ year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) }, system);
 }

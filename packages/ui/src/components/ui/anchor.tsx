@@ -1,6 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type RefObject } from "react";
 import { cn } from "../../lib/cn.ts";
 import { prefersReducedMotion } from "../../lib/motion.ts";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    title: "On this page",
+  },
+  fa: {
+    title: "در این صفحه",
+  },
+};
 
 export interface AnchorItem {
   /** Id of the target element on the page. */
@@ -183,14 +193,9 @@ function useIndicator(current: string | undefined) {
  * On-page table of contents. The current section is marked by an ink indicator that glides along a
  * hairline rail. Activating an item scrolls to the target, updates the URL hash and moves focus there.
  */
-export function Anchor({
-  items,
-  title = "On this page",
-  container = null,
-  offset = 96,
-  onNavigate,
-  className,
-}: AnchorProps) {
+export function Anchor({ items, title, container = null, offset = 96, onNavigate, className }: AnchorProps) {
+  const texts = useText(TEXT);
+  title ??= texts.title;
   const ids = items.map((item) => item.id);
   const navRef = useRef<HTMLElement>(null);
   const [current, pin] = useCurrentSection(ids, container, offset, navRef);

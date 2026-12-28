@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
 import { Checkbox } from "./checkbox.tsx";
 import { EmptyState } from "./empty-state.tsx";
 import { Pagination, type PaginationProps } from "./pagination.tsx";
@@ -16,6 +16,21 @@ import {
   type SortDirection,
   type TableDensity,
 } from "./table.tsx";
+
+const TEXT = {
+  en: {
+    rowLabel: (id: string) => `Select ${id}`,
+    selectAllLabel: "Select all rows",
+    rangeLabel: (from: string, to: string, total: string) => `Showing ${from}–${to} of ${total}`,
+    empty: "No results",
+  },
+  fa: {
+    rowLabel: (id: string) => `انتخاب ${id}`,
+    selectAllLabel: "انتخاب همهٔ ردیف‌ها",
+    rangeLabel: (from: string, to: string, total: string) => `نمایش ${from} تا ${to} از ${total}`,
+    empty: "نتیجه‌ای پیدا نشد",
+  },
+};
 
 export interface DataTableColumn<T> {
   id: string;
@@ -100,8 +115,8 @@ export function DataTable<T>({
   selectable = false,
   selected = [],
   onSelectedChange,
-  rowLabel = (row) => `Select ${getRowId(row)}`,
-  selectAllLabel = "Select all rows",
+  rowLabel,
+  selectAllLabel,
   loading = false,
   loadingRows = 5,
   empty,
@@ -112,10 +127,14 @@ export function DataTable<T>({
   page: pageProp,
   onPageChange,
   totalRows,
-  rangeLabel = (from, to, total) => `Showing ${from}–${to} of ${total}`,
+  rangeLabel,
   paginationLabels,
   className,
 }: DataTableProps<T>) {
+  const texts = useText(TEXT);
+  rowLabel ??= (row) => texts.rowLabel(getRowId(row));
+  selectAllLabel ??= texts.selectAllLabel;
+  rangeLabel ??= texts.rangeLabel;
   const locale = useLocale();
   const [innerSort, setInnerSort] = useState(defaultSort);
   const sort = sortProp === undefined ? innerSort : sortProp;
@@ -224,7 +243,7 @@ export function DataTable<T>({
         ) : visible.length === 0 ? (
           <TableRow>
             <TableCell colSpan={span} primary className="py-10 whitespace-normal">
-              {empty ?? <EmptyState title="No results" headingLevel={3} />}
+              {empty ?? <EmptyState title={texts.empty} headingLevel={3} />}
             </TableCell>
           </TableRow>
         ) : (

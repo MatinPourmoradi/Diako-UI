@@ -1,9 +1,18 @@
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
-import { useDirection } from "../../lib/diako-provider.tsx";
+import { useDirection, useText } from "../../lib/diako-provider.tsx";
 import { OverlayHeader, backdropClass, footerClass, surfaceClass } from "./overlay.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
+
+const TEXT = {
+  en: {
+    closeLabel: "Close",
+  },
+  fa: {
+    closeLabel: "بستن",
+  },
+};
 
 export interface DrawerProps {
   open: boolean;
@@ -83,11 +92,13 @@ export function Drawer({
   side = "end",
   footer,
   children,
-  closeLabel = "Close",
+  closeLabel,
   size = "md",
   backdrop = "opaque",
   dismissable = true,
 }: DrawerProps) {
+  const texts = useText(TEXT);
+  closeLabel ??= texts.closeLabel;
   const container = useOverlayContainer();
   const dir = useDirection();
   // Follow `side` only while open: callers often reset it on close, which would move the exit animation.

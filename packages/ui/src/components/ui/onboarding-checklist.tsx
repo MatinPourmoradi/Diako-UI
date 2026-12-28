@@ -1,12 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
 import { motionTokens, prefersReducedMotion } from "../../lib/motion.ts";
 import { Button } from "./button.tsx";
 import { IconButton } from "./icon-button.tsx";
 import { ProgressRing } from "./progress-ring.tsx";
 import { CloseIcon } from "./status-icons.tsx";
+
+const TEXT = {
+  en: {
+    dismissLabel: "Dismiss",
+    completedLabel: "completed",
+    count: (done: string, total: string) => `${done} of ${total}`,
+  },
+  fa: {
+    dismissLabel: "بستن",
+    completedLabel: "انجام‌شده",
+    count: (done: string, total: string) => `${done} از ${total}`,
+  },
+};
 
 export interface OnboardingStep {
   id: string;
@@ -42,12 +55,15 @@ export function OnboardingChecklist({
   title,
   steps,
   onDismiss,
-  dismissLabel = "Dismiss",
+  dismissLabel,
   onComplete,
-  completedLabel = "completed",
+  completedLabel,
   countLabel,
   className,
 }: OnboardingChecklistProps) {
+  const texts = useText(TEXT);
+  dismissLabel ??= texts.dismissLabel;
+  completedLabel ??= texts.completedLabel;
   const locale = useLocale();
   const done = steps.filter((s) => s.done).length;
   const total = steps.length;
@@ -55,7 +71,7 @@ export function OnboardingChecklist({
   const current = steps.find((s) => !s.done)?.id;
   const count = countLabel
     ? countLabel(done, total)
-    : `${formatNumber(done, locale)} of ${formatNumber(total, locale)}`;
+    : texts.count(formatNumber(done, locale), formatNumber(total, locale));
 
   // Steps that were already done at first render don't pop; only ones completed while watching.
   const [initiallyDone] = useState(() => new Set(steps.filter((s) => s.done).map((s) => s.id)));

@@ -12,6 +12,20 @@ import {
 import { cn } from "../../lib/cn.ts";
 import { Drawer } from "../ui/drawer.tsx";
 import { IconButton, type IconButtonProps } from "../ui/icon-button.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    menuLabel: "Menu",
+    skipLabel: "Skip to content",
+    ariaLabel: "Open menu",
+  },
+  fa: {
+    menuLabel: "منو",
+    skipLabel: "پرش به محتوا",
+    ariaLabel: "باز کردن منو",
+  },
+};
 
 interface AppShellState {
   navOpen: boolean;
@@ -69,11 +83,14 @@ export function AppShell({
   bottomNav,
   sidebarSide = "start",
   variant = "flush",
-  menuLabel = "Menu",
-  skipLabel = "Skip to content",
+  menuLabel,
+  skipLabel,
   children,
   className,
 }: AppShellProps) {
+  const texts = useText(TEXT);
+  menuLabel ??= texts.menuLabel;
+  skipLabel ??= texts.skipLabel;
   const [navOpen, setNavOpen] = useState(false);
   const mainId = useId();
   const end = sidebarSide === "end";
@@ -176,12 +193,14 @@ export interface AppShellMenuButtonProps extends Omit<IconButtonProps, "icon" | 
 
 /** Opens the AppShell's navigation drawer. Shown only below bp-lg, where the Sidebar is not docked. */
 export function AppShellMenuButton({
-  "aria-label": ariaLabel = "Open menu",
+  "aria-label": ariaLabel,
   icon = <MenuIcon />,
   onClick,
   className,
   ...props
 }: AppShellMenuButtonProps) {
+  const texts = useText(TEXT);
+  ariaLabel ??= texts.ariaLabel;
   const { navOpen, setNavOpen } = useAppShell();
   return (
     <IconButton

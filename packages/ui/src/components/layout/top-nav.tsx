@@ -3,6 +3,18 @@ import { useState, type ReactElement, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { Drawer } from "../ui/drawer.tsx";
 import { IconButton } from "../ui/icon-button.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    ariaLabel: "Main",
+    menuLabel: "Menu",
+  },
+  fa: {
+    ariaLabel: "اصلی",
+    menuLabel: "منو",
+  },
+};
 
 export interface TopNavItem {
   href: string;
@@ -83,10 +95,13 @@ export function TopNav({
   end,
   align = "center",
   renderLink,
-  "aria-label": ariaLabel = "Main",
-  menuLabel = "Menu",
+  "aria-label": ariaLabel,
+  menuLabel,
   className,
 }: TopNavProps) {
+  const texts = useText(TEXT);
+  ariaLabel ??= texts.ariaLabel;
+  menuLabel ??= texts.menuLabel;
   const [open, setOpen] = useState(false);
   return (
     <header

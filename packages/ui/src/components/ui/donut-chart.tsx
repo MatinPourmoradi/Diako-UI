@@ -1,9 +1,18 @@
 import { useRef, useState } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber, formatPercent } from "../../lib/format.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
 import { useSeen } from "../../lib/motion.ts";
 import { MAX_SERIES, SERIES, useSize } from "./chart-kit.tsx";
+
+const TEXT = {
+  en: {
+    otherLabel: "Other",
+  },
+  fa: {
+    otherLabel: "سایر",
+  },
+};
 
 export interface DonutChartPart {
   id: string;
@@ -42,12 +51,14 @@ export function DonutChart({
   total,
   totalLabel,
   maxParts = MAX_SERIES,
-  otherLabel = "Other",
+  otherLabel,
   formatValue,
   size = "default",
   "aria-label": ariaLabel,
   className,
 }: DonutChartProps) {
+  const texts = useText(TEXT);
+  otherLabel ??= texts.otherLabel;
   const locale = useLocale();
   const ref = useRef<HTMLDivElement>(null);
   const seen = useSeen(ref);
@@ -153,7 +164,7 @@ export function DonutChart({
           >
             <span
               className={cn(
-                "font-medium text-primary tabular-nums",
+                "font-medium text-primary tabular-nums rtl:proportional-nums",
                 size === "small" ? "text-stat-sm" : "text-stat",
               )}
             >

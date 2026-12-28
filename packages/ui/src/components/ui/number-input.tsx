@@ -2,10 +2,23 @@ import { NumberField } from "@base-ui/react/number-field";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { intlLocale } from "../../lib/format.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
 import { fieldBox, fieldControl, type FieldBoxVariants } from "./field-box.ts";
 import { useFormField } from "./form-field.tsx";
 import { useInInputGroup, useInputGroupDescribedBy } from "./input-group.tsx";
+
+const TEXT = {
+  en: {
+    decrementLabel: "Decrease",
+    incrementLabel: "Increase",
+    role: "Number field",
+  },
+  fa: {
+    decrementLabel: "کاهش",
+    incrementLabel: "افزایش",
+    role: "فیلد عددی",
+  },
+};
 
 export interface NumberInputProps {
   /** Controlled value; `null` when the field is empty. */
@@ -75,12 +88,15 @@ export function NumberInput({
   unit,
   invalid = false,
   required,
-  decrementLabel = "Decrease",
-  incrementLabel = "Increase",
+  decrementLabel,
+  incrementLabel,
   className,
   "aria-label": ariaLabel,
   ...props
 }: NumberInputProps) {
+  const texts = useText(TEXT);
+  decrementLabel ??= texts.decrementLabel;
+  incrementLabel ??= texts.incrementLabel;
   const field = useFormField();
   const locale = useLocale();
   const describedBy = useInputGroupDescribedBy();
@@ -97,6 +113,7 @@ export function NumberInput({
       >
         <NumberField.Input
           aria-label={ariaLabel}
+          aria-roledescription={texts.role}
           aria-describedby={describedBy}
           aria-required={required || field.required || undefined}
           {...(invalid && { "aria-invalid": true })}

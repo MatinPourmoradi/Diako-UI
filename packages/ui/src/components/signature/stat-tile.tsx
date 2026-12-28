@@ -3,6 +3,16 @@ import { cn } from "../../lib/cn.ts";
 import { Select, type SelectOption } from "../ui/select.tsx";
 import { Figure, type FigureProps } from "./figure.tsx";
 import { Tile, TileHead, TileLabel, type TileProps } from "./tile.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    period: "Period",
+  },
+  fa: {
+    period: "بازه",
+  },
+};
 
 export interface StatTileProps extends Omit<TileProps, "children"> {
   icon?: ReactNode;
@@ -28,6 +38,7 @@ const PILL_SELECT =
  * first time it is seen. A period change cross-fades the figure in.
  */
 export function StatTile({ icon, label, figure, period, footer, ...props }: StatTileProps) {
+  const texts = useText(TEXT);
   return (
     <Tile {...props}>
       {(icon || period) && (
@@ -37,7 +48,7 @@ export function StatTile({ icon, label, figure, period, footer, ...props }: Stat
             period && (
               <Select
                 size="sm"
-                aria-label={period["aria-label"] ?? "Period"}
+                aria-label={period["aria-label"] ?? texts.period}
                 options={period.options}
                 value={period.value}
                 onValueChange={period.onChange}

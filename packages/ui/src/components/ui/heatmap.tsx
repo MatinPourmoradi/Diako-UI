@@ -1,8 +1,21 @@
 import { useRef, useState } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
-import { ChartFrame, ChartTooltip, labelStep, useWidth } from "./chart-kit.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
+import { ChartFrame, ChartTooltip, labelStep, useWidth, CHART_TEXT } from "./chart-kit.tsx";
+
+const TEXT = {
+  en: {
+    ...CHART_TEXT.en,
+    lessLabel: "Less",
+    moreLabel: "More",
+  },
+  fa: {
+    ...CHART_TEXT.fa,
+    lessLabel: "کمتر",
+    moreLabel: "بیشتر",
+  },
+};
 
 export interface HeatmapProps {
   /** Row labels, top to bottom ("Mon"…). */
@@ -34,7 +47,9 @@ const STEPS = [
   "bg-chart-seq-5",
 ] as const;
 
-const LABEL_COL = 40;
+/** Room for the row labels, guessed from the longest: "Mon" and "پنج‌شنبه" need very different widths. */
+const labelRoom = (rows: string[]) =>
+  Math.min(96, Math.max(40, Math.max(0, ...rows.map((row) => row.length)) * 7 + 6));
 
 /**
  * A grid of cells whose tint shows intensity across two dimensions: activity by weekday and hour, a usage
@@ -47,13 +62,18 @@ export function Heatmap({
   values,
   max: maxProp,
   formatValue,
-  lessLabel = "Less",
-  moreLabel = "More",
+  lessLabel,
+  moreLabel,
   "aria-label": ariaLabel,
-  tableLabel = "View as table",
-  chartLabel = "View as chart",
+  tableLabel,
+  chartLabel,
   className,
 }: HeatmapProps) {
+  const texts = useText(TEXT);
+  lessLabel ??= texts.lessLabel;
+  moreLabel ??= texts.moreLabel;
+  tableLabel ??= texts.tableLabel;
+  chartLabel ??= texts.chartLabel;
   const locale = useLocale();
   const plotRef = useRef<HTMLDivElement>(null);
   const width = useWidth(plotRef);
@@ -63,8 +83,9 @@ export function Heatmap({
   const max = maxProp ?? Math.max(0, ...values.flat());
   const level = (v: number | undefined) =>
     v === undefined || v <= 0 || max <= 0 ? 0 : Math.min(5, Math.max(1, Math.ceil((v / max) * 5)));
-  const step = labelStep(columns.length, width - LABEL_COL, 28);
-  const grid = { gridTemplateColumns: `${LABEL_COL}px repeat(${columns.length}, minmax(0, 1fr))` };
+  const labelCol = labelRoom(rows);
+  const step = labelStep(columns.length, width - labelCol, 28);
+  const grid = { gridTemplateColumns: `${labelCol}px repeat(${columns.length}, minmax(0, 1fr))` };
 
   const hovered = hover ? values[hover.r]?.[hover.c] : undefined;
 

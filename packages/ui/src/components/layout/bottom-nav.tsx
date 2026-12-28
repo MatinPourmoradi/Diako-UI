@@ -1,6 +1,16 @@
 import { useRender } from "@base-ui/react/use-render";
 import type { ReactElement, ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    ariaLabel: "Main",
+  },
+  fa: {
+    ariaLabel: "اصلی",
+  },
+};
 
 export interface BottomNavItem {
   href: string;
@@ -69,12 +79,9 @@ function BottomNavLink({
  * The mobile tab bar: three to five destinations, each an icon over a label. The current one gets the ink
  * pill behind its icon. AppShell shows it below bp-sm; the Sidebar drawer still carries everything else.
  */
-export function BottomNav({
-  items,
-  renderLink,
-  "aria-label": ariaLabel = "Main",
-  className,
-}: BottomNavProps) {
+export function BottomNav({ items, renderLink, "aria-label": ariaLabel, className }: BottomNavProps) {
+  const texts = useText(TEXT);
+  ariaLabel ??= texts.ariaLabel;
   return (
     <nav
       aria-label={ariaLabel}

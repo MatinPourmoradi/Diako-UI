@@ -7,6 +7,27 @@ import { fieldBox } from "./field-box.ts";
 import { Kbd } from "./kbd.tsx";
 import { backdropClass, surfaceClass } from "./overlay.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+import { searchText } from "../../lib/format.ts";
+
+const TEXT = {
+  en: {
+    recentLabel: "Recent",
+    placeholder: "Search pages and actions…",
+    paletteLabel: "Command palette",
+    emptyText: (query: string) => `No results for “${query}”`,
+    hints: { navigate: "Navigate", select: "Open", close: "Close" },
+    triggerLabel: "Search…",
+  },
+  fa: {
+    recentLabel: "اخیر",
+    placeholder: "جستجوی صفحه‌ها و کارها…",
+    paletteLabel: "پنل دستورها",
+    emptyText: (query: string) => `نتیجه‌ای برای «${query}» پیدا نشد`,
+    hints: { navigate: "حرکت", select: "باز کردن", close: "بستن" },
+    triggerLabel: "جستجو…",
+  },
+};
 
 export interface CommandItem {
   id: string;
@@ -69,8 +90,8 @@ const SearchIcon = () => (
 
 /** Every word of the query must appear in the label, hint or keywords. */
 function matches(item: CommandItem, query: string) {
-  const words = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  const text = [item.label, item.hint, ...(item.keywords ?? [])].join(" ").toLocaleLowerCase();
+  const words = searchText(query).split(/\s+/).filter(Boolean);
+  const text = searchText([item.label, item.hint, ...(item.keywords ?? [])].join(" "));
   return words.every((word) => text.includes(word));
 }
 
@@ -84,13 +105,19 @@ export function CommandPalette({
   onOpenChange,
   groups,
   recent,
-  recentLabel = "Recent",
+  recentLabel,
   hotkey = true,
-  placeholder = "Search pages and actions…",
-  label = "Command palette",
-  emptyText = (query) => `No results for “${query}”`,
-  hints = { navigate: "Navigate", select: "Open", close: "Close" },
+  placeholder,
+  label,
+  emptyText,
+  hints,
 }: CommandPaletteProps) {
+  const texts = useText(TEXT);
+  recentLabel ??= texts.recentLabel;
+  placeholder ??= texts.placeholder;
+  label ??= texts.paletteLabel;
+  emptyText ??= texts.emptyText;
+  if (hints === undefined) hints = texts.hints;
   const container = useOverlayContainer();
   const [query, setQuery] = useState("");
   // Every opening starts with an empty search, however the last one ended (Escape, the hotkey or a choice).
@@ -256,10 +283,12 @@ export function CommandPalette({
  */
 export function CommandPaletteTrigger({
   onClick,
-  label = "Search…",
+  label,
   showShortcut = true,
   className,
 }: CommandPaletteTriggerProps) {
+  const texts = useText(TEXT);
+  label ??= texts.triggerLabel;
   return (
     <button
       type="button"

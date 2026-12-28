@@ -4,6 +4,18 @@ import { cn } from "../../lib/cn.ts";
 import { Spinner } from "./spinner.tsx";
 import { CloseIcon } from "./status-icons.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    dismissLabel: "Dismiss",
+    ariaLabel: "Messages",
+  },
+  fa: {
+    dismissLabel: "بستن",
+    ariaLabel: "پیام‌ها",
+  },
+};
 
 export interface ToastProps {
   title: string;
@@ -173,10 +185,13 @@ function ToastList({ enter, dismissLabel }: { enter: string; dismissLabel: strin
 export function ToastRegion({
   position = "bottom-end",
   limit = 3,
-  dismissLabel = "Dismiss",
-  "aria-label": ariaLabel = "Messages",
+  dismissLabel,
+  "aria-label": ariaLabel,
   children,
 }: ToastRegionProps) {
+  const texts = useText(TEXT);
+  dismissLabel ??= texts.dismissLabel;
+  ariaLabel ??= texts.ariaLabel;
   const container = useOverlayContainer();
   const { edge, align } = placement(position);
   return (

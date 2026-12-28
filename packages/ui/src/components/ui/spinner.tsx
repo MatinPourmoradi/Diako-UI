@@ -1,5 +1,15 @@
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn.ts";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    loading: "Loading",
+  },
+  fa: {
+    loading: "در حال بارگذاری",
+  },
+};
 
 export interface SpinnerProps extends Omit<ComponentProps<"span">, "children"> {
   /** sm 16px (inside controls) · lg 32px (overlays). */
@@ -51,13 +61,14 @@ export function Spinner({
   "aria-label": ariaLabel,
   ...props
 }: SpinnerProps) {
+  const texts = useText(TEXT);
   const decorative = ariaHidden === true || ariaHidden === "true";
   return (
     <span
       {...props}
       aria-hidden={ariaHidden}
       role={decorative ? undefined : "status"}
-      aria-label={decorative || label ? undefined : (ariaLabel ?? "Loading")}
+      aria-label={decorative || label ? undefined : (ariaLabel ?? texts.loading)}
       className={cn("inline-flex items-center gap-3", label && "text-body text-secondary", className)}
     >
       {/* The tone colours the mark only, so a label keeps its own text colour. */}

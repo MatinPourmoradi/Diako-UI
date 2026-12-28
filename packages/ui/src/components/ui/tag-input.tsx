@@ -10,11 +10,26 @@ import {
   type ReactNode,
 } from "react";
 import { cn } from "../../lib/cn.ts";
-import { highlightMatch } from "./combobox.tsx";
+import { highlightMatch, useLabelFilter } from "./combobox.tsx";
 import { useFormField } from "./form-field.tsx";
 import { CheckIcon, listItemClass, listPopupClass } from "./select.tsx";
 import { CloseIcon } from "./status-icons.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+import { formatNumber } from "../../lib/format.ts";
+
+const TEXT = {
+  en: {
+    countLabel: (count: number) => `${count} selected`,
+    removeLabel: (tag: string) => `Remove ${tag}`,
+    emptyText: "No results",
+  },
+  fa: {
+    countLabel: (count: number) => `${formatNumber(count, "fa")} انتخاب‌شده`,
+    removeLabel: (tag: string) => `حذف ${tag}`,
+    emptyText: "نتیجه‌ای پیدا نشد",
+  },
+};
 
 export interface TagInputOption {
   value: string;
@@ -86,9 +101,6 @@ function Count({ id, count, label }: { id: string; count: number; label: (count:
   );
 }
 
-const defaultCount = (count: number) => `${count} selected`;
-const defaultRemove = (tag: string) => `Remove ${tag}`;
-
 function FreeTags({
   value,
   onValueChange,
@@ -99,10 +111,13 @@ function FreeTags({
   disabled: ownDisabled = false,
   name,
   "aria-label": ariaLabel,
-  countLabel = defaultCount,
-  removeLabel = defaultRemove,
+  countLabel,
+  removeLabel,
   className,
 }: TagInputProps) {
+  const texts = useText(TEXT);
+  countLabel ??= texts.countLabel;
+  removeLabel ??= texts.removeLabel;
   const field = useFormField();
   const disabled = ownDisabled || field.disabled;
   const countId = useId();
@@ -220,16 +235,21 @@ function OptionTags({
   disabled: ownDisabled = false,
   name,
   "aria-label": ariaLabel,
-  countLabel = defaultCount,
-  removeLabel = defaultRemove,
-  emptyText = "No results",
+  countLabel,
+  removeLabel,
+  emptyText,
   className,
 }: TagInputProps & { options: TagInputOption[] }) {
+  const texts = useText(TEXT);
+  countLabel ??= texts.countLabel;
+  removeLabel ??= texts.removeLabel;
+  emptyText ??= texts.emptyText;
   const container = useOverlayContainer();
   const field = useFormField();
   const disabled = ownDisabled || field.disabled;
   const countId = useId();
   const [query, setQuery] = useState("");
+  const filter = useLabelFilter();
   // In the order they were picked; a value that is not (or no longer) an option keeps its chip.
   const selected = value.map(
     (tag) => options.find((option) => option.value === tag) ?? { value: tag, label: tag },
@@ -244,6 +264,7 @@ function OptionTags({
       onValueChange={(next) => onValueChange(next.slice(0, max).map((option) => option.value))}
       onInputValueChange={(next) => setQuery(next)}
       itemToStringLabel={(option) => option.label}
+      filter={filter}
       isItemEqualToValue={(a, b) => a.value === b.value}
       disabled={disabled}
       name={name}

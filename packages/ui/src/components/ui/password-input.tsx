@@ -1,6 +1,20 @@
 import { useState } from "react";
 import { cn } from "../../lib/cn.ts";
 import { Input, type InputProps } from "./input.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    showLabel: "Show password",
+    hideLabel: "Hide password",
+    levels: ["Weak", "Fair", "Good", "Strong"],
+  },
+  fa: {
+    showLabel: "نمایش رمز عبور",
+    hideLabel: "پنهان کردن رمز عبور",
+    levels: ["ضعیف", "متوسط", "خوب", "قوی"],
+  },
+};
 
 export type PasswordStrength = 0 | 1 | 2 | 3 | 4;
 
@@ -13,11 +27,11 @@ export interface PasswordInputProps extends Omit<InputProps, "type" | "action" |
   hideLabel?: string;
 }
 
-const LEVELS: Record<Exclude<PasswordStrength, 0>, { word: string; fill: string }> = {
-  1: { word: "Weak", fill: "bg-danger" },
-  2: { word: "Fair", fill: "bg-warning" },
-  3: { word: "Good", fill: "bg-info" },
-  4: { word: "Strong", fill: "bg-chart-positive" },
+const LEVELS: Record<Exclude<PasswordStrength, 0>, string> = {
+  1: "bg-danger",
+  2: "bg-warning",
+  3: "bg-info",
+  4: "bg-chart-positive",
 };
 
 const svgProps = {
@@ -49,7 +63,7 @@ const EyeOffIcon = () => (
 );
 
 function StrengthMeter({ strength, label }: { strength: Exclude<PasswordStrength, 0>; label?: string }) {
-  const { word, fill } = LEVELS[strength];
+  const texts = useText(TEXT);
   return (
     <div className="flex items-center gap-3">
       <span aria-hidden className="grid flex-1 grid-cols-4 gap-1">
@@ -58,14 +72,14 @@ function StrengthMeter({ strength, label }: { strength: Exclude<PasswordStrength
             key={step}
             className={cn(
               "h-1 rounded-full transition-colors duration-(--duration-base)",
-              step <= strength ? fill : "bg-progress-track",
+              step <= strength ? LEVELS[strength] : "bg-progress-track",
             )}
           />
         ))}
       </span>
       {/* The level is always a word, never colour alone. */}
       <span aria-live="polite" className="min-w-12 text-end text-caption text-secondary">
-        {label ?? word}
+        {label ?? texts.levels[strength - 1]}
       </span>
     </div>
   );
@@ -78,11 +92,14 @@ function StrengthMeter({ strength, label }: { strength: Exclude<PasswordStrength
 export function PasswordInput({
   strength = 0,
   strengthLabel,
-  showLabel = "Show password",
-  hideLabel = "Hide password",
+  showLabel,
+  hideLabel,
   size,
   ...props
 }: PasswordInputProps) {
+  const texts = useText(TEXT);
+  showLabel ??= texts.showLabel;
+  hideLabel ??= texts.hideLabel;
   const [visible, setVisible] = useState(false);
   const toggle = (
     <button

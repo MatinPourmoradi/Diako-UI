@@ -2,6 +2,18 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/cn.ts";
 import type { ButtonProps } from "./button.tsx";
 import { IconButton } from "./icon-button.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    label: "Copy",
+    copiedLabel: "Copied",
+  },
+  fa: {
+    label: "کپی",
+    copiedLabel: "کپی شد",
+  },
+};
 
 export interface CopyButtonProps {
   value: string;
@@ -54,13 +66,16 @@ export function CopyButton({
   value,
   showValue = false,
   wrap = false,
-  label = "Copy",
-  copiedLabel = "Copied",
+  label,
+  copiedLabel,
   variant = "ghost",
   size = "sm",
   onCopy,
   className,
 }: CopyButtonProps) {
+  const texts = useText(TEXT);
+  label ??= texts.label;
+  copiedLabel ??= texts.copiedLabel;
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);

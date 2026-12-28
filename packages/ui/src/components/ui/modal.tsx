@@ -3,6 +3,16 @@ import { useRef, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { OverlayHeader, backdropClass, footerClass, surfaceClass } from "./overlay.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    closeLabel: "Close",
+  },
+  fa: {
+    closeLabel: "بستن",
+  },
+};
 
 export interface ModalProps {
   open: boolean;
@@ -63,12 +73,14 @@ export function Modal({
   scrollBehavior = "inside",
   footer,
   children,
-  closeLabel = "Close",
+  closeLabel,
   placement = "center",
   backdrop = "opaque",
   dismissable = true,
   hideClose = false,
 }: ModalProps) {
+  const texts = useText(TEXT);
+  closeLabel ??= texts.closeLabel;
   const container = useOverlayContainer();
   // A full-screen dialog has no page around it to scroll.
   const inside = scrollBehavior === "inside" || size === "full";

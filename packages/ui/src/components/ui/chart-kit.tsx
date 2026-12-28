@@ -2,6 +2,11 @@ import { useEffect, useId, useState, type ReactNode, type RefObject } from "reac
 import { cn } from "../../lib/cn.ts";
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "./table.tsx";
 
+export const CHART_TEXT = {
+  en: { tableLabel: "View as table", chartLabel: "View as chart" },
+  fa: { tableLabel: "نمایش به‌صورت جدول", chartLabel: "نمایش به‌صورت نمودار" },
+};
+
 /**
  * Shared parts of BarChart and LineChart: series colours, nice ticks, width tracking, tooltip, legend and the
  * table alternative. Internal: not exported from the package index.
