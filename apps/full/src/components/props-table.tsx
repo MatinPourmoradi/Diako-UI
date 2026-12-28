@@ -2,7 +2,9 @@ import type { ApiEntry } from "../docs/types.ts";
 import { CodeBlock } from "./code-block.tsx";
 import { inlineCodeClass } from "./inline-markdown.tsx";
 
-const cell = "px-(--pad-cell-x) py-3 align-top";
+// On a phone each prop is a small stack (name, type, description) instead of a row to scroll sideways.
+// `display: block` drops the table semantics in some browsers, hence the explicit roles.
+const cell = "px-(--pad-cell-x) py-3 align-top max-sm:block max-sm:p-0";
 
 function InterfaceTable({ entry }: { entry: Extract<ApiEntry, { kind: "interface" }> }) {
   return (
@@ -11,7 +13,7 @@ function InterfaceTable({ entry }: { entry: Extract<ApiEntry, { kind: "interface
         <p className="text-body-sm text-muted">
           Also accepts every prop of{" "}
           {entry.extends.map((type) => (
-            <code key={type} className={inlineCodeClass} dir="ltr">
+            <code key={type} className={`${inlineCodeClass} wrap-anywhere`} dir="ltr">
               {type}
             </code>
           ))}
@@ -20,36 +22,51 @@ function InterfaceTable({ entry }: { entry: Extract<ApiEntry, { kind: "interface
       )}
       {entry.members.length > 0 && (
         <div className="soft-x overflow-x-auto" tabIndex={0} role="region" aria-label={`${entry.name} table`}>
-          <table className="w-full min-w-xl border-collapse text-start text-body-sm">
-            <thead className="text-table-header text-table-header-ink">
-              <tr className="border-b border-subtle">
-                <th scope="col" className={`${cell} text-start`}>
+          <table
+            role="table"
+            className="w-full border-collapse text-start text-body-sm max-sm:block sm:min-w-xl"
+          >
+            <thead role="rowgroup" className="text-table-header text-table-header-ink max-sm:sr-only">
+              <tr role="row" className="border-b border-subtle">
+                <th role="columnheader" scope="col" className={`${cell} text-start`}>
                   Prop
                 </th>
-                <th scope="col" className={`${cell} text-start`}>
+                <th role="columnheader" scope="col" className={`${cell} text-start`}>
                   Type
                 </th>
-                <th scope="col" className={`${cell} text-start`}>
+                <th role="columnheader" scope="col" className={`${cell} text-start`}>
                   Description
                 </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup" className="max-sm:block">
               {entry.members.map((member) => (
-                <tr key={member.name} className="border-b border-subtle last:border-b-0">
-                  <td className={`${cell} whitespace-nowrap`}>
+                <tr
+                  key={member.name}
+                  role="row"
+                  className="border-b border-subtle last:border-b-0 max-sm:flex max-sm:flex-col max-sm:gap-1 max-sm:py-3"
+                >
+                  <td role="cell" className={`${cell} sm:whitespace-nowrap`}>
                     <code className="font-mono text-code text-primary" dir="ltr">
                       {member.name}
                       {member.optional ? "?" : ""}
                     </code>
                     {!member.optional && <span className="ms-2 text-caption text-danger-ink">required</span>}
                   </td>
-                  <td className={cell}>
-                    <code className="font-mono text-code break-words text-brand-ink" dir="ltr">
+                  <td role="cell" className={cell}>
+                    <code
+                      className="font-mono text-code break-words text-brand-ink max-sm:wrap-anywhere"
+                      dir="ltr"
+                    >
                       {member.type}
                     </code>
                   </td>
-                  <td className={`${cell} text-secondary`}>{member.description || "—"}</td>
+                  <td
+                    role="cell"
+                    className={`${cell} text-secondary ${member.description ? "" : "max-sm:hidden"}`}
+                  >
+                    {member.description || "—"}
+                  </td>
                 </tr>
               ))}
             </tbody>
