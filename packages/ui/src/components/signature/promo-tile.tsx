@@ -2,6 +2,16 @@ import { useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { RingButton } from "./ring-button.tsx";
 import { Tile } from "./tile.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    dismissLabel: "Dismiss",
+  },
+  fa: {
+    dismissLabel: "بستن",
+  },
+};
 
 export interface PromoTileProps {
   tone?: "brand" | "ink";
@@ -56,9 +66,11 @@ export function PromoTile({
   description,
   cta,
   onDismiss,
-  dismissLabel = "Dismiss",
+  dismissLabel,
   className,
 }: PromoTileProps) {
+  const texts = useText(TEXT);
+  dismissLabel ??= texts.dismissLabel;
   const [leaving, setLeaving] = useState(false);
   return (
     <Tile

@@ -2,6 +2,19 @@ import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { OTPField } from "@base-ui/react/otp-field";
 import { Fragment } from "react";
 import { cn } from "../../lib/cn.ts";
+import { useText } from "../../lib/diako-provider.tsx";
+import { formatNumber, latinDigits } from "../../lib/format.ts";
+
+const TEXT = {
+  en: {
+    ariaLabel: "Verification code",
+    cellLabel: (position: number) => `Digit ${position}`,
+  },
+  fa: {
+    ariaLabel: "کد تأیید",
+    cellLabel: (position: number) => `رقم ${formatNumber(position, "fa")}`,
+  },
+};
 
 export interface OTPInputProps {
   length?: 4 | 6;
@@ -46,10 +59,13 @@ export function OTPInput({
   validation = "numeric",
   disabled = false,
   name,
-  "aria-label": ariaLabel = "Verification code",
-  cellLabel = (n) => `Digit ${n}`,
+  "aria-label": ariaLabel,
+  cellLabel,
   className,
 }: OTPInputProps) {
+  const texts = useText(TEXT);
+  ariaLabel ??= texts.ariaLabel;
+  cellLabel ??= texts.cellLabel;
   const half = length / 2;
   // Cells read left to right in every locale, so arrow keys must too: override the panel direction.
   return (
@@ -59,7 +75,11 @@ export function OTPInput({
         value={value}
         onValueChange={(next) => onValueChange(next)}
         onValueComplete={onComplete && ((next) => onComplete(next))}
-        validationType={validation}
+        // Our own validation: the built-in one drops the digits of a Persian keyboard before they can be read.
+        validationType="none"
+        normalizeValue={(typed) =>
+          latinDigits(typed).replace(validation === "numeric" ? /[^0-9]/g : /[^a-zA-Z0-9]/g, "")
+        }
         inputMode={validation === "numeric" ? "numeric" : "text"}
         autoComplete="one-time-code"
         disabled={disabled}

@@ -5,6 +5,16 @@ import { fieldBox, type FieldBoxVariants } from "./field-box.ts";
 import { useFormField } from "./form-field.tsx";
 import { useInputGroupDescribedBy } from "./input-group.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    placeholder: "Select…",
+  },
+  fa: {
+    placeholder: "انتخاب کنید…",
+  },
+};
 
 export interface SelectOption<T extends string = string> {
   value: T;
@@ -140,7 +150,7 @@ export function Select<T extends string = string>({
   value,
   defaultValue,
   onValueChange,
-  placeholder = "Select…",
+  placeholder,
   variant,
   size,
   invalid = false,
@@ -155,6 +165,8 @@ export function Select<T extends string = string>({
   "aria-label": ariaLabel,
   ...props
 }: SelectProps<T>) {
+  const texts = useText(TEXT);
+  placeholder ??= texts.placeholder;
   const container = useOverlayContainer();
   const field = useFormField();
   const describedBy = useInputGroupDescribedBy();

@@ -1,7 +1,7 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
 import { useSeen } from "../../lib/motion.ts";
 import {
   ChartFrame,
@@ -12,6 +12,7 @@ import {
   niceTicks,
   SERIES,
   useSize,
+  CHART_TEXT,
 } from "./chart-kit.tsx";
 
 export interface BarChartSeries {
@@ -70,10 +71,13 @@ export function BarChart({
   formatValue,
   height: heightProp = 240,
   "aria-label": ariaLabel,
-  tableLabel = "View as table",
-  chartLabel = "View as chart",
+  tableLabel,
+  chartLabel,
   className,
 }: BarChartProps) {
+  const texts = useText(CHART_TEXT);
+  tableLabel ??= texts.tableLabel;
+  chartLabel ??= texts.chartLabel;
   const locale = useLocale();
   const series = allSeries.slice(0, MAX_SERIES);
   const plotRef = useRef<HTMLDivElement>(null);

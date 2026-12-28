@@ -3,7 +3,7 @@ import { Popover as BasePopover } from "@base-ui/react/popover";
 import { useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { formatDay, isoToDay, type CalendarSystem } from "../../lib/calendar.ts";
 import { cn } from "../../lib/cn.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
 import { Button } from "./button.tsx";
 import { Calendar, type DateRange } from "./calendar.tsx";
 import { CalendarIcon, calendarPopupClass, type DatePickerProps } from "./date-picker.tsx";
@@ -12,6 +12,21 @@ import { useFormField } from "./form-field.tsx";
 import { useInputGroupDescribedBy } from "./input-group.tsx";
 import { listItemClass } from "./select.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
+
+const TEXT = {
+  en: {
+    placeholder: "Select dates",
+    presetsLabel: "Presets",
+    applyLabel: "Apply",
+    cancelLabel: "Cancel",
+  },
+  fa: {
+    placeholder: "انتخاب بازه",
+    presetsLabel: "بازه‌های آماده",
+    applyLabel: "تأیید",
+    cancelLabel: "انصراف",
+  },
+};
 
 export interface DateRangeValue {
   from: string;
@@ -68,7 +83,7 @@ export function DateRangePicker({
   max,
   disabledDates,
   showFooter = false,
-  placeholder = "Select dates",
+  placeholder,
   months = 2,
   size = "md",
   invalid = false,
@@ -79,12 +94,17 @@ export function DateRangePicker({
   "aria-label": ariaLabel,
   startLabel,
   endLabel,
-  presetsLabel = "Presets",
-  applyLabel = "Apply",
-  cancelLabel = "Cancel",
+  presetsLabel,
+  applyLabel,
+  cancelLabel,
   calendarLabels,
   className,
 }: DateRangePickerProps) {
+  const texts = useText(TEXT);
+  placeholder ??= texts.placeholder;
+  presetsLabel ??= texts.presetsLabel;
+  applyLabel ??= texts.applyLabel;
+  cancelLabel ??= texts.cancelLabel;
   const container = useOverlayContainer();
   const locale = useLocale();
   const field = useFormField();
@@ -165,7 +185,10 @@ export function DateRangePicker({
       >
         <span
           id={valueId}
-          className={cn("min-w-0 flex-1 truncate tabular-nums", !label && "text-field-placeholder")}
+          className={cn(
+            "min-w-0 flex-1 truncate tabular-nums rtl:proportional-nums",
+            !label && "text-field-placeholder",
+          )}
         >
           {label ?? placeholder}
         </span>

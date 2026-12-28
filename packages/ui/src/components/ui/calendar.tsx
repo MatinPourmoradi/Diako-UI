@@ -13,7 +13,26 @@ import {
   type CalendarSystem,
 } from "../../lib/calendar.ts";
 import { cn } from "../../lib/cn.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    previousLabel: "Previous month",
+    nextLabel: "Next month",
+    previousYearLabel: "Previous year",
+    nextYearLabel: "Next year",
+    startLabel: "start date",
+    endLabel: "end date",
+  },
+  fa: {
+    previousLabel: "ماه قبل",
+    nextLabel: "ماه بعد",
+    previousYearLabel: "سال قبل",
+    nextYearLabel: "سال بعد",
+    startLabel: "تاریخ شروع",
+    endLabel: "تاریخ پایان",
+  },
+};
 
 export type DateRange = { from: string; to?: string };
 
@@ -109,14 +128,21 @@ export function Calendar({
   months = 1,
   footer,
   autoFocus = false,
-  previousLabel = "Previous month",
-  nextLabel = "Next month",
-  previousYearLabel = "Previous year",
-  nextYearLabel = "Next year",
-  startLabel = "start date",
-  endLabel = "end date",
+  previousLabel,
+  nextLabel,
+  previousYearLabel,
+  nextYearLabel,
+  startLabel,
+  endLabel,
   className,
 }: CalendarProps) {
+  const texts = useText(TEXT);
+  previousLabel ??= texts.previousLabel;
+  nextLabel ??= texts.nextLabel;
+  previousYearLabel ??= texts.previousYearLabel;
+  nextYearLabel ??= texts.nextYearLabel;
+  startLabel ??= texts.startLabel;
+  endLabel ??= texts.endLabel;
   const locale = useLocale();
   const system: CalendarSystem = calendar ?? (locale === "fa" ? "persian" : "gregory");
   const today = todayDay();

@@ -1,5 +1,5 @@
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
-import { useState, type ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { fieldBox, fieldControl, type FieldBoxVariants } from "./field-box.ts";
 import { useFormField } from "./form-field.tsx";
@@ -8,6 +8,23 @@ import { CheckIcon, listItemClass, listPopupClass } from "./select.tsx";
 import { Spinner } from "./spinner.tsx";
 import { CloseIcon } from "./status-icons.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+import { searchText } from "../../lib/format.ts";
+
+const TEXT = {
+  en: {
+    emptyText: "No results",
+    createLabel: (query: string) => `Create “${query}”`,
+    clearLabel: "Clear",
+    loadingLabel: "Loading…",
+  },
+  fa: {
+    emptyText: "نتیجه‌ای پیدا نشد",
+    createLabel: (query: string) => `ساختن «${query}»`,
+    clearLabel: "پاک کردن",
+    loadingLabel: "در حال بارگذاری…",
+  },
+};
 
 export interface ComboboxOption<T extends string = string> {
   value: T;
@@ -80,8 +97,8 @@ const PlusIcon = () => (
 
 /** Bolds the first match of the query in a label (never coloured). Plain string search, no RegExp. */
 export function highlightMatch(label: string, query: string): ReactNode {
-  const q = query.trim().toLocaleLowerCase();
-  const at = q ? label.toLocaleLowerCase().indexOf(q) : -1;
+  const q = searchText(query.trim());
+  const at = q ? searchText(label).indexOf(q) : -1;
   if (at < 0) return label;
   return (
     <>
@@ -89,6 +106,15 @@ export function highlightMatch(label: string, query: string): ReactNode {
       <mark className="bg-transparent font-bold text-inherit">{label.slice(at, at + q.length)}</mark>
       {label.slice(at + q.length)}
     </>
+  );
+}
+
+/** Base UI's own filter, on text that is the same whichever keyboard wrote it. */
+export function useLabelFilter() {
+  const { contains } = BaseCombobox.useFilter({ multiple: true });
+  return useCallback(
+    (option: { label: string }, query: string) => contains(searchText(option.label), searchText(query)),
+    [contains],
   );
 }
 
@@ -103,10 +129,10 @@ export function Combobox<T extends string = string>({
   onValueChange,
   onSearch,
   loading = false,
-  emptyText = "No results",
+  emptyText,
   creatable = false,
   onCreate,
-  createLabel = (query) => `Create “${query}”`,
+  createLabel,
   placeholder,
   size = "md",
   invalid = false,
@@ -114,12 +140,18 @@ export function Combobox<T extends string = string>({
   required,
   name,
   "aria-label": ariaLabel,
-  clearLabel = "Clear",
-  loadingLabel = "Loading…",
+  clearLabel,
+  loadingLabel,
   className,
 }: ComboboxProps<T>) {
+  const texts = useText(TEXT);
+  emptyText ??= texts.emptyText;
+  createLabel ??= texts.createLabel;
+  clearLabel ??= texts.clearLabel;
+  loadingLabel ??= texts.loadingLabel;
   const container = useOverlayContainer();
   const field = useFormField();
+  const filter = useLabelFilter();
   const describedBy = useInputGroupDescribedBy();
   const [query, setQuery] = useState("");
   // Async results change under the field: keep the picked option so the input never goes blank.
@@ -130,7 +162,7 @@ export function Combobox<T extends string = string>({
       : (options.find((option) => option.value === value) ?? (picked?.value === value ? picked : null));
 
   const trimmed = query.trim();
-  const exact = options.some((option) => option.label.toLocaleLowerCase() === trimmed.toLocaleLowerCase());
+  const exact = options.some((option) => searchText(option.label) === searchText(trimmed));
   const rows: Row<T>[] =
     creatable && trimmed && !exact && !loading
       ? [...options, { value: `\u0000create:${trimmed}` as T, label: trimmed, create: true }]
@@ -156,7 +188,7 @@ export function Combobox<T extends string = string>({
       }}
       itemToStringLabel={(row) => row.label}
       isItemEqualToValue={(a, b) => a.value === b.value}
-      filter={onSearch ? null : undefined}
+      filter={onSearch ? null : filter}
       disabled={disabled}
       required={required}
       name={name}

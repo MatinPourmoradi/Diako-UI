@@ -1,9 +1,14 @@
 import { formatNumber } from "../../lib/format.ts";
 import type { Locale } from "../../lib/diako-provider.tsx";
 
-/** Formats bytes as B / KB / MB / GB with locale digits ("2.4 MB", "۲٫۴ MB"). */
+const UNITS: Record<Locale, string[]> = {
+  en: ["B", "KB", "MB", "GB"],
+  fa: ["بایت", "کیلوبایت", "مگابایت", "گیگابایت"],
+};
+
+/** Formats bytes in the locale's digits and units ("2.4 MB", "۲٫۴ مگابایت"). */
 export function formatFileSize(bytes: number, locale: Locale): string {
-  const units = ["B", "KB", "MB", "GB"];
+  const units = UNITS[locale];
   let value = bytes;
   let unit = 0;
   while (value >= 1024 && unit < units.length - 1) {

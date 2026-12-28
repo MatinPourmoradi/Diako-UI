@@ -10,6 +10,20 @@ import {
 import { cn } from "../../lib/cn.ts";
 import { IconButton } from "./icon-button.tsx";
 import { Input } from "./input.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    edit: (name: string) => `Edit ${name.toLowerCase()}`,
+    saveLabel: "Save",
+    cancelLabel: "Cancel",
+  },
+  fa: {
+    edit: (name: string) => `ویرایش ${name}`,
+    saveLabel: "ذخیره",
+    cancelLabel: "انصراف",
+  },
+};
 
 export interface InlineEditProps {
   value: string;
@@ -68,12 +82,16 @@ export function InlineEdit({
   validate,
   type = "text",
   placeholder,
-  editLabel = `Edit ${ariaLabel.toLowerCase()}`,
-  saveLabel = "Save",
-  cancelLabel = "Cancel",
+  editLabel,
+  saveLabel,
+  cancelLabel,
   disabled = false,
   className,
 }: InlineEditProps) {
+  const texts = useText(TEXT);
+  editLabel ??= texts.edit(ariaLabel);
+  saveLabel ??= texts.saveLabel;
+  cancelLabel ??= texts.cancelLabel;
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value);
   const [error, setError] = useState<string>();

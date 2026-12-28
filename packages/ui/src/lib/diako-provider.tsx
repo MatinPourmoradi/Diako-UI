@@ -18,7 +18,7 @@ export interface DiakoProviderProps {
   theme?: Theme;
   /** Sets dir on <html> and Base UI's DirectionProvider. Defaults from locale (fa → rtl). */
   dir?: Dir;
-  /** Sets lang on <html>; switches the font stack, digits and calendar. */
+  /** Sets lang on <html>; switches the font stack, digits, calendar and the components' built-in texts. */
   locale?: Locale;
   /** Sets data-panel on <html>, selecting a panel theme (e.g. "customer"). */
   panel?: string;
@@ -78,3 +78,6 @@ export function DiakoProvider({ theme = "light", dir, locale = "en", panel, chil
 export const useDirection = (): Dir => useContext(DiakoContext).dir;
 export const useLocale = (): Locale => useContext(DiakoContext).locale;
 export const useResolvedTheme = (): ResolvedTheme => useContext(DiakoContext).theme;
+
+/** A component's built-in texts in the panel's language. Every one of them can be replaced through a prop. */
+export const useText = <T,>(text: Record<Locale, T>): T => text[useLocale()];

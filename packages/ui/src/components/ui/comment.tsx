@@ -3,6 +3,22 @@ import { cn } from "../../lib/cn.ts";
 import { Avatar } from "./avatar.tsx";
 import { Button } from "./button.tsx";
 import { IconButton } from "./icon-button.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    placeholder: "Add a comment…",
+    label: "Add a comment",
+    sendLabel: "Send",
+    attachLabel: "Attach file",
+  },
+  fa: {
+    placeholder: "نظر خود را بنویسید…",
+    label: "افزودن نظر",
+    sendLabel: "ارسال",
+    attachLabel: "پیوست فایل",
+  },
+};
 
 export interface CommentProps {
   author: { name: string; src?: string };
@@ -61,14 +77,19 @@ export function Comment({ author, time, dateTime, children, actions, replies, cl
  */
 export function CommentComposer({
   onSubmit,
-  placeholder = "Add a comment…",
-  label = "Add a comment",
+  placeholder,
+  label,
   onAttach,
-  sendLabel = "Send",
-  attachLabel = "Attach file",
+  sendLabel,
+  attachLabel,
   disabled = false,
   className,
 }: CommentComposerProps) {
+  const texts = useText(TEXT);
+  placeholder ??= texts.placeholder;
+  label ??= texts.label;
+  sendLabel ??= texts.sendLabel;
+  attachLabel ??= texts.attachLabel;
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string>();

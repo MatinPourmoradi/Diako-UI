@@ -10,7 +10,7 @@ import {
   type CalendarSystem,
 } from "../../lib/calendar.ts";
 import { cn } from "../../lib/cn.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
 import { Button } from "./button.tsx";
 import { Calendar, type CalendarProps } from "./calendar.tsx";
 import { fieldBox, fieldControl, type FieldBoxVariants } from "./field-box.ts";
@@ -18,6 +18,21 @@ import { useFormField } from "./form-field.tsx";
 import { useInputGroupDescribedBy } from "./input-group.tsx";
 import { popupMotion } from "./select.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
+
+const TEXT = {
+  en: {
+    openLabel: "Choose date",
+    todayLabel: "Today",
+    applyLabel: "Apply",
+    cancelLabel: "Cancel",
+  },
+  fa: {
+    openLabel: "انتخاب تاریخ",
+    todayLabel: "امروز",
+    applyLabel: "تأیید",
+    cancelLabel: "انصراف",
+  },
+};
 
 export interface DatePickerProps {
   /** ISO date; undefined or "" while empty. */
@@ -93,13 +108,18 @@ export function DatePicker({
   name,
   id,
   "aria-label": ariaLabel,
-  openLabel = "Choose date",
-  todayLabel = "Today",
-  applyLabel = "Apply",
-  cancelLabel = "Cancel",
+  openLabel,
+  todayLabel,
+  applyLabel,
+  cancelLabel,
   calendarLabels,
   className,
 }: DatePickerProps) {
+  const texts = useText(TEXT);
+  openLabel ??= texts.openLabel;
+  todayLabel ??= texts.todayLabel;
+  applyLabel ??= texts.applyLabel;
+  cancelLabel ??= texts.cancelLabel;
   const container = useOverlayContainer();
   const locale = useLocale();
   const field = useFormField();
@@ -173,7 +193,7 @@ export function DatePicker({
           aria-describedby={describedBy}
           aria-required={required || field.required || undefined}
           {...((invalid || typedInvalid) && { "aria-invalid": true })}
-          className={cn(fieldControl, "h-full tabular-nums rtl:text-end")}
+          className={cn(fieldControl, "h-full tabular-nums rtl:proportional-nums rtl:text-end")}
         />
         <BasePopover.Trigger
           disabled={disabled}

@@ -4,6 +4,16 @@ import { cn } from "../../lib/cn.ts";
 import { Button } from "./button.tsx";
 import { backdropClass } from "./overlay.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    cancelLabel: "Cancel",
+  },
+  fa: {
+    cancelLabel: "انصراف",
+  },
+};
 
 export interface BottomSheetProps {
   open: boolean;
@@ -23,14 +33,9 @@ const SNAP = { half: 0.5, full: 1 } as const;
  * A panel that rises from the bottom edge on small screens, replacing menus, popovers and small dialogs
  * (Base UI Drawer: modal, focus trap, Escape, swipe down to dismiss). Desktop uses DropdownMenu, Popover or Modal.
  */
-export function BottomSheet({
-  open,
-  onOpenChange,
-  title,
-  detents,
-  children,
-  cancelLabel = "Cancel",
-}: BottomSheetProps) {
+export function BottomSheet({ open, onOpenChange, title, detents, children, cancelLabel }: BottomSheetProps) {
+  const texts = useText(TEXT);
+  cancelLabel ??= texts.cancelLabel;
   const container = useOverlayContainer();
   const snapPoints = detents?.map((detent) => SNAP[detent]);
 

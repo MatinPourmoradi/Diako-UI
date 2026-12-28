@@ -64,7 +64,12 @@ export function OrbitGauge({ value, display, label, size = "md", className }: Or
         />
       </svg>
       <span aria-hidden className="relative grid justify-items-center">
-        <b className={cn("font-medium tabular-nums", size === "md" ? "text-stat" : "text-stat-sm")}>
+        <b
+          className={cn(
+            "font-medium tabular-nums rtl:proportional-nums",
+            size === "md" ? "text-stat" : "text-stat-sm",
+          )}
+        >
           {display}
         </b>
         <span className="text-caption opacity-72">{label}</span>

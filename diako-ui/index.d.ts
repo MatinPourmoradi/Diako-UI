@@ -102,7 +102,7 @@ export interface DrawerProps { open: boolean; onOpenChange: (open: boolean) => v
 export interface DropdownMenuProps { trigger: React.ReactElement; align?: "start" | "end"; items: ({ type?: "item"; label: string; icon?: React.ReactNode; shortcut?: string; /** Muted second line. */ description?: string; danger?: boolean; disabled?: boolean; checked?: boolean; onSelect?: () => void } | { type: "separator" } | { type: "label"; label: string })[]; }
 
 /* ── Providers ── */
-export interface DiakoProviderProps { /** Sets data-theme on <html>; "system" follows prefers-color-scheme and updates live. */ theme?: "light" | "dark" | "system"; /** Sets dir on <html> and Base UI's DirectionProvider. Defaults from locale (fa → rtl). */ dir?: Dir; /** Sets lang on <html>; switches the font stack, digits and calendar. */ locale?: "en" | "fa"; /** Sets data-panel on <html>, selecting a panel theme (themes/<panel>.css). */ panel?: string; children: React.ReactNode; }
+export interface DiakoProviderProps { /** Sets data-theme on <html>; "system" follows prefers-color-scheme and updates live. */ theme?: "light" | "dark" | "system"; /** Sets dir on <html> and Base UI's DirectionProvider. Defaults from locale (fa → rtl). */ dir?: Dir; /** Sets lang on <html>; switches the font stack, digits, calendar and the components' built-in texts. */ locale?: "en" | "fa"; /** Sets data-panel on <html>, selecting a panel theme (themes/<panel>.css). */ panel?: string; children: React.ReactNode; }
 
 /* ═════════ v2 ═════════ */
 type Item<T extends string = string> = { value: T; label: string; icon?: React.ReactNode; disabled?: boolean };

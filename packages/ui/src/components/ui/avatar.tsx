@@ -2,7 +2,16 @@ import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
 import { Children, createContext, useContext, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    overflowLabel: (hidden: number) => `${hidden} more`,
+  },
+  fa: {
+    overflowLabel: (hidden: number) => `${formatNumber(hidden, "fa")} نفر دیگر`,
+  },
+};
 
 type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
 
@@ -157,14 +166,9 @@ function OverflowAvatar({ hidden, label }: { hidden: number; label: string }) {
 }
 
 /** Overlapping avatars; past `max` the rest become one "+N" avatar. */
-export function AvatarGroup({
-  max,
-  size,
-  overflowLabel = (hidden) => `${hidden} more`,
-  className,
-  children,
-  ...props
-}: AvatarGroupProps) {
+export function AvatarGroup({ max, size, overflowLabel, className, children, ...props }: AvatarGroupProps) {
+  const texts = useText(TEXT);
+  overflowLabel ??= texts.overflowLabel;
   const avatars = Children.toArray(children);
   const visible = max === undefined ? avatars : avatars.slice(0, max);
   const hidden = avatars.length - visible.length;

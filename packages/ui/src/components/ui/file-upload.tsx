@@ -1,6 +1,6 @@
 import { useId, useState, type ReactElement, type DragEvent, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
 import { buttonVariants } from "./button.tsx";
 import { FilePreview, FileThumb, useObjectUrl, type FilePreviewProps } from "./file-preview.tsx";
 import { formatFileSize } from "./file-size.ts";
@@ -8,6 +8,29 @@ import { IconButton } from "./icon-button.tsx";
 import { Modal } from "./modal.tsx";
 import { Progress } from "./progress.tsx";
 import { CloseIcon } from "./status-icons.tsx";
+
+const TEXT = {
+  en: {
+    upload: "Upload file",
+    drop: "Drop files here or",
+    browse: "browse",
+    failed: "Upload failed",
+    uploading: (name: string) => `Uploading ${name}`,
+    preview: (name: string) => `Preview ${name}`,
+    retry: (name: string) => `Retry ${name}`,
+    remove: (name: string) => `Remove ${name}`,
+  },
+  fa: {
+    upload: "بارگذاری فایل",
+    drop: "فایل‌ها را اینجا رها کنید یا",
+    browse: "انتخاب کنید",
+    failed: "بارگذاری ناموفق بود",
+    uploading: (name: string) => `در حال بارگذاری ${name}`,
+    preview: (name: string) => `پیش‌نمایش ${name}`,
+    retry: (name: string) => `تلاش دوباره برای ${name}`,
+    remove: (name: string) => `حذف ${name}`,
+  },
+};
 
 export interface FileRejection {
   file: File;
@@ -79,6 +102,7 @@ export function FileUpload({
   name,
   className,
 }: FileUploadProps) {
+  const texts = useText(TEXT);
   const inputId = useId();
   const hintId = useId();
   const [drag, setDrag] = useState(false);
@@ -144,7 +168,7 @@ export function FileUpload({
           )}
         >
           <UploadIcon />
-          {label ?? "Upload file"}
+          {label ?? texts.upload}
         </label>
         {hint && (
           <span id={hintId} className="text-caption text-muted">
@@ -175,8 +199,10 @@ export function FileUpload({
         <span>
           {label ?? (
             <>
-              Drop files here or{" "}
-              <span className="font-semibold text-brand-ink underline underline-offset-3">browse</span>
+              {texts.drop}{" "}
+              <span className="font-semibold text-brand-ink underline underline-offset-3">
+                {texts.browse}
+              </span>
             </>
           )}
         </span>
@@ -268,6 +294,7 @@ export function FileItem({
   previewProps,
   className,
 }: FileItemProps) {
+  const texts = useText(TEXT);
   const locale = useLocale();
   const bytes = size ?? file?.size;
   const details = meta ?? (bytes !== undefined ? formatFileSize(bytes, locale) : undefined);
@@ -310,13 +337,14 @@ export function FileItem({
         thumb
       )}
       <div className="grid min-w-0 flex-1 gap-1 text-body-sm">
-        <span dir="auto" className="truncate font-medium text-primary">
+        {/* The name reads its own way, but starts at the same edge as the line under it. */}
+        <span dir="auto" className="max-w-full justify-self-start truncate font-medium text-primary">
           {name}
         </span>
         {state === "uploading" ? (
-          <Progress value={progress} aria-label={uploadingLabel ?? `Uploading ${name}`} />
+          <Progress value={progress} aria-label={uploadingLabel ?? texts.uploading(name)} />
         ) : state === "error" ? (
-          <span className="text-caption text-danger-ink">{error ?? "Upload failed"}</span>
+          <span className="text-caption text-danger-ink">{error ?? texts.failed}</span>
         ) : (
           details && <span className="text-caption text-muted">{details}</span>
         )}
@@ -326,7 +354,7 @@ export function FileItem({
           size="sm"
           variant="ghost"
           icon={<EyeIcon />}
-          aria-label={previewLabel ?? `Preview ${name}`}
+          aria-label={previewLabel ?? texts.preview(name)}
           onClick={() => setOpen(true)}
         />
       )}
@@ -335,7 +363,7 @@ export function FileItem({
           size="sm"
           variant="ghost"
           icon={<RetryIcon />}
-          aria-label={retryLabel ?? `Retry ${name}`}
+          aria-label={retryLabel ?? texts.retry(name)}
           onClick={onRetry}
         />
       )}
@@ -344,7 +372,7 @@ export function FileItem({
           size="sm"
           variant="ghost"
           icon={<CloseIcon />}
-          aria-label={removeLabel ?? `Remove ${name}`}
+          aria-label={removeLabel ?? texts.remove(name)}
           onClick={onRemove}
         />
       )}

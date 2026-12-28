@@ -4,6 +4,26 @@ import { cn } from "../../lib/cn.ts";
 import { popoverSurfaceClass } from "./popover.tsx";
 import { popupMotion } from "./select.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+import { formatNumber } from "../../lib/format.ts";
+
+const TEXT = {
+  en: {
+    skipLabel: "Skip",
+    progressLabel: (current: number, count: number) => `Step ${current} of ${count}`,
+    nextLabel: "Next",
+    doneLabel: "Done",
+    gotIt: "Got it",
+  },
+  fa: {
+    skipLabel: "رد کردن",
+    progressLabel: (current: number, count: number) =>
+      `گام ${formatNumber(current, "fa")} از ${formatNumber(count, "fa")}`,
+    nextLabel: "بعدی",
+    doneLabel: "پایان",
+    gotIt: "متوجه شدم",
+  },
+};
 
 export interface CoachmarkProps {
   /** The feature it points at; it gets a focus ring and is scrolled into view. */
@@ -28,7 +48,6 @@ export interface CoachmarkProps {
 }
 
 const SIDE = { top: "top", bottom: "bottom", start: "inline-start", end: "inline-end" } as const;
-const defaultProgress = (current: number, count: number) => `Step ${current} of ${count}`;
 
 /** Rings the target (globals.css: [data-hl-coach-target]) and scrolls it into view while shown. */
 function useTargetRing(target: RefObject<HTMLElement | null>, open: boolean) {
@@ -57,11 +76,14 @@ export function Coachmark({
   onNext,
   onSkip,
   nextLabel,
-  skipLabel = "Skip",
-  progressLabel = defaultProgress,
+  skipLabel,
+  progressLabel,
   side = "bottom",
   open = true,
 }: CoachmarkProps) {
+  const texts = useText(TEXT);
+  skipLabel ??= texts.skipLabel;
+  progressLabel ??= texts.progressLabel;
   const container = useOverlayContainer();
   useTargetRing(target, open);
   const progress = step && progressLabel(step.index + 1, step.count);
@@ -121,7 +143,7 @@ export function Coachmark({
                   onClick={onNext}
                   className={cn(buttonClass, "bg-surface text-primary hover:bg-hover")}
                 >
-                  {nextLabel ?? (step ? "Next" : "Got it")}
+                  {nextLabel ?? (step ? texts.nextLabel : texts.gotIt)}
                   {step && (
                     <svg
                       aria-hidden
@@ -182,11 +204,14 @@ export function Tour({
   onOpenChange,
   index: controlledIndex,
   onIndexChange,
-  nextLabel = "Next",
-  doneLabel = "Done",
+  nextLabel,
+  doneLabel,
   skipLabel,
   progressLabel,
 }: TourProps) {
+  const texts = useText(TEXT);
+  nextLabel ??= texts.nextLabel;
+  doneLabel ??= texts.doneLabel;
   const [ownIndex, setOwnIndex] = useState(0);
   const index = controlledIndex ?? ownIndex;
   const setIndex = (next: number) => {

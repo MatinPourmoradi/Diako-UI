@@ -2762,7 +2762,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "locale",
         "type": "\"en\" | \"fa\"",
         "optional": true,
-        "description": "Sets lang on <html>; switches the font stack, digits and calendar."
+        "description": "Sets lang on <html>; switches the font stack, digits, calendar and the components' built-in texts."
       },
       {
         "name": "panel",

@@ -1,6 +1,23 @@
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    ariaLabel: "Pagination",
+    previousLabel: "Previous page",
+    nextLabel: "Next page",
+    page: (page: string) => `Page ${page}`,
+    ofLabel: (page: string, count: string) => `${page} of ${count}`,
+  },
+  fa: {
+    ariaLabel: "صفحه‌بندی",
+    previousLabel: "صفحهٔ قبل",
+    nextLabel: "صفحهٔ بعد",
+    page: (page: string) => `صفحهٔ ${page}`,
+    ofLabel: (page: string, count: string) => `${page} از ${count}`,
+  },
+};
 
 export interface PaginationProps {
   /** 1-based. */
@@ -86,13 +103,18 @@ export function Pagination({
   onPageChange,
   siblingCount = 1,
   variant = "full",
-  "aria-label": ariaLabel = "Pagination",
-  previousLabel = "Previous page",
-  nextLabel = "Next page",
+  "aria-label": ariaLabel,
+  previousLabel,
+  nextLabel,
   pageLabel,
-  ofLabel = (current, count) => `${current} of ${count}`,
+  ofLabel,
   className,
 }: PaginationProps) {
+  const texts = useText(TEXT);
+  ariaLabel ??= texts.ariaLabel;
+  previousLabel ??= texts.previousLabel;
+  nextLabel ??= texts.nextLabel;
+  ofLabel ??= texts.ofLabel;
   const locale = useLocale();
   const digits = (n: number) => formatNumber(n, locale, { useGrouping: false });
   const go = (target: number) => onPageChange(Math.min(pageCount, Math.max(1, target)));
@@ -118,7 +140,7 @@ export function Pagination({
               <li key={slot}>
                 <button
                   type="button"
-                  aria-label={pageLabel ? pageLabel(slot) : `Page ${digits(slot)}`}
+                  aria-label={pageLabel ? pageLabel(slot) : texts.page(digits(slot))}
                   aria-current={slot === page ? "page" : undefined}
                   onClick={() => go(slot)}
                   className={cn(

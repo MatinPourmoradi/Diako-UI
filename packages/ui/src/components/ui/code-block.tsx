@@ -1,6 +1,18 @@
 import { useMemo, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { CopyButton } from "./copy-button.tsx";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    copyLabel: "Copy code",
+    code: "Code",
+  },
+  fa: {
+    copyLabel: "کپی کد",
+    code: "کد",
+  },
+};
 
 export interface CodeBlockProps {
   code: string;
@@ -66,10 +78,12 @@ export function CodeBlock({
   wrap = false,
   maxLines = 20,
   "aria-label": ariaLabel,
-  copyLabel = "Copy code",
+  copyLabel,
   copiedLabel,
   className,
 }: CodeBlockProps) {
+  const texts = useText(TEXT);
+  copyLabel ??= texts.copyLabel;
   const nodes = useMemo(() => (language === "text" ? code : highlight(code)), [code, language]);
   const heading = title ?? (language !== "text" ? language : undefined);
   const copy = copyable && <CopyButton value={code} label={copyLabel} copiedLabel={copiedLabel} />;
@@ -89,7 +103,7 @@ export function CodeBlock({
       )}
       <pre
         tabIndex={0}
-        aria-label={ariaLabel ?? heading ?? "Code"}
+        aria-label={ariaLabel ?? heading ?? texts.code}
         style={{ "--_lines": maxLines } as CSSProperties}
         className={cn(
           "m-0 max-h-[calc(var(--_lines)*1.25rem+2rem)] overflow-auto p-4 font-mono text-code outline-none",

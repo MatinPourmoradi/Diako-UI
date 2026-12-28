@@ -455,6 +455,8 @@ Every component follows the same contract:
 - Use Tailwind logical utilities only: `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `border-s`, `border-e`, `rounded-s-*`, `rounded-e-*`, `text-start`, `text-end`. Lint against `ml-`, `mr-`, `pl-`, `pr-`, `left-`, `right-`, `text-left`, `text-right`.
 - Flip directional icons with `rtl:-scale-x-100` (the `.hl-icon--flip` rule).
 - AppShell is a flex row with the Sidebar first in the DOM, so it lands on the left in LTR and the right in RTL. `sidebarSide="end"` adds `flex-row-reverse`.
+- Built-in texts ("Cancel", "Next page", what screen readers hear) follow the locale: each component keeps its English and Persian words in a `TEXT` table read with `useText()`. A label prop always wins. "Default …" in `index.d.ts` names the English word.
+- What people type is read in Persian and Arabic digits too, and searches treat ي/ی and ك/ک as one letter (`latinDigits`, `searchText` in `lib/format.ts`).
 - `lib/format.ts`: `formatNumber(n, locale)`, `formatPercent`, `formatDate` (Persian calendar for `fa`). Never concatenate signs and digits by hand.
 - Wrap emails, hostnames, codes and chart plots in `dir="ltr"`.
 
@@ -3991,7 +3993,7 @@ export interface DrawerProps { open: boolean; onOpenChange: (open: boolean) => v
 export interface DropdownMenuProps { trigger: React.ReactElement; align?: "start" | "end"; items: ({ type?: "item"; label: string; icon?: React.ReactNode; shortcut?: string; /** Muted second line. */ description?: string; danger?: boolean; disabled?: boolean; checked?: boolean; onSelect?: () => void } | { type: "separator" } | { type: "label"; label: string })[]; }
 
 /* ── Providers ── */
-export interface DiakoProviderProps { /** Sets data-theme on <html>; "system" follows prefers-color-scheme and updates live. */ theme?: "light" | "dark" | "system"; /** Sets dir on <html> and Base UI's DirectionProvider. Defaults from locale (fa → rtl). */ dir?: Dir; /** Sets lang on <html>; switches the font stack, digits and calendar. */ locale?: "en" | "fa"; /** Sets data-panel on <html>, selecting a panel theme (themes/<panel>.css). */ panel?: string; children: React.ReactNode; }
+export interface DiakoProviderProps { /** Sets data-theme on <html>; "system" follows prefers-color-scheme and updates live. */ theme?: "light" | "dark" | "system"; /** Sets dir on <html> and Base UI's DirectionProvider. Defaults from locale (fa → rtl). */ dir?: Dir; /** Sets lang on <html>; switches the font stack, digits, calendar and the components' built-in texts. */ locale?: "en" | "fa"; /** Sets data-panel on <html>, selecting a panel theme (themes/<panel>.css). */ panel?: string; children: React.ReactNode; }
 
 /* ═════════ v2 ═════════ */
 type Item<T extends string = string> = { value: T; label: string; icon?: React.ReactNode; disabled?: boolean };

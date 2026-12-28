@@ -3,13 +3,34 @@ import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { useRef, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatDate, formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
 import { useSeen } from "../../lib/motion.ts";
-import { ChartFrame, ChartTooltip, curve, labelStep, niceTicks, useSize } from "./chart-kit.tsx";
+import { ChartFrame, ChartTooltip, curve, labelStep, niceTicks, useSize, CHART_TEXT } from "./chart-kit.tsx";
 import { EmptyState } from "./empty-state.tsx";
 import { SegmentedControl } from "./segmented-control.tsx";
 import { Skeleton } from "./skeleton.tsx";
 import { StatCard, type StatCardProps } from "./stat-card.tsx";
+
+const TEXT = {
+  en: {
+    ...CHART_TEXT.en,
+    rangesLabel: "Period",
+    scrubberLabel: "Selected span",
+    start: "start",
+    end: "end",
+    legendLabel: "Series",
+    emptyTitle: "No data for this period",
+  },
+  fa: {
+    ...CHART_TEXT.fa,
+    rangesLabel: "بازه",
+    scrubberLabel: "بازهٔ انتخاب‌شده",
+    start: "شروع",
+    end: "پایان",
+    legendLabel: "سری‌ها",
+    emptyTitle: "داده‌ای برای این بازه نیست",
+  },
+};
 
 export type ChartCardX = string | number | Date;
 
@@ -101,24 +122,32 @@ export function ChartCard({
   range,
   ranges,
   onRangeChange,
-  rangesLabel = "Period",
+  rangesLabel,
   markers = [],
   scrubber = true,
   onSelectionChange,
-  scrubberLabel = "Selected span",
-  scrubberThumbLabels = [`${scrubberLabel} (start)`, `${scrubberLabel} (end)`],
-  legendLabel = "Series",
+  scrubberLabel,
+  scrubberThumbLabels,
+  legendLabel,
   loading = false,
-  emptyTitle = "No data for this period",
+  emptyTitle,
   emptyDescription,
   formatValue,
   formatX,
   height: minHeight = 220,
   "aria-label": ariaLabel,
-  tableLabel = "View as table",
-  chartLabel = "View as chart",
+  tableLabel,
+  chartLabel,
   className,
 }: ChartCardProps) {
+  const texts = useText(TEXT);
+  rangesLabel ??= texts.rangesLabel;
+  scrubberLabel ??= texts.scrubberLabel;
+  legendLabel ??= texts.legendLabel;
+  emptyTitle ??= texts.emptyTitle;
+  tableLabel ??= texts.tableLabel;
+  chartLabel ??= texts.chartLabel;
+  scrubberThumbLabels ??= [`${scrubberLabel} (${texts.start})`, `${scrubberLabel} (${texts.end})`];
   const locale = useLocale();
   const plotRef = useRef<HTMLDivElement>(null);
   const [width, boxHeight] = useSize(plotRef, 640);
@@ -180,7 +209,9 @@ export function ChartCard({
           {loading ? (
             <Skeleton shape="title" width={160} height={48} />
           ) : (
-            <span className="text-display-xl text-primary tabular-nums">{headline.value}</span>
+            <span className="text-display-xl text-primary tabular-nums rtl:proportional-nums">
+              {headline.value}
+            </span>
           )}
           <span className="text-caption text-muted">{headline.caption}</span>
         </div>

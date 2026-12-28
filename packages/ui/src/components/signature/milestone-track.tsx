@@ -1,6 +1,20 @@
 import { useRef } from "react";
 import { cn } from "../../lib/cn.ts";
 import { useReveal } from "../../lib/motion.ts";
+import { useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: {
+    ariaLabel: "Milestones",
+    current: "current",
+    next: "next",
+  },
+  fa: {
+    ariaLabel: "نقاط عطف",
+    current: "فعلی",
+    next: "بعدی",
+  },
+};
 
 export interface Milestone {
   id: string;
@@ -45,12 +59,14 @@ const DOT = { past: "bg-strong", current: "bg-brand", next: "bg-strong" } as con
 export function MilestoneTrack({
   items,
   stateLabels,
-  "aria-label": ariaLabel = "Milestones",
+  "aria-label": ariaLabel,
   className,
 }: MilestoneTrackProps) {
+  const texts = useText(TEXT);
+  ariaLabel ??= texts.ariaLabel;
   const ref = useRef<HTMLOListElement>(null);
   useReveal(ref);
-  const spoken = { past: undefined, current: "current", next: "next", ...stateLabels };
+  const spoken = { past: undefined, current: texts.current, next: texts.next, ...stateLabels };
   const scale = items.some((item) => item.position > 1) ? 100 : 1;
   return (
     <ol

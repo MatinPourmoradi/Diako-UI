@@ -11,9 +11,21 @@ import {
   type ZipNode,
 } from "../../lib/file-preview.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText, type Locale } from "../../lib/diako-provider.tsx";
 import { formatFileSize } from "./file-size.ts";
 import { Spinner } from "./spinner.tsx";
+
+const TEXT = {
+  en: {
+    zipCountLabel: (files: number, folders: number) => `${files} files in ${folders} folders`,
+    unsupportedLabel: "No preview for this file type. Download it to open it.",
+  },
+  fa: {
+    zipCountLabel: (files: number, folders: number) =>
+      `${formatNumber(files, "fa")} فایل در ${formatNumber(folders, "fa")} پوشه`,
+    unsupportedLabel: "این نوع فایل پیش‌نمایش ندارد. برای باز کردن، آن را دانلود کنید.",
+  },
+};
 
 /** An object URL for a File, revoked when the file changes or the component unmounts. */
 export function useObjectUrl(file: Blob | null | undefined): string | undefined {
@@ -179,12 +191,21 @@ export interface FilePreviewLabels {
   unreadableZip: string;
 }
 
-const LABELS: FilePreviewLabels = {
-  unreadable: "This file can't be read as text.",
-  truncated: "Showing the beginning of the file.",
-  noRows: "This file has no rows to show.",
-  truncatedRows: (rows) => `Showing the first ${rows} rows.`,
-  unreadableZip: "This archive can't be read.",
+const LABELS: Record<Locale, FilePreviewLabels> = {
+  en: {
+    unreadable: "This file can't be read as text.",
+    truncated: "Showing the beginning of the file.",
+    noRows: "This file has no rows to show.",
+    truncatedRows: (rows) => `Showing the first ${rows} rows.`,
+    unreadableZip: "This archive can't be read.",
+  },
+  fa: {
+    unreadable: "این فایل را نمی‌شود به‌صورت متن خواند.",
+    truncated: "فقط ابتدای فایل نمایش داده شده است.",
+    noRows: "این فایل ردیفی برای نمایش ندارد.",
+    truncatedRows: (rows) => `${rows} ردیف اول نمایش داده شده است.`,
+    unreadableZip: "این فایل فشرده خوانده نمی‌شود.",
+  },
 };
 
 function TextPreview({ file, code, labels }: { file: File; code: boolean; labels: FilePreviewLabels }) {
@@ -270,7 +291,7 @@ function ZipTreeList({ nodes, depth }: { nodes: ZipNode[]; depth: number }) {
                 className="size-5! rounded-[4px] [&_span]:hidden [&_svg]:size-3.5!"
               />
             )}
-            <span dir="auto" className={cn("min-w-0 flex-1 truncate", node.folder && "font-medium")}>
+            <span dir="auto" className={cn("me-auto min-w-0 truncate", node.folder && "font-medium")}>
               {node.name}
             </span>
             {node.size !== null && (
@@ -335,12 +356,15 @@ export interface FilePreviewProps {
  */
 export function FilePreview({
   file,
-  zipCountLabel = (files, folders) => `${files} files in ${folders} folders`,
-  unsupportedLabel = "No preview for this file type. Download it to open it.",
+  zipCountLabel,
+  unsupportedLabel,
   labels: ownLabels,
   className,
 }: FilePreviewProps) {
-  const labels = { ...LABELS, ...ownLabels };
+  const texts = useText(TEXT);
+  zipCountLabel ??= texts.zipCountLabel;
+  unsupportedLabel ??= texts.unsupportedLabel;
+  const labels = { ...useText(LABELS), ...ownLabels };
   const locale = useLocale();
   const kind = fileKind(file.name, file.type);
   // A PDF is shown in a frame of this site, so its type is forced: an HTML file renamed to .pdf, or sent with
