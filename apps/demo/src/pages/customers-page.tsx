@@ -32,7 +32,8 @@ import { useState } from "react";
 import { Link, Route, Routes, useParams } from "react-router";
 import { OrderStatusBadge } from "../components/order-status.tsx";
 import { customers, ordersOf, revenueOf, type Customer, type Order } from "../data/shop.ts";
-import { useFormat } from "../lib/format.ts";
+import { plain, useFormat } from "../lib/format.ts";
+import { useWords, type Words } from "../lib/words.ts";
 
 export function CustomersPage() {
   return (
@@ -44,23 +45,24 @@ export function CustomersPage() {
 }
 
 function CustomerList() {
+  const { t, term } = useWords();
   const format = useFormat();
   const [query, setQuery] = useState("");
-  const q = query.trim().toLowerCase();
+  const q = plain(query);
   const rows = customers.filter(
-    (c) => !q || c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q),
+    (c) => !q || plain(`${c.name} ${c.city} ${term(c.name)} ${term(c.city)}`).includes(q),
   );
 
   const columns: DataTableColumn<Customer>[] = [
     {
       id: "name",
-      header: "Customer",
+      header: t("Customer", "مشتری"),
       primary: true,
-      sortValue: (c) => c.name,
+      sortValue: (c) => term(c.name),
       cell: (c) => (
         <Link to={`/customers/${c.id}`} className="block rounded-item hover:opacity-80">
           <UserCell
-            name={c.name}
+            name={term(c.name)}
             meta={c.email}
             metaLtr
             size="sm"
@@ -69,24 +71,30 @@ function CustomerList() {
         </Link>
       ),
     },
-    { id: "city", header: "City", sortValue: (c) => c.city, cell: (c) => c.city, muted: true },
+    {
+      id: "city",
+      header: t("City", "شهر"),
+      sortValue: (c) => term(c.city),
+      cell: (c) => term(c.city),
+      muted: true,
+    },
     {
       id: "orders",
-      header: "Orders",
+      header: t("Orders", "سفارش‌ها"),
       align: "end",
       sortValue: (c) => ordersOf(c.id).length,
       cell: (c) => format.count(ordersOf(c.id).length),
     },
     {
       id: "spent",
-      header: "Spent",
+      header: t("Spent", "جمع خرید"),
       align: "end",
       sortValue: (c) => revenueOf(ordersOf(c.id)),
       cell: (c) => format.money(revenueOf(ordersOf(c.id))),
     },
     {
       id: "joined",
-      header: "Joined",
+      header: t("Joined", "عضویت"),
       sortValue: (c) => c.joined,
       cell: (c) => format.date(c.joined),
       muted: true,
@@ -96,13 +104,16 @@ function CustomerList() {
   return (
     <>
       <PageHeader
-        title="Customers"
-        description={`${format.count(customers.length)} people bought from you.`}
+        title={t("Customers", "مشتریان")}
+        description={t(
+          `${format.count(customers.length)} people bought from you.`,
+          `${format.count(customers.length)} نفر از شما خرید کرده‌اند.`,
+        )}
         actions={
           <Input
             type="search"
-            aria-label="Search customers"
-            placeholder="Name or city"
+            aria-label={t("Search customers", "جستجوی مشتریان")}
+            placeholder={t("Name or city", "نام یا شهر")}
             leadingIcon={<Search />}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -110,7 +121,7 @@ function CustomerList() {
         }
       />
       <DataTable
-        aria-label="Customers"
+        aria-label={t("Customers", "مشتریان")}
         columns={columns}
         rows={rows}
         getRowId={(c) => c.id}
@@ -124,15 +135,19 @@ function CustomerList() {
 }
 
 function CustomerProfile() {
+  const { t, term } = useWords();
   const { id } = useParams();
   const format = useFormat();
   const customer = customers.find((c) => c.id === id);
-  const [notes, setNotes] = useState([
+  const [notes, setNotes] = useState<{ id: string; author: string; time: Words; text: Words }[]>([
     {
       id: "1",
       author: "Lena Weber",
-      time: "3 days ago",
-      text: "Asked for gift wrapping on every order. Added to her profile.",
+      time: ["3 days ago", "۳ روز پیش"],
+      text: [
+        "Asked for gift wrapping on every order. Added to the profile.",
+        "برای همهٔ سفارش‌ها بسته‌بندی هدیه خواست. در پروفایل ثبت شد.",
+      ],
     },
   ]);
 
@@ -140,9 +155,11 @@ function CustomerProfile() {
     return (
       <ErrorState
         code="404"
-        title="No customer with that number"
-        description="They may have deleted their account."
-        actions={<Button render={<Link to="/customers" />}>Back to customers</Button>}
+        title={t("No customer with that number", "مشتری با این شماره پیدا نشد")}
+        description={t("They may have deleted their account.", "شاید حساب خود را حذف کرده باشد.")}
+        actions={
+          <Button render={<Link to="/customers" />}>{t("Back to customers", "بازگشت به مشتریان")}</Button>
+        }
       />
     );
   }
@@ -154,78 +171,97 @@ function CustomerProfile() {
   const orderColumns: DataTableColumn<Order>[] = [
     {
       id: "id",
-      header: "Order",
+      header: t("Order", "سفارش"),
       primary: true,
-      cell: (o) => <Link to={`/orders?order=${o.id.slice(1)}`}>{o.id}</Link>,
+      cell: (o) => <Link to={`/orders?order=${o.id.slice(1)}`}>{format.digits(o.id)}</Link>,
     },
-    { id: "product", header: "Product", cell: (o) => o.product.name, muted: true },
-    { id: "status", header: "Status", cell: (o) => <OrderStatusBadge status={o.status} /> },
-    { id: "total", header: "Total", align: "end", cell: (o) => format.money(o.total) },
+    { id: "product", header: t("Product", "محصول"), cell: (o) => term(o.product.name), muted: true },
+    { id: "status", header: t("Status", "وضعیت"), cell: (o) => <OrderStatusBadge status={o.status} /> },
+    { id: "total", header: t("Total", "مبلغ"), align: "end", cell: (o) => format.money(o.total) },
   ];
 
   return (
     <>
       <Breadcrumb
-        items={[{ label: "Customers", href: "/customers" }, { label: customer.name }]}
+        items={[{ label: t("Customers", "مشتریان"), href: "/customers" }, { label: term(customer.name) }]}
         renderLink={(item) => <Link to={item.href ?? "/"} />}
       />
       <ProfileHeader
-        name={customer.name}
+        name={term(customer.name)}
         status={
           vip ? (
             <Badge tone="brand" icon={<Star />}>
-              VIP
+              {t("VIP", "ویژه")}
             </Badge>
           ) : (
-            <Badge variant="soft">Customer</Badge>
+            <Badge variant="soft">{t("Customer", "مشتری")}</Badge>
           )
         }
         meta={[
           { icon: <Mail />, label: customer.email, ltr: true },
-          { icon: <MapPin />, label: customer.city },
-          { icon: <Calendar />, label: `Since ${format.date(customer.joined)}` },
+          { icon: <MapPin />, label: term(customer.city) },
+          {
+            icon: <Calendar />,
+            label: t(`Since ${format.date(customer.joined)}`, `از ${format.date(customer.joined)}`),
+          },
         ]}
         actions={
           <Button variant="secondary" leadingIcon={<Mail />} render={<a href={`mailto:${customer.email}`} />}>
-            Email
+            {t("Email", "ایمیل")}
           </Button>
         }
       />
 
       <Tabs defaultValue="overview" variant="pill">
-        <TabList aria-label="Customer sections">
-          <Tab value="overview">Overview</Tab>
+        <TabList aria-label={t("Customer sections", "بخش‌های مشتری")}>
+          <Tab value="overview">{t("Overview", "نمای کلی")}</Tab>
           <Tab value="orders" badge={format.count(list.length)}>
-            Orders
+            {t("Orders", "سفارش‌ها")}
           </Tab>
           <Tab value="notes" badge={format.count(notes.length)}>
-            Notes
+            {t("Notes", "یادداشت‌ها")}
           </Tab>
-          <Tab value="activity">Activity</Tab>
+          <Tab value="activity">{t("Activity", "فعالیت‌ها")}</Tab>
         </TabList>
 
         <TabPanel value="overview">
           <Grid>
             <GridItem span={8}>
-              <Card title="Details">
+              <Card title={t("Details", "جزئیات")}>
                 <DescriptionList
                   items={[
-                    { label: "Orders", value: format.count(list.length) },
-                    { label: "Spent", value: format.money(spent) },
-                    { label: "Average order", value: format.money(list.length ? spent / list.length : 0) },
-                    { label: "Last order", value: list[0] ? format.date(list[0].placed) : "—" },
+                    { label: t("Orders", "سفارش‌ها"), value: format.count(list.length) },
+                    { label: t("Spent", "جمع خرید"), value: format.money(spent) },
+                    {
+                      label: t("Average order", "میانگین سفارش"),
+                      value: format.money(list.length ? spent / list.length : 0),
+                    },
+                    {
+                      label: t("Last order", "آخرین سفارش"),
+                      value: list[0] ? format.date(list[0].placed) : "—",
+                    },
                   ]}
                 />
               </Card>
             </GridItem>
             <GridItem span={4}>
-              <Card title="Addresses">
-                <List aria-label="Addresses">
-                  <ListItem leading={<Home />} title="Home" description={`12 Park Lane, ${customer.city}`} />
+              <Card title={t("Addresses", "نشانی‌ها")}>
+                <List aria-label={t("Addresses", "نشانی‌ها")}>
+                  <ListItem
+                    leading={<Home />}
+                    title={t("Home", "خانه")}
+                    description={t(
+                      `12 Park Lane, ${customer.city}`,
+                      `${term(customer.city)}، خیابان پارک، پلاک ۱۲`,
+                    )}
+                  />
                   <ListItem
                     leading={<Truck />}
-                    title="Work"
-                    description={`Unit 4, Harbour Road, ${customer.city}`}
+                    title={t("Work", "محل کار")}
+                    description={t(
+                      `Unit 4, Harbour Road, ${customer.city}`,
+                      `${term(customer.city)}، خیابان بندر، واحد ۴`,
+                    )}
                   />
                 </List>
               </Card>
@@ -236,16 +272,22 @@ function CustomerProfile() {
                 items={[
                   {
                     id: "consent",
-                    title: "Marketing consent",
-                    content: "Subscribed to the newsletter on sign-up. Can be changed by the customer only.",
+                    title: t("Marketing consent", "اجازهٔ ارسال تبلیغ"),
+                    content: t(
+                      "Subscribed to the newsletter on sign-up. Can be changed by the customer only.",
+                      "هنگام ثبت‌نام عضو خبرنامه شده است. فقط خود مشتری می‌تواند تغییرش دهد.",
+                    ),
                   },
                   {
                     id: "privacy",
-                    title: "Data and privacy",
+                    title: t("Data and privacy", "اطلاعات و حریم خصوصی"),
                     content: (
                       <>
-                        Export or delete this customer's data from{" "}
-                        <DiakoLink render={<Link to="/settings" />}>Settings</DiakoLink>.
+                        {t(
+                          "Export or delete this customer's data from",
+                          "خروجی گرفتن یا حذف اطلاعات این مشتری در",
+                        )}{" "}
+                        <DiakoLink render={<Link to="/settings" />}>{t("Settings", "تنظیمات")}</DiakoLink>.
                       </>
                     ),
                   },
@@ -257,7 +299,7 @@ function CustomerProfile() {
 
         <TabPanel value="orders">
           <DataTable
-            aria-label={`Orders of ${customer.name}`}
+            aria-label={t(`Orders of ${customer.name}`, `سفارش‌های ${term(customer.name)}`)}
             columns={orderColumns}
             rows={list}
             getRowId={(o) => o.id}
@@ -270,17 +312,22 @@ function CustomerProfile() {
           <Card>
             <div className="grid gap-5">
               {notes.map((n) => (
-                <Comment key={n.id} author={{ name: n.author }} time={n.time}>
-                  {n.text}
+                <Comment key={n.id} author={{ name: term(n.author) }} time={t(...n.time)}>
+                  {t(...n.text)}
                 </Comment>
               ))}
               <CommentComposer
-                label="Add a note"
-                placeholder="Only your team sees notes."
+                label={t("Add a note", "افزودن یادداشت")}
+                placeholder={t("Only your team sees notes.", "یادداشت‌ها را فقط تیم شما می‌بیند.")}
                 onSubmit={(text) =>
                   setNotes((list) => [
                     ...list,
-                    { id: String(list.length + 1), author: "Sara Karimi", time: "Just now", text },
+                    {
+                      id: String(list.length + 1),
+                      author: "Sara Karimi",
+                      time: ["Just now", "همین حالا"],
+                      text: [text, text],
+                    },
                   ])
                 }
               />
@@ -290,23 +337,25 @@ function CustomerProfile() {
 
         <TabPanel value="activity">
           <Card>
-            <Timeline variant="compact" aria-label="Activity">
-              <TimelineGroup label="This month">
+            <Timeline variant="compact" aria-label={t("Activity", "فعالیت‌ها")}>
+              <TimelineGroup label={t("This month", "این ماه")}>
                 {list.slice(0, 3).map((o) => (
                   <TimelineItem key={o.id} icon={<ShoppingBag />} time={format.date(o.placed)}>
-                    Ordered {o.product.name}
+                    {t(`Ordered ${o.product.name}`, `سفارش ${term(o.product.name)}`)}
                   </TimelineItem>
                 ))}
               </TimelineGroup>
-              <TimelineGroup label="Earlier">
+              <TimelineGroup label={t("Earlier", "پیش‌تر")}>
                 <TimelineItem
                   icon={<Star />}
                   time={format.date(customer.joined)}
-                  quote="Lovely quality, fast delivery."
+                  quote={t("Lovely quality, fast delivery.", "کیفیت عالی، ارسال سریع.")}
                 >
-                  Left a 5-star review
+                  {t("Left a 5-star review", "یک نظر ۵ ستاره نوشت")}
                 </TimelineItem>
-                <TimelineItem time={format.date(customer.joined)}>Created an account</TimelineItem>
+                <TimelineItem time={format.date(customer.joined)}>
+                  {t("Created an account", "حساب کاربری ساخت")}
+                </TimelineItem>
               </TimelineGroup>
             </Timeline>
           </Card>

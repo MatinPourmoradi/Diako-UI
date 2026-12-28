@@ -28,6 +28,7 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   TreeView,
+  useLocale,
   type TreeNode,
 } from "diakokit";
 import { ArrowDownUp, Info, LayoutGrid, List as ListIcon, PackageSearch, Plus } from "lucide-react";
@@ -36,6 +37,7 @@ import { Link, Route, Routes } from "react-router";
 import { CATEGORIES, products as allProducts, type Product } from "../data/shop.ts";
 import { useFormat } from "../lib/format.ts";
 import { ProductEditor } from "./product-editor.tsx";
+import { useWords, type Words } from "../lib/words.ts";
 
 export function ProductsPage() {
   return (
@@ -48,24 +50,11 @@ export function ProductsPage() {
 }
 
 type Sort = "name" | "price" | "stock" | "rating";
-const SORTS: { value: Sort; label: string }[] = [
-  { value: "name", label: "Name" },
-  { value: "price", label: "Price" },
-  { value: "stock", label: "Stock" },
-  { value: "rating", label: "Rating" },
-];
-
-const TREE: TreeNode[] = [
-  {
-    id: "all",
-    label: "All products",
-    meta: String(allProducts.length),
-    children: CATEGORIES.map((c) => ({
-      id: c,
-      label: c,
-      meta: String(allProducts.filter((p) => p.category === c).length),
-    })),
-  },
+const SORTS: { value: Sort; label: Words }[] = [
+  { value: "name", label: ["Name", "نام"] },
+  { value: "price", label: ["Price", "قیمت"] },
+  { value: "stock", label: ["Stock", "موجودی"] },
+  { value: "rating", label: ["Rating", "امتیاز"] },
 ];
 
 /** A soft coloured block stands in for a product photo. */
@@ -78,7 +67,9 @@ const HUE: Record<string, string> = {
 };
 
 function ProductList() {
+  const { t, term } = useWords();
   const format = useFormat();
+  const locale = useLocale();
   const [products, setProducts] = useState(allProducts);
   const [view, setView] = useState<"grid" | "list">("grid");
   const [sort, setSort] = useState<Sort>("name");
@@ -92,25 +83,40 @@ function ProductList() {
     return () => clearTimeout(timer);
   }, []);
 
+  const tree: TreeNode[] = [
+    {
+      id: "all",
+      label: t("All products", "همهٔ محصولات"),
+      meta: format.count(allProducts.length),
+      children: CATEGORIES.map((c) => ({
+        id: c,
+        label: term(c),
+        meta: format.count(allProducts.filter((p) => p.category === c).length),
+      })),
+    },
+  ];
+
   const update = (id: string, patch: Partial<Product>) =>
     setProducts((list) => list.map((p) => (p.id === id ? { ...p, ...patch } : p)));
 
   const rows = products
     .filter((p) => category === "all" || p.category === category)
-    .toSorted((a, b) => (sort === "name" ? a.name.localeCompare(b.name) : b[sort] - a[sort]));
+    .toSorted((a, b) =>
+      sort === "name" ? term(a.name).localeCompare(term(b.name), locale) : b[sort] - a[sort],
+    );
 
   const stockBadge = (p: Product) =>
     p.stock === 0 ? (
       <Badge tone="danger" variant="soft">
-        Sold out
+        {t("Sold out", "تمام شده")}
       </Badge>
     ) : p.stock < 8 ? (
       <Badge tone="warning" variant="soft">
-        {format.count(p.stock)} left
+        {t(`${format.count(p.stock)} left`, `${format.count(p.stock)} عدد مانده`)}
       </Badge>
     ) : (
       <Badge tone="success" variant="soft">
-        In stock
+        {t("In stock", "موجود")}
       </Badge>
     );
 
@@ -118,22 +124,22 @@ function ProductList() {
     <HoverCard
       trigger={
         <Link to={`/products/${p.id}`} className="font-medium text-primary hover:underline">
-          {p.name}
+          {term(p.name)}
         </Link>
       }
     >
       <div className="grid gap-3">
         <div>
-          <div className="text-label">{p.name}</div>
+          <div className="text-label">{term(p.name)}</div>
           <div className="text-caption text-muted">
-            {p.category} · {p.sku}
+            {term(p.category)} · {p.sku}
           </div>
         </div>
         <HoverCardStats
           stats={[
-            { label: "Price", value: format.money(p.price) },
-            { label: "Stock", value: format.count(p.stock) },
-            { label: "Reviews", value: format.count(p.reviews) },
+            { label: t("Price", "قیمت"), value: format.money(p.price) },
+            { label: t("Stock", "موجودی"), value: format.count(p.stock) },
+            { label: t("Reviews", "نظرها"), value: format.count(p.reviews) },
           ]}
         />
       </div>
@@ -143,19 +149,22 @@ function ProductList() {
   return (
     <>
       <PageHeader
-        title="Products"
-        description="Your catalogue. Change stock and visibility right in the list."
+        title={t("Products", "محصولات")}
+        description={t(
+          "Your catalogue. Change stock and visibility right in the list.",
+          "فهرست کالاهای شما. موجودی و نمایش را همین‌جا تغییر دهید.",
+        )}
         actions={
           <Button leadingIcon={<Plus />} render={<Link to="/products/new" />}>
-            Add product
+            {t("Add product", "افزودن محصول")}
           </Button>
         }
       />
       <div className="grid gap-(--gap-bento) lg:grid-cols-[14rem_1fr]">
         <Card padding="compact" className="self-start max-lg:hidden [--radius-item:0.5rem]">
           <TreeView
-            aria-label="Categories"
-            nodes={TREE}
+            aria-label={t("Categories", "دسته‌ها")}
+            nodes={tree}
             defaultExpandedIds={["all"]}
             selectedId={category}
             onSelect={setCategory}
@@ -165,48 +174,61 @@ function ProductList() {
         <div className="grid content-start gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <Select
-              aria-label="Category"
+              aria-label={t("Category", "دسته")}
               className="lg:hidden"
               options={[
-                { value: "all", label: "All categories" },
-                ...CATEGORIES.map((c) => ({ value: c, label: c })),
+                { value: "all", label: t("All categories", "همهٔ دسته‌ها") },
+                ...CATEGORIES.map((c) => ({ value: c, label: term(c) })),
               ]}
               value={category}
               onValueChange={setCategory}
             />
             <div className="max-sm:hidden">
-              <Select aria-label="Sort by" options={SORTS} value={sort} onValueChange={setSort} />
+              <Select
+                aria-label={t("Sort by", "مرتب‌سازی بر اساس")}
+                options={SORTS.map((s) => ({ value: s.value, label: t(...s.label) }))}
+                value={sort}
+                onValueChange={setSort}
+              />
             </div>
             <IconButton
               variant="soft"
               className="sm:hidden"
               icon={<ArrowDownUp />}
-              aria-label="Sort"
+              aria-label={t("Sort", "مرتب‌سازی")}
               onClick={() => setSheet(true)}
             />
             <Popover
-              title="Inline editing"
-              trigger={<IconButton variant="ghost" icon={<Info />} aria-label="About editing" />}
+              title={t("Inline editing", "ویرایش در همین فهرست")}
+              trigger={
+                <IconButton
+                  variant="ghost"
+                  icon={<Info />}
+                  aria-label={t("About editing", "دربارهٔ ویرایش")}
+                />
+              }
             >
               <PopoverText>
-                In the list view, click a stock number to change it, and switch a product off to hide it from
-                the shop.
+                {t(
+                  "In the list view, click a stock number to change it, and switch a product off to hide it from the shop.",
+                  "در نمای فهرست، روی عدد موجودی بزنید تا تغییرش دهید؛ با خاموش کردن کلید، محصول از فروشگاه پنهان می‌شود.",
+                )}
               </PopoverText>
               <PopoverActions>
-                <PopoverClose render={<Button size="sm" />}>Got it</PopoverClose>
+                <PopoverClose render={<Button size="sm" />}>{t("Got it", "متوجه شدم")}</PopoverClose>
               </PopoverActions>
             </Popover>
             <ToggleButtonGroup
-              aria-label="View"
+              aria-label={t("View", "نما")}
               className="ms-auto"
               value={[view]}
               onValueChange={(v) => v[0] && setView(v[0] as "grid" | "list")}
             >
               <ToggleButton value="grid" leadingIcon={<LayoutGrid />}>
-                Grid
+                {t("Grid", "شبکه‌ای")}
               </ToggleButton>
               <ToggleButton value="list" leadingIcon={<ListIcon />}>
-                List
+                {t("List", "فهرستی")}
               </ToggleButton>
             </ToggleButtonGroup>
           </div>
@@ -224,7 +246,10 @@ function ProductList() {
               ))}
             </Grid>
           ) : rows.length === 0 ? (
-            <EmptyState icon={<PackageSearch />} title="No products here yet" />
+            <EmptyState
+              icon={<PackageSearch />}
+              title={t("No products here yet", "هنوز محصولی اینجا نیست")}
+            />
           ) : view === "grid" ? (
             <Grid columns="auto">
               {rows.map((p) => (
@@ -241,56 +266,64 @@ function ProductList() {
                 >
                   <div className="grid gap-3">
                     <div className={`grid h-28 place-items-center rounded-item ${HUE[p.category] ?? ""}`}>
-                      <span className="text-display-md opacity-40">{p.name.charAt(0)}</span>
+                      <span className="text-display-md opacity-40">{term(p.name).charAt(0)}</span>
                     </div>
                     <div>
-                      <div className="text-label">{p.name}</div>
-                      <div className="text-caption text-muted">{p.category}</div>
+                      <div className="text-label">{term(p.name)}</div>
+                      <div className="text-caption text-muted">{term(p.category)}</div>
                     </div>
-                    <Rating value={p.rating} readOnly aria-label={`Rated ${p.rating} of 5`} />
+                    <Rating
+                      value={p.rating}
+                      readOnly
+                      aria-label={t(`Rated ${p.rating} of 5`, `امتیاز ${format.count(p.rating)} از ۵`)}
+                    />
                   </div>
                 </Card>
               ))}
             </Grid>
           ) : (
-            <Table aria-label="Products" stackOnMobile>
+            <Table aria-label={t("Products", "محصولات")} stackOnMobile>
               <TableHead>
                 <TableRow>
-                  <TableHeaderCell>Product</TableHeaderCell>
-                  <TableHeaderCell>Rating</TableHeaderCell>
-                  <TableHeaderCell align="end">Price</TableHeaderCell>
-                  <TableHeaderCell align="end">Stock</TableHeaderCell>
-                  <TableHeaderCell>In shop</TableHeaderCell>
+                  <TableHeaderCell>{t("Product", "محصول")}</TableHeaderCell>
+                  <TableHeaderCell>{t("Rating", "امتیاز")}</TableHeaderCell>
+                  <TableHeaderCell align="end">{t("Price", "قیمت")}</TableHeaderCell>
+                  <TableHeaderCell align="end">{t("Stock", "موجودی")}</TableHeaderCell>
+                  <TableHeaderCell>{t("In shop", "در فروشگاه")}</TableHeaderCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {rows.map((p) => (
                   <TableRow key={p.id}>
-                    <TableCell primary label="Product">
+                    <TableCell primary label={t("Product", "محصول")}>
                       {nameWithCard(p)}
                     </TableCell>
-                    <TableCell label="Rating">
-                      <Rating value={p.rating} readOnly aria-label={`Rated ${p.rating} of 5`} />
+                    <TableCell label={t("Rating", "امتیاز")}>
+                      <Rating
+                        value={p.rating}
+                        readOnly
+                        aria-label={t(`Rated ${p.rating} of 5`, `امتیاز ${format.count(p.rating)} از ۵`)}
+                      />
                     </TableCell>
-                    <TableCell align="end" label="Price">
+                    <TableCell align="end" label={t("Price", "قیمت")}>
                       {format.money(p.price)}
                     </TableCell>
-                    <TableCell align="end" label="Stock">
+                    <TableCell align="end" label={t("Stock", "موجودی")}>
                       <InlineEdit
-                        aria-label={`Stock of ${p.name}`}
+                        aria-label={t(`Stock of ${p.name}`, `موجودی ${term(p.name)}`)}
                         type="number"
                         value={String(p.stock)}
                         validate={(v) =>
                           Number(v) >= 0 && Number.isInteger(Number(v))
                             ? undefined
-                            : "A whole number, 0 or more"
+                            : t("A whole number, 0 or more", "یک عدد کامل، ۰ یا بیشتر")
                         }
                         onSave={(v) => update(p.id, { stock: Number(v) })}
                       />
                     </TableCell>
-                    <TableCell label="In shop">
+                    <TableCell label={t("In shop", "در فروشگاه")}>
                       <Switch
-                        aria-label={`Show ${p.name} in the shop`}
+                        aria-label={t(`Show ${p.name} in the shop`, `نمایش ${term(p.name)} در فروشگاه`)}
                         checked={p.published}
                         onCheckedChange={(published) => update(p.id, { published })}
                       />
@@ -303,7 +336,7 @@ function ProductList() {
         </div>
       </div>
 
-      <BottomSheet open={sheet} onOpenChange={setSheet} title="Sort by">
+      <BottomSheet open={sheet} onOpenChange={setSheet} title={t("Sort by", "مرتب‌سازی بر اساس")}>
         {SORTS.map((s) => (
           <BottomSheetItem
             key={s.value}
@@ -312,7 +345,7 @@ function ProductList() {
               setSheet(false);
             }}
           >
-            {s.label}
+            {t(...s.label)}
             {sort === s.value ? " ✓" : ""}
           </BottomSheetItem>
         ))}
