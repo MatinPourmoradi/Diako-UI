@@ -14,7 +14,18 @@ const named = Object.entries(examples).map(
   ([path, load]) => [path.replace(/^.*components\/|examples\/|\.tsx$/g, ""), load] as const,
 );
 
-const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+/**
+ * WebKit on Windows now and then draws no frames for some seconds while its scripts keep running, so do not wait
+ * for one forever. A script that hangs still stops the timer too, and fails the test.
+ */
+const nextFrame = () =>
+  new Promise<void>((resolve) => {
+    const timer = setTimeout(resolve, 1000);
+    requestAnimationFrame(() => {
+      clearTimeout(timer);
+      resolve();
+    });
+  });
 
 /** What a screen reader user or someone with weak eyesight would trip over, one line per element. */
 async function accessibilityProblems() {
