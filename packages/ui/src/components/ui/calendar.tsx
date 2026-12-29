@@ -402,7 +402,11 @@ export function Calendar({
                   <button
                     key={start}
                     type="button"
-                    onClick={() => setPicking("months")}
+                    onClick={() => {
+                      // This button goes away: focus goes to the current month instead of getting lost.
+                      moved.current = true;
+                      setPicking("months");
+                    }}
                     className="cursor-pointer rounded-full px-2 py-1 text-label font-semibold outline-none hover:bg-hover focus-visible:shadow-focus"
                   >
                     {title(start)}

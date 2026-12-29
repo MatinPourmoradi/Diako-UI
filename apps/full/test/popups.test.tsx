@@ -16,7 +16,17 @@ import {
 import { useRef, useState, type ReactNode } from "react";
 import { describe, expect, test, vi } from "vitest";
 import { page, server, userEvent } from "vitest/browser";
-import { button, clickCorner, closed, expectAccessible, focused, opened, settle, show } from "./overlays.tsx";
+import {
+  button,
+  clickCorner,
+  closed,
+  expectAccessible,
+  focused,
+  opened,
+  settle,
+  show,
+  waitFor,
+} from "./overlays.tsx";
 
 const POPUPS: { name: string; role: string; content: ReactNode }[] = [
   {
@@ -77,11 +87,11 @@ describe.each(POPUPS)("$name", ({ role, content }) => {
     trigger.focus();
     await userEvent.keyboard("{Enter}");
     const popup = await opened(role);
-    await vi.waitFor(() => expect(popup.contains(focused()), "focus went in").toBe(true));
+    await waitFor(() => expect(popup.contains(focused()), "focus went in").toBe(true));
     await expectAccessible();
     await userEvent.keyboard("{Escape}");
     await closed(role);
-    await vi.waitFor(() => expect(focused(), "focus came back").toBe(trigger));
+    await waitFor(() => expect(focused(), "focus came back").toBe(trigger));
   });
 
   test("opens by mouse; a click outside closes it", async () => {
@@ -135,13 +145,13 @@ describe("DropdownMenu", () => {
     (button("Open").element() as HTMLElement).focus();
     await userEvent.keyboard("{ArrowDown}");
     await opened("menu");
-    await vi.waitFor(() => expect(focused()?.textContent).toBe("Copy"));
+    await waitFor(() => expect(focused()?.textContent).toBe("Copy"));
     await userEvent.keyboard("d");
-    await vi.waitFor(() => expect(focused()?.textContent).toBe("Delete"));
+    await waitFor(() => expect(focused()?.textContent).toBe("Delete"));
     await userEvent.keyboard("{Enter}");
     await closed("menu");
     expect(remove).toHaveBeenCalledTimes(1);
-    await vi.waitFor(() => expect(focused()).toBe(button("Open").element()));
+    await waitFor(() => expect(focused()).toBe(button("Open").element()));
     await userEvent.click(button("Open"));
     await opened("menu");
     await userEvent.click(page.getByRole("menuitem", { name: "Copy" }));
@@ -183,15 +193,15 @@ describe("Tooltip", () => {
     await expect.element(button("Before")).toBeVisible();
     (button("Before").element() as HTMLElement).focus();
     await userEvent.keyboard("{Tab}");
-    await vi.waitFor(() => expect(tip()).not.toBeNull());
+    await waitFor(() => expect(tip()).not.toBeNull());
     await userEvent.keyboard("{Escape}");
-    await vi.waitFor(() => expect(tip()).toBeNull());
+    await waitFor(() => expect(tip()).toBeNull());
     expect(focused(), "focus stays").toBe(button("Save").element());
     await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
     await userEvent.keyboard("{Tab}");
-    await vi.waitFor(() => expect(tip()).not.toBeNull());
+    await waitFor(() => expect(tip()).not.toBeNull());
     await userEvent.keyboard("{Tab}");
-    await vi.waitFor(() => expect(tip()).toBeNull());
+    await waitFor(() => expect(tip()).toBeNull());
   });
 
   test("opens after its delay under the pointer, and goes with it", async () => {
@@ -199,9 +209,9 @@ describe("Tooltip", () => {
     await userEvent.hover(button("Save"));
     await settle(150);
     expect(tip(), "not at once").toBeNull();
-    await vi.waitFor(() => expect(tip()).not.toBeNull());
+    await waitFor(() => expect(tip()).not.toBeNull());
     await userEvent.hover(button("After"));
-    await vi.waitFor(() => expect(tip()).toBeNull());
+    await waitFor(() => expect(tip()).toBeNull());
   });
 
   test("does not open when the pointer only passed over", async () => {
@@ -222,7 +232,7 @@ describe("Tooltip", () => {
     expect(tip(), "nor when the pointer moves on it afterwards").toBeNull();
     await userEvent.hover(button("After"));
     await userEvent.hover(button("Save"));
-    await vi.waitFor(() => expect(tip(), "but on the next visit").not.toBeNull());
+    await waitFor(() => expect(tip(), "but on the next visit").not.toBeNull());
   });
 
   const tones = ["default", "brand", "success", "warning", "danger", "info"] as const;
@@ -235,7 +245,7 @@ describe("Tooltip", () => {
       )),
       { theme },
     );
-    await vi.waitFor(() => expect(document.querySelectorAll("kbd")).toHaveLength(tones.length));
+    await waitFor(() => expect(document.querySelectorAll("kbd")).toHaveLength(tones.length));
     await expectAccessible();
   });
 });
@@ -270,7 +280,7 @@ describe("HoverCard", () => {
     // Safari's Tab skips links; there they are reached in other ways.
     await userEvent.keyboard("{Tab}");
     if (server.browser === "webkit") (page.getByRole("link").element() as HTMLElement).focus();
-    await vi.waitFor(() => expect(focused()?.textContent).toBe("Iris"));
+    await waitFor(() => expect(focused()?.textContent).toBe("Iris"));
     await vi.waitFor(() => expect(card()).not.toBeNull(), 2000);
     await userEvent.keyboard("{Escape}");
     await vi.waitFor(() => expect(card()).toBeNull(), 2000);
@@ -317,12 +327,12 @@ describe("Tour and Coachmark", () => {
       await expect.element(page.getByRole("dialog", { name: "Your orders" })).toBeVisible();
       expect(ringed()).toBe("Orders");
       const first = await opened("dialog");
-      await vi.waitFor(() => expect(first.contains(focused()), "focus went in").toBe(true));
+      await waitFor(() => expect(first.contains(focused()), "focus went in").toBe(true));
       await expectAccessible();
       await userEvent.click(button("Next"));
       await expect.element(page.getByRole("dialog", { name: "Find it" })).toBeVisible();
       expect(ringed()).toBe("Search");
-      await vi.waitFor(() =>
+      await waitFor(() =>
         expect(focused()?.closest('[role="dialog"]')?.textContent, "focus is in the new step").toContain(
           "Find it",
         ),
@@ -380,10 +390,10 @@ describe("Toast", () => {
   test("leaves on its own, but not under the pointer", async () => {
     show(<Say toast={{ title: "Saved", duration: 600 }} />);
     await userEvent.click(button("Say"));
-    await vi.waitFor(() => expect(message()).not.toBeNull());
+    await waitFor(() => expect(message()).not.toBeNull());
     await vi.waitFor(() => expect(message()).toBeNull(), 3000);
     await userEvent.click(button("Say"));
-    await vi.waitFor(() => expect(message()).not.toBeNull());
+    await waitFor(() => expect(message()).not.toBeNull());
     await userEvent.hover(page.getByText("Saved", { exact: true }));
     await settle(1200);
     expect(message(), "waits under the pointer").not.toBeNull();
@@ -410,12 +420,12 @@ describe("Toast", () => {
     await expect.element(button("Say")).toBeVisible();
     (button("Say").element() as HTMLElement).focus();
     await userEvent.keyboard("{Enter}");
-    await vi.waitFor(() => expect(message()).not.toBeNull());
+    await waitFor(() => expect(message()).not.toBeNull());
     await userEvent.keyboard("{F6}");
-    await vi.waitFor(() => expect(focused()?.closest('[aria-label="Messages"]')).toBeTruthy());
+    await waitFor(() => expect(focused()?.closest('[aria-label="Messages"]')).toBeTruthy());
     await userEvent.keyboard("{Tab}{Escape}");
     await vi.waitFor(() => expect(message()).toBeNull(), 3000);
-    await vi.waitFor(() => expect(focused()).toBe(button("Say").element()));
+    await waitFor(() => expect(focused()).toBe(button("Say").element()));
   });
 
   test.each(["light", "dark"] as const)("is readable, %s", async (theme) => {
@@ -431,7 +441,7 @@ describe("Toast", () => {
       { theme },
     );
     await userEvent.click(button("Say"));
-    await vi.waitFor(() => expect(message()).not.toBeNull());
+    await waitFor(() => expect(message()).not.toBeNull());
     await expectAccessible();
   });
 });

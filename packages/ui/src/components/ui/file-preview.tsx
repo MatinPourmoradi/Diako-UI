@@ -280,7 +280,7 @@ function ZipTreeList({ nodes, depth }: { nodes: ZipNode[]; depth: number }) {
       {nodes.map((node, i) => (
         <li key={`${node.name}-${i}`} role="treeitem" aria-expanded={node.folder ? true : undefined}>
           <span
-            className="flex items-center gap-2 rounded-item py-1 pe-2 text-body-sm hover:bg-hover"
+            className="flex items-center gap-2 rounded-item py-1 pe-2 text-body-sm hover:bg-hover hover:[--text-muted:var(--text-secondary)]"
             style={{ paddingInlineStart: `${depth * 20 + 8}px` }}
           >
             {node.folder ? (

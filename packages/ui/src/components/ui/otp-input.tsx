@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import { cn } from "../../lib/cn.ts";
 import { useText } from "../../lib/diako-provider.tsx";
 import { formatNumber, latinDigits } from "../../lib/format.ts";
+import { useFormField } from "./form-field.tsx";
 
 const TEXT = {
   en: {
@@ -40,7 +41,7 @@ const cell = cn(
   "h-14 w-(--otp-cell) min-w-0 rounded-field-area border border-field-line bg-field p-0 text-center text-[20px] font-medium text-on-field",
   "outline-none transition-[border-color,box-shadow] duration-(--duration-fast) hover:border-field-line-hover",
   "focus-visible:border-field-line-focus focus-visible:shadow-focus",
-  "group-aria-invalid/otp:border-field-line-invalid",
+  "group-aria-invalid/otp:border-field-line-invalid group-data-invalid/otp:border-field-line-invalid",
   "disabled:cursor-not-allowed disabled:border-default disabled:bg-field-disabled disabled:text-disabled",
 );
 
@@ -66,6 +67,8 @@ export function OTPInput({
   const texts = useText(TEXT);
   ariaLabel ??= texts.ariaLabel;
   cellLabel ??= texts.cellLabel;
+  const field = useFormField();
+  const required = field.required || undefined;
   const half = length / 2;
   // Cells read left to right in every locale, so arrow keys must too: override the panel direction.
   return (
@@ -98,9 +101,13 @@ export function OTPInput({
             {/* Base UI drops aria-label on the first cell; on the rendered input it stays, and a FormField label
                 still wins over it. */}
             {index === 0 ? (
-              <OTPField.Input render={<input aria-label={cellLabel(1)} />} className={cell} />
+              <OTPField.Input
+                render={<input aria-label={cellLabel(1)} />}
+                aria-required={required}
+                className={cell}
+              />
             ) : (
-              <OTPField.Input aria-label={cellLabel(index + 1)} className={cell} />
+              <OTPField.Input aria-label={cellLabel(index + 1)} aria-required={required} className={cell} />
             )}
           </Fragment>
         ))}

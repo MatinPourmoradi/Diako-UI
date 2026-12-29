@@ -2,7 +2,12 @@ import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { useId, type CSSProperties, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { formatNumber } from "../../lib/format.ts";
-import { useLocale } from "../../lib/diako-provider.tsx";
+import { useLocale, useText } from "../../lib/diako-provider.tsx";
+
+const TEXT = {
+  en: { start: "start", end: "end" },
+  fa: { start: "شروع", end: "پایان" },
+};
 
 export interface SliderProps {
   /** One number, or a [start, end] pair for a range with two thumbs. */
@@ -30,7 +35,7 @@ export interface SliderProps {
   showScale?: boolean;
   disabled?: boolean;
   name?: string;
-  /** Accessible name of the slider; for a range, " (start)" / " (end)" is added per thumb unless thumbLabels is given. */
+  /** Accessible name of the slider; for a range, " (start)" / " (end)", in the panel's language, is added per thumb unless thumbLabels is given. */
   "aria-label": string;
   /** Names of the two range thumbs, e.g. ["Minimum", "Maximum"]. */
   thumbLabels?: [string, string];
@@ -78,13 +83,14 @@ export function Slider({
   thumbLabels,
   className,
 }: SliderProps) {
+  const texts = useText(TEXT);
   const locale = useLocale();
   const labelId = useId();
   const format = formatValue ?? ((v: number) => formatNumber(v, locale));
   const values = Array.isArray(value) ? value : [value];
   const range = values.length === 2;
   const thumbLabel = (index: number) =>
-    range ? (thumbLabels?.[index] ?? `${ariaLabel} (${index === 0 ? "start" : "end"})`) : ariaLabel;
+    range ? (thumbLabels?.[index] ?? `${ariaLabel} (${index === 0 ? texts.start : texts.end})`) : ariaLabel;
 
   return (
     <BaseSlider.Root

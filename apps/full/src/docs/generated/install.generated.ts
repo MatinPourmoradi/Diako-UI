@@ -1421,7 +1421,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "otp-input"
     ],
     "files": [
-      "components/ui/otp-input.tsx"
+      "components/ui/otp-input.tsx",
+      "components/ui/form-field.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -1435,7 +1436,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "otp-input"
     ],
     "files": [
-      "components/ui/otp-input.tsx"
+      "components/ui/otp-input.tsx",
+      "components/ui/form-field.tsx"
     ],
     "dependencies": [
       "@base-ui/react",

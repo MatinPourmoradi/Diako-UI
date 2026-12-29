@@ -217,6 +217,8 @@ export function TableCell({
         "transition-colors duration-(--duration-fast)",
         "first:rounded-s-item last:rounded-e-item",
         "group-hover/row:border-t-transparent group-hover/row:bg-table-row-hover",
+        // Muted text is too pale on the hover colour.
+        "group-hover/row:[--text-muted:var(--text-secondary)]",
         "group-aria-selected/row:border-t-transparent group-aria-selected/row:bg-table-row-selected",
         "[tr:hover+tr>&]:border-t-transparent [tr[aria-selected=true]+tr>&]:border-t-transparent",
         "[tbody>tr:first-child>&]:border-t-transparent",

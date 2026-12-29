@@ -109,6 +109,17 @@ export function highlightMatch(label: string, query: string): ReactNode {
   );
 }
 
+/**
+ * Base UI wipes everything that is chosen when Escape is pressed while the list is closed. Escape here only closes
+ * the list; pressed again it goes on to whatever is around the field, such as a Modal.
+ */
+export function keepOnEscape(details: BaseCombobox.Root.ChangeEventDetails) {
+  if (details.reason !== "escape-key") return false;
+  details.cancel();
+  details.allowPropagation();
+  return true;
+}
+
 /** Base UI's own filter, on text that is the same whichever keyboard wrote it. */
 export function useLabelFilter() {
   const { contains } = BaseCombobox.useFilter({ multiple: true });
@@ -172,7 +183,8 @@ export function Combobox<T extends string = string>({
     <BaseCombobox.Root<Row<T>>
       items={rows}
       value={selected}
-      onValueChange={(next) => {
+      onValueChange={(next, details) => {
+        if (keepOnEscape(details)) return;
         if (next?.create) {
           onCreate?.(next.label);
           return;
@@ -181,6 +193,7 @@ export function Combobox<T extends string = string>({
         onValueChange(next ? next.value : null);
       }}
       onInputValueChange={(next, details) => {
+        if (keepOnEscape(details)) return;
         // A pick fills the input with its label: only typing counts as a search.
         const typed = details.reason === "input-change" || details.reason === "input-clear";
         setQuery(typed ? next : "");
