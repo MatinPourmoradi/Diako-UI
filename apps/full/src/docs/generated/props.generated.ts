@@ -4019,7 +4019,7 @@ export const api: Record<string, ApiEntry> = {
         "name": "months",
         "type": "1 | 2",
         "optional": true,
-        "description": "Two months on screens ≥ 640px (default), one on phones."
+        "description": "2 (default): two months where they fit side by side, from 672px, or 896px with presets; else one."
       },
       {
         "name": "startLabel",

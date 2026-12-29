@@ -122,7 +122,7 @@ export function CommentComposer({
       <div
         className={cn(
           // As round as its Send button plus the space around it, or as a card where that is rounder.
-          "grid rounded-[max(var(--radius-card),min(calc(var(--radius-control)+0.5625rem),1.5625rem))] border border-field-line bg-field transition-[border-color,box-shadow] duration-(--duration-fast)",
+          "grid rounded-[max(var(--radius-card),min(calc(var(--radius-control)+0.5625rem),1.5625rem))] border border-field-line bg-field text-body-sm transition-[border-color,box-shadow] duration-(--duration-fast)",
           "focus-within:border-field-line-focus focus-within:shadow-focus",
           error && "border-field-line-invalid",
           disabled && "opacity-(--opacity-disabled)",
@@ -139,7 +139,7 @@ export function CommentComposer({
           disabled={disabled}
           readOnly={sending}
           rows={2}
-          className="field-sizing-content max-h-60 min-h-16 resize-none bg-transparent px-4 pt-3 text-body-sm text-primary outline-none placeholder:text-field-placeholder"
+          className="field-sizing-content max-h-60 min-h-16 resize-none bg-transparent px-4 pt-3 text-primary outline-none placeholder:text-field-placeholder"
         />
         <div className="flex items-center justify-end gap-2 p-2">
           {onAttach && (

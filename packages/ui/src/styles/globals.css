@@ -237,6 +237,16 @@
     line-height: var(--text-body--line-height);
   }
 
+  /* Safari on an iPhone or iPad zooms the page into a field whose text is under 16px. Only Safari there knows
+     -webkit-touch-callout, so other devices keep the smaller text. */
+  @supports (-webkit-touch-callout: none) {
+    input,
+    textarea,
+    select {
+      font-size: max(16px, 1em);
+    }
+  }
+
   :focus-visible {
     outline: none;
   }
