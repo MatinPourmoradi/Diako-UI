@@ -83,7 +83,7 @@ export const CalendarIcon = () => (
 
 /** The calendar popup surface shared by DatePicker and DateRangePicker. */
 export const calendarPopupClass = cn(
-  "max-w-[calc(100vw-2rem)] rounded-popover border border-menu-line bg-menu p-4 shadow-popover outline-none",
+  "max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] overflow-y-auto rounded-popover border border-menu-line bg-menu p-4 shadow-popover outline-none",
   popupMotion,
 );
 
@@ -214,6 +214,8 @@ export function DatePicker({
           align="start"
           sideOffset={6}
           collisionPadding={16}
+          // On a phone neither side may have room: then it slides over the field and stays whole on the screen.
+          sticky
           className="z-(--z-dropdown) outline-none"
         >
           <BasePopover.Popup
