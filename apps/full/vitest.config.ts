@@ -3,6 +3,9 @@ import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 import { kitSource } from "./kit-source.ts";
 
+/** A click on something that never appears fails soon, not after 15 seconds. */
+const actionTimeout = 5000;
+
 export default defineConfig({
   plugins: [tailwindcss()],
   resolve: kitSource,
@@ -17,9 +20,12 @@ export default defineConfig({
       viewport: { width: 1280, height: 800 },
       instances: [
         // The Chrome that is already on the machine, here and on GitHub's.
-        { browser: "chromium", provider: playwright({ launchOptions: { channel: "chrome" } }) },
+        {
+          browser: "chromium",
+          provider: playwright({ launchOptions: { channel: "chrome" }, actionTimeout }),
+        },
         // Safari's engine; `npx playwright install webkit` fetches it.
-        { browser: "webkit", provider: playwright() },
+        { browser: "webkit", provider: playwright({ actionTimeout }) },
       ],
     },
   },

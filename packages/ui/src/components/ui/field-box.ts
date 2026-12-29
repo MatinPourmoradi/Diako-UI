@@ -21,7 +21,8 @@ export const fieldBox = cva(
       variant: {
         outline:
           "border-field-line bg-field hover:border-field-line-hover focus-within:border-field-line-focus",
-        soft: "border-transparent bg-field-soft hover:bg-hover",
+        // On the hover colour the placeholder is too pale to read.
+        soft: "border-transparent bg-field-soft hover:bg-hover hover:[--field-placeholder:var(--text-secondary)]",
         // A bottom line only, for dense or editorial forms; the line thickens on focus.
         underline:
           "rounded-none! border-x-0 border-t-0 border-field-line bg-transparent ps-0 pe-0 hover:border-field-line-hover focus-within:border-field-line-focus focus-within:shadow-[inset_0_-1px_0_var(--color-field-line-focus)]",

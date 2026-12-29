@@ -6,7 +6,7 @@ import { page, server, userEvent } from "vitest/browser";
 import { accessibilityProblems } from "./accessibility.ts";
 import "../src/styles.css";
 
-let root: Root;
+let root: Root | undefined;
 /** A page taller than the window, with something to focus before and after what is tested. */
 export function show(content: ReactNode, look?: Pick<DiakoProviderProps, "theme" | "locale">) {
   root = createRoot(document.body.appendChild(document.createElement("div")));
@@ -28,7 +28,7 @@ beforeEach(async () => {
   await userEvent.hover(document.documentElement, { position: { x: 1, y: 1 }, force: true });
 });
 afterEach(() => {
-  root.unmount();
+  root?.unmount();
   document.body.replaceChildren();
   window.scrollTo(0, 0);
 });
@@ -39,10 +39,16 @@ export const focused = () => document.activeElement;
 export const clickCorner = () =>
   userEvent.click(document.documentElement, { position: { x: 4, y: 4 }, force: true });
 
+/** A Select keeps its closed list in the page, hidden. */
+const shown = (role: string) =>
+  [...document.querySelectorAll<HTMLElement>(`[role="${role}"]`)].find((element) =>
+    element.checkVisibility(),
+  );
+
 /** The element with this role, once it is there and its entrance is over. */
 export async function opened(role: string) {
   const element = await vi.waitFor(() => {
-    const found = document.querySelector<HTMLElement>(`[role="${role}"]`);
+    const found = shown(role);
     if (!found) throw new Error(`no ${role} on the page`);
     return found;
   });
@@ -50,11 +56,11 @@ export async function opened(role: string) {
   return element;
 }
 export const closed = (role: string) =>
-  vi.waitFor(() => expect(document.querySelector(`[role="${role}"]`), `${role} is gone`).toBeNull(), 3000);
+  vi.waitFor(() => expect(shown(role), `${role} is gone`).toBeUndefined(), 3000);
 
-export async function expectAccessible() {
+export async function expectAccessible(skip?: string[]) {
   if (server.browser !== "chromium") return;
-  const problems = await accessibilityProblems();
+  const problems = await accessibilityProblems(skip);
   if (problems.length > 0) throw new Error(problems.join("\n\n"));
 }
 

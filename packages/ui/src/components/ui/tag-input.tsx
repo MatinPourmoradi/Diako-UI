@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { cn } from "../../lib/cn.ts";
-import { highlightMatch, useLabelFilter } from "./combobox.tsx";
+import { highlightMatch, keepOnEscape, useLabelFilter } from "./combobox.tsx";
 import { useFormField } from "./form-field.tsx";
 import { CheckIcon, listItemClass, listPopupClass } from "./select.tsx";
 import { CloseIcon } from "./status-icons.tsx";
@@ -146,6 +146,8 @@ function FreeTags({
       if (event.key !== "Enter") event.preventDefault();
       add([draft]);
     } else if (event.key === "Backspace" && !draft && value.length) {
+      // A full field is read-only, and there some browsers take Backspace for "go back a page".
+      event.preventDefault();
       if (armed) {
         onValueChange(value.slice(0, -1));
         setArmed(false);
@@ -261,8 +263,12 @@ function OptionTags({
       multiple
       items={options}
       value={selected}
-      onValueChange={(next) => onValueChange(next.slice(0, max).map((option) => option.value))}
-      onInputValueChange={(next) => setQuery(next)}
+      onValueChange={(next, details) => {
+        if (!keepOnEscape(details)) onValueChange(next.slice(0, max).map((option) => option.value));
+      }}
+      onInputValueChange={(next, details) => {
+        if (!keepOnEscape(details)) setQuery(next);
+      }}
       itemToStringLabel={(option) => option.label}
       filter={filter}
       isItemEqualToValue={(a, b) => a.value === b.value}

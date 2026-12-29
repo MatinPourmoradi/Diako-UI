@@ -14,7 +14,7 @@ export const nextFrame = () =>
   });
 
 /** What a screen reader user or someone with weak eyesight would trip over, one line per element. */
-export async function accessibilityProblems() {
+export async function accessibilityProblems(skip: string[] = []) {
   // Half-way through a fade, every colour is too pale.
   for (const animation of document.getAnimations())
     if (animation.effect?.getComputedTiming().endTime !== Infinity) animation.finish();
@@ -28,6 +28,7 @@ export async function accessibilityProblems() {
       "landmark-no-duplicate-banner": { enabled: false },
       "heading-order": { enabled: false },
       "page-has-heading-one": { enabled: false },
+      ...Object.fromEntries(skip.map((rule) => [rule, { enabled: false }])),
     },
   });
   return violations.flatMap(({ id, impact, nodes }) =>
