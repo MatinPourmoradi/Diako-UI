@@ -25,6 +25,7 @@ import {
   settle,
   show,
   wheel,
+  waitFor,
 } from "./overlays.tsx";
 
 interface Controlled {
@@ -139,15 +140,15 @@ describe.each(DIALOGS)("$name", ({ role = "dialog", close, outside, render }) =>
     opener.focus();
     await userEvent.keyboard("{Enter}");
     const dialog = await opened(role);
-    await vi.waitFor(() => expect(dialog.contains(focused()), "focus went in").toBe(true));
+    await waitFor(() => expect(dialog.contains(focused()), "focus went in").toBe(true));
     for (const key of ["{Tab}", "{Shift>}{Tab}{/Shift}"])
       for (let press = 1; press <= 6; press++) {
         await userEvent.keyboard(key);
-        await vi.waitFor(() => expect(dialog.contains(focused()), `${key} ${press} stays in`).toBe(true));
+        await waitFor(() => expect(dialog.contains(focused()), `${key} ${press} stays in`).toBe(true));
       }
     await userEvent.keyboard("{Escape}");
     await closed(role);
-    await vi.waitFor(() => expect(focused(), "focus came back").toBe(opener));
+    await waitFor(() => expect(focused(), "focus came back").toBe(opener));
   });
 
   test("has a name, and nothing a screen reader trips over", async () => {
@@ -205,9 +206,9 @@ describe("ConfirmDialog", () => {
     );
     await userEvent.click(button("Open"));
     const dialog = await opened("alertdialog");
-    await vi.waitFor(() => expect(focused()?.textContent, "starts on Cancel").toBe("Cancel"));
+    await waitFor(() => expect(focused()?.textContent, "starts on Cancel").toBe("Cancel"));
     await userEvent.keyboard("{Tab}{Enter}");
-    await vi.waitFor(() => expect(work).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(work).toHaveBeenCalledTimes(1));
     await settle(100);
     expect(dialog.contains(focused()), "focus stays in while it works").toBe(true);
     await expectAccessible();
@@ -232,7 +233,7 @@ describe("ConfirmDialog", () => {
     await opened("alertdialog");
     await userEvent.click(button("Delete"));
     await userEvent.click(button("Delete"));
-    await vi.waitFor(() => expect(work).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(work).toHaveBeenCalledTimes(2));
     await userEvent.keyboard("{Escape}");
     await closed("alertdialog");
   });
@@ -290,7 +291,7 @@ describe("one on top of another", () => {
     await closed("alertdialog");
     await settle(300);
     expect(document.contains(modal), "the modal stays").toBe(true);
-    await vi.waitFor(() => expect(modal.contains(focused()), "focus is back in the modal").toBe(true));
+    await waitFor(() => expect(modal.contains(focused()), "focus is back in the modal").toBe(true));
     await userEvent.keyboard("{Escape}");
     await closed("dialog");
   });
@@ -316,11 +317,11 @@ describe("one on top of another", () => {
     await closed("menu");
     await settle(300);
     expect(document.contains(modal), "after the menu").toBe(true);
-    await vi.waitFor(() => expect(focused()).toBe(button("Menu").element()));
+    await waitFor(() => expect(focused()).toBe(button("Menu").element()));
     await userEvent.keyboard("{Tab}");
     await expect.element(page.getByText("Saves it")).toBeVisible();
     await userEvent.keyboard("{Escape}");
-    await vi.waitFor(() => expect(page.getByText("Saves it").query()).toBeNull());
+    await waitFor(() => expect(page.getByText("Saves it").query()).toBeNull());
     expect(document.contains(modal), "after the tooltip").toBe(true);
   });
 
@@ -346,9 +347,9 @@ describe("one on top of another", () => {
     await userEvent.click(button("Open"));
     const modal = await opened("dialog");
     await userEvent.click(button("Send"));
-    await vi.waitFor(() => expect(document.body.textContent).toContain("Undo"));
+    await waitFor(() => expect(document.body.textContent).toContain("Undo"));
     await userEvent.click(page.getByText("Undo"));
-    await vi.waitFor(() => expect(undo).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(undo).toHaveBeenCalledTimes(1));
     await settle(300);
     expect(document.contains(modal), "the modal stays").toBe(true);
   });
@@ -381,7 +382,7 @@ describe("CommandPalette", () => {
     await opened("dialog");
     await userEvent.keyboard("invoi");
     await expect.element(page.getByRole("option", { name: "Billing" })).toBeVisible();
-    await vi.waitFor(() => expect(page.getByRole("option").elements()).toHaveLength(1));
+    await waitFor(() => expect(page.getByRole("option").elements()).toHaveLength(1));
     await userEvent.keyboard("{Enter}");
     await closed("dialog");
     expect(billing).toHaveBeenCalledTimes(1);

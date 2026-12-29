@@ -12,7 +12,7 @@ import { useState } from "react";
 import { describe, expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { formatNumeric, isoToDay, parseNumeric } from "../../../packages/ui/src/lib/calendar.ts";
-import { button, closed, expectAccessible, focused, opened, settle, show } from "./overlays.tsx";
+import { button, closed, expectAccessible, focused, opened, settle, show, waitFor } from "./overlays.tsx";
 
 function Day({
   start = "",
@@ -62,7 +62,7 @@ const day = (iso: string) =>
   );
 const focusedDay = () => Number(focused()?.getAttribute("data-day"));
 const expectFocusOn = (iso: string) =>
-  vi.waitFor(() => expect(focusedDay(), `focus on ${iso}`).toBe(isoToDay(iso)));
+  waitFor(() => expect(focusedDay(), `focus on ${iso}`).toBe(isoToDay(iso)));
 
 test("every Jalali and Gregorian day reads back as it was written", () => {
   const from = isoToDay("2016-01-01") ?? 0;
@@ -85,7 +85,7 @@ describe("DatePicker, typed", () => {
     show(<Day seen={seen} min="2026-01-01" max="2027-12-31" />);
     await userEvent.fill(field(), "2026/2/5");
     await userEvent.keyboard("{Enter}");
-    await vi.waitFor(() => expect(seen).toHaveBeenLastCalledWith("2026-02-05"));
+    await waitFor(() => expect(seen).toHaveBeenLastCalledWith("2026-02-05"));
     await expect.element(field()).toHaveValue("2026/02/05");
     for (const wrong of ["2026/02/30", "2025/12/31", "soon"]) {
       await userEvent.fill(field(), wrong);
@@ -96,11 +96,11 @@ describe("DatePicker, typed", () => {
     expect(seen).toHaveBeenCalledTimes(1);
     await userEvent.fill(field(), "2027-03-01");
     await userEvent.click(button("After"));
-    await vi.waitFor(() => expect(seen).toHaveBeenLastCalledWith("2027-03-01"));
+    await waitFor(() => expect(seen).toHaveBeenLastCalledWith("2027-03-01"));
     await expect.element(field()).not.toHaveAttribute("aria-invalid", "true");
     await userEvent.fill(field(), "");
     await userEvent.click(button("After"));
-    await vi.waitFor(() => expect(seen).toHaveBeenLastCalledWith(""));
+    await waitFor(() => expect(seen).toHaveBeenLastCalledWith(""));
   });
 
   test("in Jalali, a leap day exists only in a leap year", async () => {
@@ -108,7 +108,7 @@ describe("DatePicker, typed", () => {
     show(<Day seen={seen} />, { locale: "fa" });
     await userEvent.fill(field(), "۱۴۰۳/۱۲/۳۰");
     await userEvent.keyboard("{Enter}");
-    await vi.waitFor(() => expect(seen).toHaveBeenLastCalledWith("2025-03-20"));
+    await waitFor(() => expect(seen).toHaveBeenLastCalledWith("2025-03-20"));
     await userEvent.fill(field(), "1404/12/30");
     await userEvent.keyboard("{Enter}");
     await expect.element(field()).toHaveAttribute("aria-invalid", "true");
@@ -144,12 +144,12 @@ describe("DatePicker, picked", () => {
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await closed("dialog");
     expect(seen).toHaveBeenCalledExactlyOnceWith("2027-01-04");
-    await vi.waitFor(() => expect(focused()).toBe(button("Choose date").element()));
+    await waitFor(() => expect(focused()).toBe(button("Choose date").element()));
     await userEvent.keyboard("{Enter}");
     await opened("dialog");
     await userEvent.keyboard("{Escape}");
     await closed("dialog");
-    await vi.waitFor(() => expect(focused()).toBe(button("Choose date").element()));
+    await waitFor(() => expect(focused()).toBe(button("Choose date").element()));
   });
 
   test("with a footer, a day counts only after Apply", async () => {
@@ -163,7 +163,7 @@ describe("DatePicker, picked", () => {
     expect(seen).not.toHaveBeenCalled();
     await userEvent.click(button("Choose date"));
     await opened("dialog");
-    await vi.waitFor(() => expect(day("2026-12-28").element().hasAttribute("data-selected")).toBe(true));
+    await waitFor(() => expect(day("2026-12-28").element().hasAttribute("data-selected")).toBe(true));
     await userEvent.click(day("2026-12-10"));
     await expectAccessible();
     await userEvent.click(button("Apply"));
@@ -193,7 +193,7 @@ describe("Calendar", () => {
     );
   }
   const enter = async (iso: string) => {
-    await vi.waitFor(() => day(iso));
+    await waitFor(() => day(iso));
     (day(iso).element() as HTMLElement).focus();
   };
 
@@ -236,7 +236,7 @@ describe("Calendar", () => {
     (button("December 2026").element() as HTMLElement).focus();
     await userEvent.keyboard("{Enter}");
     await expect.element(button("Mar")).toBeVisible();
-    await vi.waitFor(() => expect(focused(), "focus is on this month").toBe(button("Dec").element()));
+    await waitFor(() => expect(focused(), "focus is on this month").toBe(button("Dec").element()));
     await expectAccessible();
     await userEvent.click(button("Previous year"));
     await userEvent.click(button("Mar"));
@@ -271,7 +271,7 @@ describe("Calendar", () => {
       </div>,
       { theme },
     );
-    await vi.waitFor(() => day("2026-12-10"));
+    await waitFor(() => day("2026-12-10"));
     await expectAccessible();
     for (const iso of ["2026-12-25", "2027-01-02"]) {
       await userEvent.hover(day(iso));
@@ -321,7 +321,7 @@ describe("DateRangePicker", () => {
     await userEvent.keyboard("{Enter}");
     await closed("dialog");
     expect(seen).toHaveBeenCalledExactlyOnceWith({ from: "2026-12-28", to: "2027-01-25" });
-    await vi.waitFor(() => expect(focused()).toBe(trigger().element()));
+    await waitFor(() => expect(focused()).toBe(trigger().element()));
   });
 
   test("ready ranges: arrows go through them, one press applies", async () => {
@@ -342,9 +342,7 @@ describe("DateRangePicker", () => {
     await expectAccessible();
     (first.element() as HTMLElement).focus();
     await userEvent.keyboard("{ArrowDown}");
-    await vi.waitFor(() =>
-      expect(focused()).toBe(page.getByRole("option", { name: "Second week" }).element()),
-    );
+    await waitFor(() => expect(focused()).toBe(page.getByRole("option", { name: "Second week" }).element()));
     await userEvent.keyboard("{Enter}");
     await closed("dialog");
     expect(seen).toHaveBeenCalledExactlyOnceWith({ from: "2026-12-08", to: "2026-12-14" });

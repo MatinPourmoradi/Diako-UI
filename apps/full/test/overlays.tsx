@@ -33,11 +33,17 @@ afterEach(() => {
   window.scrollTo(0, 0);
 });
 
+/**
+ * WebKit now and then draws no frames for a second or more, and much waits for one: focus going round in a dialog,
+ * the end of an animation. So wait longer than Vitest's own second.
+ */
+export const waitFor = <T,>(check: () => T | Promise<T>) => vi.waitFor(check, 5000);
+
 export const button = (name: string) => page.getByRole("button", { name, exact: true });
 export const settle = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export const focused = () => document.activeElement;
 export const expectFocusOn = (element: Element) =>
-  vi.waitFor(() => expect(focused(), "has focus").toBe(element));
+  waitFor(() => expect(focused(), "has focus").toBe(element));
 export const clickCorner = () =>
   userEvent.click(document.documentElement, { position: { x: 4, y: 4 }, force: true });
 
@@ -49,16 +55,15 @@ const shown = (role: string) =>
 
 /** The element with this role, once it is there and its entrance is over. */
 export async function opened(role: string) {
-  const element = await vi.waitFor(() => {
+  const element = await waitFor(() => {
     const found = shown(role);
     if (!found) throw new Error(`no ${role} on the page`);
     return found;
   });
-  await vi.waitFor(() => expect(element.getAnimations()).toHaveLength(0), 3000);
+  await waitFor(() => expect(element.getAnimations()).toHaveLength(0));
   return element;
 }
-export const closed = (role: string) =>
-  vi.waitFor(() => expect(shown(role), `${role} is gone`).toBeUndefined(), 3000);
+export const closed = (role: string) => waitFor(() => expect(shown(role), `${role} is gone`).toBeUndefined());
 
 export async function expectAccessible(skip?: string[]) {
   if (server.browser !== "chromium") return;
@@ -69,7 +74,7 @@ export async function expectAccessible(skip?: string[]) {
 /** Safari does not focus a button that is clicked, so there a mouse leaves no focus to give back. */
 export async function expectFocusBack() {
   if (server.browser === "webkit") return;
-  await vi.waitFor(() => expect(focused()).toBe(button("Open").element()));
+  await waitFor(() => expect(focused()).toBe(button("Open").element()));
 }
 
 /** Turns the mouse wheel over the page and tells how far it went. */

@@ -13,6 +13,8 @@ export default defineConfig({
     include: ["test/**/*.test.tsx"],
     // More pages at once starve each other: WebKit then draws no frames for seconds, and clicks wait for one.
     maxWorkers: 4,
+    // As long as `waitFor` in test/overlays.tsx, and for the same reason.
+    expect: { poll: { timeout: 5000 } },
     // Some Windows setups block the IPv6 localhost.
     api: { host: "127.0.0.1" },
     browser: {

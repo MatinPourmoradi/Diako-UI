@@ -20,7 +20,17 @@ import {
 import { useState, type ReactElement, type ReactNode } from "react";
 import { describe, expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { button, clickCorner, closed, expectAccessible, focused, opened, settle, show } from "./overlays.tsx";
+import {
+  button,
+  clickCorner,
+  closed,
+  expectAccessible,
+  focused,
+  opened,
+  settle,
+  show,
+  waitFor,
+} from "./overlays.tsx";
 
 /** While its list is open, Base UI hides the rest of the page from screen readers; Tab closes it before it leaves. */
 const OPEN_LIST = ["aria-hidden-focus"];
@@ -87,7 +97,7 @@ describe("FormField", () => {
     // A click on the label also opens a list or a calendar that is a button.
     await settle(400);
     await userEvent.keyboard("{Escape}");
-    const target = await vi.waitFor(() => {
+    const target = await waitFor(() => {
       const element = focused();
       if (!element?.matches("input, textarea, button[aria-haspopup], [role=combobox]"))
         throw new Error("a click on the label does not focus the control");
@@ -105,9 +115,7 @@ describe("FormField", () => {
     await expect.element(page.getByRole("alert")).toHaveTextContent("Not right");
     await expect.element(target).toHaveAttribute("aria-invalid", "true");
     await expect.element(described).toHaveAccessibleDescription(/Not right/);
-    await vi.waitFor(() =>
-      expect(getComputedStyle(edge(target)).borderTopColor, "a red edge").not.toBe(calm),
-    );
+    await waitFor(() => expect(getComputedStyle(edge(target)).borderTopColor, "a red edge").not.toBe(calm));
     await expectAccessible();
   });
 });
@@ -143,7 +151,7 @@ test("a form sends what every field holds", async () => {
     </form>,
   );
   await userEvent.click(button("Send"));
-  await vi.waitFor(() => expect(sent).toHaveBeenCalled());
+  await waitFor(() => expect(sent).toHaveBeenCalled());
   const first = sent.mock.calls[0]?.[0] as string[];
   expect([...first].sort()).toEqual(
     [
@@ -165,7 +173,7 @@ test("a form sends what every field holds", async () => {
   sent.mockClear();
   await userEvent.fill(textbox("Day"), "2027/01/02");
   await userEvent.keyboard("{Enter}");
-  await vi.waitFor(() => expect(sent).toHaveBeenCalledTimes(1));
+  await waitFor(() => expect(sent).toHaveBeenCalledTimes(1));
   expect(sent.mock.calls[0]?.[0]).toContain("day=2027-01-02");
 });
 
@@ -191,22 +199,20 @@ describe("Select", () => {
     await userEvent.keyboard("{Tab}{Enter}");
     await opened("listbox");
     await userEvent.keyboard("{ArrowDown}");
-    await vi.waitFor(() => expect(document.querySelector("[data-highlighted]")).not.toBeNull());
+    await waitFor(() => expect(document.querySelector("[data-highlighted]")).not.toBeNull());
     await expectAccessible();
     await userEvent.keyboard("por");
-    await vi.waitFor(() =>
-      expect(document.querySelector("[data-highlighted]")?.textContent).toContain("Porto"),
-    );
+    await waitFor(() => expect(document.querySelector("[data-highlighted]")?.textContent).toContain("Porto"));
     await userEvent.keyboard("{Enter}");
     await closed("listbox");
     expect(onValue).toHaveBeenCalledExactlyOnceWith("porto");
-    await vi.waitFor(() => expect(focused()).toBe(box("City").element()));
+    await waitFor(() => expect(focused()).toBe(box("City").element()));
     await expect.element(box("City")).toHaveTextContent("Porto");
     await userEvent.keyboard("{Enter}");
     await opened("listbox");
     await userEvent.keyboard("{Escape}");
     await closed("listbox");
-    await vi.waitFor(() => expect(focused()).toBe(box("City").element()));
+    await waitFor(() => expect(focused()).toBe(box("City").element()));
     expect(onValue).toHaveBeenCalledTimes(1);
   });
 
@@ -258,9 +264,9 @@ describe("Combobox", () => {
     );
     await userEvent.click(box("City"));
     await userEvent.keyboard("po");
-    await vi.waitFor(() => expect(page.getByRole("option").elements()).toHaveLength(1));
+    await waitFor(() => expect(page.getByRole("option").elements()).toHaveLength(1));
     await userEvent.keyboard("{ArrowDown}");
-    await vi.waitFor(() => expect(document.querySelector("[data-highlighted]")).not.toBeNull());
+    await waitFor(() => expect(document.querySelector("[data-highlighted]")).not.toBeNull());
     await expectAccessible(OPEN_LIST);
     await userEvent.keyboard("{Enter}");
     await closed("listbox");
@@ -293,7 +299,7 @@ describe("Combobox", () => {
     await expect.element(box("City")).toHaveValue("Rome");
     expect(onOpenChange).not.toHaveBeenCalled();
     await userEvent.keyboard("{Escape}");
-    await vi.waitFor(() => expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false));
+    await waitFor(() => expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false));
     await expect.element(box("City")).toHaveValue("Rome");
     expect(onValue).not.toHaveBeenCalled();
   });
@@ -313,7 +319,7 @@ describe("Combobox", () => {
     await userEvent.click(box("City"));
     await userEvent.keyboard("Bern");
     await userEvent.click(page.getByRole("option", { name: "Create “Bern”" }));
-    await vi.waitFor(() => expect(onCreate).toHaveBeenCalledExactlyOnceWith("Bern"));
+    await waitFor(() => expect(onCreate).toHaveBeenCalledExactlyOnceWith("Bern"));
   });
 });
 
@@ -343,16 +349,16 @@ describe("TagInput", () => {
     expect(seen).toHaveBeenLastCalledWith(["one", "two", "three", "four"]);
     await userEvent.keyboard("five");
     await userEvent.click(button("After"));
-    await vi.waitFor(() => expect(seen).toHaveBeenLastCalledWith(["one", "two", "three", "four", "five"]));
+    await waitFor(() => expect(seen).toHaveBeenLastCalledWith(["one", "two", "three", "four", "five"]));
     await expect.element(textbox("Tags")).toHaveAttribute("readonly");
     await userEvent.click(textbox("Tags"));
     await userEvent.keyboard("{Backspace}");
     await expect.element(button("Remove five")).toBeVisible();
     await userEvent.keyboard("{Backspace}");
-    await vi.waitFor(() => expect(seen).toHaveBeenLastCalledWith(["one", "two", "three", "four"]));
+    await waitFor(() => expect(seen).toHaveBeenLastCalledWith(["one", "two", "three", "four"]));
     await userEvent.click(button("Remove two"));
-    await vi.waitFor(() => expect(seen).toHaveBeenLastCalledWith(["one", "three", "four"]));
-    await vi.waitFor(() => expect(focused()).toBe(textbox("Tags").element()));
+    await waitFor(() => expect(seen).toHaveBeenLastCalledWith(["one", "three", "four"]));
+    await waitFor(() => expect(focused()).toBe(textbox("Tags").element()));
     await expectAccessible();
   });
 
@@ -377,10 +383,10 @@ describe("TagInput", () => {
     await userEvent.click(box("Cities"));
     await userEvent.keyboard("ro");
     await userEvent.click(page.getByRole("option", { name: /^Rome/ }));
-    await vi.waitFor(() => expect(seen).toHaveBeenLastCalledWith(["rome"]));
+    await waitFor(() => expect(seen).toHaveBeenLastCalledWith(["rome"]));
     await expect.element(box("Cities")).toHaveValue("");
     await userEvent.keyboard("par{ArrowDown}{Enter}");
-    await vi.waitFor(() => expect(seen).toHaveBeenLastCalledWith(["rome", "paris"]));
+    await waitFor(() => expect(seen).toHaveBeenLastCalledWith(["rome", "paris"]));
     await expectAccessible(OPEN_LIST);
     await userEvent.keyboard("{Escape}");
     await closed("listbox");
@@ -388,7 +394,7 @@ describe("TagInput", () => {
     await settle(200);
     expect(seen, "Escape does not throw the choices away").toHaveBeenLastCalledWith(["rome", "paris"]);
     await userEvent.click(button("Remove Rome"));
-    await vi.waitFor(() => expect(seen).toHaveBeenLastCalledWith(["paris"]));
+    await waitFor(() => expect(seen).toHaveBeenLastCalledWith(["paris"]));
   });
 });
 
@@ -402,14 +408,14 @@ describe("OTPInput", () => {
     );
     await userEvent.click(textbox("Digit 1"));
     await userEvent.keyboard("1x2");
-    await vi.waitFor(() => expect(focused()).toBe(textbox("Digit 3").element()));
+    await waitFor(() => expect(focused()).toBe(textbox("Digit 3").element()));
     await expect.element(textbox("Digit 2")).toHaveValue("2");
     await userEvent.keyboard("{Backspace}");
-    await vi.waitFor(() => expect(focused()).toBe(textbox("Digit 2").element()));
+    await waitFor(() => expect(focused()).toBe(textbox("Digit 2").element()));
     await userEvent.keyboard("{Backspace}");
     await expect.element(textbox("Digit 2")).toHaveValue("");
     await userEvent.fill(textbox("Digit 1"), "9876");
-    await vi.waitFor(() => expect(onComplete).toHaveBeenCalledWith("9876"));
+    await waitFor(() => expect(onComplete).toHaveBeenCalledWith("9876"));
     await expectAccessible();
   });
 
@@ -417,9 +423,9 @@ describe("OTPInput", () => {
     show(<OTPInput length={4} value="1234" onValueChange={() => {}} />, { locale: "fa" });
     await userEvent.click(textbox("رقم ۱"));
     await userEvent.keyboard("{ArrowRight}");
-    await vi.waitFor(() => expect(focused()).toBe(textbox("رقم ۲").element()));
+    await waitFor(() => expect(focused()).toBe(textbox("رقم ۲").element()));
     await userEvent.keyboard("{ArrowLeft}");
-    await vi.waitFor(() => expect(focused()).toBe(textbox("رقم ۱").element()));
+    await waitFor(() => expect(focused()).toBe(textbox("رقم ۱").element()));
   });
 });
 
@@ -437,12 +443,12 @@ describe("NumberInput", () => {
     );
     await userEvent.click(textbox("Count"));
     await userEvent.keyboard("{ArrowUp}");
-    await vi.waitFor(() => expect(seen).toHaveBeenLastCalledWith(9));
+    await waitFor(() => expect(seen).toHaveBeenLastCalledWith(9));
     await userEvent.click(button("Increase"));
-    await vi.waitFor(() => expect(seen).toHaveBeenLastCalledWith(10));
+    await waitFor(() => expect(seen).toHaveBeenLastCalledWith(10));
     await expect.element(button("Increase")).toBeDisabled();
     await userEvent.click(button("Decrease"));
-    await vi.waitFor(() => expect(seen).toHaveBeenLastCalledWith(9));
+    await waitFor(() => expect(seen).toHaveBeenLastCalledWith(9));
     await userEvent.fill(textbox("Count"), "99");
     await userEvent.click(button("After"));
     await expect.element(textbox("Count")).toHaveValue("10");
@@ -473,9 +479,9 @@ describe("InlineEdit", () => {
       </Held>,
     );
     await userEvent.click(button("Edit name, Iris"));
-    await vi.waitFor(() => expect(focused()).toBe(textbox("Name").element()));
+    await waitFor(() => expect(focused()).toBe(textbox("Name").element()));
     await userEvent.keyboard("Noor{Escape}");
-    await vi.waitFor(() => expect(focused()).toBe(button("Edit name, Iris").element()));
+    await waitFor(() => expect(focused()).toBe(button("Edit name, Iris").element()));
     expect(onSave).not.toHaveBeenCalled();
     await userEvent.keyboard("{Enter}");
     await userEvent.fill(textbox("Name"), "");
@@ -484,8 +490,8 @@ describe("InlineEdit", () => {
     await expectAccessible();
     await userEvent.fill(textbox("Name"), " Noor ");
     await userEvent.click(button("Save"));
-    await vi.waitFor(() => expect(onSave).toHaveBeenCalledExactlyOnceWith("Noor"));
-    await vi.waitFor(() => expect(focused()).toBe(button("Edit name, Noor").element()));
+    await waitFor(() => expect(onSave).toHaveBeenCalledExactlyOnceWith("Noor"));
+    await waitFor(() => expect(focused()).toBe(button("Edit name, Noor").element()));
   });
 
   test("shows why saving failed and keeps what was written", async () => {
@@ -522,15 +528,15 @@ describe("Slider", () => {
     );
     await focusBefore();
     await userEvent.keyboard("{Tab}");
-    await vi.waitFor(() => expect(focused()).toBe(thumb("Volume").element()));
+    await waitFor(() => expect(focused()).toBe(thumb("Volume").element()));
     await userEvent.keyboard(more);
-    await vi.waitFor(() => expect(saved).toHaveBeenLastCalledWith(45));
+    await waitFor(() => expect(saved).toHaveBeenLastCalledWith(45));
     await userEvent.keyboard(less + less);
-    await vi.waitFor(() => expect(saved).toHaveBeenLastCalledWith(35));
+    await waitFor(() => expect(saved).toHaveBeenLastCalledWith(35));
     await userEvent.keyboard("{Home}");
-    await vi.waitFor(() => expect(saved).toHaveBeenLastCalledWith(0));
+    await waitFor(() => expect(saved).toHaveBeenLastCalledWith(0));
     await userEvent.keyboard("{End}");
-    await vi.waitFor(() => expect(saved).toHaveBeenLastCalledWith(100));
+    await waitFor(() => expect(saved).toHaveBeenLastCalledWith(100));
     await expectAccessible();
   });
 
@@ -553,7 +559,7 @@ describe("Slider", () => {
       </Held>,
     );
     await userEvent.click(page.getByTestId("track"), { position: { x: 210, y: 10 } });
-    await vi.waitFor(() => expect(seen).toHaveBeenCalled());
+    await waitFor(() => expect(seen).toHaveBeenCalled());
     const [from, to] = seen.mock.lastCall?.[0] as [number, number];
     expect(from).toBe(20);
     expect(Math.abs(to - 70)).toBeLessThan(5);
@@ -587,7 +593,7 @@ describe("Rating", () => {
     expect(seen).toHaveBeenLastCalledWith(3);
     (page.getByRole("radio", { name: "3 stars" }).element() as HTMLElement).focus();
     await userEvent.keyboard("{ArrowRight}");
-    await vi.waitFor(() => expect(seen).toHaveBeenLastCalledWith(4));
+    await waitFor(() => expect(seen).toHaveBeenLastCalledWith(4));
     await expect.element(page.getByRole("radio", { name: "4 stars" })).toBeChecked();
     await expectAccessible();
   });
@@ -616,9 +622,9 @@ describe("FileUpload", () => {
     const input = document.querySelector<HTMLInputElement>("input[type=file]");
     if (!input) throw new Error("no file input");
     await userEvent.upload(input, csv);
-    await vi.waitFor(() => expect(onFiles).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(onFiles).toHaveBeenCalledTimes(1));
     await userEvent.upload(input, csv);
-    await vi.waitFor(() => expect(onFiles, "the same file again").toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(onFiles, "the same file again").toHaveBeenCalledTimes(2));
 
     const dataTransfer = new DataTransfer();
     for (const file of [csv, exe, big]) dataTransfer.items.add(file);
@@ -626,9 +632,9 @@ describe("FileUpload", () => {
     const drag = (type: string) =>
       zone?.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer }));
     drag("dragenter");
-    await vi.waitFor(() => expect(zone?.getAttribute("data-drag")).toBe("true"));
+    await waitFor(() => expect(zone?.getAttribute("data-drag")).toBe("true"));
     drag("drop");
-    await vi.waitFor(() => expect(zone?.getAttribute("data-drag")).toBeNull());
+    await waitFor(() => expect(zone?.getAttribute("data-drag")).toBeNull());
     expect(onFiles.mock.lastCall?.[0].map((file) => file.name)).toEqual(["list.csv"]);
     expect(onReject.mock.lastCall?.[0].map(({ file, reason }) => [file.name, reason])).toEqual([
       ["tool.exe", "type"],

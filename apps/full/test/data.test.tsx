@@ -26,10 +26,11 @@ import {
   opened,
   settle,
   show,
+  waitFor,
 } from "./overlays.tsx";
 
 const element = (selector: string) =>
-  vi.waitFor(() => {
+  waitFor(() => {
     const found = document.querySelector<HTMLElement>(selector);
     if (!found) throw new Error(`no ${selector}`);
     return found;
@@ -93,7 +94,7 @@ describe("DataTable", () => {
   }
   const names = () =>
     [...document.querySelectorAll("tbody tr")].map((row) => row.querySelectorAll("td")[1]?.textContent);
-  const expectNames = (...expected: string[]) => vi.waitFor(() => expect(names()).toEqual(expected));
+  const expectNames = (...expected: string[]) => waitFor(() => expect(names()).toEqual(expected));
   const header = (name: string) => page.getByRole("columnheader", { name });
 
   test("sorts up, down and off; numbers in words count, empty ones go last", async () => {
@@ -216,7 +217,7 @@ describe("KanbanBoard", () => {
         .map((one) => one.dataset.kanbanCard)
         .join(""),
     );
-  const expectBoard = (...expected: string[]) => vi.waitFor(() => expect(board()).toEqual(expected));
+  const expectBoard = (...expected: string[]) => waitFor(() => expect(board()).toEqual(expected));
   const said = () => document.querySelector("[aria-live=assertive]")?.textContent;
 
   test("by keyboard: lift, move, drop; focus stays on the card and every step is told", async () => {
@@ -225,12 +226,12 @@ describe("KanbanBoard", () => {
     (await card("a")).focus();
     await expectAccessible();
     await userEvent.keyboard(" ");
-    await vi.waitFor(() => expect(said()).toContain("Lifted Task a. To do, position 1 of 3."));
+    await waitFor(() => expect(said()).toContain("Lifted Task a. To do, position 1 of 3."));
     await userEvent.keyboard("{ArrowDown}");
     await expectBoard("bac", "d", "");
     await userEvent.keyboard("{ArrowRight}");
     await expectBoard("bc", "da", "");
-    await vi.waitFor(() => expect(said()).toBe("Doing, position 2 of 2"));
+    await waitFor(() => expect(said()).toBe("Doing, position 2 of 2"));
     await userEvent.keyboard("{ArrowRight}{ArrowRight}");
     await expectBoard("bc", "d", "a");
     expect(onMove, "nothing moves before the drop").not.toHaveBeenCalled();
@@ -238,7 +239,7 @@ describe("KanbanBoard", () => {
     expect(onMove).toHaveBeenCalledExactlyOnceWith("a", "done", 0);
     await expectBoard("bc", "d", "a");
     await expectFocusOn(await card("a"));
-    await vi.waitFor(() => expect(said()).toContain("Task a moved to Done, position 1 of 1."));
+    await waitFor(() => expect(said()).toContain("Task a moved to Done, position 1 of 1."));
   });
 
   test("Escape and leaving with Tab put a lifted card back", async () => {
@@ -315,11 +316,11 @@ describe("KanbanBoard", () => {
     const drop = await drag(await card("a"), middle(await element("section:nth-of-type(3) ul")));
     await expectBoard("bc", "d", "a");
     drop();
-    await vi.waitFor(() => expect(onMove).toHaveBeenCalledExactlyOnceWith("a", "done", 0));
+    await waitFor(() => expect(onMove).toHaveBeenCalledExactlyOnceWith("a", "done", 0));
     await settle(400);
     const last = (await card("c")).getBoundingClientRect();
     (await drag(await card("b"), { x: last.left + 20, y: last.bottom + 5 }))();
-    await vi.waitFor(() => expect(onMove).toHaveBeenLastCalledWith("b", "todo", 1));
+    await waitFor(() => expect(onMove).toHaveBeenLastCalledWith("b", "todo", 1));
     await expectBoard("cb", "d", "a");
   });
 
@@ -343,7 +344,7 @@ describe("KanbanBoard", () => {
     await settle(100);
     expect(onMove).not.toHaveBeenCalled();
     (await drag(await card("a"), to, "touch", 350))();
-    await vi.waitFor(() => expect(onMove).toHaveBeenCalledExactlyOnceWith("a", "done", 0));
+    await waitFor(() => expect(onMove).toHaveBeenCalledExactlyOnceWith("a", "done", 0));
   });
 });
 
@@ -387,7 +388,7 @@ describe("TreeView", () => {
     await userEvent.keyboard(back + back);
     await expectOn("docs");
     await userEvent.keyboard(back);
-    await vi.waitFor(() => expect(document.querySelector('[data-tree-id="read"]')).toBeNull());
+    await waitFor(() => expect(document.querySelector('[data-tree-id="read"]')).toBeNull());
     await userEvent.keyboard("{End}");
     await expectOn("bills");
     onSelect.mockClear();
@@ -549,10 +550,10 @@ describe("Tabs and SegmentedControl", () => {
       await expect.element(radio("Day")).toBeVisible();
       (radio("Day").element() as HTMLElement).focus();
       await userEvent.keyboard(on);
-      await vi.waitFor(() => expect(onChange).toHaveBeenLastCalledWith("week"));
+      await waitFor(() => expect(onChange).toHaveBeenLastCalledWith("week"));
       await expectFocusOn(radio("Week").element());
       await userEvent.keyboard(back);
-      await vi.waitFor(() => expect(onChange).toHaveBeenLastCalledWith("day"));
+      await waitFor(() => expect(onChange).toHaveBeenLastCalledWith("day"));
       await userEvent.click(radio("Month"));
       expect(onChange).toHaveBeenLastCalledWith("month");
       await expectAccessible();
@@ -585,12 +586,12 @@ describe("FilterBar", () => {
     await expectAccessible();
     (remove("City: Rome").element() as HTMLElement).focus();
     await userEvent.keyboard("{Enter}");
-    await vi.waitFor(() => expect(remove("City: Rome").query()).toBeNull());
+    await waitFor(() => expect(remove("City: Rome").query()).toBeNull());
     await expectFocusOn(remove("Plan: Pro").element());
     await userEvent.keyboard("{Tab}{Tab}");
     await expectFocusOn(button("Clear all").element());
     await userEvent.keyboard("{Enter}");
-    await vi.waitFor(() => expect(remove("Plan: Pro").query()).toBeNull());
+    await waitFor(() => expect(remove("Plan: Pro").query()).toBeNull());
     await expectFocusOn(button("Add filter").element());
   });
 
