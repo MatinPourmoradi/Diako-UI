@@ -63,7 +63,8 @@ export function NotificationItem({
   const className = cn(
     "grid w-full grid-cols-[auto_minmax(0,1fr)_auto] gap-3 px-4 py-3 text-start text-body-sm outline-none",
     (href || onClick) &&
-      "hover:bg-hover focus-visible:bg-hover focus-visible:shadow-[inset_0_0_0_2px_var(--brand)]",
+      // Muted text is too pale on the hover colour.
+      "hover:bg-hover hover:[--text-muted:var(--text-secondary)] focus-visible:bg-hover focus-visible:shadow-[inset_0_0_0_2px_var(--brand)] focus-visible:[--text-muted:var(--text-secondary)]",
     read ? "text-secondary" : "text-primary",
   );
   const body = (

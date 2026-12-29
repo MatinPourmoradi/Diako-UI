@@ -1,7 +1,7 @@
 import { Select as BaseSelect } from "@base-ui/react/select";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
-import { fieldBox, type FieldBoxVariants } from "./field-box.ts";
+import { fieldBox, type FieldBoxVariants, highlightedRow } from "./field-box.ts";
 import { useFormField } from "./form-field.tsx";
 import { useInputGroupDescribedBy } from "./input-group.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
@@ -117,9 +117,11 @@ export const listPopupClass = cn(
 );
 
 /** One option row in a Select or Combobox list: highlighted by pointer or arrows, check at inline-end. */
-export const listItemClass =
-  "flex min-h-(--menu-item-height) cursor-default items-center justify-between gap-3 rounded-item px-3 outline-none select-none " +
-  "data-highlighted:bg-menu-item-hover data-selected:font-semibold data-disabled:cursor-not-allowed data-disabled:text-disabled";
+export const listItemClass = cn(
+  "flex min-h-(--menu-item-height) cursor-default items-center justify-between gap-3 rounded-item px-3 outline-none select-none",
+  highlightedRow,
+  "data-selected:font-semibold data-disabled:cursor-not-allowed data-disabled:text-disabled",
+);
 
 function OptionRow<T extends string>({ option }: { option: SelectOption<T> }) {
   return (

@@ -95,7 +95,13 @@ export function Tooltip({
 
   return (
     <BaseTooltip.Root open={open && !disabled} onOpenChange={onOpenChange} disabled={disabled}>
-      <BaseTooltip.Trigger delay={0} closeDelay={closeDelay} render={children} />
+      <BaseTooltip.Trigger
+        delay={0}
+        closeDelay={closeDelay}
+        // Pressed before it opened: the reader knows the control, so it stays closed.
+        onPointerDown={() => clearTimeout(timer.current)}
+        render={children}
+      />
       <BaseTooltip.Portal container={container}>
         <BaseTooltip.Positioner
           side={SIDE[side]}
@@ -115,7 +121,14 @@ export function Tooltip({
             )}
             {content}
             {shortcut && (
-              <kbd dir="ltr" className="font-mono text-kbd opacity-72 [unicode-bidi:isolate]">
+              <kbd
+                dir="ltr"
+                // On a coloured tone, faded text is too pale to read.
+                className={cn(
+                  "font-mono text-kbd [unicode-bidi:isolate]",
+                  tone === "default" && "opacity-72",
+                )}
+              >
                 {shortcut}
               </kbd>
             )}

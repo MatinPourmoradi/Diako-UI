@@ -1,6 +1,7 @@
 import { Menu } from "@base-ui/react/menu";
 import type { ReactElement, ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
+import { highlightedRow } from "./field-box.ts";
 import { popupMotion } from "./select.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 
@@ -34,7 +35,8 @@ export interface DropdownMenuProps {
 
 const ITEM = cn(
   "group/item flex min-h-(--menu-item-height) cursor-default items-center gap-3 rounded-item px-3 text-body-sm outline-none select-none",
-  "data-highlighted:bg-menu-item-hover data-disabled:pointer-events-none data-disabled:text-disabled",
+  highlightedRow,
+  "data-disabled:pointer-events-none data-disabled:text-disabled",
   "[&_svg]:size-(--icon-sm) [&_svg]:shrink-0 [&_svg]:stroke-[1.5]",
 );
 
