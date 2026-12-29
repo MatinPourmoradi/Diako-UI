@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { Chip } from "./chip.tsx";
 import { DropdownMenu } from "./dropdown-menu.tsx";
@@ -89,6 +89,23 @@ export function FilterBar({
   addLabel ??= texts.addLabel;
   clearLabel ??= texts.clearLabel;
   removeLabel ??= texts.removeLabel;
+  const barRef = useRef<HTMLDivElement>(null);
+  /** The place in the bar of a button that is about to go away while it has focus. */
+  const leaving = useRef<number | null>(null);
+  const buttons = () => [...(barRef.current?.querySelectorAll<HTMLElement>("button") ?? [])];
+  const noteFocus = () => {
+    const at = buttons().findIndex((button) => button === document.activeElement);
+    leaving.current = at < 0 ? null : at;
+  };
+  // The button that was pressed is gone: focus goes to what took its place, instead of getting lost.
+  useLayoutEffect(() => {
+    const at = leaving.current;
+    leaving.current = null;
+    if (at === null || barRef.current?.contains(document.activeElement)) return;
+    const left = buttons();
+    left[Math.min(at, left.length - 1)]?.focus();
+  }, [filters]);
+
   const addButton = (
     <button type="button" className={DASHED} onClick={fields ? undefined : () => onAdd?.()}>
       <PlusIcon />
@@ -97,14 +114,22 @@ export function FilterBar({
   );
 
   return (
-    <div role="group" aria-label={label} className={cn("flex flex-wrap items-center gap-2", className)}>
+    <div
+      ref={barRef}
+      role="group"
+      aria-label={label}
+      className={cn("flex flex-wrap items-center gap-2", className)}
+    >
       <span aria-hidden className="text-[13px] text-muted">
         {label}
       </span>
       {filters.map((filter) => (
         <Chip
           key={filter.id}
-          onRemove={() => onRemove(filter.id)}
+          onRemove={() => {
+            noteFocus();
+            onRemove(filter.id);
+          }}
           removeLabel={removeLabel(filter)}
         >{`${filter.field}: ${filter.value}`}</Chip>
       ))}
@@ -121,7 +146,10 @@ export function FilterBar({
       {onClear && filters.length >= 2 && (
         <button
           type="button"
-          onClick={onClear}
+          onClick={() => {
+            noteFocus();
+            onClear();
+          }}
           className="h-(--control-sm) cursor-pointer rounded-control px-2 text-label-sm text-secondary outline-none hover:text-primary hover:underline focus-visible:shadow-focus"
         >
           {clearLabel}

@@ -23,7 +23,7 @@ export interface TreeViewProps {
   onExpandedChange?: (ids: string[]) => void;
   /** Checkboxes for multi-select. Checking a branch checks everything under it. */
   checkable?: boolean;
-  /** Checked leaf and branch ids. Pair with onCheckedChange. */
+  /** Checked leaf ids, and the branches in which everything is checked. Pair with onCheckedChange. */
   checkedIds?: string[];
   onCheckedChange?: (ids: string[]) => void;
   className?: string;
@@ -37,8 +37,13 @@ interface Flat {
   position: number;
 }
 
-function descendants(node: TreeNode): string[] {
-  return (node.children ?? []).flatMap((child) => [child.id, ...descendants(child)]);
+const isBranch = (node: TreeNode) => Boolean(node.children?.length);
+
+/** The leaves a check on this node changes: a disabled row, and all that is under it, stays as it is. */
+function openLeaves(node: TreeNode): string[] {
+  return isBranch(node)
+    ? (node.children ?? []).filter((child) => !child.disabled).flatMap(openLeaves)
+    : [node.id];
 }
 
 /** Every node with its level and parent, depth first. */
@@ -104,20 +109,29 @@ export function TreeView({
     onExpandedChange?.(next);
   };
 
-  const checked = new Set(checkedIds);
+  const checkedSet = new Set(checkedIds);
   /** Branches are checked when every leaf under them is; mixed when some are. */
-  const checkState = (node: TreeNode): boolean | "mixed" => {
+  const checkState = (node: TreeNode, checked = checkedSet): boolean | "mixed" => {
     if (!node.children?.length) return checked.has(node.id);
-    const states = node.children.map(checkState);
+    const states = node.children.map((child) => checkState(child, checked));
     if (states.every((s) => s === true)) return true;
     if (states.every((s) => s === false)) return false;
     return "mixed";
   };
   const toggleCheck = (node: TreeNode) => {
-    const ids = [node.id, ...descendants(node)];
-    const on = checkState(node) !== true;
-    const next = on ? [...new Set([...checked, ...ids])] : [...checked].filter((id) => !ids.includes(id));
-    onCheckedChange?.(next);
+    const leaves = openLeaves(node);
+    const on = leaves.some((id) => !checkedSet.has(id));
+    const next = new Set(checkedSet);
+    for (const id of leaves) {
+      if (on) next.add(id);
+      else next.delete(id);
+    }
+    // Branches follow their leaves: one that is no longer whole must not be reported as checked.
+    for (const { node: branch } of all.filter((item) => isBranch(item.node))) {
+      if (checkState(branch, next) === true) next.add(branch.id);
+      else next.delete(branch.id);
+    }
+    onCheckedChange?.([...next]);
   };
 
   const focus = (id: string) => {
@@ -211,7 +225,7 @@ export function TreeView({
               "group-focus-visible/item:shadow-focus",
               selected
                 ? "bg-sunken font-semibold text-primary"
-                : "text-secondary hover:bg-hover hover:text-primary",
+                : "text-secondary hover:bg-hover hover:text-primary hover:[--text-muted:var(--text-secondary)]",
               node.disabled && "cursor-not-allowed opacity-(--opacity-disabled) hover:bg-transparent",
             )}
           >

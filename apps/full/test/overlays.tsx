@@ -36,6 +36,8 @@ afterEach(() => {
 export const button = (name: string) => page.getByRole("button", { name, exact: true });
 export const settle = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export const focused = () => document.activeElement;
+export const expectFocusOn = (element: Element) =>
+  vi.waitFor(() => expect(focused(), "has focus").toBe(element));
 export const clickCorner = () =>
   userEvent.click(document.documentElement, { position: { x: 4, y: 4 }, force: true });
 

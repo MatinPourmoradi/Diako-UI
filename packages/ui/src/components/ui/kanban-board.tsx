@@ -441,9 +441,12 @@ export function KanbanBoard<Card extends { id: string }>({
       commit(lifted);
       return;
     }
-    if (key === "Escape") {
-      event.preventDefault();
-      focusId.current = id;
+    // Tab leaves the card, so it goes back too, but the focus may go on.
+    if (key === "Escape" || key === "Tab") {
+      if (key === "Escape") {
+        event.preventDefault();
+        focusId.current = id;
+      } else focusId.current = null;
       setMove(null);
       setMessage(say.cancelled(labelOf(id)));
       return;

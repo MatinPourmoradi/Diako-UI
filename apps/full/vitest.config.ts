@@ -11,6 +11,8 @@ export default defineConfig({
   resolve: kitSource,
   test: {
     include: ["test/**/*.test.tsx"],
+    // More pages at once starve each other: WebKit then draws no frames for seconds, and clicks wait for one.
+    maxWorkers: 4,
     // Some Windows setups block the IPv6 localhost.
     api: { host: "127.0.0.1" },
     browser: {
