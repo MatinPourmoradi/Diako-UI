@@ -385,7 +385,13 @@ describe("TagInput", () => {
     await userEvent.click(page.getByRole("option", { name: /^Rome/ }));
     await waitFor(() => expect(seen).toHaveBeenLastCalledWith(["rome"]));
     await expect.element(box("Cities")).toHaveValue("");
-    await userEvent.keyboard("par{ArrowDown}{Enter}");
+    // Base UI loses the first arrow when typing starts while the last list is still fading out, a tenth of a second.
+    await waitFor(() => expect(document.querySelector('[role="listbox"]')).toBeNull());
+    await userEvent.keyboard("par");
+    await opened("listbox");
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(document.querySelector("[data-highlighted]")?.textContent).toContain("Paris"));
+    await userEvent.keyboard("{Enter}");
     await waitFor(() => expect(seen).toHaveBeenLastCalledWith(["rome", "paris"]));
     await expectAccessible(OPEN_LIST);
     await userEvent.keyboard("{Escape}");
