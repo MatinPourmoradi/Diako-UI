@@ -1,5 +1,36 @@
 # diakokit
 
+## 0.7.0
+
+### Minor Changes
+
+- fbfa76d: Data components, found by behaviour tests in Chrome and Safari's engine:
+
+  - `TreeView`: `onCheckedChange` lists a branch only while everything under it is checked. Unchecking one leaf used to leave its branch in the list. Checking a branch no longer changes disabled rows in it.
+  - `KanbanBoard`: leaving a lifted card with Tab puts it back, instead of leaving it lifted.
+  - `FilterBar`: after removing a filter by keyboard, focus moves to the next button instead of getting lost.
+  - Muted text in rows of `TreeView`, tables, `List` and an archive in `FilePreview` is readable under the pointer.
+
+### Patch Changes
+
+- 83fe5f5: Overlays, found by behaviour tests in Chrome and Safari's engine:
+
+  - `Tooltip` no longer opens over a control that was already pressed.
+  - `Tooltip`'s shortcut is readable on every coloured tone.
+  - The highlighted row of `DropdownMenu`, `Select`, `Combobox`, `CommandPalette` and `NotificationPanel` shows its description, hint, time and shortcut in a darker, readable colour.
+
+- 804fd9e: Forms and dates, found by behaviour tests in Chrome and Safari's engine:
+
+  - `Combobox` and `TagInput` with options keep what is chosen when Escape is pressed. It used to clear every choice, and kept a surrounding `Modal` from closing.
+  - `TagInput`: Backspace in a full field no longer leaves the page in some browsers.
+  - `Calendar`: opening the list of months keeps keyboard focus, on the current month.
+  - `DatePicker` and `DateRangePicker`: the calendar that opens has a name, and a required `DateRangePicker` says so in an allowed way.
+  - `OTPInput` in a `FormField` with an error gets the red edge, and its cells are announced as required.
+  - `Slider`: the two ends of a range are named in the panel's language.
+  - The placeholder of a `soft` field is readable under the pointer.
+
+- b697933: A magnetic `Button` or `CtaButton` (and `useMagnetic`) follows the pointer on every hover. It did so only on the first one.
+
 ## 0.6.0
 
 ### Minor Changes
