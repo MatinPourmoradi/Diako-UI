@@ -219,6 +219,7 @@ export function DatePicker({
           <BasePopover.Popup
             ref={popupRef}
             dir={popupDir}
+            aria-label={openLabel}
             // Focus lands on the selected day (or today), never on the first chevron.
             initialFocus={() =>
               popupRef.current?.querySelector<HTMLElement>("[data-day][tabindex='0']") ?? true

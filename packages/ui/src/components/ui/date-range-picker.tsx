@@ -16,12 +16,14 @@ import { useOverlayContainer } from "../../lib/overlay-container.tsx";
 const TEXT = {
   en: {
     placeholder: "Select dates",
+    required: "required",
     presetsLabel: "Presets",
     applyLabel: "Apply",
     cancelLabel: "Cancel",
   },
   fa: {
     placeholder: "انتخاب بازه",
+    required: "الزامی",
     presetsLabel: "بازه‌های آماده",
     applyLabel: "تأیید",
     cancelLabel: "انصراف",
@@ -175,7 +177,6 @@ export function DateRangePicker({
         disabled={disabled}
         aria-label={ariaLabel}
         aria-describedby={describedBy}
-        aria-required={required || field.required || undefined}
         {...(invalid && { "aria-invalid": true })}
         className={cn(
           fieldBox({ size }),
@@ -188,6 +189,8 @@ export function DateRangePicker({
           className={cn("min-w-0 flex-1 truncate tabular-nums", !label && "text-field-placeholder")}
         >
           {label ?? placeholder}
+          {/* A button may not be aria-required, so its name says it. */}
+          {(required || field.required) && <span className="sr-only">, {texts.required}</span>}
         </span>
         <span className="inline-flex shrink-0 text-muted">
           <CalendarIcon />
@@ -204,6 +207,7 @@ export function DateRangePicker({
           <BasePopover.Popup
             ref={popupRef}
             dir={popupDir}
+            aria-label={ariaLabel ?? placeholder}
             initialFocus={() =>
               popupRef.current?.querySelector<HTMLElement>("[data-day][tabindex='0']") ?? true
             }

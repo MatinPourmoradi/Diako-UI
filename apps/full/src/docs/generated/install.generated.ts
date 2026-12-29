@@ -1421,7 +1421,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "otp-input"
     ],
     "files": [
-      "components/ui/otp-input.tsx"
+      "components/ui/otp-input.tsx",
+      "components/ui/form-field.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -1435,7 +1436,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "otp-input"
     ],
     "files": [
-      "components/ui/otp-input.tsx"
+      "components/ui/otp-input.tsx",
+      "components/ui/form-field.tsx"
     ],
     "dependencies": [
       "@base-ui/react",
@@ -2516,8 +2518,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/kanban-board.tsx",
       "components/ui/badge.tsx",
       "components/ui/dropdown-menu.tsx",
-      "components/ui/select.tsx",
       "components/ui/field-box.ts",
+      "components/ui/select.tsx",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
       "components/ui/icon-button.tsx",
@@ -2542,8 +2544,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/kanban-board.tsx",
       "components/ui/badge.tsx",
       "components/ui/dropdown-menu.tsx",
-      "components/ui/select.tsx",
       "components/ui/field-box.ts",
+      "components/ui/select.tsx",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
       "components/ui/icon-button.tsx",
@@ -2568,8 +2570,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/kanban-board.tsx",
       "components/ui/badge.tsx",
       "components/ui/dropdown-menu.tsx",
-      "components/ui/select.tsx",
       "components/ui/field-box.ts",
+      "components/ui/select.tsx",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
       "components/ui/icon-button.tsx",
@@ -2594,8 +2596,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/kanban-board.tsx",
       "components/ui/badge.tsx",
       "components/ui/dropdown-menu.tsx",
-      "components/ui/select.tsx",
       "components/ui/field-box.ts",
+      "components/ui/select.tsx",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
       "components/ui/icon-button.tsx",
@@ -2620,8 +2622,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/kanban-board.tsx",
       "components/ui/badge.tsx",
       "components/ui/dropdown-menu.tsx",
-      "components/ui/select.tsx",
       "components/ui/field-box.ts",
+      "components/ui/select.tsx",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
       "components/ui/icon-button.tsx",
@@ -2646,8 +2648,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/kanban-board.tsx",
       "components/ui/badge.tsx",
       "components/ui/dropdown-menu.tsx",
-      "components/ui/select.tsx",
       "components/ui/field-box.ts",
+      "components/ui/select.tsx",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx",
       "components/ui/icon-button.tsx",
@@ -2771,8 +2773,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/chip.tsx",
       "components/ui/status-icons.tsx",
       "components/ui/dropdown-menu.tsx",
-      "components/ui/select.tsx",
       "components/ui/field-box.ts",
+      "components/ui/select.tsx",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx"
     ],
@@ -2793,8 +2795,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/chip.tsx",
       "components/ui/status-icons.tsx",
       "components/ui/dropdown-menu.tsx",
-      "components/ui/select.tsx",
       "components/ui/field-box.ts",
+      "components/ui/select.tsx",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx"
     ],
@@ -2815,8 +2817,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/chip.tsx",
       "components/ui/status-icons.tsx",
       "components/ui/dropdown-menu.tsx",
-      "components/ui/select.tsx",
       "components/ui/field-box.ts",
+      "components/ui/select.tsx",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx"
     ],
@@ -5106,8 +5108,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/dropdown-menu.tsx",
-      "components/ui/select.tsx",
       "components/ui/field-box.ts",
+      "components/ui/select.tsx",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx"
     ],
@@ -5125,8 +5127,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/dropdown-menu.tsx",
-      "components/ui/select.tsx",
       "components/ui/field-box.ts",
+      "components/ui/select.tsx",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx"
     ],
@@ -5144,8 +5146,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
     ],
     "files": [
       "components/ui/dropdown-menu.tsx",
-      "components/ui/select.tsx",
       "components/ui/field-box.ts",
+      "components/ui/select.tsx",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx"
     ],
@@ -5501,8 +5503,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/spinner.tsx",
       "components/ui/button-group.tsx",
       "components/ui/dropdown-menu.tsx",
-      "components/ui/select.tsx",
       "components/ui/field-box.ts",
+      "components/ui/select.tsx",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx"
     ],
@@ -5524,8 +5526,8 @@ export const installByExport: Record<string, { items: string[]; files: string[];
       "components/ui/spinner.tsx",
       "components/ui/button-group.tsx",
       "components/ui/dropdown-menu.tsx",
-      "components/ui/select.tsx",
       "components/ui/field-box.ts",
+      "components/ui/select.tsx",
       "components/ui/form-field.tsx",
       "components/ui/input-group.tsx"
     ],

@@ -263,15 +263,20 @@ export function useMagnetic(
         element.style.translate = `${offset.x}px ${offset.y}px`;
       };
       const follow = { duration: 0.4, ease: GSAP_EASE.expo, onUpdate: apply };
-      const toX = gsap.quickTo(offset, "x", follow);
-      const toY = gsap.quickTo(offset, "y", follow);
+      // The spring back ends these two for good, so each hover starts with new ones.
+      let pull: Record<"x" | "y", (value: number) => void> | undefined;
       const clamp = (value: number) => Math.max(-max, Math.min(max, value));
       const move = (event: PointerEvent) => {
+        if (!pull) {
+          gsap.killTweensOf(offset);
+          pull = { x: gsap.quickTo(offset, "x", follow), y: gsap.quickTo(offset, "y", follow) };
+        }
         const box = element.getBoundingClientRect();
-        toX(clamp((event.clientX - (box.left + box.width / 2)) * strength));
-        toY(clamp((event.clientY - (box.top + box.height / 2)) * strength));
+        pull.x(clamp((event.clientX - (box.left + box.width / 2)) * strength));
+        pull.y(clamp((event.clientY - (box.top + box.height / 2)) * strength));
       };
-      const release = () =>
+      const release = () => {
+        pull = undefined;
         gsap.to(offset, {
           x: 0,
           y: 0,
@@ -280,6 +285,7 @@ export function useMagnetic(
           overwrite: true,
           onUpdate: apply,
         });
+      };
       element.addEventListener("pointermove", move);
       element.addEventListener("pointerleave", release);
       cleanup = () => {

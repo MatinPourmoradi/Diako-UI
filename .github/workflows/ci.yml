@@ -1,14 +1,17 @@
 name: CI
 
+# On main, release.yml and site.yml run these checks themselves and publish only when they pass.
 on:
   push:
-    branches: [main, develop]
+    branches: [develop]
   pull_request:
     branches: [main, develop]
+  workflow_call:
 
-# A newer push to the same branch or PR cancels the run in progress.
+# A newer push to the same branch or PR cancels the run in progress. Called from another workflow,
+# github.workflow is that one's name, so the two on main do not cancel each other.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -43,3 +46,27 @@ jobs:
       # Builds the MCP server's data from the docs and talks to it as an AI client does.
       - run: npm run build -w diakokit-mcp
       - run: npm test -w diakokit-mcp
+
+  test:
+    name: Tests in ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      # One browser failing should not hide what the other finds.
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run generate
+      # Chrome is already on GitHub's machines; Safari's engine is not.
+      - if: matrix.browser == 'webkit'
+        run: npx playwright install --with-deps webkit
+      - run: npm test -w diakokit-docs -- --browser=${{ matrix.browser }}

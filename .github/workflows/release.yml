@@ -9,8 +9,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    name: Checks
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
   release:
     name: Version or publish diakokit
+    needs: check # nothing goes to npm unless every check and test passes
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

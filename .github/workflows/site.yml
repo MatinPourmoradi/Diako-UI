@@ -15,8 +15,15 @@ permissions:
   contents: read
 
 jobs:
+  check:
+    name: Checks
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
   build:
     name: Build the site
+    needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

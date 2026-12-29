@@ -89,7 +89,8 @@ export function ListItem({
   const row = cn(
     "flex min-h-(--row-height) w-full items-center gap-3 py-2 text-start text-primary no-underline",
     card ? "px-(--pad-card-compact)" : "px-3",
-    (interactive || action) && "transition-colors duration-(--duration-fast) hover:bg-table-row-hover",
+    (interactive || action) &&
+      "transition-colors duration-(--duration-fast) hover:bg-table-row-hover hover:[--text-muted:var(--text-secondary)]",
     action && "cursor-pointer outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--field-border-focus)]",
     selected && "bg-table-row-selected hover:bg-table-row-selected",
     className,

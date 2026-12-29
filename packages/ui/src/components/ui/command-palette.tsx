@@ -3,7 +3,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn.ts";
 import { matchesShortcut } from "../../lib/shortcut.ts";
-import { fieldBox } from "./field-box.ts";
+import { fieldBox, highlightedRow } from "./field-box.ts";
 import { Kbd } from "./kbd.tsx";
 import { backdropClass, surfaceClass } from "./overlay.tsx";
 import { useOverlayContainer } from "../../lib/overlay-container.tsx";
@@ -226,7 +226,7 @@ export function CommandPalette({
                           onClick={() => run(item)}
                           className={cn(
                             "flex min-h-(--menu-item-height) cursor-pointer items-center gap-3 rounded-item px-3 text-body-sm text-primary outline-none select-none",
-                            "data-highlighted:bg-menu-item-hover",
+                            highlightedRow,
                           )}
                         >
                           {item.icon && (
