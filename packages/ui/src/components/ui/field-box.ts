@@ -49,3 +49,7 @@ export type FieldBoxVariants = VariantProps<typeof fieldBox>;
 export const fieldControl =
   "min-w-0 flex-1 bg-transparent text-start outline-none placeholder:text-field-placeholder disabled:cursor-not-allowed " +
   "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
+
+/** On a highlighted row muted text is too pale to read, so everything muted inside it goes one step darker. */
+export const highlightedRow =
+  "data-highlighted:bg-menu-item-hover data-highlighted:[--text-muted:var(--text-secondary)]";

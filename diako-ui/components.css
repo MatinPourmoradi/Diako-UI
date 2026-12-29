@@ -276,7 +276,7 @@ button.hl-input { cursor: pointer; inline-size: 100%; }
 .hl-menu__label { padding: var(--space-2) var(--space-3) var(--space-1); font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
 [dir="rtl"] .hl-menu__label, [dir="rtl"] .hl-sidebar__label { letter-spacing: 0; }
 .hl-menu__item { display: flex; align-items: center; gap: var(--space-3); block-size: 36px; padding-inline: var(--space-3); border: 0; border-radius: var(--radius-item); background: none; color: inherit; font-size: 14px; text-align: start; text-decoration: none; cursor: pointer; }
-.hl-menu__item:hover, .hl-menu__item[data-highlighted] { background: var(--menu-item-hover); }
+.hl-menu__item:hover, .hl-menu__item[data-highlighted] { background: var(--menu-item-hover); --text-muted: var(--text-secondary); }
 .hl-menu__item[aria-checked="true"], .hl-menu__item[aria-selected="true"] { font-weight: 600; }
 .hl-menu__item[aria-disabled="true"] { color: var(--text-disabled); pointer-events: none; }
 .hl-menu__item--danger { color: var(--danger-text); } .hl-menu__item--danger:hover { background: var(--danger-subtle); }
@@ -781,7 +781,7 @@ a.hl-list__item:hover, .hl-list--interactive .hl-list__item:hover { background: 
 .hl-notifs .hl-tabs { padding-inline: var(--space-4); }
 .hl-notif { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-block-start: var(--border-hairline, 1px) solid var(--border-subtle); font-size: 14px; line-height: 20px; color: var(--text-primary); text-decoration: none; }
 .hl-notif:first-of-type { border-block-start: 0; }
-.hl-notif:hover { background: var(--menu-item-hover); }
+.hl-notif:hover { background: var(--menu-item-hover); --text-muted: var(--text-secondary); }
 .hl-notif__time { display: block; margin-block-start: var(--space-0-5); font-size: 12px; line-height: 16px; color: var(--text-muted); }
 .hl-notif__dot { inline-size: 8px; block-size: 8px; margin-block-start: 6px; border-radius: var(--radius-full); background: var(--brand); }
 .hl-notif[data-read="true"] { color: var(--text-secondary); } .hl-notif[data-read="true"] .hl-notif__dot { visibility: hidden; }
