@@ -30,7 +30,7 @@ const doc: ComponentDoc = {
     { keys: "Arrows / Page keys", action: "Move through days as in DatePicker; Enter picks an end." },
   ],
   responsive: [
-    "Two months side by side from 640px; one month below, with the presets wrapping above it.",
+    "Two months side by side where they fit (from 672px, or 896px with presets), else one. Under 640px the presets wrap above it.",
     "The trigger fills its container and truncates a long range.",
   ],
 };

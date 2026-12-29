@@ -1,6 +1,6 @@
 import { Field } from "@base-ui/react/field";
 import { Popover as BasePopover } from "@base-ui/react/popover";
-import { useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { useCallback, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { formatDay, isoToDay, type CalendarSystem } from "../../lib/calendar.ts";
 import { cn } from "../../lib/cn.ts";
 import { useLocale, useText } from "../../lib/diako-provider.tsx";
@@ -51,30 +51,35 @@ export interface DateRangePickerProps extends Omit<
   name?: string;
   /** Quick ranges at inline-start ("Last 7 days"…); picking one applies it at once. */
   presets?: DateRangePreset[];
-  /** Two months side by side on screens ≥ 640px (default); one on phones. */
+  /** 2 (default): two months where they fit side by side, from 672px, or 896px with presets; else one. */
   months?: 1 | 2;
   startLabel?: string;
   endLabel?: string;
   presetsLabel?: string;
 }
 
-const WIDE = "(min-width: 640px)";
-const subscribe = (notify: () => void) => {
-  const query = window.matchMedia(WIDE);
-  query.addEventListener("change", notify);
-  return () => query.removeEventListener("change", notify);
-};
-const useWide = () =>
+/** Where two months fit side by side; the presets next to them need room too. */
+const WIDE = "(min-width: 42rem)";
+const WIDE_WITH_PRESETS = "(min-width: 56rem)";
+const useMatch = (query: string) =>
   useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(WIDE).matches,
+    useCallback(
+      (notify: () => void) => {
+        const media = window.matchMedia(query);
+        media.addEventListener("change", notify);
+        return () => media.removeEventListener("change", notify);
+      },
+      [query],
+    ),
+    () => window.matchMedia(query).matches,
     () => true,
   );
 
 /**
  * Presets beside a calendar for choosing a start and an end date. The first click sets the start, hovering
  * previews the band, the second click sets the end (an earlier end is swapped, never rejected). Only a
- * complete range is emitted. Two months on wide screens, one under 640px with the presets above.
+ * complete range is emitted. Two months where they fit side by side, else one; under 640px
+ * the presets are above it.
  */
 export function DateRangePicker({
   value,
@@ -113,7 +118,7 @@ export function DateRangePicker({
   const disabled = ownDisabled || field.disabled;
   const valueId = useId();
   const describedBy = useInputGroupDescribedBy();
-  const wide = useWide();
+  const wide = useMatch(presets?.length ? WIDE_WITH_PRESETS : WIDE);
   const system: CalendarSystem = calendar ?? (locale === "fa" ? "persian" : "gregory");
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<DateRange | undefined>(value);
@@ -202,6 +207,8 @@ export function DateRangePicker({
           align="start"
           sideOffset={6}
           collisionPadding={16}
+          // On a phone neither side may have room: then it slides over the field and stays whole on the screen.
+          sticky
           className="z-(--z-dropdown) outline-none"
         >
           <BasePopover.Popup

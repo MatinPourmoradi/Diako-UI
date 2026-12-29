@@ -11,6 +11,8 @@
 /* Persian script never takes tracking; generated type classes are re-pointed here. */
 :where([dir="rtl"], [lang="fa"]) :where(.display-xl, .display-lg, .display-md, .h1, .h2, .h3, .h4, .body-lg, .body, .body-sm, .caption, .overline, .label-lg, .label, .label-sm, .stat, .stat-sm) { font-family: var(--font-fa); letter-spacing: 0; }
 .hl-root :where(button, input, select, textarea) { font: inherit; color: inherit; }
+/* Safari on an iPhone or iPad zooms into a field whose text is under 16px. Only Safari there knows -webkit-touch-callout. */
+@supports (-webkit-touch-callout: none) { .hl-root :where(input, select, textarea) { font-size: max(16px, 1em); } }
 .hl-root :where(a) { color: var(--brand-text); text-underline-offset: 3px; }
 .hl-icon { inline-size: var(--icon-md, 20px); block-size: var(--icon-md, 20px); flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .hl-icon--sm { inline-size: var(--icon-sm, 16px); block-size: var(--icon-sm, 16px); }

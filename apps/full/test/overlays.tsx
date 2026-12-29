@@ -21,6 +21,7 @@ export function show(content: ReactNode, look?: Pick<DiakoProviderProps, "theme"
       </ToastRegion>
     </DiakoProvider>,
   );
+  return root;
 }
 
 beforeEach(async () => {
